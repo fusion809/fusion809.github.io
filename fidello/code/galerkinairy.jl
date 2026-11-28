@@ -111,7 +111,7 @@ function report(solution)
 
     println("n = ", solution.n, ", L = ", solution.L,
             ", quadrature points = ", solution.quadrature_points)
-    println("\n      x       Galerkin u_n(x)        Ai(x)          absolute error")
+    println("\n      x       Galerkin u(x)        Ai(x)          absolute error")
 
     for x in points
         numerical = value(solution, x)
