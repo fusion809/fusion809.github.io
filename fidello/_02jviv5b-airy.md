@@ -65,12 +65,13 @@ Code Listing \coderef{galerkinairy} was used to implement the Galerkin method fo
 \end{align*}
 Remember we have two additional conditions &mdash; from our boundary conditions &mdash; to impose on our solution. Specifically, we solve:
 \begin{align*}
-\langle (1-y^2) T_j | \sum_{i=0}^n (T_i''(y) - xT_i(y))a_i \rangle &= 0 \\
-\sum_{i=0}^n \int_{-1}^1 \dfrac{(1-y^2) T_j(y)\left(T''_i(y) - L \dfrac{1+y}{1-y}T_i(y)\right)}{\sqrt{1-y^2}}a_i dy &= 0.
+\langle (1-y^2) T_j | \sum_{i=0}^n \left(\dfrac{(1-y)^4}{4L^2}T''_i(y) - \dfrac{(1-y)^3}{2L^2}T'_i(y) - L \dfrac{1+y}{1-y}T_i(y)\right)a_i \rangle &= 0 \\
+\sum_{i=0}^n \int_{-1}^1 \dfrac{(1-y^2) T_j(y)\left(\dfrac{(1-y)^4}{4L^2}T''_i(y) - \dfrac{(1-y)^3}{2L^2}T'_i(y) - L \dfrac{1+y}{1-y}T_i(y)\right)}{\sqrt{1-y^2}}a_i dy &= 0 \\
+\sum_{i=0}^n \int_{-1}^1 \sqrt{1-y^2} T_j(y)\left(\dfrac{(1-y)^4}{4L^2}T''_i(y) - \dfrac{(1-y)^3}{2L^2}T'_i(y) - L \dfrac{1+y}{1-y}T_i(y)\right)a_i dy &= 0.
 \end{align*}
 If we define:
 \begin{align}
-A_{i,j} &= \int_{-1}^1 T_i(y)\left(\dfrac{(1-y)^4}{4L^2}T''_j(y) - \dfrac{(1-y)^3}{2L^2}T'_j(y) - L \dfrac{1+y}{1-y}T_j(y)\right)\sqrt{1-y^2}dy \label{Aij}\\
+A_{i,j} &= \int_{-1}^1 T_i(y)\sqrt{1-y^2}\left(\dfrac{(1-y)^4}{4L^2}T''_j(y) - \dfrac{(1-y)^3}{2L^2}T'_j(y) - L \dfrac{1+y}{1-y}T_j(y)\right)dy \label{Aij}\\
 b_i &= 0, \hspace{0.1cm}i\in\{0, 1, 2, ..., n-2\}, j\in\{0, 1, 2, ..., n\}.\nonumber
 \end{align}
 Whereas for the boundary conditions we have:
@@ -94,7 +95,10 @@ An important question arises from Equation \eqref{Aij}: how do we calculate the 
 \begin{align*}
 \int_{-1}^1 \dfrac{f(y)}{\sqrt{1-y^2}} dy &\approx \dfrac{\pi}{n}\sum_{i=1}^n f(y_i).
 \end{align*}
-Where $x_i$ are the zeros of the $n$th Chebyshev polynomial of the first kind. 
+Where $x_i$ are the zeros of the $n$th Chebyshev polynomial of the first kind. Hence:
+\begin{align*}
+A_{i,j} &= \dfrac{\pi}{n}\sum_{k=1}^n T_i(y_k)(1-y_k^2)\left(\dfrac{(1-y_k)^4}{4L^2}T''_j(y_k) - \dfrac{(1-y_k)^3}{2L^2}T'_j(y_k) - L \dfrac{1+y_k}{1-y_k}T_j(y_k)\right) \hspace{0.1cm}\forall i\in \{0, 1, 2, ..., n-2\}, j\in \{0, 1, 2, ..., n\}.
+\end{align*}
 
 \codelisting{galerkinairy}{Galerkin method-based solution to Airy equation.}{./code/galerkinairy}{fidello/code/galerkinairy.jl}
 \output{./code/galerkinairy}
