@@ -37,6 +37,31 @@ x_3 &= x_2 - \dfrac{x_2-\cos^2{x_2}}{1+\sin{2x_2}} \\
 \end{align*}
 If we continue further iterations of Newton's method, we will find that $x_n$ stays at $0.6417144$ when rounding to seven decimal places. 
 
+When I am left with only a pen and paper and nothing to do, sometimes I will actually use Newton's method to approximate square roots without a calculator. For instance, say we wanted to find $\sqrt{2}$. We could solve the equation:
+\begin{align*}
+f(x) &= x^2 - 2 \\
+&= 0.
+\end{align*}
+Hence $f'(x)=2x$ and:
+\begin{align*}
+x_{n+1} &= x_n -\dfrac{x_n^2-2}{2x_n} \\
+&= x_n - \dfrac{x_n}{2} + \dfrac{1}{x_n} \\
+&= \dfrac{x_n}{2} + \dfrac{1}{x_n}.
+\end{align*}
+Say we start with $x_0=1.5$, then:
+\begin{align*}
+x_1 &= \dfrac{1.5}{2} + \dfrac{1}{1.5} \\
+&= 0.75 + 0.\bar{6} \\
+&= 1.41\bar{6}. \\
+x_2 &= \dfrac{1.41\bar{6}}{2} + \dfrac{1}{1.41\bar{6}} \\
+&\approx 1.4142156862745097 \\
+x_3 &= \dfrac{1.4142156862745097}{2} + \dfrac{1}{1.4142156862745097} \\
+&\approx 1.4142135623746899 \\
+x_4 &= \dfrac{1.4142135623746899}{2} + \dfrac{1}{1.4142135623746899} \\
+&\approx 1.414213562373095.
+\end{align*}
+$x_4$ is an accurate approximation to $\sqrt{2}$ to 15 decimal places. 
+
 How do we extend this method to solving a system of nonlinear algebraic equations? We use \cite{boyd_chebyshev_2000}{527}:
 \begin{align*}
 \mathbf{x}_{n+1} &= \mathbf{x}_n - \mathbf{J}_n^{-1}\mathbf{f}_n.
