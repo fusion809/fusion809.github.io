@@ -65,9 +65,10 @@ function airy_galerkin(n::Int = 40; L::Float64 = 10.0,
     quadrature_points >= n + 2 || throw(ArgumentError(
         "need at least n + 2 Gauss--Chebyshev points"))
 
-    # A[j+1, i+1] = <T_j, L[T_i]>_w, j=0,…,n-2.
+    # A[j+1, i+1] = <T_j|L[T_i]>, j=0,…,n-2.
     A = zeros(n - 1, n + 1)
 
+    # Calculate A_{i,j} using Chebyshev-Gauss quadrature
     for q in 1:quadrature_points
         θ = (q - 0.5) * pi / quadrature_points
         t = cos(θ)
