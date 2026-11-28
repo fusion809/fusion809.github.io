@@ -1,7 +1,7 @@
 Condition number = 69.70497771118792
 n = 40, L = 10.0, quadrature points = 88
 
-      x       Galerkin u_n(x)        Ai(x)          absolute error
+      x       Galerkin u(x)        Ai(x)          absolute error
 0.0           0.35502805389   0.35502805389  1.1102230246251565e-16
 0.5           0.23169360648   0.23169360648  1.5365486660812167e-12
 1.0           0.13529241631   0.13529241631  5.63882274207117e-13

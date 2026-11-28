@@ -1446,7 +1446,7 @@ function report&#40;solution&#41;
 
     println&#40;&quot;n &#61; &quot;, solution.n, &quot;, L &#61; &quot;, solution.L,
             &quot;, quadrature points &#61; &quot;, solution.quadrature_points&#41;
-    println&#40;&quot;\n      x       Galerkin u_n&#40;x&#41;        Ai&#40;x&#41;          absolute error&quot;&#41;
+    println&#40;&quot;\n      x       Galerkin u&#40;x&#41;        Ai&#40;x&#41;          absolute error&quot;&#41;
 
     for x in points
         numerical &#61; value&#40;solution, x&#41;
@@ -1473,7 +1473,7 @@ solution &#61; airy_galerkin&#40;&#41;
 report&#40;solution&#41;</code></pre> <pre><code class="plaintext code-output">Condition number = 69.70497771118792
 n = 40, L = 10.0, quadrature points = 88
 
-      x       Galerkin u_n(x)        Ai(x)          absolute error
+      x       Galerkin u(x)        Ai(x)          absolute error
 0.0           0.35502805389   0.35502805389  1.1102230246251565e-16
 0.5           0.23169360648   0.23169360648  1.5365486660812167e-12
 1.0           0.13529241631   0.13529241631  5.63882274207117e-13
