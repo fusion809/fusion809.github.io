@@ -69,9 +69,9 @@ Remember we have two additional conditions &mdash; from our boundary conditions 
 \sum_{i=0}^n \int_{-1}^1 \dfrac{T_j(y)\left(T''_i(y) - L \dfrac{1+y}{1-y}T_i(y)\right)}{\sqrt{1-y^2}}a_i dy &= 0.
 \end{align*}
 If we define:
-\begin{align*}
-A_{i,j} &= \int_{-1}^1 \dfrac{T_i(y)\left(\dfrac{(1-y)^4}{4L^2}T''_j(y) - \dfrac{(1-y)^3}{2L^2}T'_j(y) - L \dfrac{1+y}{1-y}T_j(y)\right)}{\sqrt{1-y^2}}dy\\
-b_i &= 0, \hspace{0.1cm}i\in\{0, 1, 2, ..., n-2\}, j\in\{0, 1, 2, ..., n\}.
+\begin{align}
+A_{i,j} &= \int_{-1}^1 \dfrac{T_i(y)\left(\dfrac{(1-y)^4}{4L^2}T''_j(y) - \dfrac{(1-y)^3}{2L^2}T'_j(y) - L \dfrac{1+y}{1-y}T_j(y)\right)}{\sqrt{1-y^2}}dy \label{Aij}\\
+b_i &= 0, \hspace{0.1cm}i\in\{0, 1, 2, ..., n-2\}, j\in\{0, 1, 2, ..., n\}.\nonumber
 \end{align*}
 Whereas for the boundary conditions we have:
 \begin{align*}
@@ -89,6 +89,12 @@ Alternatively, we can rearrange our system to yield the grid values at the extre
 \mathbf{a} &= \mathbf{T}^{-1} \mathbf{u} \\
 \mathbf{A} \mathbf{T}^{-1}\mathbf{u} &= \mathbf{b}.
 \end{align*}
+
+An important question arises from Equation \eqref{Aij}: how do we calculate the integrals involved? Well, this is where we apply Chebyshev-Gauss quadrature. In Chebyshev-Gauss quadrature, we apply the formula:
+\begin{align*}
+\int_{-1}^1 \dfrac{f(y)}{1-y^2} dy &\approx \dfrac{\pi}{n}\sum_{i=1}^n f(x_i).
+\end{align*}
+Where $x_i$ are the zeros of the $n$th Chebyshev polynomial of the first kind. 
 
 \codelisting{galerkinairy}{Galerkin method-based solution to Airy equation.}{./code/galerkinairy}{fidello/code/galerkinairy.jl}
 \output{./code/galerkinairy}
