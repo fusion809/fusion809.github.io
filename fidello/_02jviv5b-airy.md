@@ -92,7 +92,7 @@ Alternatively, we can rearrange our system to yield the grid values at the extre
 
 An important question arises from Equation \eqref{Aij}: how do we calculate the integrals involved? Well, this is where we apply Chebyshev-Gauss quadrature. In Chebyshev-Gauss quadrature, we apply the formula:
 \begin{align*}
-\int_{-1}^1 \dfrac{f(y)}{1-y^2} dy &\approx \dfrac{\pi}{n}\sum_{i=1}^n f(x_i).
+\int_{-1}^1 \dfrac{f(y)}{1-y^2} dy &\approx \dfrac{\pi}{n}\sum_{i=1}^n f(y_i).
 \end{align*}
 Where $x_i$ are the zeros of the $n$th Chebyshev polynomial of the first kind. 
 
