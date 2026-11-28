@@ -3,7 +3,7 @@ Say we wish to solve:
 \begin{align}
 u''-xu &= 0 \label{airy}
 \end{align}
-on $x\in[0,\infty]$. The exact solution to this differential equation is:
+on $x\in[0,\infty)$. The exact solution to this differential equation is:
 \begin{align*}
 u(x) &= C_1 \mathrm{Ai}(x) + C_2 \mathrm{Bi}(x).
 \end{align*}
