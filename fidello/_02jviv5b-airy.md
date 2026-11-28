@@ -92,11 +92,11 @@ Alternatively, we can rearrange our system to yield the grid values at the extre
 
 An important question arises from Equation \eqref{Aij}: how do we calculate the integrals involved? Well, this is where we apply Chebyshev-Gauss quadrature. In Chebyshev-Gauss quadrature, we apply the formula:
 \begin{align*}
-\int_{-1}^1 \dfrac{f(y)}{1-y^2} dy &\approx \dfrac{\pi}{n}\sum_{i=1}^n f(y_i).
+\int_{-1}^1 \dfrac{f(y)}{\sqrt{1-y^2}} dy &\approx \dfrac{\pi}{n}\sum_{i=1}^n f(y_i).
 \end{align*}
 Where $x_i$ are the zeros of the $n$th Chebyshev polynomial of the first kind. 
 
 \codelisting{galerkinairy}{Galerkin method-based solution to Airy equation.}{./code/galerkinairy}{fidello/code/galerkinairy.jl}
 \output{./code/galerkinairy}
 
-As we can see from the above output, $\mathbf{A}$ has a condition number of almost 70. When I opted for $v_j=T_j(y)$, the condition number was about $5.6\times 10^6$. Which suggests that $v_j=(1-y^2)T_j$ provides substantial numerical stability advantages.
+As we can see from the above output, $\mathbf{A}$ has a condition number of about 70. When I opted for $v_j=T_j(y)$, the condition number was about $5.6\times 10^6$. Which suggests that $v_j=(1-y^2)T_j$ provides substantial numerical stability advantages.
