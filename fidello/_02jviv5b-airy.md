@@ -72,7 +72,7 @@ If we define:
 \begin{align}
 A_{i,j} &= \int_{-1}^1 \dfrac{T_i(y)\left(\dfrac{(1-y)^4}{4L^2}T''_j(y) - \dfrac{(1-y)^3}{2L^2}T'_j(y) - L \dfrac{1+y}{1-y}T_j(y)\right)}{\sqrt{1-y^2}}dy \label{Aij}\\
 b_i &= 0, \hspace{0.1cm}i\in\{0, 1, 2, ..., n-2\}, j\in\{0, 1, 2, ..., n\}.\nonumber
-\end{align*}
+\end{align}
 Whereas for the boundary conditions we have:
 \begin{align*}
 A_{n-1,j} &= T_j(-1) \\
