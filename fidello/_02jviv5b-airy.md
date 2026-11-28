@@ -98,3 +98,5 @@ Where $x_i$ are the zeros of the $n$th Chebyshev polynomial of the first kind.
 
 \codelisting{galerkinairy}{Galerkin method-based solution to Airy equation.}{./code/galerkinairy}{fidello/code/galerkinairy.jl}
 \output{./code/galerkinairy}
+
+As we can see from the above output, $\mathbf{A}$ has a condition number over over $5\times 10^6$. Which suggests that our earlier collocation-based approach may have advantages as far as numerical stability and simplicity of implementation.  
