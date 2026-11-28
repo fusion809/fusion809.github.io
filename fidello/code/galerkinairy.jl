@@ -81,7 +81,7 @@ function airy_galerkin(n::Int = 40; L::Float64 = 10.0,
              L * (1 + t)/(1-t) .* T
 
         for j in 0:(n - 2)
-            test = T[j + 1]
+            test = (1-t^2)*T[j + 1]
             @views A[j + 1, :] .+= weight * test .* OpT
         end
     end
