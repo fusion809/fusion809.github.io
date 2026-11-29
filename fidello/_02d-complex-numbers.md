@@ -13,11 +13,26 @@ This is known as Euler's formula. Why does this formula hold? Replacing $x$ with
 \begin{align*}
 e^{iz} &= \sum_{n=0}^{\infty} \dfrac{(iz)^n}{n!}.
 \end{align*}
-You may be thinking, so what? Well, powers of $i$ have interesting properties. Namely, $i^0=1$, $i^1=i$, $i^2=-1$, $i^3=-i$ and $i^4=1$. Generally, $i^{4n}$ (where $n$ is an integer) is equal to $1$, $i^{4n+1}$ is $i$, $i^{4n+2}$ is $-1$ and $i^{4n+3}$ is $-i$. Focusing on even powers, we find that $i^{2n}=(-1)^n$ (where makes sense as $i^2=-1$ and $i^{2n}=(i^2)^n$). Whereas odd powers yields $i^{2n+1}=(-1)^n i$. Consequently:
+You may be thinking, so what? Well, powers of $i$ have interesting properties. Namely, $i^0=1$, $i^1=i$, $i^2=-1$, $i^3=-i$ and $i^4=1$. Generally, $i^{4n}$ (where $n$ is an integer) is equal to $1$, $i^{4n+1}$ is $i$, $i^{4n+2}$ is $-1$ and $i^{4n+3}$ is $-i$. 
+
+Focusing on even powers, we find that:
+\begin{align*}
+i^{2n} &= (i^2)^n \\
+&= (-1)^n.
+\end{align*}
+Whereas odd powers yield:
+\begin{align*}
+i^{2n+1} &= i^{2n} i \\
+&= (-1)^n i. 
+\end{align*}
+Consequently:
 \begin{align*}
 e^{iz} &= \sum_{n=0}^{\infty} \dfrac{(-1)^n z^{2n}}{(2n)!} + \dfrac{(-1)^n iz^{2n+1}}{(2n+1)!} \\
-&= \sum_{n=0}^{\infty} \dfrac{(-1)^n z^{2n}}{(2n)!} + \sum_{n=0}^{\infty} \dfrac{(-1)^n iz^{2n+1}}{(2n+1)!} \\
-&= \sum_{n=0}^{\infty} \dfrac{(-1)^n z^{2n}}{(2n)!} + i\sum_{n=0}^{\infty} \dfrac{(-1)^n z^{2n+1}}{(2n+1)!}.
+&= \sum_{n=0}^{\infty} \dfrac{(-1)^n z^{2n}}{(2n)!} + \sum_{n=0}^{\infty} \dfrac{(-1)^n iz^{2n+1}}{(2n+1)!}.
+\end{align*}
+$i$ is a constant that does not depend on $n$, hence we can factor it out of the second sum:
+\begin{align*}
+e^{iz} &= \sum_{n=0}^{\infty} \dfrac{(-1)^n z^{2n}}{(2n)!} + i\sum_{n=0}^{\infty} \dfrac{(-1)^n z^{2n+1}}{(2n+1)!}.
 \end{align*}
 The first of these sums we can recognize as $\cos{z}$ whereas the second is $\sin{z}$. Hence:
 \begin{align*}
