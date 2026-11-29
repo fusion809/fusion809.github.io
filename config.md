@@ -3,6 +3,7 @@ Add here global page variables to use throughout your
 website.
 The website_* must be defined for the RSS to work
 -->
+@def date_format = "d U yyyy"
 @def website_title = "The Hornery"
 @def website_descr = "My professional website"
 @def website_url   = "https://fusion809.github.io/"
