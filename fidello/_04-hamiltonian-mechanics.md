@@ -16,3 +16,4 @@ The equations of motion with no non-conservative forces are:
 \dot{p}_i &= -\dfrac{\partial H}{\partial q_i} \label{Heq1}\\
 \dot{q}_i &= \dfrac{\partial H}{\partial p_i}.\label{Heq2}
 \end{align}
+Equations \eqref{Heq1} and \eqref{Heq2} are known as Hamilton's equations.
