@@ -17,7 +17,6 @@ sol = solve(prob, saveat=1/fps)
 plot(sol.t, sol[1, :], label=false)
 xlabel!(L"t\;(\mathrm{seconds})")
 ylabel!(L"\theta\;(\mathrm{radians})")
-title!("Simple pendulum plot")
 savefig("Simple_pendulum_theta.svg")
 # Animate with θ measured counterclockwise from the positive x-axis
 x = l .* cos.(sol[1, :])
@@ -32,7 +31,6 @@ anim = @animate for i in eachindex(sol.t)
         label=false,
         xlabel=L"x\ (\mathrm{metres})",
         ylabel=L"y\ (\mathrm{metres})",
-        title="Simple pendulum",
     )
     scatter!([x[i]], [y[i]]; markersize=8, label=false)
 end
