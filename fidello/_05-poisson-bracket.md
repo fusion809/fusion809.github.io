@@ -43,5 +43,5 @@ This quality makes it unsurprising that Hamilton's equations can be rewritten as
 
 \begin{align}
 \dot{q}_k &= \{q_k, H\}\label{qdotk}\\
-\dot{p}_k &= -\{p_k, H\}. \label{pdotk}
+\dot{p}_k &= \{p_k, H\}. \label{pdotk}
 \end{align}
