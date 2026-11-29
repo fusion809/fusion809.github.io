@@ -47,27 +47,28 @@ jobs:
         Pkg.instantiate()
         using DifferentialEquations, Plots, LaTeXStrings
 
-        gif_scripts = Tuple{String,String}[]
+        # Collect all \codelisting source .jl files referenced from any .md
+        codelisting_pattern = r"\\codelisting\{[^}]+\}\{[^\n]*?\}\{[^}]+\}\{([^}]+\.jl)\}"
+        all_scripts = Tuple{String,String}[]
         for (root, dirs, files) in walkdir(".")
             filter!(dir -> !(dir in [".git", "__site", "node_modules"]), dirs)
             for name in files
                 endswith(name, ".md") || continue
                 md_file = joinpath(root, name)
                 content = read(md_file, String)
-                for source_match in eachmatch(r"fidello/code/[^\s{}]+\.jl", content)
-                    source_file = source_match.match
+                for m in eachmatch(codelisting_pattern, content)
+                    source_file = m.captures[1]
                     isfile(source_file) || continue
-                    code_text = read(source_file, String)
-                    occursin(r"(?i)\bgif\s*\(|\.gif\b", code_text) || continue
-                    push!(gif_scripts, (md_file, source_file))
+                    push!(all_scripts, (md_file, source_file))
                 end
             end
         end
-        sort!(unique!(gif_scripts))
-        isempty(gif_scripts) && error("No GIF-generating Julia listings found in Markdown files")
-        foreach(gif_scripts) do script
+        sort!(unique!(all_scripts))
+        isempty(all_scripts) && error("No codelisting Julia scripts found in Markdown files")
+        foreach(all_scripts) do script
             md_file, source_file = script
-            include_string(Main, read(source_file, String), md_file)
+            println("Running: ", source_file)
+            include_string(Main, read(source_file, String), source_file)
         end
         include("deploy.jl")'
       env:
@@ -82,6 +83,8 @@ jobs:
       run: julia --project=. finalize_references.jl
     - name: Include generated GIFs in site
       run: find . -maxdepth 1 -type f -iname '*.gif' -exec cp -t __site/ {} +
+    - name: Include generated SVGs in site
+      run: find . -maxdepth 1 -type f -iname '*.svg' -exec cp -t __site/ {} +
     - name: Build and Deploy
       uses: JamesIves/github-pages-deploy-action@releases/v3
       with:
