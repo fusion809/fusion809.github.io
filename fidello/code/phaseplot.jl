@@ -18,5 +18,4 @@ end
 
 xlabel!(L"\theta (\mathrm{rad})")
 ylabel!(L"p_{\theta}(\mathrm{kg}\cdot\mathrm{m}^2\cdot\mathrm{rad}\cdot\mathrm{s}^{-1})")
-title!("Simple pendulum phase plot")
 savefig("Phase_plot.svg")

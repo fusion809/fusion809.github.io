@@ -18,5 +18,4 @@ plot!(solut, idxs=(1, 2), label=false)
 
 xlabel!(L"\theta (\mathrm{rad})")
 ylabel!(L"p_{\theta}(\mathrm{kg}\cdot\mathrm{m}^2\cdot\mathrm{rad}\cdot\mathrm{s}^{-1})")
-title!("Dampened pendulum phase plot")
 savefig("Phase_plot_dampened.svg")

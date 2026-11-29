@@ -56,4 +56,4 @@ Code Listing \coderef{projmotion} is Julia code for implementing an animation ba
 \codelisting{projmotion}{Projectile motion simulation code.}{./code/projmotion}{fidello/code/projmotion.jl}
 Figure \figref{projectile_motion} is an animation of projectile motion created using the above Julia code.
 
-\figure{projectile_motion}{right}{500px}{/projectile_motion.gif}{Projectile motion animation.}
+\figure{projectile_motion}{right}{700px}{/projectile_motion.gif}{Projectile motion animation.}
