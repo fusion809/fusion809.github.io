@@ -60,7 +60,7 @@ x_3 &= \dfrac{1.4142156862745097}{2} + \dfrac{1}{1.4142156862745097} \\
 x_4 &= \dfrac{1.4142135623746899}{2} + \dfrac{1}{1.4142135623746899} \\
 &\approx 1.414213562373095.
 \end{align*}
-$x_4$ is an accurate approximation to $\sqrt{2}$ to 15 decimal places. 
+$x_4$ is an accurate approximation of $\sqrt{2}$ to 15 decimal places. 
 
 How do we extend this method to solving a system of nonlinear algebraic equations? We use \cite{boyd_chebyshev_2000}{527}:
 \begin{align*}
