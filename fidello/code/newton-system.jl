@@ -9,8 +9,11 @@ function newton_system()
     # Iteration parameters
     tol = 1e-12
     maxiter = 100
+    iteration_error = 1;
+    n = 0; 
 
-    for n in 1:maxiter
+    while iteration_error > tol
+        n += 1
         s = x + y
 
         # Residual vector
