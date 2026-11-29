@@ -1,5 +1,5 @@
 ##### Example: Airy equation solution via Galerkin method
-Code Listing \coderef{galerkinairy} was used to implement the Galerkin method for solving Equation \eqref{airy}. In this method, we use the test function $v_j=(1-y^2)T_j(y)$ where $j=0,1,2,3,...,n-2$. Why the $1-y^2$ factor? Interestingly, it improves the condition number of the matrix we get. Why only up to $n-2$? With our transformation, our Equation \eqref{airy} becomes, in terms of $y$:
+Code Listing \coderef{galerkinairy} was used to implement the Galerkin method for solving Equation \eqref{airy}. In this method, we use the test function $v_j=(1-y^2)T_j(y)$ where $j=0,1,2,3,...,n-2$. Why the $1-y^2$ factor? Interestingly, it improves the condition number of the matrix we get. We will cover how later. Why only up to $n-2$? With our transformation, our Equation \eqref{airy} becomes, in terms of $y$:
 \begin{align*}
 \dfrac{(1-y)^2}{2L} \dfrac{d}{dy} \left( \dfrac{(1-y)^2}{2L} \dfrac{du}{dy} \right) - L\dfrac{1+y}{1-y}u &= 0 \\
 \left(\dfrac{(1-y)^2}{2L}\right)^2 u''(y) - \dfrac{(1-y)^3}{2L^2}u'(y) - L\dfrac{1+y}{1-y}u &= 0 \\
@@ -33,11 +33,11 @@ Alternatively, we can rearrange our system to yield the grid values at the extre
 \mathbf{A} \mathbf{T}^{-1}\mathbf{u} &= \mathbf{b}.
 \end{align*}
 
-An important question arises from Equation \eqref{Aij}: how do we calculate the integrals involved? Well, this is where we apply Chebyshev-Gauss quadrature. In Chebyshev-Gauss quadrature, we apply the formula:
+An important question arises from Equation \eqref{Aij}: how do we calculate the integrals involved? Well, this is where we apply Chebyshev-Gauss quadrature. Chebyshev-Gauss quadrature is a type of Gaussian quadrature, which are schemes for numerically integrating functions using techniques that are exact for polynomials of degree $2n-1$ or below. In Chebyshev-Gauss quadrature, we apply the formula:
 \begin{align*}
 \int_{-1}^1 \dfrac{f(y)}{\sqrt{1-y^2}} dy &\approx \dfrac{\pi}{n}\sum_{i=1}^n f(y_i).
 \end{align*}
-Where $x_i$ are the zeros of the $n$th Chebyshev polynomial of the first kind. Hence:
+Where $y_i$ are the zeros of the $n$th Chebyshev polynomial of the first kind. This brings us to why there is a factor of $1-y^2$ in our test functions. Due to how we have transformed our problem from $y\in [-1,1]$ to $x\in [0,\infty)$, combined with our weight function being $\dfrac{1}{\sqrt{1-y^2}}$ we have singularities at the endpoints, so it is useful to remove these singularities by multiplying by $1-y^2$. Hence:
 \begin{align*}
 A_{i,j} &= \dfrac{\pi}{n}\sum_{k=1}^n T_i(y_k)(1-y_k^2)\left(\dfrac{(1-y_k)^4}{4L^2}T''_j(y_k) - \dfrac{(1-y_k)^3}{2L^2}T'_j(y_k) - L \dfrac{1+y_k}{1-y_k}T_j(y_k)\right) \hspace{0.1cm}\forall i\in \{0, 1, 2, ..., n-2\}, j\in \{0, 1, 2, ..., n\}.
 \end{align*}
@@ -45,4 +45,4 @@ A_{i,j} &= \dfrac{\pi}{n}\sum_{k=1}^n T_i(y_k)(1-y_k^2)\left(\dfrac{(1-y_k)^4}{4
 \codelisting{galerkinairy}{Galerkin method-based solution to Airy equation.}{./code/galerkinairy}{fidello/code/galerkinairy.jl}
 \output{./code/galerkinairy}
 
-As we can see from the above output, $\mathbf{A}$ has a condition number of about 70. When I opted for $v_j=T_j(y)$, the condition number was about $5.6\times 10^6$. Which suggests that $v_j=(1-y^2)T_j$ provides substantial numerical stability advantages.
+As we can see from the above output, $\mathbf{A}$ has a condition number of about 70. When I opted for $v_j(y)=T_j(y)$, the condition number was about $5.6\times 10^6$. As for $v_j=(1-y)T_j(y)$ it gave the condition number of $33,575.5$. Which suggests that $v_j(y)=(1-y^2)T_j(y)$ provides substantial numerical stability advantages.
