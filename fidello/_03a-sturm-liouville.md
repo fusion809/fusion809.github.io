@@ -1,4 +1,4 @@
-### Sturm-Liouville problems
+## Sturm-Liouville problems
 Sturm-Liouville problems, in general, are of the form \cite{trench_132_2024}:
 \begin{align}
 \dfrac{d}{dx}\left[p(x) \dfrac{dy}{dx}\right] + q(x)y &= -\lambda r(x) y. \label{SLP}

@@ -1,4 +1,4 @@
-#### Runge-Kutta-Fehlberg 4/5th-order method
+### Runge-Kutta-Fehlberg 4/5th-order method
 An arguably better method for numerically solving ordinary differential equations is the Runge-Kutta-Fehlberg fourth/fifth-order method (RKF45), as it adapts our step size $h$ to ensure that the error in our solution never exceeds a certain threshold. In this method, we use:
 
 \begin{align*}

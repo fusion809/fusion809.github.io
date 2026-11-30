@@ -1,4 +1,4 @@
-#### Finite difference method
+### Finite difference method
 So far I have covered how we can numerically integrate initial value problems. Solving boundary value problems is often more challenging, and we usually need to construct and solve matrix equations instead. For instance, if we had the equation $y''=-y$ and $y(0)=y(2\pi)=1$ (which implies $y(x)=\cos{x}$) we could use the finite difference method as it is called. In this, we discretize our grid, which means splitting our domain into steps of size $h$. We will define our grid points as:
 \begin{align*}
 x_i &= x_0 + hi.

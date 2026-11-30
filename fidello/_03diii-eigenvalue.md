@@ -1,4 +1,4 @@
-##### Eigenvalue problems
+### Eigenvalue problems
 An important issue I should probably address is how do we solve Sturm-Liouville and other differential equations with eigenvalues? Well, the answer is that we construct an eigenvector equation of the form:
 \begin{align*}
 \mathbf{A} \mathbf{u} = \lambda \mathbf{R}\mathbf{u}.

@@ -1,4 +1,4 @@
-##### Example: Airy equation solution via Galerkin method
+#### Galerkin method
 Code Listing \coderef{galerkinairy} was used to implement the Galerkin method for solving Equation \eqref{airy}. In this method, we use the test function $v_j=(1-y^2)T_j(y)$ where $j=0,1,2,3,...,n-2$. Why the $1-y^2$ factor? Interestingly, it improves the condition number of the matrix we get. We will cover how later. Why only up to $n-2$? With our transformation, our Equation \eqref{airy} becomes, in terms of $y$:
 \begin{align*}
 \dfrac{(1-y)^2}{2L} \dfrac{d}{dy} \left( \dfrac{(1-y)^2}{2L} \dfrac{du}{dy} \right) - L\dfrac{1+y}{1-y}u &= 0 \\

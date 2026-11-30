@@ -1,4 +1,4 @@
-## Differential equations
+# Differential equations
 As this article involves a lot of differential equations, I thought I should cover a little on how we categorize and solve differential equations. This is definitely not intended to be a comprehensive covering of this topic. As this is a topic so broad that entire textbooks are written about it. 
 
 Differential equations are equations that involve the derivatives of a function and typically the aim in solving them is to determine the original function they pertain to. For instance, say you had the uncoupled, linear, homogeneous, first-order ordinary differential equation:

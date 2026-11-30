@@ -1,4 +1,4 @@
-##### Chebyshev spectral methods
+### Chebyshev spectral methods
 Many different orthogonal functions can be used when applying spectral methods. Among the most popular are Chebyshev polynomials of the first kind and Fourier series functions. Chebyshev polynomials of the first kind, $T_i(x)$, are defined on $x\in [-1,1]$ as:
 \begin{align*}
 T_j(x) = \cos(j\cos^{-1}{x}).
