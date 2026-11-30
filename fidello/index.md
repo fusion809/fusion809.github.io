@@ -38,7 +38,8 @@
 \includemd{fidello/_03biii-power-series.md}
 \includemd{fidello/_03biv-assuming-exponential.md}
 \includemd{fidello/_03bv-laplace.md}
-\includemd{fidello/_03bvii-separation-variables.md}
+\includemd{fidello/_03bv1-example.md}
+\includemd{fidello/_03bvi-separation-variables.md}
 \includemd{fidello/_03c-numerical-methods.md}
 \includemd{fidello/_03ci-eulers.md}
 \includemd{fidello/_03cii-runge-kutta.md}

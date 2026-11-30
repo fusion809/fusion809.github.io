@@ -27,7 +27,7 @@ $C_1$, $C_2$ and $C_3$ are constants that depend on our boundary and initial con
 \begin{align}
 X(x) &= C_2 \cos{\sqrt{\dfrac{\lambda}{\alpha}}x} + C_3 \sin{\sqrt{\dfrac{\lambda}{\alpha}}x}.\label{Xx}
 \end{align}
-So this is why we had opted to give $\lambda$ a negative sign earlier. As real exponentials will not satisfy our boundary conditions of $X(0)=X(L)=0$ without $C_2$ and $C_3$ both being zero. The $C_2$ and $C_3$ we used in Equation \eqref{Xx} will be different to those in Equation \eqref{XxP}. Then we apply our boundary and initial conditions, which are often of the form:
+So this is why we had opted to give $\lambda$ a negative sign earlier. As real exponentials will not satisfy our boundary conditions of $X(0)=X(L)=0$ without $C_2$ and $C_3$ both being zero. The $C_2$ and $C_3$, which are arbitrary constants, that were used in Equation \eqref{Xx} will be different to those in Equation \eqref{XxP}. Then we apply our boundary and initial conditions, which are often of the form:
 \begin{align*}
 u(x,0)&=f(x) \\
 u(0,t)&=0 \\
