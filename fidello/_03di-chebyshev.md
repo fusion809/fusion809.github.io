@@ -1,9 +1,18 @@
 ### Chebyshev spectral methods
 Many different orthogonal functions can be used when applying spectral methods. Among the most popular are Chebyshev polynomials of the first kind and Fourier series functions. Chebyshev polynomials of the first kind, $T_i(x)$, are defined on $x\in [-1,1]$ as:
+\begin{align}
+T_j(x) = \cos(j\cos^{-1}{x}).\label{Tj}
+\end{align}
+They are the solution to the Sturm-Liouville problem:
 \begin{align*}
-T_j(x) = \cos(j\cos^{-1}{x}).
+\dfrac{d}{dx}\left(\sqrt{1-x^2}\dfrac{du}{dx}\right) &= -\dfrac{\lambda}{\sqrt{1-x^2}}u.
 \end{align*}
-I would imagine that you are looking at this expression and wondering, how can $T_j$ be a polynomial when it is defined in terms of cosine and its inverse? Say $j=0$, we get:
+The eigenvalues $\lambda$ are given by:
+\begin{align*}
+\lambda_j &= j^2.
+\end{align*}
+
+I would imagine that you are looking at Equation \eqref{Tj} and wondering, how can $T_j$ be a polynomial when it is defined in terms of cosine and its inverse? Say $j=0$, we get:
 \begin{align*}
 T_0 &= \cos{0} \\
 &=1.
