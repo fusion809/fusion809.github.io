@@ -5,10 +5,13 @@ Linearizing differential equations can be achieved by essentially using the firs
 \begin{align*}
 \theta_{n+1} &\def \theta_{n} + \Delta.
 \end{align*}
-Where $\Delta$ will be the subject of our linearized differential equation and $\theta_n$ is our $n$th approximation of $\theta$. Substituting this into Equation \eqref{simppen} and expanding the nonlinear term in terms of its Taylor series about $a=\theta_n$ yields:
+Where $\Delta$ will be the subject of our linearized differential equation and $\theta_n$ is our $n$th approximation of $\theta$. Substituting this into Equation \eqref{simppen} and expanding the nonlinear term in terms of the first two terms of its Taylor series about $a=\theta_n$ yields:
 \begin{align*}
 \ddot{\theta}_n + \ddot{\Delta} &= -\dfrac{g}{l}\left[\cos{\theta_{n}} + \dfrac{d}{d\theta} \cos{\theta} \Big|_{\theta=\theta_n} \Delta\right] \\
-\ddot{\theta}_n + \ddot{\Delta} &= -\dfrac{g}{l}\cos{\theta_{n}} + \dfrac{g}{l}\sin{\theta_{n}}\Delta \\
+\ddot{\theta}_n + \ddot{\Delta} &= -\dfrac{g}{l}\cos{\theta_{n}} + \dfrac{g}{l}\sin{\theta_{n}}\Delta.
+\end{align*}
+Rearranging to make $\Delta$ and its derivatives appear exclusively on the left yields:
+\begin{align*}
 \ddot{\Delta} - \dfrac{g}{l}\sin{\theta_{n}}\Delta &= -\ddot{\theta}_n - \dfrac{g}{l}\cos{\theta_{n}}.
 \end{align*}
 Say we had the initial conditions $\theta(0)=\dot{\theta}(0)=0$. Then our initial conditions for $\Delta$ would be:
