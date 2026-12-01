@@ -79,7 +79,7 @@ Our integrand is symmetric about $x=0$, so:
 \begin{align*}
 T &= 2\sqrt{\dfrac{2l}{g}} \int_{0}^1 (1-x^2)^{-3/4} dx.
 \end{align*}
-Let $\xi=x^2$ then $d\xi = 2xdx$. Which means $0 \geq \xi \geq 1$. Hence:
+Let $\xi=x^2$ then $d\xi = 2xdx$. Which means $0 \leq \xi \leq 1$. Hence:
 \begin{align*}
 dx &=\dfrac{1}{2x}d\xi \\
 &= \dfrac{1}{2\sqrt{\xi}} d\xi \\
