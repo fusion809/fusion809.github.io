@@ -42,6 +42,27 @@ x_i &= -\cos{\left(\dfrac{\pi i}{n}\right)}.
 \end{align*}
 These points extremize the $n$th Chebyshev polynomial of the first kind and this makes the matrices we get easier to work with, as these matrices will be better conditioned (that is, have a condition number close to one). 
 
+As for the first derivative it is:
+\begin{align*}
+T'_j(x) &= -\sin{j\cos^{-1}{x}} \cdot -\dfrac{j}{\sqrt{1-x^2}} \\
+&= \dfrac{j}{\sqrt{1-x^2}} \sin{j\cos^{-1}{x}}.
+\end{align*}
+Interestingly, $\dfrac{\sin{j\cos^{-1}{x}}}{\sqrt{1-x^2}}$ has a name, it is $U_{j-1}(x)$ where $U_{j-1}$ denotes the $j-1$th Chebyshev polynomial of the second kind. It is important to note that this formula is undefined at $x=\pm 1$; at these end points we have this identity \cite{boyd_chebyshev_2000}{497}:
+\begin{align*}
+T'_j(\pm 1) &= (\pm 1)^{j+1} j^2.
+\end{align*}
+As for the second derivative, it is:
+\begin{align*}
+T''_j(x) &= -2xj \cdot -\dfrac{1}{2} \left(1-x^2\right)^{-3/2} \sin{j\cos^{-1}{x}} - \dfrac{j}{\sqrt{1-x^2}} \cdot \dfrac{j}{\sqrt{1-x^2}} \cos{j\cos^{-1}{x}} \\
+&= \dfrac{xj}{(1-x^2)^{3/2}} \sin{j\cos^{-1}{x}} - \dfrac{j^2}{1-x^2} T_j(x) \\
+&= \dfrac{xjU_{j-1}(x)-j^2T_j(x)}{1-x^2}.
+\end{align*}
+As for the endpoints, the second derivative is defined as being:
+\begin{align*}
+T''_j(\pm 1) &= (\pm 1)^{j+2} j^2 \cdot \dfrac{j^2-1}{3}
+\end{align*}
+at the endpoints \cite{boyd_chebyshev_2000}{497}. 
+
 I should mention that while our basis functions are limited to $x\in [-1,1]$, this does not mean we are limited to $x\in[-1,1]$ for the differential equations we can solve. As we can apply any number of different transformations to transform $x_i$ from $[-1,1]$ to other domains. The most straight-forward is a linear transformation. Say we want to transform to $y\in [a,b]$ we would use:
 \begin{align*}
 y &= \dfrac{b-a}{2}x + \dfrac{b+a}{2}.
