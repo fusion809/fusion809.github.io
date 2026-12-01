@@ -114,7 +114,6 @@ p = plot(
     u_linear,
     xlabel = "x",
     ylabel = "u₁(x)",
-    title = "First eigenfunction",
     label = "λ = $(round(λ[1], digits=10))",
     linewidth = 2,
     legend = :topright,
