@@ -101,7 +101,7 @@ B(\alpha, \beta) &= \dfrac{\Gamma(\alpha)\Gamma(\beta)}{\Gamma(\alpha+\beta)}.
 Hence $T$ becomes:
 \begin{align*}
 T &= \sqrt{\dfrac{2l}{g}} B\left(\dfrac{1}{2}, \dfrac{1}{4}\right) \\
-&= 2\sqrt{\dfrac{2l}{g}} \dfrac{\Gamma(\frac{1}{2})\Gamma(\frac{1}{4})}{\Gamma(\frac{3}{4})}.
+&= \sqrt{\dfrac{2l}{g}} \dfrac{\Gamma(\frac{1}{2})\Gamma(\frac{1}{4})}{\Gamma(\frac{3}{4})}.
 \end{align*}
 $\Gamma(\frac{1}{2})=\sqrt{\pi}$. $\Gamma(\frac{1}{4})$ cannot be expressed so succintly but $\Gamma(\frac{3}{4})=\dfrac{\sqrt{2}\pi}{\Gamma\left(\frac{1}{4}\right)}$. Hence:
 \begin{align*}
