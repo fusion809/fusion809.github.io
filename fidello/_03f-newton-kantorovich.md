@@ -25,7 +25,7 @@ t &= \dfrac{T}{2}(x+1).
 Hence:
 \begin{align*}
 dt &= \dfrac{dt}{dx} dx \\
-&= \dfrac{T}{2} dx.
+&= \dfrac{T}{2} dx.\\
 \dfrac{d}{dt} &= \dfrac{1}{\dfrac{T}{2}}\dfrac{d}{dx} \\
 &= \dfrac{2}{T}\dfrac{d}{dx} \\
 \dfrac{d^2}{dt^2} &= \dfrac{2}{T}\dfrac{d}{dx}\left(\dfrac{2}{T}\dfrac{d}{dx}\right) \\
