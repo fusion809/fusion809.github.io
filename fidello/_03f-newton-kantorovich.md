@@ -56,6 +56,12 @@ Hence the period should be:
 T &= 2 \sqrt{\dfrac{l}{2g}} \int_{-\pi}^0 \dfrac{1}{\sqrt{-\sin{\theta}}} d\theta \\
 &= \sqrt{\dfrac{2l}{g}}\int_{-\pi}^0 \dfrac{1}{\sqrt{-\sin{\theta}}} d\theta.
 \end{align*}
+Let us replace $\theta$ with $-\theta$ (hence $d\theta$ becomes $-d\theta$) and change the limits of integration accordingly:
+\begin{align*}
+T &= \sqrt{\dfrac{2l}{g}}\int_{\pi}^{0} \dfrac{1}{\sqrt{\sin{\theta}}} \cdot -d\theta \\
+&= -\sqrt{\dfrac{2l}{g}}\int_{\pi}^{0} \dfrac{1}{\sqrt{\sin{\theta}}} d\theta \\
+&= \sqrt{\dfrac{2l}{g}}\int_0^{\pi} \dfrac{1}{\sqrt{\sin{\theta}}} d\theta.
+\end{align*}
 This cannot be exactly calculated, at least not in terms of standard functions, and instead needs to be approximated using numerical techniques such as Chebyshev-Gauss quadrature.
 
 Code Listing \coderef{newtonkantorovich} displays the code we used to implement this solution on $t\in[0, T]$. 
