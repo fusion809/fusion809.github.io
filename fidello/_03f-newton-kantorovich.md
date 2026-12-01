@@ -1,9 +1,11 @@
 ## Newton-Kantorovich method
-When we have a nonlinear differential equation and we apply a finite difference method, finite element method, spectral element method or spectral method to solve it, we obtain a nonlinear system of equations. We could solve this using Newton's method, or alternatively we could first linearize our differential equation to avoid the need to use Newton's method. Linearizing differential equations can be achieved by essentially using the first two terms (the constant term and linear term) of the differential equation's Taylor series. Specifically, we expand around our $n$th approximation to the solution to our differential equation. As an example, consider Equation \eqref{simppen}. We will later encounter this differential equation when we study the problem of the simple pendulum. We would define:
+When we have a nonlinear differential equation and we apply a finite difference method, finite element method, spectral element method or spectral method to solve it, we obtain a nonlinear system of equations. We could solve this using Newton's method, or alternatively we could first linearize our differential equation to avoid the need to use Newton's method. This linearization approach is called the Newton-Kantorovich method. 
+
+Linearizing differential equations can be achieved by essentially using the first two terms (the constant term and linear term) of the differential equation's Taylor series. Specifically, we expand around our $n$th approximation to the solution to our differential equation. As an example, consider Equation \eqref{simppen}. We will later encounter this differential equation when we study the problem of the simple pendulum. We would define:
 \begin{align*}
 \theta_{n+1} &\def \theta_{n} + \Delta.
 \end{align*}
-Where $\Delta$ will be the subject of our linearized differential equation and $\theta_n$ is our $n$th approximation of $\theta$. The Newton-Kantorovich method would yield:
+Where $\Delta$ will be the subject of our linearized differential equation and $\theta_n$ is our $n$th approximation of $\theta$. Substituting this into Equation \eqref{simppen} and expanding the nonlinear term in terms of its Taylor series about $a=\theta_n$ yields:
 \begin{align*}
 \ddot{\theta}_n + \ddot{\Delta} &= -\dfrac{g}{l}\left[\cos{\theta_{n}} + \dfrac{d}{d\theta} \cos{\theta} \Big|_{\theta=\theta_n} \Delta\right] \\
 \ddot{\theta}_n + \ddot{\Delta} &= -\dfrac{g}{l}\cos{\theta_{n}} + \dfrac{g}{l}\sin{\theta_{n}}\Delta \\
