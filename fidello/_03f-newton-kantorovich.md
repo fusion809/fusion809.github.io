@@ -62,9 +62,56 @@ T &= \sqrt{\dfrac{2l}{g}}\int_{\pi}^{0} \dfrac{1}{\sqrt{\sin{\theta}}} \cdot -d\
 &= -\sqrt{\dfrac{2l}{g}}\int_{\pi}^{0} \dfrac{1}{\sqrt{\sin{\theta}}} d\theta \\
 &= \sqrt{\dfrac{2l}{g}}\int_0^{\pi} \dfrac{1}{\sqrt{\sin{\theta}}} d\theta.
 \end{align*}
-This cannot be exactly calculated, at least not in terms of standard functions, and instead needs to be approximated using numerical techniques such as Chebyshev-Gauss quadrature.
+If we substitute in $\theta=\cos^{-1}{x}$, we get:
+\begin{align*}
+\sin{\theta} &= \sqrt{1-x^2} \\
+\therefore \sqrt{\sin{\theta}} &= (1-x^2)^{1/4} \\
+\dfrac{1}{\sqrt{\sin{\theta}}} &= (1-x^2)^{-1/4} \\
+d\theta &= -\dfrac{dx}{\sqrt{1-x^2}}.
+\end{align*}
+As for our bounds becomes $x=1$ to $x=-1$ (as $\cos{0}=1$ and $\cos{\pi}=-1$). Hence $T$ becomes:
+\begin{align*}
+T &= \sqrt{\dfrac{2l}{g}}\int_1^{-1} -(1-x^2)^{-1/4}\dfrac{dx}{\sqrt{1-x^2}} \\
+&= -\sqrt{\dfrac{2l}{g}}\int_1^{-1} (1-x^2)^{-3/4} dx \\
+&= \sqrt{\dfrac{2l}{g}} \int_{-1}^1 (1-x^2)^{-3/4} dx.
+\end{align*}
+Our integrand is symmetric about $x=0$, so:
+\begin{align*}
+T &= 2\sqrt{\dfrac{2l}{g}} \int_{0}^1 (1-x^2)^{-3/4} dx.
+\end{align*}
+Let $\xi=x^2$ then $d\xi = 2xdx$. Which means $0 \geq \xi \geq 1$. Hence:
+\begin{align*}
+dx &=\dfrac{1}{2x}d\xi \\
+&= \dfrac{1}{2\sqrt{\xi}} d\xi \\
+&= \dfrac{1}{2} \xi^{-1/2} d\xi \\
+(1-x^2)^{-3/4} &= (1-\xi)^{-3/4}.
+\end{align*}
+Hence $T$ becomes:
+\begin{align*}
+T &= 2\sqrt{\dfrac{2l}{g}} \int_{0}^1 \dfrac{1}{2} \xi^{-1/2} (1-\xi)^{-3/4} d\xi.
+\end{align*}
+The beta function is defined as:
+\begin{align*}
+B(\alpha, \beta) &= \int_0^1 \xi^{\alpha-1} \xi^{\beta-1} d\xi.
+\end{align*}
+It is also related to the gamma function (which extends the factorial function to real numbers):
+\begin{align*}
+B(\alpha, \beta) &= \dfrac{\Gamma(\alpha)\Gamma(\beta)}{\Gamma(\alpha+\beta)}.
+\end{align*}
+Hence $T$ becomes:
+\begin{align*}
+T &= \sqrt{\dfrac{2l}{g}} B(\dfrac{1}{2}, \dfrac{1}{4}) \\
+&= 2\sqrt{\dfrac{2l}{g}} \dfrac{\Gamma(\frac{1}{2})\Gamma(\frac{1}{4})}{\Gamma(\frac{3}{4})}.
+\end{align*}
+$\Gamma(\frac{1}{2})=\sqrt{\pi}$. $\Gamma(\frac{1}{4})$ cannot be expressed so succintly but $\Gamma(\frac{3}{4})=\dfrac{\sqrt{2}\pi}{\Gamma\left(\frac{1}{4}\right)}$. Hence:
+\begin{align*}
+T &= \sqrt{\dfrac{2l}{g}}\dfrac{\sqrt{\pi}\Gamma(\frac{1}{4})}{\dfrac{\sqrt{2}\pi}{\Gamma\left(\frac{1}{4}\right)}} \\
+&= \sqrt{\dfrac{l}{g\pi}} \Gamma\left(\dfrac{1}{4}\right)^2.
+\end{align*}
 
 Code Listing \coderef{newtonkantorovich} displays the code we used to implement this solution on $t\in[0, T]$. 
 \codelisting{newtonkantorovich}{Script for solving simple pendulum problem with the Newton-Kantorovich method.}{./code/newtonkantorovich}{fidello/code/newton-kantorovich.jl}
 \output{./code/newtonkantorovich}
 \figure{newtonkantorovichplot}{right}{600px}{/pendulum_theta.svg}{Newton-Kantorovich solution to the simple pendulum equation.}
+
+In this example, we used our knowledge of the problem to determine a viable initial guess. We often do not have this luxury and in this event, we will need to rely on another method. When we have an initial value problem like we did in this case, we can use a method such as Runge-Kutta fourth-order method to provide this initial guess. Alternatively, if we do not have initial conditions but instead have boundary or other conditions, we can try to approximate the corresponding initial conditions and then apply these initial value problem solving methods to get our initial guess. Sometimes we can get away with using a Taylor series approximation to the solution as our initial guess. 
