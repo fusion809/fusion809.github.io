@@ -3,7 +3,7 @@ Sturm-Liouville problems, in general, are of the form \cite{trench_132_2024}:
 \begin{align}
 \dfrac{d}{dx}\left[p(x) \dfrac{dy}{dx}\right] + q(x)y &= -\lambda r(x) y. \label{SLP}
 \end{align}
-Where $p>0$, $r\geq 0$. $r(x)$ is referred to as a *weight* function. There are also boundary conditions imposed as part of a Sturm-Liouville problem, namely \cite{lebl_51_2025}:
+Where $p>0$, $r\geq 0$. $r(x)$ is referred to as the *weight* function. There are also boundary conditions imposed as part of a Sturm-Liouville problem, namely \cite{lebl_51_2025}:
 \begin{align*}
 \alpha_1 y(a) -\alpha_2 y'(a) &= 0 \\
 \beta_1 y(b) + \beta_2 y'(b) &= 0.
