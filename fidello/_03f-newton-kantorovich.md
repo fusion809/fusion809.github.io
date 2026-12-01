@@ -94,7 +94,7 @@ The beta function is defined as:
 \begin{align*}
 B(\alpha, \beta) &= \int_0^1 \xi^{\alpha-1} (1-\xi)^{\beta-1} d\xi.
 \end{align*}
-It is also related to the gamma function (which extends the factorial function to real numbers):
+It is also related to the gamma function (which extends the factorial function to all positive real numbers):
 \begin{align*}
 B(\alpha, \beta) &= \dfrac{\Gamma(\alpha)\Gamma(\beta)}{\Gamma(\alpha+\beta)}.
 \end{align*}
