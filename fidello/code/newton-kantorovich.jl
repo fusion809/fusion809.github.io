@@ -10,10 +10,10 @@ l = 1.0
 
 α = gravity / l
 # Integrand
-f(θ) = 1 / sqrt(- sin(θ))
+f(θ) = 1 / sqrt(sin(θ))
 
 # Numerical integration
-int, _ = quadgk(f, -π, 0)
+int, _ = quadgk(f, 0, π)
 
 # Period
 T = 2 * sqrt(l / (2gravity)) * int
