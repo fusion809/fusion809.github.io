@@ -24,15 +24,15 @@ tol = 1e-12
 maxiter = 50
 
 # Chebyshev-Lobatto extrema grid (ascending order)
-ξ = -cos.(π .* (0:N) ./ N)
+x = -cos.(π .* (0:N) ./ N)
 
 # Map to the time interval [0, T]
-t = (tf / 2) .* (1 .+ ξ)
+t = (tf / 2) .* (1 .+ x)
 
 # Chebyshev differentiation matrix
 c = [2.0; ones(N-1); 2.0] .* (-1.0).^(0:N)
 
-X = repeat(ξ, 1, N+1)
+X = repeat(x, 1, N+1)
 dX = X - X'
 
 D = (c * (1 ./ c)') ./ (dX + LinearAlgebra.I)
@@ -90,11 +90,19 @@ let converged = false
     end
 end
 
-# Calculate angular velocity and acceleration
-θdot = Dt * θ
+# Interpolate solution to grid with more points to make smoothen plot
+NN = 1000;
+xx = LinRange(-1, 1, NN+1);
+tt = T/2*(xx.+1);
+n = 0:N
+T = cos.(acos.(x) .* n');
+TT = cos.(acos.(xx) .* n');
+a = T\θ;
+θθ = TT*a;
+
 # Plot angular displacement
 p1 = plot(
-    t, θ,
+    tt, θθ,
     xlabel = L"t\ (\mathrm{seconds})",
     ylabel = L"\theta",
     legend=false,
