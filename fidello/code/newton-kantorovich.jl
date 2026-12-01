@@ -1,5 +1,5 @@
 
-using LinearAlgebra
+using LinearAlgebra, SpecialFunctions
 using DataFrames
 using Plots, QuadGK, LaTeXStrings
 
@@ -9,14 +9,9 @@ gravity = 9.81
 l = 1.0
 
 α = gravity / l
-# Integrand
-f(θ) = 1 / sqrt(sin(θ))
-
-# Numerical integration
-int, _ = quadgk(f, 0, π)
 
 # Period
-T = 2 * sqrt(l / (2gravity)) * int
+T = sqrt(l / (π*gravity)) * gamma(1/4)^2
 tf = T;
 
 # Newton iteration parameters
