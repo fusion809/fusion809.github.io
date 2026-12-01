@@ -30,7 +30,7 @@ t &= \dfrac{T}{2}(x+1).
 \end{align*}
 Hence $\mathbf{D}^2_t = \dfrac{4}{T^2}\mathbf{D}^2_x$. The matrix form of our differential equation for $\Delta$ is:
 \begin{align*}
-(\mathbf{D}^2_t - \mathbf{Diag}(\dfrac{g}{l}\sin{\boldsymbol{\theta}_n}))\boldsymbol{\Delta} &= -\mathbf{D}^2_t \boldsymbol{\theta}_n - \dfrac{g}{l}\cos{\boldsymbol{\theta}_n}.
+\left[\mathbf{D}^2_t - \mathbf{Diag}\left(\dfrac{g}{l}\sin{\boldsymbol{\theta}_n}\right)\right]\boldsymbol{\Delta} &= -\mathbf{D}^2_t \boldsymbol{\theta}_n - \dfrac{g}{l}\cos{\boldsymbol{\theta}_n}.
 \end{align*}
 Say we had the initial conditions $\theta(0)=\dot{\theta}(0)=0$. Then our initial conditions for $\Delta$ would be:
 \begin{align*}
