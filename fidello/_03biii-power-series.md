@@ -1,10 +1,13 @@
 ### Power series method
 Another method to solve this and many other linear ODEs is to assume a power series expansion of $y$:
 \begin{align*}
-y(x) &= \sum_{n=0}^{\infty} a_n x^n \\
-\therefore y'(x) &= \sum_{n=1}^{\infty} a_n nx^{n-1}.
+y(x) &= \sum_{n=0}^{\infty} a_n x^n.
 \end{align*}
-We ommitted $n=0$ from the $y'(x)$ power series because the derivative of $x^0=1$ is zero. We can rewrite the derivative power series as:
+Differentiating with respect to $x$ yields:
+\begin{align*}
+y'(x) &= \sum_{n=1}^{\infty} a_n nx^{n-1}.
+\end{align*}
+We ommitted $n=0$ from the $y'(x)$ power series because the derivative of $x^0=1$ is zero. For the sake of consistency, let us rewrite our derivative power series in terms of $x^n$ instead of $x^{n-1}$. So do this, we replace $n$ with $n+1$ under the sum and to compensate for this, we reduce the bounds on our sum by one. 
 \begin{align*}
 y'(x) &= \sum_{n=0}^{\infty} a_{n+1} (n+1) x^n.
 \end{align*}

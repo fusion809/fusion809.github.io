@@ -8,18 +8,36 @@ Linearizing differential equations can be achieved by essentially using the firs
 Where $\Delta$ will be the subject of our linearized differential equation and $\theta_n$ is our $n$th approximation of $\theta$. Substituting this into Equation \eqref{simppen} and expanding the nonlinear term in terms of the first two terms of its Taylor series about $a=\theta_n$ yields:
 \begin{align*}
 \ddot{\theta}_n + \ddot{\Delta} &= -\dfrac{g}{l}\left[\cos{\theta_{n}} + \dfrac{d}{d\theta} \cos{\theta} \Big|_{\theta=\theta_n} \Delta\right] \\
+&= -\dfrac{g}{l}\left[\cos{\theta_{n}} - \sin{\theta_n} \Delta\right].
+\end{align*}
+Expanding the brackets yields:
+\begin{align*}
 \ddot{\theta}_n + \ddot{\Delta} &= -\dfrac{g}{l}\cos{\theta_{n}} + \dfrac{g}{l}\sin{\theta_{n}}\Delta.
 \end{align*}
 Rearranging to make $\Delta$ and its derivatives appear exclusively on the left yields:
 \begin{align*}
-\ddot{\Delta} - \dfrac{g}{l}\sin{\theta_{n}}\Delta &= -\ddot{\theta}_n - \dfrac{g}{l}\cos{\theta_{n}}.
+\ddot{\Delta} - \dfrac{g}{l}\sin{\theta_{n}}\Delta &= -\ddot{\theta}_n - \dfrac{g}{l}\cos{\theta_{n}}
+\end{align*}
+We will use the Chebyshev collocation method to solve this for $\Delta$. We will use a linear transformation of $x\in[-1,1]$ to $t\in [0,T]$ (where $T$ is the period of our problem). Specifically:
+\begin{align*}
+t &= \dfrac{T}{2}(x+1).
+\end{align*}
+\begin{align*}
+\dfrac{d}{dt} &= \dfrac{dx}{dt}\dfrac{d}{dx} \\
+&= \dfrac{2}{T}\dfrac{d}{dx} \\
+\dfrac{d^2}{dt^2} &= \dfrac{2}{T}\dfrac{d}{dx}\left(\dfrac{2}{T}\dfrac{d}{dx}\right) \\
+&= \dfrac{4}{T^2}\dfrac{d^2}{dx^2}.
+\end{align*}
+Hence $\mathbf{D}^2_t = \dfrac{4}{T^2}\mathbf{D}^2_x$. The matrix form of our differential equation for $\Delta$ is:
+\begin{align*}
+(\mathbf{D}^2_t - \mathbf{Diag}(\dfrac{g}{l}\sin{\boldsymbol{\theta}_n}))\boldsymbol{\Delta} &= -\mathbf{D}^2_t \boldsymbol{\theta}_n - \dfrac{g}{l}\cos{\boldsymbol{\theta}_n}.
 \end{align*}
 Say we had the initial conditions $\theta(0)=\dot{\theta}(0)=0$. Then our initial conditions for $\Delta$ would be:
 \begin{align*}
 \Delta(0) &= -\theta_n(0) \\
 \dot{\Delta}(0) &= -\dot{\theta}_n(0).
 \end{align*}
-Why? Because then $\theta_{n+1}$ should automatically satisfy the initial conditions. An important question to answer is what should be our first guess as to the solution? In the Newton-Kantorovich method, the first guess matters a lot. A poor first guess can lead to the method failing to converge, which means we will not actually get a solution. We know, from our solution in the [Without air resistance](#without_air_resistance) section, that the simple pendulum under these initial conditions goes to a minimum angle of $-\pi$ and maximum angle of $0$. The curve looks roughly like a cosine wave, too. If the period of the solution is $T$, a decent first guess might be:
+Why? Because then $\theta_{n+1}$ should automatically satisfy the initial conditions. An important question to answer is what should be our first guess as to the solution? In the Newton-Kantorovich method, the first guess matters a lot. A poor first guess can lead to the method failing to converge, which means we will not actually get a solution. We know, from our solution in the [Without air resistance](#without_air_resistance) section, that the simple pendulum under these initial conditions goes to a minimum angle of $-\pi$ and maximum angle of $0$. The curve looks roughly like a cosine wave, too. A decent first guess might be:
 \begin{align*}
 \theta(t) &= -\dfrac{\pi}{2}\left[1-\cos{\left(\dfrac{2\pi t}{T}\right)}\right].
 \end{align*}
@@ -38,6 +56,7 @@ Hence the period should be:
 T &= 2 \sqrt{\dfrac{l}{2g}} \int_{-\pi}^0 \dfrac{1}{\sqrt{-\sin{\theta}}} d\theta \\
 &= \sqrt{\dfrac{2l}{g}}\int_{-\pi}^0 \dfrac{1}{\sqrt{-\sin{\theta}}} d\theta.
 \end{align*}
+This cannot be exactly calculated, at least not in terms of standard functions, and instead needs to be approximated using numerical techniques such as Chebyshev-Gauss quadrature.
 
 Code Listing \coderef{newtonkantorovich} displays the code we used to implement this solution on $t\in[0, T]$. 
 \codelisting{newtonkantorovich}{Script for solving simple pendulum problem with the Newton-Kantorovich method.}{./code/newtonkantorovich}{fidello/code/newton-kantorovich.jl}
