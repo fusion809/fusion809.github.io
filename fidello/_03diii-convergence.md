@@ -1,0 +1,6 @@
+### Convergence rates
+What does exponential and polynomial convergence mean? Remember how the truncation error for Euler's method, Runge-Kutta methods, Runge-Kutta-Fehlberg method, finite difference method, etc. were all of the form $\mathcal{O}(h^k)$ where $k$ is some fixed number that depends on the precise method used and $h$ is the step size? Well, this is what we call polynomial convergence.
+
+Let us switch to using $n$, where $n+1$ is our number of grid points (including the endpoints of our domain), to describe the truncation error. Why? Because spectral methods typically do not involve a fixed step size, instead we use $n+1$ grid points specific to our orthogonal basis set. For instance, if using Chebyshev spectral methods, we often use the set of grid values that extremize the $n$th Chebyshev polynomial of the first kind. 
+
+As $h \propto n^{-1}$, we can rewrite our polynomial truncation error as $\mathcal{O}(n^{-k})$. Spectral methods, however, can have a truncation error of $O(e^{-qn^{r}})$ where $q>0$ and $r>0$ \cite{boyd_chebyshev_2000}{25}. 

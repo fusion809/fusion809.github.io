@@ -1,0 +1,6 @@
+### Choice of basis functions
+Why do we choose orthogonal function sets as our basis set for spectral methods? Well, orthogonality means our basis functions will be very different to one another and we want our basis functions to be as different from one another as possible to ensure that they can, as accurately as possible, represent all the variation in our solution. 
+
+After all, think about it. If we use basis functions that are very similar to each other, how can they possibly represent all the possible variation in our solution? Say, for instance, we used the basis set $\{\phi_i\}=\{x, 2x, 3x, 4x, ...\}$. This basis set would only be able to account for linear variation in our solution. If our solution has any curvature to it, or turning points, this basis set will be completely inadequate. Further, without any constant term in the basis set, we will not be able to account for vertical translations (that is, shifts up and down by a constant number). Our solution will be forced to go through the origin due to this inability to account for vertical translations. 
+
+Maximizing the difference between our basis functions by choosing an orthogonal basis set helps spectral methods often achieve exponential convergence instead of polynomial convergence. 

@@ -1,0 +1,4 @@
+### Semi-analytical vs numerical methods
+As we can represent our spectral method solution to a differential equation as a function (the sum in Equation \eqref{spectral}) that approximates the true solution, spectral methods are sometimes called semi-analytical methods instead of true numerical methods. This is because true numerical methods only give us approximated values of our solution. 
+
+Personally, I question this distinction as with true numerical solutions we can always approximate the value of our solution at other points by fitting interpolating functions such as splines. Further, spectral methods can be formulated to solve for grid point values of our solution instead of the coefficients of its series expansion, which somewhat eliminates this distinction between spectral methods and true numerical methods. 

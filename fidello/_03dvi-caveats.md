@@ -1,0 +1,2 @@
+### Caveats
+Like with the finite difference method, spectral methods, spectral element methods and finite element methods are also easiest applied to linear differential equations. This is because they result in a system of equations &mdash; if the differential equation is linear, this system is linear, but if not the system is nonlinear, which requires the application of [Newton's method](#newtons-method). Either that or we can linearize our differential equation using the [Newton-Kantorovich method](#newton-kantorovich_method).

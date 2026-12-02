@@ -1,0 +1,2 @@
+### Related methods
+If we instead split the domain up into smaller sections with a separate function of the form Equation \eqref{spectral} defined on each, then we are said to be using a spectral element method. Finite element methods are very similar as they do split the domain up and define a series-based solution on each part of the domain. The difference is that the series usually has fewer terms and achieves lower accuracy than their spectral element counterparts.
