@@ -8,13 +8,12 @@ function fdweights(offsets, m)
     s = length(offsets)
 
     V = BigFloat[
-        BigFloat(offsets[j])^(k-1)
+        BigFloat(offsets[j])^(k-1)/factorial(k-1)
         for k in 1:s, j in 1:s
     ]
 
     rhs = zeros(BigFloat, s)
-    rhs[m+1] = factorial(big(m))
-
+    rhs[m+1] = 1
     return Float64.(V \ rhs)
 end
 
