@@ -3,4 +3,4 @@ So far I have covered how we can numerically integrate initial value problems. S
 \begin{align*}
 x_i &= x_0 + hi.
 \end{align*}
-If we call the subject of our ODE, $u(x)$, then what we do is rewrite the derivatives of $u$ in terms of the grid-point values of $u$. These derivative approximations are based on Taylor series expansions of $u(x)$ around the grid points. 
+If we call the subject of our ODE, $u(x)$, then what we do is rewrite the derivatives of $u$ in our ODE in terms of the grid-point values of $u$. These derivative approximations are based on Taylor series expansions of $u(x)$ around the grid points. Then we solve the resulting system of algebraic equations for the grid point values of $u$.
