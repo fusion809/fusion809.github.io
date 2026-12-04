@@ -1,61 +1,144 @@
-<!doctype html> <html lang=en > <meta charset=UTF-8 > <meta name=viewport  content="width=device-width, initial-scale=1"> <link rel=stylesheet  href="/libs/katex/katex.min.css"> <link rel=stylesheet  href="/libs/highlight/github.min.css"> <link rel=stylesheet  href="/css/franklin.css"> <link rel=stylesheet  href="/css/pure.css"> <!--<link rel=stylesheet  href="/css/side-menu.css">--> <!--The width specified in frankin content under @media determines how wide the website is--> <style> .franklin-content{padding:0px;} @media (min-width: 940px) { .franklin-content {width: 100%; margin: 0px; padding-left: 1px} } </style> <link rel=icon  href="/assets/favicon.png"> <script src="/libs/common/navPanel.js"></script> <title>FunctionIntegrator.jl</title> <div id=layout > <div id=main > <div class=header > <h1>FunctionIntegrator.jl</h1> </div> <div id=toc-toggle > <button onclick="toggleTOC()">Navigation</button> </div> <nav id=toc-panel > </nav> <div class=franklin-content ><p><img src="https://github.com/fusion809/FunctionIntegrator.jl/workflows/CompatHelper/badge.svg" alt=CompatHelper  /> <img src="https://github.com/fusion809/FunctionIntegrator.jl/workflows/TagBot/badge.svg" alt=TagBot  /> <img src="https://travis-ci.com/fusion809/FunctionIntegrator.jl.svg?branch&#61;master" alt=Travis  /></p> <p><a href="https://github.com/fusion809/FunctionIntegrator.jl">FunctionIntegrator.jl</a> should be treated as a second-rate alternative to the excellent <a href="https://github.com/JuliaMath/QuadGK.jl">QuadGK</a> package. QuadGK provides more accurate integration for many problems, and also provides an error estimate which functions in this package do not.</p> <p>This package provides the following functions:</p> <ul> <li><p><code>adaptive_simpsons_rule&#40;f::Function, a::Number, b::Number, ε::Float64&#41;</code></p> <li><p><code>chebyshev_quadrature&#40;f::Function, N::Number, k::Integer, a::Number, b::Number&#41;</code></p> <li><p><code>hermite_quadrature&#40;f::Function, N::Number, k::Integer&#41;</code></p> <li><p><code>jacobi_quadrature&#40;f::Function, N::Number, α::Number, β::Number, a::Number, b::Number&#41;</code></p> <li><p><code>laguerre_quadrature&#40;f::Function, N::Number, k::Integer&#41;</code></p> <li><p><code>legendre_quadrature&#40;f::Function, N::Number, a::Number, b::Number&#41;</code></p> <li><p><code>lobatto_quadrature&#40;f::Function, N::Number, a::Number, b::Number&#41;</code></p> <li><p><code>radau_quadrature&#40;f::Function, N::Number, a::Number, b::Number&#41;</code></p> <li><p><code>rectangle_rule_left&#40;f::Function, N::Number, a::Number, b::Number&#41;</code></p> <li><p><code>rectangle_rule_midpoint&#40;f::Function, N::Number, a::Number, b::Number&#41;</code></p> <li><p><code>rectangle_rule_right&#40;f::Function, N::Number, a::Number, b::Number&#41;</code></p> <li><p><code>rombergs_method&#40;f::Function, N::Number, a::Number, b::Number&#41;</code></p> <li><p><code>simpsons_rule&#40;f::Function, N::Number, a::Number, b::Number&#41;</code></p> <li><p><code>simpsons38_rule&#40;f::Function, N::Number, a::Number, b::Number&#41;</code></p> <li><p><code>trapezoidal_rule&#40;f::Function, N::Number, a::Number, b::Number&#41;</code></p> </ul> <p>use Julia&#39;s help function &#40;e.g. by typing <code>?chebyshev_quadrature</code>&#41; to find out usage information, should you need it. The choice of function table below also explains some of the details of each of these functions, such as their arguments. </p> <p>This package is currently in Julia&#39;s General registry, thus to install it one merely needs to run:</p> <pre><code class=language-julia-repl >&#40;v1.4&#41; pkg&gt; add FunctionIntegrator</code></pre>
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+   <link rel="stylesheet" href="/libs/katex/katex.min.css">
+ 
+   <link rel="stylesheet" href="/libs/highlight/github.min.css">
+ 
+  <link rel="stylesheet" href="/css/franklin.css">
+<link rel="stylesheet" href="/css/pure.css">
+<!--<link rel="stylesheet" href="/css/side-menu.css">-->
+<!-- style adjustments -->
+<!--The width specified in frankin content under @media determines how wide the website is-->
+<style>
+.franklin-content{padding:0px;}
+@media (min-width: 940px) {
+  .franklin-content {width: 100%; margin: 0px; padding-left:  1px}
+}
+</style>
+<link rel="icon" href="/assets/favicon.png">
+
+  <script src="/libs/common/navPanel.js"></script>
+    
+   <title>FunctionIntegrator.jl</title> 
+  
+  
+  
+</head>
+
+    <div id="layout">
+  <!-- Menu toggle / hamburger icon -->
+  <div id="main"> <!-- Closed in foot -->
+    <div class="header">
+      <h1>FunctionIntegrator.jl</h1>
+    </div>
+
+    <!-- TOC Sidebar -->
+    <div id="toc-toggle">
+      <button onclick="toggleTOC()">Navigation</button>
+    </div>
+
+    <nav id="toc-panel">
+    </nav>
+
+    <!-- Content appended here --><div class="franklin-content"><p><img src="https://github.com/fusion809/FunctionIntegrator.jl/workflows/CompatHelper/badge.svg" alt="CompatHelper" /> <img src="https://github.com/fusion809/FunctionIntegrator.jl/workflows/TagBot/badge.svg" alt="TagBot" /> <img src="https://travis-ci.com/fusion809/FunctionIntegrator.jl.svg?branch&#61;master" alt="Travis" /></p>
+<p><a href="https://github.com/fusion809/FunctionIntegrator.jl">FunctionIntegrator.jl</a> should be treated as a second-rate alternative to the excellent <a href="https://github.com/JuliaMath/QuadGK.jl">QuadGK</a> package. QuadGK provides more accurate integration for many problems, and also provides an error estimate which functions in this package do not.</p>
+<p>This package provides the following functions:</p>
+<ul>
+<li><p><code>adaptive_simpsons_rule&#40;f::Function, a::Number, b::Number, ε::Float64&#41;</code></p>
+</li>
+<li><p><code>chebyshev_quadrature&#40;f::Function, N::Number, k::Integer, a::Number, b::Number&#41;</code></p>
+</li>
+<li><p><code>hermite_quadrature&#40;f::Function, N::Number, k::Integer&#41;</code></p>
+</li>
+<li><p><code>jacobi_quadrature&#40;f::Function, N::Number, α::Number, β::Number, a::Number, b::Number&#41;</code></p>
+</li>
+<li><p><code>laguerre_quadrature&#40;f::Function, N::Number, k::Integer&#41;</code></p>
+</li>
+<li><p><code>legendre_quadrature&#40;f::Function, N::Number, a::Number, b::Number&#41;</code></p>
+</li>
+<li><p><code>lobatto_quadrature&#40;f::Function, N::Number, a::Number, b::Number&#41;</code></p>
+</li>
+<li><p><code>radau_quadrature&#40;f::Function, N::Number, a::Number, b::Number&#41;</code></p>
+</li>
+<li><p><code>rectangle_rule_left&#40;f::Function, N::Number, a::Number, b::Number&#41;</code></p>
+</li>
+<li><p><code>rectangle_rule_midpoint&#40;f::Function, N::Number, a::Number, b::Number&#41;</code></p>
+</li>
+<li><p><code>rectangle_rule_right&#40;f::Function, N::Number, a::Number, b::Number&#41;</code></p>
+</li>
+<li><p><code>rombergs_method&#40;f::Function, N::Number, a::Number, b::Number&#41;</code></p>
+</li>
+<li><p><code>simpsons_rule&#40;f::Function, N::Number, a::Number, b::Number&#41;</code></p>
+</li>
+<li><p><code>simpsons38_rule&#40;f::Function, N::Number, a::Number, b::Number&#41;</code></p>
+</li>
+<li><p><code>trapezoidal_rule&#40;f::Function, N::Number, a::Number, b::Number&#41;</code></p>
+</li>
+</ul>
+<p>use Julia&#39;s help function &#40;e.g. by typing <code>?chebyshev_quadrature</code>&#41; to find out usage information, should you need it. The choice of function table below also explains some of the details of each of these functions, such as their arguments. </p>
+<p>This package is currently in Julia&#39;s General registry, thus to install it one merely needs to run:</p>
+<pre><code class="language-julia-repl">&#40;v1.4&#41; pkg&gt; add FunctionIntegrator</code></pre>
 <p>and import it using:</p>
-<pre><code class=language-julia-repl >julia&gt; using FunctionIntegrator</code></pre>
-<div class=franklin-toc ><ol><li><a href="#choice_of_function">Choice of function</a><li><a href="#examples">Examples</a><ol><li><a href="#adaptivesimpsonsrule">adaptive&#95;simpsons&#95;rule</a><li><a href="#chebyshev_quadrature">chebyshev_quadrature</a><li><a href="#hermite_quadrature">hermite_quadrature</a><li><a href="#jacobi_quadrature">jacobi_quadrature</a><li><a href="#laguerre_quadrature">laguerre_quadrature</a><li><a href="#legendre_quadrature">legendre_quadrature</a><li><a href="#lobatto_quadrature">lobatto_quadrature</a><li><a href="#radau_quadrature">radau_quadrature</a><li><a href="#rectangleruleleft">rectangle&#95;rule&#95;left</a><li><a href="#rectanglerulemidpoint">rectangle&#95;rule&#95;midpoint</a><li><a href="#rectangleruleright">rectangle&#95;rule&#95;right</a><li><a href="#rombergs_method">rombergs_method</a><li><a href="#simpsons_rule">simpsons_rule</a><li><a href="#simpsons38_rule">simpsons38_rule</a><li><a href="#trapezoidal_rule">trapezoidal_rule</a></ol><li><a href="#error_analysis">Error analysis</a><ol><li><a href="#code">Code</a><li><a href="#plots">Plots</a></ol><li><a href="#acknowledgements">Acknowledgements</a></ol></div>
-<h2 id=choice_of_function ><a href="#choice_of_function" class=header-anchor >Choice of function</a></h2>
+<pre><code class="language-julia-repl">julia&gt; using FunctionIntegrator</code></pre>
+<div class="franklin-toc"><ol><li><a href="#choice_of_function">Choice of function</a></li><li><a href="#examples">Examples</a><ol><li><a href="#adaptivesimpsonsrule">adaptive&#95;simpsons&#95;rule</a></li><li><a href="#chebyshev_quadrature">chebyshev_quadrature</a></li><li><a href="#hermite_quadrature">hermite_quadrature</a></li><li><a href="#jacobi_quadrature">jacobi_quadrature</a></li><li><a href="#laguerre_quadrature">laguerre_quadrature</a></li><li><a href="#legendre_quadrature">legendre_quadrature</a></li><li><a href="#lobatto_quadrature">lobatto_quadrature</a></li><li><a href="#radau_quadrature">radau_quadrature</a></li><li><a href="#rectangleruleleft">rectangle&#95;rule&#95;left</a></li><li><a href="#rectanglerulemidpoint">rectangle&#95;rule&#95;midpoint</a></li><li><a href="#rectangleruleright">rectangle&#95;rule&#95;right</a></li><li><a href="#rombergs_method">rombergs_method</a></li><li><a href="#simpsons_rule">simpsons_rule</a></li><li><a href="#simpsons38_rule">simpsons38_rule</a></li><li><a href="#trapezoidal_rule">trapezoidal_rule</a></li></ol></li><li><a href="#error_analysis">Error analysis</a><ol><li><a href="#code">Code</a></li><li><a href="#plots">Plots</a></li></ol></li><li><a href="#acknowledgements">Acknowledgements</a></li></ol></div>
+<h2 id="choice_of_function"><a href="#choice_of_function" class="header-anchor">Choice of function</a></h2>
 <p>As a general rule of thumb, <code>adaptive_simpsons_rule</code> should be the function you use when you are unsure which function to use, as its accuracy is more predictable. The main time when <code>adaptive_simpsons_rule</code> should be avoided is when there are unremovable singularities at the endpoints of the domain of integration, in which case using <code>chebyshev_quadrature</code> with \(k=1\) or using <code>legendre_quadrature</code> is likely best.</p>
 <p>Each of the functions whose name ends with <code>_quadrature</code> uses <a href="https://en.wikipedia.org/wiki/Gaussian_quadrature">Gaussian quadrature</a>, the specifics of which differ between functions. Out of them, <code>legendre_quadrature</code> is perhaps the best to go with when you are uncertain which out of the <code>_quadrature</code> functions to go with as it can be applied to any grid and any problem and <em>usually</em> arrives at a result that is accurate to at least seven significant figures provided \(N \geq 1 \times 10^{4}\). <code>legendre_quadrature</code> has the added benefit of being perhaps the fastest <code>_quadrature</code> function after controlling for accuracy of the result obtained.</p>
 <p>The <a href="https://github.com/fusion809/FunctionIntegrator.jl/tree/master/test/">test/</a> folder has test scripts that approximate various different integrals &#40;each file, except <a href="https://github.com/fusion809/FunctionIntegrator.jl/blob/master/test/runtests.jl">test/runtests.jl</a>, pertains to a different integral&#41;; the N values given are the smallest possible to pass each of the tests listed &#40;except when the test involves a less than &#40;&lt;&#41; sign&#41;. If you want to know which function to use for which integral is these tests may be useful as a rough guide.</p>
 
-<figure float=center >
+<figure float="center">
     <img src="/assets/Root_mean_square_computation_time_FunctionIntegrator.jl.svg" width="100%">
-    <figcaption><b>Figure 1: a bar graph to compare the computation times for each fo the flexible-domain methods provided by the package except for <code>rectange_rule_left</code> and <code>rectangle_rule_right</code>.<sup>1</sup> Data is from <a href="https://travis-ci.com/github/fusion809/FunctionIntegrator.jl/jobs/365077894" link=_blank >this build</a>.</b></caption>
+    <figcaption><b>Figure 1: a bar graph to compare the computation times for each fo the flexible-domain methods provided by the package except for <code>rectange_rule_left</code> and <code>rectangle_rule_right</code>.<sup>1</sup> Data is from <a href="https://travis-ci.com/github/fusion809/FunctionIntegrator.jl/jobs/365077894" link="_blank">this build</a>.</b></caption>
 </figure>
 
-<table><tr><th align=right >Function<th align=right >Domain<sup>2</sup><th align=right >Weight<th align=right >Arguments<th align=right >Notes<tr><td align=right ><code>adaptive_simpsons_rule</code><td align=right >\([a,b]\)<td align=right >N/A<td align=right ><code>f</code> is the function being integrated.<br/><code>ε</code> is the relative tolerance in the solution &#40;that is, the maximum amount of relative error in the solution you are willing to tolerate&#41;.<br/><code>a</code> is the start of the domain of integration.<br/><code>b</code> is the end of the domain of integration.<td align=right >Uses <a href="https://en.wikipedia.org/wiki/Adaptive_Simpson&#37;27s_method">adaptive Simpson&#39;s rule</a> with the Lyness criterion.<tr><td align=right ><code>chebyshev_quadrature</code><td align=right >\([a,b]\)<br/>\(-1\leq x \leq 1\)<td align=right >\(k=1\): \(\dfrac{1}{\sqrt{1-x^2}}\)<br/><br/>\(k=2\): \(\sqrt{1-x^2}\)<br/><br/>\(k=3\): \(\sqrt{\dfrac{1+x}{1-x}}\)<br/><br/>\(k=4\): \(\sqrt{\dfrac{1-x}{1+x}}\)<td align=right ><code>f</code> is the function being integrated. <br/><code>N</code> is the number of grid points.<br/><code>k</code> is the type of Chebyshev quadrature being used. 1, 2, 3, and 4 refer to the Chebyshev \(T_n\), \(U_n\), \(V_n\) and \(W_n\) polynomials respectively.<br/><code>a</code> is the start of the domain of integration.<br/><code>b</code> is the end of the domain of integration.<td align=right >Uses <a href="https://en.wikipedia.org/wiki/Chebyshev&#37;E2&#37;80&#37;93Gauss_quadrature">Chebyshev-Gauss quadrature</a> &#40;note this article does not mention 3rd and 4th quadrature types, corresponding to \(k=3\) and \(k=4\), respectively&#41;. If there are unremovable singularities at the endpoints, it with \(k=1\) or <code>legendre_quadrature</code> are preferred.<tr><td align=right ><code>hermite_quadrature</code><td align=right >\([-\infty,\infty]\)<td align=right >\(e^{-x^2}\)<td align=right ><code>f</code> is the function being integrated.<br/><code>N</code> is the number of grid points.<br/><code>k</code> determines the problem being solved &#40;whether \(e^{-x^2}\) is assumed to be part of the integrand &#40;\(k=2\)&#41; or not&#41;.<td align=right >Uses <a href="https://en.wikipedia.org/wiki/Gauss&#37;E2&#37;80&#37;93Hermite_quadrature">Gauss-Hermite quadrature</a>. Only use this if your integration domain is \([-\infty,\infty]\) and your integrand rapidly goes to zero as the absolute value of \(x\) gets larger.<tr><td align=right ><code>jacobi_quadrature</code><td align=right >\([a,b]\)<br/>\(-1\leq x \leq 1\)<td align=right >\((1-x)^{\alpha}(1+x)^{\beta}\)<td align=right ><code>f</code> is the function being integrated.<br/><code>N</code> is the number of grid points.<br/><code>α</code> and <code>β</code> are parameters of the weighting function.<br/><code>a</code> is the start of the domain of integration.<br/><code>b</code> is the end of the domain of integration.<td align=right >Uses <a href="https://en.wikipedia.org/wiki/Gauss&#37;E2&#37;80&#37;93Hermite_quadrature">Gauss-Jacobi quadrature</a>. After controlling for <code>N</code> it is one of the slowest quadrature methods. A condition of Gauss-Jacobi quadrature is that \(\alpha, \beta \gt -1\). When \(\alpha = \beta = 0\), this reduces to <code>legendre_quadrature</code>.<tr><td align=right ><code>laguerre_quadrature</code><td align=right >\([0,\infty]\)<td align=right >\(e^{-x}\)<td align=right ><code>f</code> is the function being integrated.<br/><code>N</code> is the number of grid points.<br/><code>k</code> determines the problem being solved &#40;whether \(e^{-x}\) is assumed to be part of the integrand &#40;\(k=2\)&#41; or not&#41;.<td align=right >Uses <a href="https://en.wikipedia.org/wiki/Gauss&#37;E2&#37;80&#37;93Laguerre_quadrature">Gauss-Laguerre quadrature</a>. Only use this if your integration domain is \([0,\infty]\) and your integrand rapidly goes to \(0\) as \(x\) gets larger.<tr><td align=right ><code>legendre_quadrature</code><td align=right >\([a,b]\)<br/>\(-1\leq x \leq 1\)<td align=right >1<td align=right ><code>f</code> is the function being integrated.<br/><code>N</code> is the number of grid points.<br/><code>a</code> is the start of the domain of integration.<br/><code>b</code> is the end of the domain of integration.<td align=right >Uses <a href="https://en.wikipedia.org/wiki/Gauss&#37;E2&#37;80&#37;93Legendre_quadrature">Gauss-Legendre quadrature</a>. Generally, this is the best <code>_quadrature</code> function to go with when you are otherwise unsure which to go with.<tr><td align=right ><code>lobatto_quadrature</code><td align=right >\([a,b]\)<br/>\(-1\leq x \leq 1\)<td align=right >1<td align=right ><code>f</code> is the function being integrated.<br/><code>N</code> is the number of grid points.<br/><code>a</code> is the start of the domain of integration.<br/><code>b</code> is the end of the domain of integration.<td align=right >Uses <a href="https://en.wikipedia.org/wiki/Gaussian_quadrature#Gauss&#37;E2&#37;80&#37;93Lobatto_rules">Gauss-Lobatto quadrature</a>. This function includes, in the calculation is the values of the integrand at one of the endpoints. Consequently, if there are unremovable singularities at the endpoints, this function may fail to give an accurate result even if you adjust the endpoints slightly to avoid the singularities.<tr><td align=right ><code>radau_quadrature</code><td align=right >\([a,b]\)<br/>\(-1\leq x \leq 1\)<td align=right >1<td align=right ><code>f</code> is the function being integrated.<br/><code>N</code> is the number of grid points.<br/><code>a</code> is the start of the domain of integration.<br/><code>b</code> is the end of the domain of integration.<td align=right >Uses Gauss–Radau quadrature, for which there is no Wikipedia article is the best article &#40;simplest&#41; I could find on it are <a href="https://web.archive.org/web/20200628202423/http://www.math.hkbu.edu.hk/ICM/LecturesAndSeminars/08OctMaterials/2/Slide3.pdf">these lecture notes</a>. This function includes, in the calculation is the values of the function at the endpoints. Consequently, if there are unremovable singularities at either or both of the endpoints, this function will fail to give an accurate result even if you adjust the endpoints slightly to avoid the singularities.<tr><td align=right ><code>rectangle_rule_left</code><td align=right >\([a,b]\)<td align=right >N/A<td align=right ><code>f</code> is the function being integrated.<br/><code>N</code>. \(N\) is the number of grid points used in the integration.<br/><code>a</code> is the start of the domain of integration.<br/><code>b</code> is the end of the domain of integration.<td align=right >Uses the rectangle rule, specifically the <a href="https://en.wikipedia.org/wiki/Riemann_sum#Left_Riemann_sum">left Riemann sum</a>. Usually this or <code>rectangle_rule_right</code> is the least accurate method. In fact, many of the tests in the FunctionIntegrator.jl repository fail to get accuracy to 7 significant figures with <code>rectangle_rule_left</code> with any practically viable value of <code>N</code>.<tr><td align=right ><code>rectangle_rule_midpoint</code><td align=right >\([a,b]\)<td align=right >N/A<td align=right ><code>f</code> is the function being integrated.<br/><code>N</code>. \(N\) is the number of grid points used in the integration.<br/><code>a</code> is the start of the domain of integration.<br/><code>b</code> is the end of the domain of integration.<td align=right >Uses the rectangle rule, specifically the <a href="https://en.wikipedia.org/wiki/Riemann_sum#Midpoint_rule">Riemann midpoint rule</a>. Usually this is more accurate than <code>rectangle_rule_left</code> and <code>rectangle_rule_right</code> and sometimes rivals <code>trapezoidal_rule</code> for accuracy. Interestingly, going by my Travis tests it appears to be even more efficient than <code>simpsons_rule</code>.<tr><td align=right ><code>rectangle_rule_right</code><td align=right >\([a,b]\)<td align=right >N/A<td align=right ><code>f</code> is the function being integrated.<br/><code>N</code>. \(N\) is the number of grid points used in the integration.<br/><code>a</code> is the start of the domain of integration.<br/><code>b</code> is the end of the domain of integration.<td align=right >Uses the rectangle rule, specifically the <a href="https://en.wikipedia.org/wiki/Riemann_sum#Right_Riemann_sum">right Riemann sum</a>. Usually this or <code>rectangle_rule_left</code> is the least accurate method. In fact, many of the tests in the FunctionIntegrator.jl repository fail to get accuracy to 7 significant figures with <code>rectangle_rule_right</code> with any practically viable value of <code>N</code>.<tr><td align=right ><code>rombergs_method</code><td align=right >\([a,b]\)<td align=right >N/A<td align=right ><code>f</code> is the function being integrated.<br/><code>N</code>. Equal to \(n\) in <a href="https://en.wikipedia.org/wiki/Romberg&#39;s_method">this article</a> that describes the method.<br/><code>a</code> is the start of the domain of integration.<br/><code>b</code> is the end of the domain of integration.<td align=right >Uses <a href="https://en.wikipedia.org/wiki/Romberg&#39;s_method">Romberg&#39;s method</a>. If your PC has only 16 GB RAM, you should not exceed \(N=30\), as otherwise you will likely run out of RAM. For most problems, \(N\leq20\) should suffice.<tr><td align=right ><code>simpsons_rule</code><td align=right >\([a,b]\)<td align=right >N/A<td align=right ><code>f</code> is the function being integrated.<br/><code>N</code>. \(N+1\) is the number of grid points, if endpoints are included. \(N\) must be even, otherwise this function will throw an error. <br/><code>a</code> is the start of the domain of integration.<br/><code>b</code> is the end of the domain of integration.<td align=right >Uses <a href="https://en.wikipedia.org/wiki/Simpson&#37;27s_rule">Simpson&#39;s rule</a>. It is one of the best functions to use when you are unsure which to use, provided there are no unremovable singularities within the integration domain, including the endpoints.<tr><td align=right ><code>simpsons38_rule</code><td align=right >\([a,b]\)<td align=right >N/A<td align=right ><code>f</code> is the function being integrated.<br/><code>N</code>. \(N+1\) is the number of grid points, if endpoints are included. \(N\) must be divisible by three, as otherwise this function will throw an error. <br/><code>a</code> is the start of the domain of integration.<br/><code>b</code> is the end of the domain of integration.<td align=right >Uses <a href="https://en.wikipedia.org/wiki/Simpson&#37;27s_rule#Simpson&#39;s_3/8_rule">Simpson&#39;s 3/8 rule</a>. It is less robust than <code>simpsons_rule</code>.<tr><td align=right ><code>trapezoidal_rule</code><td align=right >\([a,b]\)<td align=right >N/A<td align=right ><code>f</code> is the function being integrated.<br/><code>N</code>. \(N+1\) is the number of grid points, if endpoints are included.<br/><code>a</code> is the start of the domain of integration.<br/><code>b</code> is the end of the domain of integration.<td align=right >Uses the <a href="https://en.wikipedia.org/wiki/Trapezoidal_rule">trapezoidal rule</a>. It has the same caveats as <code>simpsons_rule</code>.</table>
+<table><tr><th align="right">Function</th><th align="right">Domain<sup>2</sup></th><th align="right">Weight</th><th align="right">Arguments</th><th align="right">Notes</th></tr><tr><td align="right"><code>adaptive_simpsons_rule</code></td><td align="right">\([a,b]\)</td><td align="right">N/A</td><td align="right"><code>f</code> is the function being integrated.<br/><code>ε</code> is the relative tolerance in the solution &#40;that is, the maximum amount of relative error in the solution you are willing to tolerate&#41;.<br/><code>a</code> is the start of the domain of integration.<br/><code>b</code> is the end of the domain of integration.</td><td align="right">Uses <a href="https://en.wikipedia.org/wiki/Adaptive_Simpson&#37;27s_method">adaptive Simpson&#39;s rule</a> with the Lyness criterion.</td></tr><tr><td align="right"><code>chebyshev_quadrature</code></td><td align="right">\([a,b]\)<br/>\(-1\leq x \leq 1\)</td><td align="right">\(k=1\): \(\dfrac{1}{\sqrt{1-x^2}}\)<br/><br/>\(k=2\): \(\sqrt{1-x^2}\)<br/><br/>\(k=3\): \(\sqrt{\dfrac{1+x}{1-x}}\)<br/><br/>\(k=4\): \(\sqrt{\dfrac{1-x}{1+x}}\)</td><td align="right"><code>f</code> is the function being integrated. <br/><code>N</code> is the number of grid points.<br/><code>k</code> is the type of Chebyshev quadrature being used. 1, 2, 3, and 4 refer to the Chebyshev \(T_n\), \(U_n\), \(V_n\) and \(W_n\) polynomials respectively.<br/><code>a</code> is the start of the domain of integration.<br/><code>b</code> is the end of the domain of integration.</td><td align="right">Uses <a href="https://en.wikipedia.org/wiki/Chebyshev&#37;E2&#37;80&#37;93Gauss_quadrature">Chebyshev-Gauss quadrature</a> &#40;note this article does not mention 3rd and 4th quadrature types, corresponding to \(k=3\) and \(k=4\), respectively&#41;. If there are unremovable singularities at the endpoints, it with \(k=1\) or <code>legendre_quadrature</code> are preferred.</td></tr><tr><td align="right"><code>hermite_quadrature</code></td><td align="right">\([-\infty,\infty]\)</td><td align="right">\(e^{-x^2}\)</td><td align="right"><code>f</code> is the function being integrated.<br/><code>N</code> is the number of grid points.<br/><code>k</code> determines the problem being solved &#40;whether \(e^{-x^2}\) is assumed to be part of the integrand &#40;\(k=2\)&#41; or not&#41;.</td><td align="right">Uses <a href="https://en.wikipedia.org/wiki/Gauss&#37;E2&#37;80&#37;93Hermite_quadrature">Gauss-Hermite quadrature</a>. Only use this if your integration domain is \([-\infty,\infty]\) and your integrand rapidly goes to zero as the absolute value of \(x\) gets larger.</td></tr><tr><td align="right"><code>jacobi_quadrature</code></td><td align="right">\([a,b]\)<br/>\(-1\leq x \leq 1\)</td><td align="right">\((1-x)^{\alpha}(1+x)^{\beta}\)</td><td align="right"><code>f</code> is the function being integrated.<br/><code>N</code> is the number of grid points.<br/><code>α</code> and <code>β</code> are parameters of the weighting function.<br/><code>a</code> is the start of the domain of integration.<br/><code>b</code> is the end of the domain of integration.</td><td align="right">Uses <a href="https://en.wikipedia.org/wiki/Gauss&#37;E2&#37;80&#37;93Hermite_quadrature">Gauss-Jacobi quadrature</a>. After controlling for <code>N</code> it is one of the slowest quadrature methods. A condition of Gauss-Jacobi quadrature is that \(\alpha, \beta \gt -1\). When \(\alpha = \beta = 0\), this reduces to <code>legendre_quadrature</code>.</td></tr><tr><td align="right"><code>laguerre_quadrature</code></td><td align="right">\([0,\infty]\)</td><td align="right">\(e^{-x}\)</td><td align="right"><code>f</code> is the function being integrated.<br/><code>N</code> is the number of grid points.<br/><code>k</code> determines the problem being solved &#40;whether \(e^{-x}\) is assumed to be part of the integrand &#40;\(k=2\)&#41; or not&#41;.</td><td align="right">Uses <a href="https://en.wikipedia.org/wiki/Gauss&#37;E2&#37;80&#37;93Laguerre_quadrature">Gauss-Laguerre quadrature</a>. Only use this if your integration domain is \([0,\infty]\) and your integrand rapidly goes to \(0\) as \(x\) gets larger.</td></tr><tr><td align="right"><code>legendre_quadrature</code></td><td align="right">\([a,b]\)<br/>\(-1\leq x \leq 1\)</td><td align="right">1</td><td align="right"><code>f</code> is the function being integrated.<br/><code>N</code> is the number of grid points.<br/><code>a</code> is the start of the domain of integration.<br/><code>b</code> is the end of the domain of integration.</td><td align="right">Uses <a href="https://en.wikipedia.org/wiki/Gauss&#37;E2&#37;80&#37;93Legendre_quadrature">Gauss-Legendre quadrature</a>. Generally, this is the best <code>_quadrature</code> function to go with when you are otherwise unsure which to go with.</td></tr><tr><td align="right"><code>lobatto_quadrature</code></td><td align="right">\([a,b]\)<br/>\(-1\leq x \leq 1\)</td><td align="right">1</td><td align="right"><code>f</code> is the function being integrated.<br/><code>N</code> is the number of grid points.<br/><code>a</code> is the start of the domain of integration.<br/><code>b</code> is the end of the domain of integration.</td><td align="right">Uses <a href="https://en.wikipedia.org/wiki/Gaussian_quadrature#Gauss&#37;E2&#37;80&#37;93Lobatto_rules">Gauss-Lobatto quadrature</a>. This function includes, in the calculation is the values of the integrand at one of the endpoints. Consequently, if there are unremovable singularities at the endpoints, this function may fail to give an accurate result even if you adjust the endpoints slightly to avoid the singularities.</td></tr><tr><td align="right"><code>radau_quadrature</code></td><td align="right">\([a,b]\)<br/>\(-1\leq x \leq 1\)</td><td align="right">1</td><td align="right"><code>f</code> is the function being integrated.<br/><code>N</code> is the number of grid points.<br/><code>a</code> is the start of the domain of integration.<br/><code>b</code> is the end of the domain of integration.</td><td align="right">Uses Gauss–Radau quadrature, for which there is no Wikipedia article is the best article &#40;simplest&#41; I could find on it are <a href="https://web.archive.org/web/20200628202423/http://www.math.hkbu.edu.hk/ICM/LecturesAndSeminars/08OctMaterials/2/Slide3.pdf">these lecture notes</a>. This function includes, in the calculation is the values of the function at the endpoints. Consequently, if there are unremovable singularities at either or both of the endpoints, this function will fail to give an accurate result even if you adjust the endpoints slightly to avoid the singularities.</td></tr><tr><td align="right"><code>rectangle_rule_left</code></td><td align="right">\([a,b]\)</td><td align="right">N/A</td><td align="right"><code>f</code> is the function being integrated.<br/><code>N</code>. \(N\) is the number of grid points used in the integration.<br/><code>a</code> is the start of the domain of integration.<br/><code>b</code> is the end of the domain of integration.</td><td align="right">Uses the rectangle rule, specifically the <a href="https://en.wikipedia.org/wiki/Riemann_sum#Left_Riemann_sum">left Riemann sum</a>. Usually this or <code>rectangle_rule_right</code> is the least accurate method. In fact, many of the tests in the FunctionIntegrator.jl repository fail to get accuracy to 7 significant figures with <code>rectangle_rule_left</code> with any practically viable value of <code>N</code>.</td></tr><tr><td align="right"><code>rectangle_rule_midpoint</code></td><td align="right">\([a,b]\)</td><td align="right">N/A</td><td align="right"><code>f</code> is the function being integrated.<br/><code>N</code>. \(N\) is the number of grid points used in the integration.<br/><code>a</code> is the start of the domain of integration.<br/><code>b</code> is the end of the domain of integration.</td><td align="right">Uses the rectangle rule, specifically the <a href="https://en.wikipedia.org/wiki/Riemann_sum#Midpoint_rule">Riemann midpoint rule</a>. Usually this is more accurate than <code>rectangle_rule_left</code> and <code>rectangle_rule_right</code> and sometimes rivals <code>trapezoidal_rule</code> for accuracy. Interestingly, going by my Travis tests it appears to be even more efficient than <code>simpsons_rule</code>.</td></tr><tr><td align="right"><code>rectangle_rule_right</code></td><td align="right">\([a,b]\)</td><td align="right">N/A</td><td align="right"><code>f</code> is the function being integrated.<br/><code>N</code>. \(N\) is the number of grid points used in the integration.<br/><code>a</code> is the start of the domain of integration.<br/><code>b</code> is the end of the domain of integration.</td><td align="right">Uses the rectangle rule, specifically the <a href="https://en.wikipedia.org/wiki/Riemann_sum#Right_Riemann_sum">right Riemann sum</a>. Usually this or <code>rectangle_rule_left</code> is the least accurate method. In fact, many of the tests in the FunctionIntegrator.jl repository fail to get accuracy to 7 significant figures with <code>rectangle_rule_right</code> with any practically viable value of <code>N</code>.</td></tr><tr><td align="right"><code>rombergs_method</code></td><td align="right">\([a,b]\)</td><td align="right">N/A</td><td align="right"><code>f</code> is the function being integrated.<br/><code>N</code>. Equal to \(n\) in <a href="https://en.wikipedia.org/wiki/Romberg&#39;s_method">this article</a> that describes the method.<br/><code>a</code> is the start of the domain of integration.<br/><code>b</code> is the end of the domain of integration.</td><td align="right">Uses <a href="https://en.wikipedia.org/wiki/Romberg&#39;s_method">Romberg&#39;s method</a>. If your PC has only 16 GB RAM, you should not exceed \(N=30\), as otherwise you will likely run out of RAM. For most problems, \(N\leq20\) should suffice.</td></tr><tr><td align="right"><code>simpsons_rule</code></td><td align="right">\([a,b]\)</td><td align="right">N/A</td><td align="right"><code>f</code> is the function being integrated.<br/><code>N</code>. \(N+1\) is the number of grid points, if endpoints are included. \(N\) must be even, otherwise this function will throw an error. <br/><code>a</code> is the start of the domain of integration.<br/><code>b</code> is the end of the domain of integration.</td><td align="right">Uses <a href="https://en.wikipedia.org/wiki/Simpson&#37;27s_rule">Simpson&#39;s rule</a>. It is one of the best functions to use when you are unsure which to use, provided there are no unremovable singularities within the integration domain, including the endpoints.</td></tr><tr><td align="right"><code>simpsons38_rule</code></td><td align="right">\([a,b]\)</td><td align="right">N/A</td><td align="right"><code>f</code> is the function being integrated.<br/><code>N</code>. \(N+1\) is the number of grid points, if endpoints are included. \(N\) must be divisible by three, as otherwise this function will throw an error. <br/><code>a</code> is the start of the domain of integration.<br/><code>b</code> is the end of the domain of integration.</td><td align="right">Uses <a href="https://en.wikipedia.org/wiki/Simpson&#37;27s_rule#Simpson&#39;s_3/8_rule">Simpson&#39;s 3/8 rule</a>. It is less robust than <code>simpsons_rule</code>.</td></tr><tr><td align="right"><code>trapezoidal_rule</code></td><td align="right">\([a,b]\)</td><td align="right">N/A</td><td align="right"><code>f</code> is the function being integrated.<br/><code>N</code>. \(N+1\) is the number of grid points, if endpoints are included.<br/><code>a</code> is the start of the domain of integration.<br/><code>b</code> is the end of the domain of integration.</td><td align="right">Uses the <a href="https://en.wikipedia.org/wiki/Trapezoidal_rule">trapezoidal rule</a>. It has the same caveats as <code>simpsons_rule</code>.</td></tr></table>
 <p><strong>Notes</strong>:</p>
 <ol>
 <li><p><code>rectangle_rule_left</code>, <code>rectangle_rule_midpoint</code> and <code>rectangle_rule_right</code> are not included because they failed to provide the required level of accuracy for many tests with all practically viable <code>N</code> values.</p>
-
+</li>
 <li><p>The \(-1\leq x \leq 1\) refers to the quadrature nodes, which are also referred to in the weighting function column.</p>
-
+</li>
 </ol>
-<h2 id=examples ><a href="#examples" class=header-anchor >Examples</a></h2>
-<h3 id=adaptivesimpsonsrule ><a href="#adaptivesimpsonsrule" class=header-anchor >adaptive&#95;simpsons&#95;rule</a></h3>
+<h2 id="examples"><a href="#examples" class="header-anchor">Examples</a></h2>
+<h3 id="adaptivesimpsonsrule"><a href="#adaptivesimpsonsrule" class="header-anchor">adaptive&#95;simpsons&#95;rule</a></h3>
 <p>In the following example, the following integral &#40;henceforth called integral 1&#41; is being computed:</p>
 \[\int_0^{\frac{\pi}{2}} \cos{x} \hspace{0.1cm} dx\]
 <p>and the result compared to the analytical solution of \(1\).</p>
-<pre><code class=language-julia >using FunctionIntegrator
+<pre><code class="language-julia">using FunctionIntegrator
 a &#61; abs&#40;adaptive_simpsons_rule&#40;x -&gt; cos&#40;x&#41;, 0, pi/2&#41;-1&#41;;
 show&#40;a&#41;</code></pre>
 <p><span style="color:red;">// `\output{./code/adaptive_simpsons}`: could not find the relevant output file. //</span></p>
-<h3 id=chebyshev_quadrature ><a href="#chebyshev_quadrature" class=header-anchor >chebyshev_quadrature</a></h3>
+<h3 id="chebyshev_quadrature"><a href="#chebyshev_quadrature" class="header-anchor">chebyshev_quadrature</a></h3>
 <p>In the following examples, integral 1 is being computing and the result compared to the analytical solution of \(1\). The value being printed is difference between the computed solution and the analytical solution.</p>
 <p>\(k=1\):</p>
-<pre><code class=language-julia >using FunctionIntegrator
+<pre><code class="language-julia">using FunctionIntegrator
 a &#61; abs&#40;chebyshev_quadrature&#40;x -&gt; cos&#40;x&#41;, 1000, 1, 0, pi/2&#41; - 1&#41;;
 show&#40;a&#41;</code></pre>
 <p><span style="color:red;">// `\output{./code/chebyshev1}`: could not find the relevant output file. //</span></p>
 <p>\(k=2\):</p>
-<pre><code class=language-julia >using FunctionIntegrator
+<pre><code class="language-julia">using FunctionIntegrator
 a &#61; abs&#40;chebyshev_quadrature&#40;x -&gt; cos&#40;x&#41;, 1000, 2, 0, pi/2&#41; - 1&#41;;
 show&#40;a&#41;</code></pre>
 <p><span style="color:red;">// `\output{./code/chebyshev2}`: could not find the relevant output file. //</span></p>
 <p>\(k=3\):</p>
-<pre><code class=language-julia >using FunctionIntegrator
+<pre><code class="language-julia">using FunctionIntegrator
 a &#61; abs&#40;chebyshev_quadrature&#40;x -&gt; cos&#40;x&#41;, 1000, 3, 0, pi/2&#41; - 1&#41;;
 show&#40;a&#41;</code></pre>
 <p><span style="color:red;">// `\output{./code/chebyshev3}`: could not find the relevant output file. //</span></p>
 <p>\(k=4\):</p>
-<pre><code class=language-julia >using FunctionIntegrator
+<pre><code class="language-julia">using FunctionIntegrator
 a &#61; abs&#40;chebyshev_quadrature&#40;x -&gt; cos&#40;x&#41;, 1000, 4, 0, pi/2&#41; - 1&#41;;
 show&#40;a&#41;</code></pre>
 <p><span style="color:red;">// `\output{./code/chebyshev4}`: could not find the relevant output file. //</span></p>
-<h3 id=hermite_quadrature ><a href="#hermite_quadrature" class=header-anchor >hermite_quadrature</a></h3>
+<h3 id="hermite_quadrature"><a href="#hermite_quadrature" class="header-anchor">hermite_quadrature</a></h3>
 <p>In the following examples is the integral:</p>
 \[ \int_{-\infty}^{\infty} x^2 e^{-x^2} dx.\]
 <p>the exact solution of which is \(\dfrac{\sqrt{\pi}}{2}\), will be approximated using <code>hermite_quadrature</code> and the result will be compared to the analytical solution. The plot of the integrand is &#40;truncated to the domain \(x\in[-10,10]\)&#41;:</p>
-<pre><code class=language-julia >using PyPlot
+<pre><code class="language-julia">using PyPlot
 x &#61; LinRange&#40;-10,10,1001&#41;;
 clf&#40;&#41;
 y &#61; &#40;x.^2&#41;.*exp.&#40;-x.^2&#41;;
@@ -63,26 +146,26 @@ PyPlot.plot&#40;x,y&#41;
 PyPlot.savefig&#40;joinpath&#40;@OUTPUT, &quot;hermite_plot.png&quot;&#41;, dpi&#61;80&#41;</code></pre>
 <p><span style="color:red;">// Image matching '/assets/FunctionIntegrator/code/output/hermite_plot.png' not found. //</span></p>
 <p><br> \(k=1\):</p>
-<pre><code class=language-julia >using FunctionIntegrator
+<pre><code class="language-julia">using FunctionIntegrator
 a &#61; abs&#40;hermite_quadrature&#40;x -&gt; x^2*exp&#40;-x^2&#41;, 100, 1&#41;-sqrt&#40;pi&#41;/2&#41;
 show&#40;a&#41;</code></pre>
 <p><span style="color:red;">// `\output{./code/hermite1}`: could not find the relevant output file. //</span></p>
 <p>\(k=2\):</p>
-<pre><code class=language-julia >using FunctionIntegrator
+<pre><code class="language-julia">using FunctionIntegrator
 a &#61; abs&#40;hermite_quadrature&#40;x -&gt; x^2, 100, 2&#41;-sqrt&#40;pi&#41;/2&#41;
 show&#40;a&#41;</code></pre>
 <p><span style="color:red;">// `\output{./code/hermite2}`: could not find the relevant output file. //</span></p>
-<h3 id=jacobi_quadrature ><a href="#jacobi_quadrature" class=header-anchor >jacobi_quadrature</a></h3>
+<h3 id="jacobi_quadrature"><a href="#jacobi_quadrature" class="header-anchor">jacobi_quadrature</a></h3>
 <p>In this example, we will approximate integral 1 and compare the result to the analytical result of \(1\). For this example, we are setting both \(\alpha\) and \(\beta\) to 1.</p>
-<pre><code class=language-julia >using FunctionIntegrator
+<pre><code class="language-julia">using FunctionIntegrator
 a &#61; abs&#40;jacobi_quadrature&#40;x -&gt; cos&#40;x&#41;, 1000, 1, 1, 0, pi/2&#41;-1&#41;;
 show&#40;a&#41;</code></pre>
 <p><span style="color:red;">// `\output{./code/jacobi1}`: could not find the relevant output file. //</span></p>
-<h3 id=laguerre_quadrature ><a href="#laguerre_quadrature" class=header-anchor >laguerre_quadrature</a></h3>
+<h3 id="laguerre_quadrature"><a href="#laguerre_quadrature" class="header-anchor">laguerre_quadrature</a></h3>
 <p>In this section is the integral:</p>
 \[ \int_0^{\infty} xe^{-x} dx\]
 <p>is being approximated and the result compared to the analytical result of 1. The integrand has the following curve:</p>
-<pre><code class=language-julia >using PyPlot
+<pre><code class="language-julia">using PyPlot
 x &#61; LinRange&#40;0,15,1001&#41;;
 clf&#40;&#41;
 y &#61; x.*exp.&#40;-x&#41;;
@@ -90,79 +173,79 @@ PyPlot.plot&#40;x,y&#41;
 PyPlot.savefig&#40;joinpath&#40;@OUTPUT, &quot;laguerre_plot.png&quot;&#41;, dpi&#61;80&#41;</code></pre>
 <p><span style="color:red;">// Image matching '/assets/FunctionIntegrator/code/output/laguerre_plot.png' not found. //</span></p>
 <p><br> \(k=1\):</p>
-<pre><code class=language-julia >using FunctionIntegrator
+<pre><code class="language-julia">using FunctionIntegrator
 a &#61; abs&#40;laguerre_quadrature&#40;x -&gt; x*exp&#40;-x&#41;, 100, 1&#41;-1&#41;
 show&#40;a&#41;</code></pre>
 <p><span style="color:red;">// `\output{./code/laguerre1}`: could not find the relevant output file. //</span></p>
 <p>\(k=2\):</p>
-<pre><code class=language-julia >using FunctionIntegrator
+<pre><code class="language-julia">using FunctionIntegrator
 a &#61; abs&#40;laguerre_quadrature&#40;x -&gt; x, 100, 2&#41;-1&#41;
 show&#40;a&#41;</code></pre>
 <p><span style="color:red;">// `\output{./code/laguerre2}`: could not find the relevant output file. //</span></p>
-<h3 id=legendre_quadrature ><a href="#legendre_quadrature" class=header-anchor >legendre_quadrature</a></h3>
+<h3 id="legendre_quadrature"><a href="#legendre_quadrature" class="header-anchor">legendre_quadrature</a></h3>
 <p>In this section, integral 1 is being approximated and the result compared to the analytical result. </p>
-<pre><code class=language-julia >using FunctionIntegrator
+<pre><code class="language-julia">using FunctionIntegrator
 a &#61; abs&#40;legendre_quadrature&#40;x -&gt; cos&#40;x&#41;, 1000, 0, pi/2&#41;-1&#41;
 show&#40;a&#41;</code></pre>
 <p><span style="color:red;">// `\output{./code/legendre}`: could not find the relevant output file. //</span></p>
-<h3 id=lobatto_quadrature ><a href="#lobatto_quadrature" class=header-anchor >lobatto_quadrature</a></h3>
+<h3 id="lobatto_quadrature"><a href="#lobatto_quadrature" class="header-anchor">lobatto_quadrature</a></h3>
 <p>In this section, integral 1 is being approximated and the result compared to the analytical result. </p>
-<pre><code class=language-julia >using FunctionIntegrator
+<pre><code class="language-julia">using FunctionIntegrator
 a &#61; abs&#40;lobatto_quadrature&#40;x -&gt; cos&#40;x&#41;, 1000, 0, pi/2&#41;-1&#41;
 show&#40;a&#41;</code></pre>
 <p><span style="color:red;">// `\output{./code/lobatto}`: could not find the relevant output file. //</span></p>
-<h3 id=radau_quadrature ><a href="#radau_quadrature" class=header-anchor >radau_quadrature</a></h3>
+<h3 id="radau_quadrature"><a href="#radau_quadrature" class="header-anchor">radau_quadrature</a></h3>
 <p>In this section, integral 1 is being approximated and the result compared to the analytical result. </p>
-<pre><code class=language-julia >using FunctionIntegrator
+<pre><code class="language-julia">using FunctionIntegrator
 a &#61; abs&#40;radau_quadrature&#40;x -&gt; cos&#40;x&#41;, 1000, 0, pi/2&#41;-1&#41;
 show&#40;a&#41;</code></pre>
 <p><span style="color:red;">// `\output{./code/radau}`: could not find the relevant output file. //</span></p>
-<h3 id=rectangleruleleft ><a href="#rectangleruleleft" class=header-anchor >rectangle&#95;rule&#95;left</a></h3>
+<h3 id="rectangleruleleft"><a href="#rectangleruleleft" class="header-anchor">rectangle&#95;rule&#95;left</a></h3>
 <p>In this section, integral 1 is being approximated and the result compared to the analytical result. </p>
-<pre><code class=language-julia >using FunctionIntegrator
+<pre><code class="language-julia">using FunctionIntegrator
 a &#61; abs&#40;rectangle_rule_left&#40;x -&gt; cos&#40;x&#41;, 1000, 0, pi/2&#41;-1&#41;
 show&#40;a&#41;</code></pre>
 <p><span style="color:red;">// `\output{./code/rectangle_left}`: could not find the relevant output file. //</span></p>
-<h3 id=rectanglerulemidpoint ><a href="#rectanglerulemidpoint" class=header-anchor >rectangle&#95;rule&#95;midpoint</a></h3>
+<h3 id="rectanglerulemidpoint"><a href="#rectanglerulemidpoint" class="header-anchor">rectangle&#95;rule&#95;midpoint</a></h3>
 <p>In this section, integral 1 is being approximated and the result compared to the analytical result. </p>
-<pre><code class=language-julia >using FunctionIntegrator
+<pre><code class="language-julia">using FunctionIntegrator
 a &#61; abs&#40;rectangle_rule_midpoint&#40;x -&gt; cos&#40;x&#41;, 1000, 0, pi/2&#41;-1&#41;
 show&#40;a&#41;</code></pre>
 <p><span style="color:red;">// `\output{./code/rectangle_midpoint}`: could not find the relevant output file. //</span></p>
-<h3 id=rectangleruleright ><a href="#rectangleruleright" class=header-anchor >rectangle&#95;rule&#95;right</a></h3>
+<h3 id="rectangleruleright"><a href="#rectangleruleright" class="header-anchor">rectangle&#95;rule&#95;right</a></h3>
 <p>In this section, integral 1 is being approximated and the result compared to the analytical result. </p>
-<pre><code class=language-julia >using FunctionIntegrator
+<pre><code class="language-julia">using FunctionIntegrator
 a &#61; abs&#40;rectangle_rule_right&#40;x -&gt; cos&#40;x&#41;, 1000, 0, pi/2&#41;-1&#41;
 show&#40;a&#41;</code></pre>
 <p><span style="color:red;">// `\output{./code/rectangle_right}`: could not find the relevant output file. //</span></p>
-<h3 id=rombergs_method ><a href="#rombergs_method" class=header-anchor >rombergs_method</a></h3>
+<h3 id="rombergs_method"><a href="#rombergs_method" class="header-anchor">rombergs_method</a></h3>
 <p>In this section, integral 1 is being approximated and the result compared to the analytical result.</p>
-<pre><code class=language-julia >using FunctionIntegrator
+<pre><code class="language-julia">using FunctionIntegrator
 a &#61; abs&#40;rombergs_method&#40;x -&gt; cos&#40;x&#41;, 10, 0, pi/2&#41;-1&#41;
 show&#40;a&#41;</code></pre>
 <p><span style="color:red;">// `\output{./code/rombergs}`: could not find the relevant output file. //</span></p>
-<h3 id=simpsons_rule ><a href="#simpsons_rule" class=header-anchor >simpsons_rule</a></h3>
+<h3 id="simpsons_rule"><a href="#simpsons_rule" class="header-anchor">simpsons_rule</a></h3>
 <p>In this section, integral 1 is being approximated and the result compared to the analytical result. </p>
-<pre><code class=language-julia >using FunctionIntegrator
+<pre><code class="language-julia">using FunctionIntegrator
 a &#61; abs&#40;simpsons_rule&#40;x -&gt; cos&#40;x&#41;, 1000, 0, pi/2&#41;-1&#41;
 show&#40;a&#41;</code></pre>
 <p><span style="color:red;">// `\output{./code/simpsons}`: could not find the relevant output file. //</span></p>
-<h3 id=simpsons38_rule ><a href="#simpsons38_rule" class=header-anchor >simpsons38_rule</a></h3>
+<h3 id="simpsons38_rule"><a href="#simpsons38_rule" class="header-anchor">simpsons38_rule</a></h3>
 <p>In this section, integral 1 is being approximated and the result compared to the analytical result. </p>
-<pre><code class=language-julia >using FunctionIntegrator
+<pre><code class="language-julia">using FunctionIntegrator
 a &#61; abs&#40;simpsons38_rule&#40;x -&gt; cos&#40;x&#41;, 1002, 0, pi/2&#41;-1&#41;
 show&#40;a&#41;</code></pre>
 <p><span style="color:red;">// `\output{./code/simpsons38}`: could not find the relevant output file. //</span></p>
-<h3 id=trapezoidal_rule ><a href="#trapezoidal_rule" class=header-anchor >trapezoidal_rule</a></h3>
+<h3 id="trapezoidal_rule"><a href="#trapezoidal_rule" class="header-anchor">trapezoidal_rule</a></h3>
 <p>In this section, integral 1 is being approximated and the result compared to the analytical result. </p>
-<pre><code class=language-julia >using FunctionIntegrator
+<pre><code class="language-julia">using FunctionIntegrator
 a &#61; abs&#40;trapezoidal_rule&#40;x -&gt; cos&#40;x&#41;, 1000, 0, pi/2&#41;-1&#41;
 show&#40;a&#41;</code></pre>
 <p><span style="color:red;">// `\output{./code/trapezoidal}`: could not find the relevant output file. //</span></p>
-<pre><code class=language-julia >function f</code></pre>
-<h2 id=error_analysis ><a href="#error_analysis" class=header-anchor >Error analysis</a></h2>
-<h3 id=code ><a href="#code" class=header-anchor >Code</a></h3>
-<pre><code class=language-julia >using FunctionIntegrator, PyPlot
+<pre><code class="language-julia">function f</code></pre>
+<h2 id="error_analysis"><a href="#error_analysis" class="header-anchor">Error analysis</a></h2>
+<h3 id="code"><a href="#code" class="header-anchor">Code</a></h3>
+<pre><code class="language-julia">using FunctionIntegrator, PyPlot
 nc &#61; round.&#40;exp.&#40;1/4*log&#40;10&#41;*&#40;1:24&#41;&#41;&#41;;
 chebyshev1_error         &#61; zeros&#40;length&#40;nc&#41;&#41;;
 chebyshev2_error         &#61; zeros&#40;length&#40;nc&#41;&#41;;
@@ -347,12 +430,12 @@ xlabel&#40;&quot;N&quot;&#41;
 yscale&#40;&quot;log&quot;&#41;
 ylabel&#40;&quot;Error&quot;&#41;
 PyPlot.savefig&#40;joinpath&#40;@OUTPUT, &quot;trapezoidal_error_plot.png&quot;&#41;, dpi&#61;80&#41;</code></pre>
-<h3 id=plots ><a href="#plots" class=header-anchor >Plots</a></h3>
+<h3 id="plots"><a href="#plots" class="header-anchor">Plots</a></h3>
 <p><p><span style="color:red;">// Image matching '/assets/FunctionIntegrator/code/output/chebyshev1_error_plot.png' not found. //</span></p> <p><span style="color:red;">// Image matching '/assets/FunctionIntegrator/code/output/chebyshev2_error_plot.png' not found. //</span></p> <p><span style="color:red;">// Image matching '/assets/FunctionIntegrator/code/output/chebyshev3_error_plot.png' not found. //</span></p> <p><span style="color:red;">// Image matching '/assets/FunctionIntegrator/code/output/chebyshev4_error_plot.png' not found. //</span></p> <p><span style="color:red;">// Image matching '/assets/FunctionIntegrator/code/output/jacobi_error_plot.png' not found. //</span></p> <p><span style="color:red;">// Image matching '/assets/FunctionIntegrator/code/output/laguerre_error_plot.png' not found. //</span></p> <p><span style="color:red;">// Image matching '/assets/FunctionIntegrator/code/output/legendre_error_plot.png' not found. //</span></p> <p><span style="color:red;">// Image matching '/assets/FunctionIntegrator/code/output/lobatto_error_plot.png' not found. //</span></p> <p><span style="color:red;">// Image matching '/assets/FunctionIntegrator/code/output/radau_error_plot.png' not found. //</span></p> <p><span style="color:red;">// Image matching '/assets/FunctionIntegrator/code/output/rectangle_left_error_plot.png' not found. //</span></p> <p><span style="color:red;">// Image matching '/assets/FunctionIntegrator/code/output/rectangle_midpoint_error_plot.png' not found. //</span></p> <p><span style="color:red;">// Image matching '/assets/FunctionIntegrator/code/output/rectangle_right_error_plot.png' not found. //</span></p> <p><span style="color:red;">// Image matching '/assets/FunctionIntegrator/code/output/rombergs_error_plot.png' not found. //</span></p> <p><span style="color:red;">// Image matching '/assets/FunctionIntegrator/code/output/simpsons_error_plot.png' not found. //</span></p> <p><span style="color:red;">// Image matching '/assets/FunctionIntegrator/code/output/simpsons38_error_plot.png' not found. //</span></p> <p><span style="color:red;">// Image matching '/assets/FunctionIntegrator/code/output/trapezoidal_error_plot.png' not found. //</span></p></p>
-<h2 id=acknowledgements ><a href="#acknowledgements" class=header-anchor >Acknowledgements</a></h2>
+<h2 id="acknowledgements"><a href="#acknowledgements" class="header-anchor">Acknowledgements</a></h2>
 <p>I would like to thank the Julia discourse community for their help through my Julia journey, and I would also like to thank the developers of Julia, as without their work this package would not even be possible &#40;I know, obviously, as this is a Julia package&#41;. Likewise, I would also like to thank the developers of <a href="https://github.com/JuliaApproximation/FastGaussQuadrature.jl">FastGaussQuadrature.jl</a>, as without their efficient algorithms for finding the nodes and weights for various Gaussian quadrature techniques, several of the functions in this repository would be far less efficient &#40;especially <code>legendre_quadrature</code>&#41;, or may not even exist. I would also like to thank the developers of <a href="https://github.com/JuliaMath/SpecialFunctions.jl">SpecialFunctions.jl</a>, as some of their functions are useful for testing the functions in this package.</p>
-<div class=page-foot >
-  <div class=copyright >
+<div class="page-foot">
+  <div class="copyright">
     &copy; Brenton Horne. I do not claim to be infallible, so feel free to open <a href="https://github.com/fusion809/fusion809.github.io/issues/new">issues</a> or <a href="https://github.com/fusion809/fusion809.github.io/pulls">pull requests</a> on GitHub if you notice flaws or things that can be improved. 
 <br/>I favour Oxford spelling, so if you notice I generally use different spelling to Australian spelling, that is probably why.
 <br/><a href="/">Homepage</a>. Source code: <a href="https://github.com/fusion809/fusion809.github.io">https://github.com/fusion809/fusion809.github.io</a>.
@@ -364,73 +447,73 @@ PyPlot.savefig&#40;joinpath&#40;@OUTPUT, &quot;trapezoidal_error_plot.png&quot;&
 <h4 style="text-indent: 0%; margin-inline-start: 0px;">Partial differential equation solver (non-interactive)</h4>
 <a href="/heatEqAttempt/" style="font-weight: bold;">Heat equation solver</a>
 <h4 style="text-indent: 0%; margin-inline-start: 0px;">Ordinary differential equation solvers (interactive)</h4>
-<ul class=flexcols >
-    <li><a href="/Chen/">Chen system solver</a>
-    <li><a href="/coupledDuffing/">Coupled Duffing equations solver</a>
-    <li><a href="/doubleElasticPendulum/">Double elastic pendulum solver</a>
-    <li><a href="/doublePendulum/">Double pendulum solver</a>
-    <li><a href="/Duffing/">Duffing equations solver</a>
-    <li><a href="/elasticPendulum/">Elastic pendulum solver</a>
-    <li><a href="/Lorenz/">Lorenz equations solver</a>
-    <li><a href="/LotkaVolterra/">Lotka-Volterra equations solver</a>
-    <li><a href="/projectile/">Projectile motion solver</a>
-    <li><a href="/Rabinovich-Fabrikant/">Rabinovich-Fabrikant equations solver</a>
-    <li><a href="/Rossler/">R&ouml;ssler system solver</a>
-    <li><a href="/SEIRS/">SEIRS system solver</a>
-    <li><a href="/simplePendulum/wErrorAnalysis">Simple pendulum simulator with error analysis</a>
-    <li><a href="/simplePendulum/woErrorAnalysis">Simple pendulum simulator without error analysis</a>
-    <li><a href="/singlePendulum/">Single pendulum: solver/equations derivation</a>
-    <li><a href="/SIR/">SIR system solver</a>
-    <li><a href="/triplePendulum/">Triple pendulum solver</a>
+<ul class="flexcols">
+    <li><a href="/Chen/">Chen system solver</a></li>
+    <li><a href="/coupledDuffing/">Coupled Duffing equations solver</a></li>
+    <li><a href="/doubleElasticPendulum/">Double elastic pendulum solver</a></li>
+    <li><a href="/doublePendulum/">Double pendulum solver</a></li>
+    <li><a href="/Duffing/">Duffing equations solver</a></li>
+    <li><a href="/elasticPendulum/">Elastic pendulum solver</a></li>
+    <li><a href="/Lorenz/">Lorenz equations solver</a></li>
+    <li><a href="/LotkaVolterra/">Lotka-Volterra equations solver</a></li>
+    <li><a href="/projectile/">Projectile motion solver</a></li>
+    <li><a href="/Rabinovich-Fabrikant/">Rabinovich-Fabrikant equations solver</a></li>
+    <li><a href="/Rossler/">R&ouml;ssler system solver</a></li>
+    <li><a href="/SEIRS/">SEIRS system solver</a></li>
+    <li><a href="/simplePendulum/wErrorAnalysis">Simple pendulum simulator with error analysis</a></li>
+    <li><a href="/simplePendulum/woErrorAnalysis">Simple pendulum simulator without error analysis</a></li>
+    <li><a href="/singlePendulum/">Single pendulum: solver/equations derivation</a></li>
+    <li><a href="/SIR/">SIR system solver</a></li>
+    <li><a href="/triplePendulum/">Triple pendulum solver</a></li>
 </ul>
 <div style="text-indent: 0%;"><a href="/simplex/" style="font-weight: bold;">Simplex linear programme solver</a>
     (interactive)</div>
-<div class=clearfix ><h3 style="text-indent: 0%">Complex analysis pages</h3>
-    <ul class=flexcols >
-        <li><a href="/complexAnalysis/circleR2RedditInt/">Contour integration with a pole on the contour itself</a>
-        <li><a href="/complexAnalysis/x2cosmxoverx4pa4sq/">Evaluating \(\displaystyle \int_{-\infty}^{\infty} \dfrac{x^2\cos{mx}}{(x^4+a^4)^2} dx\) using contour integration</a>
-        <li><a href="/complexAnalysis/sinxoverxtimesx8plusa8/">Evaluating \(\displaystyle \int_{-\infty}^{\infty} \dfrac{\sin{mx}}{x(x^8+a^8)} dx\) using contour integration</a>
+<div class="clearfix"><h3 style="text-indent: 0%">Complex analysis pages</h3>
+    <ul class="flexcols">
+        <li><a href="/complexAnalysis/circleR2RedditInt/">Contour integration with a pole on the contour itself</a></li>
+        <li><a href="/complexAnalysis/x2cosmxoverx4pa4sq/">Evaluating \(\displaystyle \int_{-\infty}^{\infty} \dfrac{x^2\cos{mx}}{(x^4+a^4)^2} dx\) using contour integration</a></li>
+        <li><a href="/complexAnalysis/sinxoverxtimesx8plusa8/">Evaluating \(\displaystyle \int_{-\infty}^{\infty} \dfrac{\sin{mx}}{x(x^8+a^8)} dx\) using contour integration</a></li>
     </ul>
 </div>
-<div class=clearfix ><h3 style="text-indent: 0%">Numerical mathematics</h3>
-    <ul class=flexcols >
-        <li><a href="/sqrt/">Root finding without a calculator</a>
-        <li><a href="/RKF45/">Runge-Kutta-Fehlberg 4/5th-order method</a>
+<div class="clearfix"><h3 style="text-indent: 0%">Numerical mathematics</h3>
+    <ul class="flexcols">
+        <li><a href="/sqrt/">Root finding without a calculator</a></li>
+        <li><a href="/RKF45/">Runge-Kutta-Fehlberg 4/5th-order method</a></li>
     </ul>
 </div>
-<div class=clearfix >
+<div class="clearfix">
     <h3 style="text-indent: 0%">Lagrangian mechanics pages</h3>
-    <ul class=flexcols >
-        <li><a href="/doubleElasticPendulum/derivation/">Double elastic pendulum with dissipation.</a>
-        <li><a href="/doublePendulum/derivation/">Double pendulum with dissipation and massive rods.</a>
-        <li><a href="/fidello/">An introduction to university physics for Fidello.</a>
-        <li><a href="/downhill-descent/">Modelling downhill descent with particular reference to Castle Hill.</a>
-        <li><a href="/triplePendulum/derivation/">Derivation of the equations of motion of the triple pendulum.</a>
+    <ul class="flexcols">
+        <li><a href="/doubleElasticPendulum/derivation/">Double elastic pendulum with dissipation.</a></li>
+        <li><a href="/doublePendulum/derivation/">Double pendulum with dissipation and massive rods.</a></li>
+        <li><a href="/fidello/">An introduction to university physics for Fidello.</a></li>
+        <li><a href="/downhill-descent/">Modelling downhill descent with particular reference to Castle Hill.</a></li>
+        <li><a href="/triplePendulum/derivation/">Derivation of the equations of motion of the triple pendulum.</a></li>
     </ul>
 </div>
-<div class=clearfix  style="width: 100%;"><h3 style="text-indent: 0%">Other mathematics</h3>
-    <ul class=flexcols >
-        <li><a href="/FunctionIntegrator/">FunctionIntegrator.jl package description page</a>
-        <li><a href="/STV+/">Proposed electoral system: single transferable vote plus</a>
+<div class="clearfix" style="width: 100%;"><h3 style="text-indent: 0%">Other mathematics</h3>
+    <ul class="flexcols">
+        <li><a href="/FunctionIntegrator/">FunctionIntegrator.jl package description page</a></li>
+        <li><a href="/STV+/">Proposed electoral system: single transferable vote plus</a></li>
     </ul>
 </div>
-<div class=clearfix ><h3 style="text-indent: 0%">Education, my personal opinion largely</h3>
-<ul class=flexcols >
-    <li><a href="/advice_for_wannabe_PhD_students/">Advice for undergraduate students wishing to study a PhD.</a>
-    <li><a href="/PhD_entry_article/">Meeting the entry requirements of Australian PhD programmes</a>
-    <li><a href="/Australian_education_system/">The Australian education system with a particular focus on the Queensland education system</a>
+<div class="clearfix"><h3 style="text-indent: 0%">Education, my personal opinion largely</h3>
+<ul class="flexcols">
+    <li><a href="/advice_for_wannabe_PhD_students/">Advice for undergraduate students wishing to study a PhD.</a></li>
+    <li><a href="/PhD_entry_article/">Meeting the entry requirements of Australian PhD programmes</a></li>
+    <li><a href="/Australian_education_system/">The Australian education system with a particular focus on the Queensland education system</a></li>
 </ul>
 </div>
-<div class=clearfix ><h3 style="text-indent: 0%">Linux</h3>
+<div class="clearfix"><h3 style="text-indent: 0%">Linux</h3>
     <ul>
-        <li><a href="/Linux/Linux-distros-comparison/">Linux distributions: identifying the ideal use cases.</a>
-        <li><a href="/LFS/">Linux From Scratch (LFS) virtual machine (VM)</a>
+        <li><a href="/Linux/Linux-distros-comparison/">Linux distributions: identifying the ideal use cases.</a></li>
+        <li><a href="/LFS/">Linux From Scratch (LFS) virtual machine (VM)</a></li>
     </ul>
 </div>
 </p></div>
 
 
-
+<!-- JS at the bottom -->
 <script>
   var coll = document.getElementsByClassName("collapsible");
   var i;
@@ -447,12 +530,12 @@ PyPlot.savefig&#40;joinpath&#40;@OUTPUT, &quot;trapezoidal_error_plot.png&quot;&
     });
   }
 </script>
-    <br/>Last modified: 3 December 2026.
+    <br/>Last modified: 4 December 2026.
   </div>
 </div>
-</div>
-      </div> 
-  </div> 
+</div><!-- CONTENT ENDS HERE -->
+      </div> <!-- end of id=main -->
+  </div> <!-- end of id=layout -->
   <script src="/libs/pure/ui.min.js"></script>
   
       <script src="/libs/katex/katex.min.js"></script>
@@ -466,3 +549,5 @@ PyPlot.savefig&#40;joinpath&#40;@OUTPUT, &quot;trapezoidal_error_plot.png&quot;&
 
   
   <script src="/libs/common/codeListings.js"></script>
+</body>
+</html>

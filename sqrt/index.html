@@ -1,4 +1,235 @@
-<!doctype html> <html lang=en > <meta charset=UTF-8 > <meta name=viewport  content="width=device-width, initial-scale=1"> <link rel=stylesheet  href="/libs/katex/katex.min.css"> <link rel=stylesheet  href="/libs/highlight/github.min.css"> <link rel=stylesheet  href="/css/franklin.css"> <link rel=stylesheet  href="/css/pure.css"> <!--<link rel=stylesheet  href="/css/side-menu.css">--> <!--The width specified in frankin content under @media determines how wide the website is--> <style> .franklin-content{padding:0px;} @media (min-width: 940px) { .franklin-content {width: 100%; margin: 0px; padding-left: 1px} } </style> <link rel=icon  href="/assets/favicon.png"> <script src="/libs/common/navPanel.js"></script> <title>Root finding without a calculator</title> <div id=layout > <div id=main > <div class=header > <h1>Root finding without a calculator</h1> </div> <div id=toc-toggle > <button onclick="toggleTOC()">Navigation</button> </div> <nav id=toc-panel > </nav> <div class=franklin-content ><p>In this article, I will introduce techniques for approximating square and cube roots. The methods used to derive these techniques are very general and can be used to find the roots of any continuous real-valued function.</p> <div class=franklin-toc ><ol><li><a href="#square_root">Square root</a><ol><li><a href="#derivation_of_the_tangent_line_approximation_formula">Derivation of the tangent line approximation formula</a><li><a href="#limitations_of_the_tangent_line_approximation">Limitations of the tangent line approximation</a><li><a href="#newtons_method">Newton&#39;s method</a><li><a href="#example_1_finding_sqrt2_to_five_decimal_places">Example 1, finding \(\sqrt{2}\) to five decimal places</a><li><a href="#example_2_approximating_sqrt76_to_five_decimal_places">Example 2, approximating \(\sqrt{76}\) to five decimal places</a><li><a href="#example_3_approximating_sqrt5_to_five_decimal_places">Example 3, approximating \(\sqrt{5}\) to five decimal places</a></ol><li><a href="#cube_root">Cube root</a><ol><li><a href="#example_4_approximating_sqrt363_to_five_decimal_places">Example 4, approximating \(\sqrt[3]{63}\) to five decimal places</a></ol><li><a href="#general_technique">General technique</a></ol></div> <h1 id=square_root ><a href="#square_root" class=header-anchor >Square root</a></h1> <p>A popular technique for approximating the square root of a number is to use the <a href="https://en.wikipedia.org/wiki/Linear_approximation">tangent line approximation</a>. Say we wish to find \(a_s=\sqrt{a}\), and we know that the square root of a neighbouring number \(b\) is \(b_s\), then we would use the approximation: \(\sqrt{a} \approx \sqrt{b} + \dfrac{a-b}{2\sqrt{b}}\). This approximation is called the tangent line approximation because it is derived by using the tangent line for the square root function \(\sqrt{x}\) to approximate its values. This approximation can also be derived by using the <a href="https://en.wikipedia.org/wiki/Taylor_series">Taylor series</a> of the square root function. </p> <h2 id=derivation_of_the_tangent_line_approximation_formula ><a href="#derivation_of_the_tangent_line_approximation_formula" class=header-anchor >Derivation of the tangent line approximation formula</a></h2> <p>If we have a function \(f(x)\) that we wish to approximate using a tangent line to at \(x=x_0\), then the tangent line equation must be of the form:</p> \[y = mx + c\] <p>as it is a straight line. At the point \(x=x_0\) the following equations must be satisfied:</p> \[\begin{array}{rcl} y &=& f(x) \\\\ y' &=& f'(x) \\\\ \end{array}\] <p>or in other words:</p> \[\begin{array}{rcl} mx_0 + c &=& f(x_0) \\\\ m &=& f'(x_0) \end{array}\] <p>substituting the second of these equations into the first yields:</p> \[\begin{array}{rcl} f'(x_0)x_0 + c &=& f(x_0) \\\\ c &=& f(x_0) - f'(x_0) x_0 \\\\ \therefore y &=& f'(x_0) x + f(x_0) - f'(x_0) x_0 \\\\ &=& f'(x_0)(x-x_0) + f(x_0). \end{array}\] <p>Which is the equation of the tangent line. If we let \(f(x) = \sqrt{x}\) then:</p> \[\begin{array}{rcl} f'(x) &=& \dfrac{1}{2\sqrt{x}} \\\\ y &=& \dfrac{1}{2\sqrt{x_0}} (x-x_0) + \sqrt{x_0} \\\\ &=& \sqrt{x_0} + \dfrac{x-x_0}{2\sqrt{x_0}}. \end{array}\] <p>If we let \(x_0 = b\), a neighbouring number we know the square root of, and \(x=a\) then this gives us:</p> \[\begin{array}{rcl} y &=& \sqrt{b} + \dfrac{a-b}{2\sqrt{b}}. \end{array}\] <p>Which is our approximation for \(a_s\). </p> <h2 id=limitations_of_the_tangent_line_approximation ><a href="#limitations_of_the_tangent_line_approximation" class=header-anchor >Limitations of the tangent line approximation</a></h2> <p>While its approximation is often satisfactory, it can be substantially off if \(b\) and \(a\) differ by a number that is fairly large relative to \(b\). </p> <h2 id=newtons_method ><a href="#newtons_method" class=header-anchor >Newton&#39;s method</a></h2> <p>In this case, you can use <a href="https://en.wikipedia.org/wiki/Newton&#37;27s_method">Newton&#39;s method</a> to refine the approximation. Newton&#39;s method is a technique in which we essentially use the tangent line to approximate the zeros of a function. If one of that function&#39;s roots happens to be the square root you&#39;re searching for, applying Newton&#39;s method will have the result of giving you ever improving approximations to the square root. One function that is easy to exactly compute that&#39;s root is \(a_s\) is \(f(x) = x^2-a\). Newton&#39;s method then gives us this scheme for approximating \(a_s\):</p> \[\begin{array}{rcl} x_{n+1} &=& x_n - \dfrac{f(x_n)}{f'(x_n)} \\\\ &=& x_n - \dfrac{x_n^2 - a}{2x_n} \\\\ &=& x_n - \dfrac{x_n}{2} + \dfrac{a}{2x_n} \\\\ &=& \dfrac{x_n}{2} + \dfrac{a}{2x_n}. \end{array}\] <p>Where \(x_{n}\) is our \(n\)th Newton&#39;s method approximation to \(a_s\).</p> <h2 id=example_1_finding_sqrt2_to_five_decimal_places ><a href="#example_1_finding_sqrt2_to_five_decimal_places" class=header-anchor >Example 1, finding \(\sqrt{2}\) to five decimal places</a></h2> <p>A classic example where the tangent line approximation is pretty poor is when we are trying to find \(\sqrt{2}\). The tangent line approximation gives:</p> \[\begin{array}{rcl} \sqrt{2} &\approx& \sqrt{1} + \dfrac{2-1}{2\sqrt{1}} \\\\ &=& 1 + \dfrac{1}{2} \\\\ &=& \dfrac{3}{2} \\\\ &=& 1.5. \end{array}\] <p>When of course \(\sqrt{2}\) is to five decimal places \(1.41421\), and the above approximation is only accurate to one significant figure &#40;or not even that if you round it to the nearest integer&#41;. We can improve on this approximation using Newton&#39;s method. Our first iteration is:</p> \[\begin{array}{rcl} x_1 &=& \dfrac{x_0}{2} + \dfrac{2}{2x_0} \\\\ &=& \dfrac{\dfrac{3}{2}}{2} + \dfrac{2}{2\times \dfrac{3}{2}} \\\\ &=& \dfrac{3}{4} + \dfrac{2}{3} \\\\ &=& \dfrac{3\times 3}{4\times 3} + \dfrac{2\times 4}{3\times 4} \\\\ &=& \dfrac{9}{12} + \dfrac{8}{12} \\\\ &=& \dfrac{17}{12} \\\\ &\approx& 1.417. \end{array}\] <p>Now this is clearly not accurate to five decimal places, so another iteration of Newton&#39;s method is required. </p> \[\begin{array}{rcl} x_2 &=& \dfrac{x_1}{2} + \dfrac{2}{2x_1} \\\\ &=& \dfrac{\dfrac{17}{12}}{2} + \dfrac{1}{\dfrac{17}{12}} \\\\ &=& \dfrac{17}{24} + \dfrac{12}{17} \\\\ &=& \dfrac{17 \times 17}{24 \times 17} + \dfrac{12 \times 24}{17 \times 24} \\\\ &=& \dfrac{289}{408} + \dfrac{288}{408} \\\\ &=& \dfrac{577}{408} \\ &\approx& 1.4142157. \end{array}\] <p>This is accurate to four decimal places, the fifth is not as we would round it up to two, not one. Running Newton&#39;s method again yields:</p> \[\begin{array}{rcl} x_3 &=& \dfrac{x_2}{2} + \dfrac{2}{2x_2} \\\\ &=& \dfrac{\dfrac{577}{408}}{2} + \dfrac{1}{\dfrac{577}{408}} \\\\ &=& \dfrac{577}{816} + \dfrac{408}{577} \\\\ &=& \dfrac{577 \times 577}{816 \times 577} + \dfrac{408 \times 816}{577 \times 816} \\\\ &=& \dfrac{332929}{470832} + \dfrac{332928}{470832} \\\\ &=& \dfrac{665857}{470832} \\ &\approx& 1.41421356237469. \end{array}\] <p>Which is an accurate approximation of \(\sqrt{2}\) to 11 decimal places. </p> <h2 id=example_2_approximating_sqrt76_to_five_decimal_places ><a href="#example_2_approximating_sqrt76_to_five_decimal_places" class=header-anchor >Example 2, approximating \(\sqrt{76}\) to five decimal places</a></h2> <p>The tangent line approximation yields:</p> \[\begin{array}{rcl} \sqrt{76} &\approx& \sqrt{81} - \dfrac{5}{2\sqrt{81}} \\\\ &=& 9 - \dfrac{5}{2\times 9} \\\\ &=& 9 - \dfrac{5}{18} \\\\ &=& \dfrac{9\times 18}{18} - \dfrac{5}{18} \\\\ &=& \dfrac{162}{18} - \dfrac{5}{18} \\\\ &=& \dfrac{157}{18} \\\\ &\approx& 8.722. \end{array}\] <p>The actual value of \(\sqrt{76}\) is \(8.717797887081348\), so this approximation will not suffice. Applying Newton&#39;s method yields:</p> \[\begin{array}{rcl} x_1 &=& \dfrac{x_0}{2} + \dfrac{76}{2x_0} \\\\ &=& \dfrac{157}{18 \times 2} + \dfrac{76}{2 \times \dfrac{157}{18}} \\\\ &=& \dfrac{157}{36} + \dfrac{38}{\dfrac{157}{18}} \\\\ &=& \dfrac{157}{36} + \dfrac{38 \times 18}{157} \\\\ &=& \dfrac{157 \times 157}{36 \times 157} + \dfrac{684 \times 36}{157 \times 36} \\\\ &=& \dfrac{24649}{5652} + \dfrac{24624}{5652} \\\\ &=& \dfrac{49273}{5652} \\\\ &\approx& 8.717799. \end{array}\] <p>Which is accurate to five decimal places. </p> <h2 id=example_3_approximating_sqrt5_to_five_decimal_places ><a href="#example_3_approximating_sqrt5_to_five_decimal_places" class=header-anchor >Example 3, approximating \(\sqrt{5}\) to five decimal places</a></h2> <p>The tangent line approximation yields:</p> \[\begin{array}{rcl} \sqrt{5} &\approx& \sqrt{4} + \dfrac{1}{2\sqrt{4}} \\\\ &=& 2 + \dfrac{1}{4} \\\\ &=& \dfrac{9}{4} \\\\ &=& 2.25. \end{array}\] <p>The actual value of \(\sqrt{5}\) is approximately \(2.23606797749979\). The first iteration of Newton&#39;s method yields:</p> \[\begin{array}{rcl} x_1 &=& \dfrac{x_0}{2} + \dfrac{5}{2x_0} \\\\ &=& \dfrac{\dfrac{9}{4}}{2} + \dfrac{5}{2 \times \dfrac{9}{4}} \\\\ &=& \dfrac{9}{8} + \dfrac{10}{9} \\\\ &=& \dfrac{9 \times 9 + 8 \times 10}{9 \times 8} \\\\ &=& \dfrac{161}{72} \\\\ &=& 2.236\overline{11}. \end{array}\] <p>So this is only accurate to three decimal places. The next iteration of Newton&#39;s method yields:</p> \[\begin{array}{rcl} x_2 &=& \dfrac{x_1}{2} + \dfrac{5}{2x_1} \\\\ &=& \dfrac{\dfrac{161}{72}}{2} + \dfrac{5}{2 \times \dfrac{161}{72}} \\\\ &=& \dfrac{161}{144} + \dfrac{5 \times 36}{161} \\\\ &=& \dfrac{161 \times 161 + 5 \times 36 \times 144}{161 \times 144} \\\\ &=& \dfrac{25921 + 25920}{23184} \\\\ &=& \dfrac{51841}{23184} \\\\ &\approx& 2.23606797791. \end{array}\] <p>Which is accurate to nine decimal places, or eight if we account for the effect of rounding.</p> <h1 id=cube_root ><a href="#cube_root" class=header-anchor >Cube root</a></h1> <p>Similarly the cube root of a number can be approximated by a tangent line approximation and refined using Newton&#39;s method. If we let \(f(x) = \sqrt[3]{x}\), then \(f'(x) = \dfrac{1}{3(\sqrt[3]{x})^2}\) and:</p> \[\begin{array}{rcl} y &=& f'(x_0)(x-x_0) + f(x_0) \\\\ &=& \dfrac{1}{3(\sqrt[3]{x_0})^2} (x-x_0) + \sqrt[3]{x_0} \\\\ &=& \sqrt[3]{x_0} + \dfrac{x-x_0}{3(\sqrt[3]{x_0})^2}. \end{array}\] <p>Letting \(x_0 = b\), some neighbouring point we know the cube root of exactly, and \(x = a\), the number we want to find the cube root of we get &#40;if \(a_c = \sqrt[3]{a}\)&#41;:</p> \[\begin{array}{rcl} a_c &\approx& \sqrt[3]{b} + \dfrac{a-b}{3(\sqrt[3]{b})^2}. \end{array}\] <p>And to refine this approximation we can use Newton&#39;s method with \(f(x) = x^3 - a\) and hence \(f'(x) = 3x^2\). Therefore we use the formula:</p> \[\begin{array}{rcl} x_{n+1} &=& x_n - \dfrac{f(x_n)}{f'(x_n)} \\\\ &=& x_n - \dfrac{x_n^3-a}{3x_n^2} \\\\ &=& x_n - \dfrac{x_n}{3} + \dfrac{a}{3x_n^2} \\\\ &=& \dfrac{2x_n}{3} + \dfrac{a}{3x_n^2}. \end{array}\] <h2 id=example_4_approximating_sqrt363_to_five_decimal_places ><a href="#example_4_approximating_sqrt363_to_five_decimal_places" class=header-anchor >Example 4, approximating \(\sqrt[3]{63}\) to five decimal places</a></h2> <p>Here we use \(b=64\), as \(4^3 = 64\) and hence we know the cube root of 64 is 4. Therefore our tangent line approximation to the cube root is:</p> \[\begin{array}{rcl} \sqrt[3]{63} &\approx& \sqrt[3]{64} - \dfrac{1}{3(\sqrt[3]{64})^2} \\\\ &=& 4 - \dfrac{1}{3\times 16} \\\\ &=& 4 - \dfrac{1}{48} \\\\ &=& \dfrac{191}{48} \\\\ &\approx& 3.9791\overline{6}. \end{array}\] <p>The correct value of \(\sqrt[3]{63}\) is approximately \(3.9790572078963917\), so this is not accurate to five decimal places. So to improve this estimate we apply Newton&#39;s method:</p> \[\begin{array}{rcl} x_1 &=& \dfrac{2x_0}{3} + \dfrac{63}{3x_0^2} \\\\ &=& \dfrac{2x_0}{3} + \dfrac{21}{x_0^2} \\\\ &=& \dfrac{2 \times \dfrac{191}{48}}{3} + \dfrac{21}{\left(\dfrac{191}{48}\right)^2} \\\\ &=& \dfrac{191}{72} + \dfrac{21 \times 48^2}{191^2} \\\\ &=& \dfrac{191}{72} + \dfrac{21 \times 2304}{36481} \\\\ &=& \dfrac{191 \times 36481 + 21 \times 2304 \times 72}{72 \times 36481} \\\\ &=& \dfrac{6967871 + 3483648}{2626632} \\\\ &=& \dfrac{10451519}{2626632} \\\\ &\approx& 3.97905721. \end{array}\] <p>Which is accurate to seven decimal places, or eight if we round off the remaining digits from there.</p> <h1 id=general_technique ><a href="#general_technique" class=header-anchor >General technique</a></h1> <p>Newton&#39;s method can be used for finding the roots of any continuous real-valued function, or even system of continuous real-valued functions, although it has some shortcomings. One is that it requires an initial guess as to the root, and that its results can depend heavily on this initial guess. Additionally, it can sometimes fail to converge, such as when the root occurs at a stationary point for the function &#40;maxima or minima&#41;, as there the derivative is zero. For example, it fails for the polynomial \(x^4 + 3x^3 + 4x^2 + 3x + 1\), as its only real root is at \(x=-1\) where the function is at minima. For polynomial equations that have real roots this failure to converge is uncommon provided the initial guess is reasonably close to the true value of the root. </p> <p>Newton&#39;s method belongs to a class of methods known as the <a href="https://en.wikipedia.org/wiki/Householder&#39;s_method">Householder&#39;s methods</a>. Newton&#39;s method is the first order Householder&#39;s method, Halley&#39;s method is the second order Householder&#39;s method and it is possible to derive the \(d\)th order Householder&#39;s method using the formula:</p> \[\begin{array}{rcl} x_{n+1} = x_n + d\dfrac{(1/f)^{(d-1)}(x_n)}{(1/f)^{(d)}(x_n)} \end{array}\] <p>where the bracketed superscripts denotes derivatives of the superscript&#39;s order. For example \((1/f)^{(d)}\) denotes the \(d\)th derivative of \(1/f\). The reason I mentioned this fact is that sometimes, especially when the lower order derivatives are equal to zero at the root, higher order Householder&#39;s methods may be superior. </p> <p>Getting the initial guesses for the roots, especially of polynomials that have multiple real roots, can be a challenge. One technique is to use the <a href="https://en.wikipedia.org/wiki/Bisection_method">bisection method</a>. In this technique one takes an interval over which the sign of the function changes from positive to negative or vice versa &#40;which implies that at least one root must lie within this interval&#41; and continuously subdivides this interval and re-evaluates the function at its endpoints until we find the root. This method is very slow, so usually one would only apply it a few times, and then once our interval is acceptably small we would apply Newton&#39;s method to get the root. One can also evaluate the function at a long list of points within an interval and find where in the interval the sign changes, as that is where a root will be. If the interval is large enough and the function has multiple real roots there may be multiple sign change points and hence multiple roots we can converge to using Newton&#39;s method. Like Newton&#39;s method, however, it does not converge when the root is a minima or maxima. </p> <p>These methods can be done by hand, but for many problems they can be the quite tedious; as such I wrote this <a href="https://en.wikipedia.org/wiki/Julia_&#40;programming language&#41;">Julia</a> script that implements the bisection method and Newton&#39;s method to find the roots of a given function:</p> <pre><code class=language-julia >#&#33;/usr/bin/env julia
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+   <link rel="stylesheet" href="/libs/katex/katex.min.css">
+ 
+   <link rel="stylesheet" href="/libs/highlight/github.min.css">
+ 
+  <link rel="stylesheet" href="/css/franklin.css">
+<link rel="stylesheet" href="/css/pure.css">
+<!--<link rel="stylesheet" href="/css/side-menu.css">-->
+<!-- style adjustments -->
+<!--The width specified in frankin content under @media determines how wide the website is-->
+<style>
+.franklin-content{padding:0px;}
+@media (min-width: 940px) {
+  .franklin-content {width: 100%; margin: 0px; padding-left:  1px}
+}
+</style>
+<link rel="icon" href="/assets/favicon.png">
+
+  <script src="/libs/common/navPanel.js"></script>
+    
+   <title>Root finding without a calculator</title> 
+  
+  
+  
+</head>
+
+    <div id="layout">
+  <!-- Menu toggle / hamburger icon -->
+  <div id="main"> <!-- Closed in foot -->
+    <div class="header">
+      <h1>Root finding without a calculator</h1>
+    </div>
+
+    <!-- TOC Sidebar -->
+    <div id="toc-toggle">
+      <button onclick="toggleTOC()">Navigation</button>
+    </div>
+
+    <nav id="toc-panel">
+    </nav>
+
+    <!-- Content appended here --><div class="franklin-content"><p>In this article, I will introduce techniques for approximating square and cube roots. The methods used to derive these techniques are very general and can be used to find the roots of any continuous real-valued function.</p>
+<div class="franklin-toc"><ol><li><a href="#square_root">Square root</a><ol><li><a href="#derivation_of_the_tangent_line_approximation_formula">Derivation of the tangent line approximation formula</a></li><li><a href="#limitations_of_the_tangent_line_approximation">Limitations of the tangent line approximation</a></li><li><a href="#newtons_method">Newton&#39;s method</a></li><li><a href="#example_1_finding_sqrt2_to_five_decimal_places">Example 1, finding \(\sqrt{2}\) to five decimal places</a></li><li><a href="#example_2_approximating_sqrt76_to_five_decimal_places">Example 2, approximating \(\sqrt{76}\) to five decimal places</a></li><li><a href="#example_3_approximating_sqrt5_to_five_decimal_places">Example 3, approximating \(\sqrt{5}\) to five decimal places</a></li></ol></li><li><a href="#cube_root">Cube root</a><ol><li><a href="#example_4_approximating_sqrt363_to_five_decimal_places">Example 4, approximating \(\sqrt[3]{63}\) to five decimal places</a></li></ol></li><li><a href="#general_technique">General technique</a></li></ol></div>
+<h1 id="square_root"><a href="#square_root" class="header-anchor">Square root</a></h1>
+<p>A popular technique for approximating the square root of a number is to use the <a href="https://en.wikipedia.org/wiki/Linear_approximation">tangent line approximation</a>. Say we wish to find \(a_s=\sqrt{a}\), and we know that the square root of a neighbouring number \(b\) is \(b_s\), then we would use the approximation: \(\sqrt{a} \approx \sqrt{b} + \dfrac{a-b}{2\sqrt{b}}\). This approximation is called the tangent line approximation because it is derived by using the tangent line for the square root function \(\sqrt{x}\) to approximate its values. This approximation can also be derived by using the <a href="https://en.wikipedia.org/wiki/Taylor_series">Taylor series</a> of the square root function. </p>
+<h2 id="derivation_of_the_tangent_line_approximation_formula"><a href="#derivation_of_the_tangent_line_approximation_formula" class="header-anchor">Derivation of the tangent line approximation formula</a></h2>
+<p>If we have a function \(f(x)\) that we wish to approximate using a tangent line to at \(x=x_0\), then the tangent line equation must be of the form:</p>
+\[y = mx + c\]
+<p>as it is a straight line. At the point \(x=x_0\) the following equations must be satisfied:</p>
+\[\begin{array}{rcl}
+    y &=& f(x) \\\\
+    y' &=& f'(x) \\\\
+\end{array}\]
+<p>or in other words:</p>
+\[\begin{array}{rcl}
+    mx_0 + c &=& f(x_0) \\\\
+    m &=& f'(x_0)
+\end{array}\]
+<p>substituting the second of these equations into the first yields:</p>
+\[\begin{array}{rcl}
+    f'(x_0)x_0 + c &=& f(x_0) \\\\
+    c &=& f(x_0) - f'(x_0) x_0 \\\\
+    \therefore y &=& f'(x_0) x + f(x_0) - f'(x_0) x_0 \\\\
+    &=& f'(x_0)(x-x_0) + f(x_0).
+\end{array}\]
+<p>Which is the equation of the tangent line. If we let \(f(x) = \sqrt{x}\) then:</p>
+\[\begin{array}{rcl}
+    f'(x) &=& \dfrac{1}{2\sqrt{x}} \\\\
+    y &=& \dfrac{1}{2\sqrt{x_0}} (x-x_0) + \sqrt{x_0} \\\\
+    &=& \sqrt{x_0} + \dfrac{x-x_0}{2\sqrt{x_0}}.
+\end{array}\]
+<p>If we let \(x_0 = b\), a neighbouring number we know the square root of, and \(x=a\) then this gives us:</p>
+\[\begin{array}{rcl}
+    y &=& \sqrt{b} + \dfrac{a-b}{2\sqrt{b}}.
+\end{array}\]
+<p>Which is our approximation for \(a_s\). </p>
+<h2 id="limitations_of_the_tangent_line_approximation"><a href="#limitations_of_the_tangent_line_approximation" class="header-anchor">Limitations of the tangent line approximation</a></h2>
+<p>While its approximation is often satisfactory, it can be substantially off if \(b\) and \(a\) differ by a number that is fairly large relative to \(b\). </p>
+<h2 id="newtons_method"><a href="#newtons_method" class="header-anchor">Newton&#39;s method</a></h2>
+<p>In this case, you can use <a href="https://en.wikipedia.org/wiki/Newton&#37;27s_method">Newton&#39;s method</a> to refine the approximation. Newton&#39;s method is a technique in which we essentially use the tangent line to approximate the zeros of a function. If one of that function&#39;s roots happens to be the square root you&#39;re searching for, applying Newton&#39;s method will have the result of giving you ever improving approximations to the square root. One function that is easy to exactly compute that&#39;s root is \(a_s\) is \(f(x) = x^2-a\). Newton&#39;s method then gives us this scheme for approximating \(a_s\):</p>
+\[\begin{array}{rcl}
+x_{n+1} &=& x_n - \dfrac{f(x_n)}{f'(x_n)} \\\\
+&=& x_n - \dfrac{x_n^2 - a}{2x_n} \\\\
+&=& x_n - \dfrac{x_n}{2} + \dfrac{a}{2x_n} \\\\
+&=& \dfrac{x_n}{2} + \dfrac{a}{2x_n}.
+\end{array}\]
+<p>Where \(x_{n}\) is our \(n\)th Newton&#39;s method approximation to \(a_s\).</p>
+<h2 id="example_1_finding_sqrt2_to_five_decimal_places"><a href="#example_1_finding_sqrt2_to_five_decimal_places" class="header-anchor">Example 1, finding \(\sqrt{2}\) to five decimal places</a></h2>
+<p>A classic example where the tangent line approximation is pretty poor is when we are trying to find \(\sqrt{2}\). The tangent line approximation gives:</p>
+\[\begin{array}{rcl}
+    \sqrt{2} &\approx& \sqrt{1} + \dfrac{2-1}{2\sqrt{1}} \\\\
+    &=& 1 + \dfrac{1}{2} \\\\
+    &=& \dfrac{3}{2} \\\\
+    &=& 1.5.
+\end{array}\]
+<p>When of course \(\sqrt{2}\) is to five decimal places \(1.41421\), and the above approximation is only accurate to one significant figure &#40;or not even that if you round it to the nearest integer&#41;. We can improve on this approximation using Newton&#39;s method. Our first iteration is:</p>
+\[\begin{array}{rcl}
+    x_1 &=& \dfrac{x_0}{2} + \dfrac{2}{2x_0} \\\\
+    &=& \dfrac{\dfrac{3}{2}}{2} + \dfrac{2}{2\times \dfrac{3}{2}} \\\\
+    &=& \dfrac{3}{4} + \dfrac{2}{3} \\\\
+    &=& \dfrac{3\times 3}{4\times 3} + \dfrac{2\times 4}{3\times 4} \\\\
+    &=& \dfrac{9}{12} + \dfrac{8}{12} \\\\
+    &=& \dfrac{17}{12} \\\\
+    &\approx& 1.417.
+\end{array}\]
+<p>Now this is clearly not accurate to five decimal places, so another iteration of Newton&#39;s method is required. </p>
+\[\begin{array}{rcl}
+    x_2 &=& \dfrac{x_1}{2} + \dfrac{2}{2x_1} \\\\
+    &=& \dfrac{\dfrac{17}{12}}{2} + \dfrac{1}{\dfrac{17}{12}} \\\\
+    &=& \dfrac{17}{24} + \dfrac{12}{17} \\\\
+    &=& \dfrac{17 \times 17}{24 \times 17} + \dfrac{12 \times 24}{17 \times 24} \\\\
+    &=& \dfrac{289}{408} + \dfrac{288}{408} \\\\
+    &=& \dfrac{577}{408} \\
+    &\approx& 1.4142157.
+\end{array}\]
+<p>This is accurate to four decimal places, the fifth is not as we would round it up to two, not one. Running Newton&#39;s method again yields:</p>
+\[\begin{array}{rcl}
+    x_3 &=& \dfrac{x_2}{2} + \dfrac{2}{2x_2} \\\\
+    &=& \dfrac{\dfrac{577}{408}}{2} + \dfrac{1}{\dfrac{577}{408}} \\\\
+    &=& \dfrac{577}{816} + \dfrac{408}{577} \\\\
+    &=& \dfrac{577 \times 577}{816 \times 577} + \dfrac{408 \times 816}{577 \times 816} \\\\
+    &=& \dfrac{332929}{470832} + \dfrac{332928}{470832} \\\\
+    &=& \dfrac{665857}{470832} \\
+    &\approx& 1.41421356237469.
+\end{array}\]
+<p>Which is an accurate approximation of \(\sqrt{2}\) to 11 decimal places. </p>
+<h2 id="example_2_approximating_sqrt76_to_five_decimal_places"><a href="#example_2_approximating_sqrt76_to_five_decimal_places" class="header-anchor">Example 2, approximating \(\sqrt{76}\) to five decimal places</a></h2>
+<p>The tangent line approximation yields:</p>
+\[\begin{array}{rcl}
+    \sqrt{76} &\approx& \sqrt{81} - \dfrac{5}{2\sqrt{81}} \\\\
+    &=& 9 - \dfrac{5}{2\times 9} \\\\
+    &=& 9 - \dfrac{5}{18} \\\\
+    &=& \dfrac{9\times 18}{18} - \dfrac{5}{18} \\\\
+    &=& \dfrac{162}{18} - \dfrac{5}{18} \\\\
+    &=& \dfrac{157}{18} \\\\
+    &\approx& 8.722.
+\end{array}\]
+<p>The actual value of \(\sqrt{76}\) is \(8.717797887081348\), so this approximation will not suffice. Applying Newton&#39;s method yields:</p>
+\[\begin{array}{rcl}
+    x_1 &=& \dfrac{x_0}{2} + \dfrac{76}{2x_0} \\\\
+    &=& \dfrac{157}{18 \times 2} + \dfrac{76}{2 \times \dfrac{157}{18}} \\\\
+    &=& \dfrac{157}{36} + \dfrac{38}{\dfrac{157}{18}} \\\\
+    &=& \dfrac{157}{36} + \dfrac{38 \times 18}{157} \\\\
+    &=& \dfrac{157 \times 157}{36 \times 157} + \dfrac{684 \times 36}{157 \times 36} \\\\
+    &=& \dfrac{24649}{5652} + \dfrac{24624}{5652} \\\\
+    &=& \dfrac{49273}{5652} \\\\
+    &\approx& 8.717799.
+\end{array}\]
+<p>Which is accurate to five decimal places. </p>
+<h2 id="example_3_approximating_sqrt5_to_five_decimal_places"><a href="#example_3_approximating_sqrt5_to_five_decimal_places" class="header-anchor">Example 3, approximating \(\sqrt{5}\) to five decimal places</a></h2>
+<p>The tangent line approximation yields:</p>
+\[\begin{array}{rcl}
+    \sqrt{5} &\approx& \sqrt{4} + \dfrac{1}{2\sqrt{4}} \\\\
+    &=& 2 + \dfrac{1}{4} \\\\
+    &=& \dfrac{9}{4} \\\\
+    &=& 2.25.
+\end{array}\]
+<p>The actual value of \(\sqrt{5}\) is approximately \(2.23606797749979\). The first iteration of Newton&#39;s method yields:</p>
+\[\begin{array}{rcl}
+    x_1 &=& \dfrac{x_0}{2} + \dfrac{5}{2x_0} \\\\
+    &=& \dfrac{\dfrac{9}{4}}{2} + \dfrac{5}{2 \times \dfrac{9}{4}} \\\\
+    &=& \dfrac{9}{8} + \dfrac{10}{9} \\\\
+    &=& \dfrac{9 \times 9 + 8 \times 10}{9 \times 8} \\\\
+    &=& \dfrac{161}{72} \\\\
+    &=& 2.236\overline{11}.
+\end{array}\]
+<p>So this is only accurate to three decimal places. The next iteration of Newton&#39;s method yields:</p>
+\[\begin{array}{rcl}
+    x_2 &=& \dfrac{x_1}{2} + \dfrac{5}{2x_1} \\\\
+    &=& \dfrac{\dfrac{161}{72}}{2} + \dfrac{5}{2 \times \dfrac{161}{72}} \\\\
+    &=& \dfrac{161}{144} + \dfrac{5 \times 36}{161} \\\\
+    &=& \dfrac{161 \times 161 + 5 \times 36 \times 144}{161 \times 144} \\\\
+    &=& \dfrac{25921 + 25920}{23184} \\\\
+    &=& \dfrac{51841}{23184} \\\\
+    &\approx& 2.23606797791.
+\end{array}\]
+<p>Which is accurate to nine decimal places, or eight if we account for the effect of rounding.</p>
+<h1 id="cube_root"><a href="#cube_root" class="header-anchor">Cube root</a></h1>
+<p>Similarly the cube root of a number can be approximated by a tangent line approximation and refined using Newton&#39;s method. If we let \(f(x) = \sqrt[3]{x}\), then \(f'(x) = \dfrac{1}{3(\sqrt[3]{x})^2}\) and:</p>
+\[\begin{array}{rcl}
+    y &=& f'(x_0)(x-x_0) + f(x_0) \\\\
+    &=& \dfrac{1}{3(\sqrt[3]{x_0})^2} (x-x_0) + \sqrt[3]{x_0} \\\\
+    &=& \sqrt[3]{x_0} + \dfrac{x-x_0}{3(\sqrt[3]{x_0})^2}.
+\end{array}\]
+<p>Letting \(x_0 = b\), some neighbouring point we know the cube root of exactly, and \(x = a\), the number we want to find the cube root of we get &#40;if \(a_c = \sqrt[3]{a}\)&#41;:</p>
+\[\begin{array}{rcl}
+    a_c &\approx& \sqrt[3]{b} + \dfrac{a-b}{3(\sqrt[3]{b})^2}.
+\end{array}\]
+<p>And to refine this approximation we can use Newton&#39;s method with \(f(x) = x^3 - a\) and hence \(f'(x) = 3x^2\). Therefore we use the formula:</p>
+\[\begin{array}{rcl}
+    x_{n+1} &=& x_n - \dfrac{f(x_n)}{f'(x_n)} \\\\
+    &=& x_n - \dfrac{x_n^3-a}{3x_n^2} \\\\
+    &=& x_n - \dfrac{x_n}{3} + \dfrac{a}{3x_n^2} \\\\
+    &=& \dfrac{2x_n}{3} + \dfrac{a}{3x_n^2}.
+\end{array}\]
+<h2 id="example_4_approximating_sqrt363_to_five_decimal_places"><a href="#example_4_approximating_sqrt363_to_five_decimal_places" class="header-anchor">Example 4, approximating \(\sqrt[3]{63}\) to five decimal places</a></h2>
+<p>Here we use \(b=64\), as \(4^3 = 64\) and hence we know the cube root of 64 is 4. Therefore our tangent line approximation to the cube root is:</p>
+\[\begin{array}{rcl}
+    \sqrt[3]{63} &\approx& \sqrt[3]{64} - \dfrac{1}{3(\sqrt[3]{64})^2} \\\\
+    &=& 4 - \dfrac{1}{3\times 16} \\\\
+    &=& 4 - \dfrac{1}{48} \\\\
+    &=& \dfrac{191}{48} \\\\
+    &\approx& 3.9791\overline{6}.
+\end{array}\]
+<p>The correct value of \(\sqrt[3]{63}\) is approximately \(3.9790572078963917\), so this is not accurate to five decimal places. So to improve this estimate we apply Newton&#39;s method:</p>
+\[\begin{array}{rcl}
+    x_1 &=& \dfrac{2x_0}{3} + \dfrac{63}{3x_0^2} \\\\
+    &=& \dfrac{2x_0}{3} + \dfrac{21}{x_0^2} \\\\
+    &=& \dfrac{2 \times \dfrac{191}{48}}{3} + \dfrac{21}{\left(\dfrac{191}{48}\right)^2} \\\\
+    &=& \dfrac{191}{72} + \dfrac{21 \times 48^2}{191^2} \\\\
+    &=& \dfrac{191}{72} + \dfrac{21 \times 2304}{36481} \\\\
+    &=& \dfrac{191 \times 36481 + 21 \times 2304 \times 72}{72 \times 36481} \\\\
+    &=& \dfrac{6967871 + 3483648}{2626632} \\\\
+    &=& \dfrac{10451519}{2626632} \\\\
+    &\approx& 3.97905721.
+\end{array}\]
+<p>Which is accurate to seven decimal places, or eight if we round off the remaining digits from there.</p>
+<h1 id="general_technique"><a href="#general_technique" class="header-anchor">General technique</a></h1>
+<p>Newton&#39;s method can be used for finding the roots of any continuous real-valued function, or even system of continuous real-valued functions, although it has some shortcomings. One is that it requires an initial guess as to the root, and that its results can depend heavily on this initial guess. Additionally, it can sometimes fail to converge, such as when the root occurs at a stationary point for the function &#40;maxima or minima&#41;, as there the derivative is zero. For example, it fails for the polynomial \(x^4 + 3x^3 + 4x^2 + 3x + 1\), as its only real root is at \(x=-1\) where the function is at minima. For polynomial equations that have real roots this failure to converge is uncommon provided the initial guess is reasonably close to the true value of the root. </p>
+<p>Newton&#39;s method belongs to a class of methods known as the <a href="https://en.wikipedia.org/wiki/Householder&#39;s_method">Householder&#39;s methods</a>. Newton&#39;s method is the first order Householder&#39;s method, Halley&#39;s method is the second order Householder&#39;s method and it is possible to derive the \(d\)th order Householder&#39;s method using the formula:</p>
+\[\begin{array}{rcl}
+    x_{n+1} = x_n + d\dfrac{(1/f)^{(d-1)}(x_n)}{(1/f)^{(d)}(x_n)}
+\end{array}\]
+<p>where the bracketed superscripts denotes derivatives of the superscript&#39;s order. For example \((1/f)^{(d)}\) denotes the \(d\)th derivative of \(1/f\). The reason I mentioned this fact is that sometimes, especially when the lower order derivatives are equal to zero at the root, higher order Householder&#39;s methods may be superior. </p>
+<p>Getting the initial guesses for the roots, especially of polynomials that have multiple real roots, can be a challenge. One technique is to use the <a href="https://en.wikipedia.org/wiki/Bisection_method">bisection method</a>. In this technique one takes an interval over which the sign of the function changes from positive to negative or vice versa &#40;which implies that at least one root must lie within this interval&#41; and continuously subdivides this interval and re-evaluates the function at its endpoints until we find the root. This method is very slow, so usually one would only apply it a few times, and then once our interval is acceptably small we would apply Newton&#39;s method to get the root. One can also evaluate the function at a long list of points within an interval and find where in the interval the sign changes, as that is where a root will be. If the interval is large enough and the function has multiple real roots there may be multiple sign change points and hence multiple roots we can converge to using Newton&#39;s method. Like Newton&#39;s method, however, it does not converge when the root is a minima or maxima. </p>
+<p>These methods can be done by hand, but for many problems they can be the quite tedious; as such I wrote this <a href="https://en.wikipedia.org/wiki/Julia_&#40;programming language&#41;">Julia</a> script that implements the bisection method and Newton&#39;s method to find the roots of a given function:</p>
+<pre><code class="language-julia">#&#33;/usr/bin/env julia
 &quot;&quot;&quot;
     bisection&#40;f::Function, N::Integer, a::Number, b::Number&#41;
 
@@ -132,4 +363,122 @@ a &#61; -100
 b &#61; 100
 N &#61; 100000
 sol, count &#61; findRoot&#40;f, h, tol, itMax, a, b, N&#41;
-printSoln&#40;sol, count&#41;</code></pre> <p>.</p> <div class=page-foot > <div class=copyright > &copy; Brenton Horne. I do not claim to be infallible, so feel free to open <a href="https://github.com/fusion809/fusion809.github.io/issues/new">issues</a> or <a href="https://github.com/fusion809/fusion809.github.io/pulls">pull requests</a> on GitHub if you notice flaws or things that can be improved. <br/>I favour Oxford spelling, so if you notice I generally use different spelling to Australian spelling, that is probably why. <br/><a href="/">Homepage</a>. Source code: <a href="https://github.com/fusion809/fusion809.github.io">https://github.com/fusion809/fusion809.github.io</a>. <br/>Website built with <a href="https://github.com/tlienart/Franklin.jl">Franklin.jl</a>. <br/> <button type='button' class='collapsible'>Show content pages list</button> <div class='content'><p> <h3 style="text-indent: 0%">Mathematical solver and related pages</h3> <h4 style="text-indent: 0%; margin-inline-start: 0px;">Partial differential equation solver (non-interactive)</h4> <a href="/heatEqAttempt/" style="font-weight: bold;">Heat equation solver</a> <h4 style="text-indent: 0%; margin-inline-start: 0px;">Ordinary differential equation solvers (interactive)</h4> <ul class=flexcols > <li><a href="/Chen/">Chen system solver</a> <li><a href="/coupledDuffing/">Coupled Duffing equations solver</a> <li><a href="/doubleElasticPendulum/">Double elastic pendulum solver</a> <li><a href="/doublePendulum/">Double pendulum solver</a> <li><a href="/Duffing/">Duffing equations solver</a> <li><a href="/elasticPendulum/">Elastic pendulum solver</a> <li><a href="/Lorenz/">Lorenz equations solver</a> <li><a href="/LotkaVolterra/">Lotka-Volterra equations solver</a> <li><a href="/projectile/">Projectile motion solver</a> <li><a href="/Rabinovich-Fabrikant/">Rabinovich-Fabrikant equations solver</a> <li><a href="/Rossler/">R&ouml;ssler system solver</a> <li><a href="/SEIRS/">SEIRS system solver</a> <li><a href="/simplePendulum/wErrorAnalysis">Simple pendulum simulator with error analysis</a> <li><a href="/simplePendulum/woErrorAnalysis">Simple pendulum simulator without error analysis</a> <li><a href="/singlePendulum/">Single pendulum: solver/equations derivation</a> <li><a href="/SIR/">SIR system solver</a> <li><a href="/triplePendulum/">Triple pendulum solver</a> </ul> <div style="text-indent: 0%;"><a href="/simplex/" style="font-weight: bold;">Simplex linear programme solver</a> (interactive)</div> <div class=clearfix ><h3 style="text-indent: 0%">Complex analysis pages</h3> <ul class=flexcols > <li><a href="/complexAnalysis/circleR2RedditInt/">Contour integration with a pole on the contour itself</a> <li><a href="/complexAnalysis/x2cosmxoverx4pa4sq/">Evaluating \(\displaystyle \int_{-\infty}^{\infty} \dfrac{x^2\cos{mx}}{(x^4+a^4)^2} dx\) using contour integration</a> <li><a href="/complexAnalysis/sinxoverxtimesx8plusa8/">Evaluating \(\displaystyle \int_{-\infty}^{\infty} \dfrac{\sin{mx}}{x(x^8+a^8)} dx\) using contour integration</a> </ul> </div> <div class=clearfix ><h3 style="text-indent: 0%">Numerical mathematics</h3> <ul class=flexcols > <li><a href="/sqrt/">Root finding without a calculator</a> <li><a href="/RKF45/">Runge-Kutta-Fehlberg 4/5th-order method</a> </ul> </div> <div class=clearfix > <h3 style="text-indent: 0%">Lagrangian mechanics pages</h3> <ul class=flexcols > <li><a href="/doubleElasticPendulum/derivation/">Double elastic pendulum with dissipation.</a> <li><a href="/doublePendulum/derivation/">Double pendulum with dissipation and massive rods.</a> <li><a href="/fidello/">An introduction to university physics for Fidello.</a> <li><a href="/downhill-descent/">Modelling downhill descent with particular reference to Castle Hill.</a> <li><a href="/triplePendulum/derivation/">Derivation of the equations of motion of the triple pendulum.</a> </ul> </div> <div class=clearfix  style="width: 100%;"><h3 style="text-indent: 0%">Other mathematics</h3> <ul class=flexcols > <li><a href="/FunctionIntegrator/">FunctionIntegrator.jl package description page</a> <li><a href="/STV+/">Proposed electoral system: single transferable vote plus</a> </ul> </div> <div class=clearfix ><h3 style="text-indent: 0%">Education, my personal opinion largely</h3> <ul class=flexcols > <li><a href="/advice_for_wannabe_PhD_students/">Advice for undergraduate students wishing to study a PhD.</a> <li><a href="/PhD_entry_article/">Meeting the entry requirements of Australian PhD programmes</a> <li><a href="/Australian_education_system/">The Australian education system with a particular focus on the Queensland education system</a> </ul> </div> <div class=clearfix ><h3 style="text-indent: 0%">Linux</h3> <ul> <li><a href="/Linux/Linux-distros-comparison/">Linux distributions: identifying the ideal use cases.</a> <li><a href="/LFS/">Linux From Scratch (LFS) virtual machine (VM)</a> </ul> </div> </p></div> <script> var coll = document.getElementsByClassName("collapsible"); var i; for (i = 0; i < coll.length; i++) { coll[i].addEventListener("click", function () { this.classList.toggle("active"); var content = this.nextElementSibling; if (content.style.display === "block") { content.style.display = "none"; } else { content.style.display = "block"; } }); } </script> <br/>Last modified: 3 December 2026. </div> </div> </div> </div> </div> <script src="/libs/pure/ui.min.js"></script> <script src="/libs/katex/katex.min.js"></script> <script src="/libs/katex/auto-render.min.js"></script> <script>renderMathInElement(document.body, { throwOnError: false })</script> <script src="/libs/highlight/highlight.pack.js"></script> <script>hljs.initHighlightingOnLoad();hljs.configure({tabReplace: ' '});</script> <script src="/libs/common/codeListings.js"></script>
+printSoln&#40;sol, count&#41;</code></pre>
+<p>.</p>
+<div class="page-foot">
+  <div class="copyright">
+    &copy; Brenton Horne. I do not claim to be infallible, so feel free to open <a href="https://github.com/fusion809/fusion809.github.io/issues/new">issues</a> or <a href="https://github.com/fusion809/fusion809.github.io/pulls">pull requests</a> on GitHub if you notice flaws or things that can be improved. 
+<br/>I favour Oxford spelling, so if you notice I generally use different spelling to Australian spelling, that is probably why.
+<br/><a href="/">Homepage</a>. Source code: <a href="https://github.com/fusion809/fusion809.github.io">https://github.com/fusion809/fusion809.github.io</a>.
+<br/>Website built with <a href="https://github.com/tlienart/Franklin.jl">Franklin.jl</a>.
+<br/>
+  <button type='button' class='collapsible'>Show content pages list</button>
+<div class='content'><p>
+<h3 style="text-indent: 0%">Mathematical solver and related pages</h3>
+<h4 style="text-indent: 0%; margin-inline-start: 0px;">Partial differential equation solver (non-interactive)</h4>
+<a href="/heatEqAttempt/" style="font-weight: bold;">Heat equation solver</a>
+<h4 style="text-indent: 0%; margin-inline-start: 0px;">Ordinary differential equation solvers (interactive)</h4>
+<ul class="flexcols">
+    <li><a href="/Chen/">Chen system solver</a></li>
+    <li><a href="/coupledDuffing/">Coupled Duffing equations solver</a></li>
+    <li><a href="/doubleElasticPendulum/">Double elastic pendulum solver</a></li>
+    <li><a href="/doublePendulum/">Double pendulum solver</a></li>
+    <li><a href="/Duffing/">Duffing equations solver</a></li>
+    <li><a href="/elasticPendulum/">Elastic pendulum solver</a></li>
+    <li><a href="/Lorenz/">Lorenz equations solver</a></li>
+    <li><a href="/LotkaVolterra/">Lotka-Volterra equations solver</a></li>
+    <li><a href="/projectile/">Projectile motion solver</a></li>
+    <li><a href="/Rabinovich-Fabrikant/">Rabinovich-Fabrikant equations solver</a></li>
+    <li><a href="/Rossler/">R&ouml;ssler system solver</a></li>
+    <li><a href="/SEIRS/">SEIRS system solver</a></li>
+    <li><a href="/simplePendulum/wErrorAnalysis">Simple pendulum simulator with error analysis</a></li>
+    <li><a href="/simplePendulum/woErrorAnalysis">Simple pendulum simulator without error analysis</a></li>
+    <li><a href="/singlePendulum/">Single pendulum: solver/equations derivation</a></li>
+    <li><a href="/SIR/">SIR system solver</a></li>
+    <li><a href="/triplePendulum/">Triple pendulum solver</a></li>
+</ul>
+<div style="text-indent: 0%;"><a href="/simplex/" style="font-weight: bold;">Simplex linear programme solver</a>
+    (interactive)</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Complex analysis pages</h3>
+    <ul class="flexcols">
+        <li><a href="/complexAnalysis/circleR2RedditInt/">Contour integration with a pole on the contour itself</a></li>
+        <li><a href="/complexAnalysis/x2cosmxoverx4pa4sq/">Evaluating \(\displaystyle \int_{-\infty}^{\infty} \dfrac{x^2\cos{mx}}{(x^4+a^4)^2} dx\) using contour integration</a></li>
+        <li><a href="/complexAnalysis/sinxoverxtimesx8plusa8/">Evaluating \(\displaystyle \int_{-\infty}^{\infty} \dfrac{\sin{mx}}{x(x^8+a^8)} dx\) using contour integration</a></li>
+    </ul>
+</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Numerical mathematics</h3>
+    <ul class="flexcols">
+        <li><a href="/sqrt/">Root finding without a calculator</a></li>
+        <li><a href="/RKF45/">Runge-Kutta-Fehlberg 4/5th-order method</a></li>
+    </ul>
+</div>
+<div class="clearfix">
+    <h3 style="text-indent: 0%">Lagrangian mechanics pages</h3>
+    <ul class="flexcols">
+        <li><a href="/doubleElasticPendulum/derivation/">Double elastic pendulum with dissipation.</a></li>
+        <li><a href="/doublePendulum/derivation/">Double pendulum with dissipation and massive rods.</a></li>
+        <li><a href="/fidello/">An introduction to university physics for Fidello.</a></li>
+        <li><a href="/downhill-descent/">Modelling downhill descent with particular reference to Castle Hill.</a></li>
+        <li><a href="/triplePendulum/derivation/">Derivation of the equations of motion of the triple pendulum.</a></li>
+    </ul>
+</div>
+<div class="clearfix" style="width: 100%;"><h3 style="text-indent: 0%">Other mathematics</h3>
+    <ul class="flexcols">
+        <li><a href="/FunctionIntegrator/">FunctionIntegrator.jl package description page</a></li>
+        <li><a href="/STV+/">Proposed electoral system: single transferable vote plus</a></li>
+    </ul>
+</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Education, my personal opinion largely</h3>
+<ul class="flexcols">
+    <li><a href="/advice_for_wannabe_PhD_students/">Advice for undergraduate students wishing to study a PhD.</a></li>
+    <li><a href="/PhD_entry_article/">Meeting the entry requirements of Australian PhD programmes</a></li>
+    <li><a href="/Australian_education_system/">The Australian education system with a particular focus on the Queensland education system</a></li>
+</ul>
+</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Linux</h3>
+    <ul>
+        <li><a href="/Linux/Linux-distros-comparison/">Linux distributions: identifying the ideal use cases.</a></li>
+        <li><a href="/LFS/">Linux From Scratch (LFS) virtual machine (VM)</a></li>
+    </ul>
+</div>
+</p></div>
+
+
+<!-- JS at the bottom -->
+<script>
+  var coll = document.getElementsByClassName("collapsible");
+  var i;
+
+  for (i = 0; i < coll.length; i++) {
+    coll[i].addEventListener("click", function () {
+      this.classList.toggle("active");
+      var content = this.nextElementSibling;
+      if (content.style.display === "block") {
+        content.style.display = "none";
+      } else {
+        content.style.display = "block";
+      }
+    });
+  }
+</script>
+    <br/>Last modified: 4 December 2026.
+  </div>
+</div>
+</div><!-- CONTENT ENDS HERE -->
+      </div> <!-- end of id=main -->
+  </div> <!-- end of id=layout -->
+  <script src="/libs/pure/ui.min.js"></script>
+  
+      <script src="/libs/katex/katex.min.js"></script>
+<script src="/libs/katex/auto-render.min.js"></script>
+<script>renderMathInElement(document.body, { throwOnError: false })</script>
+
+  
+  
+      <script src="/libs/highlight/highlight.pack.js"></script>
+<script>hljs.initHighlightingOnLoad();hljs.configure({tabReplace: '    '});</script>
+
+  
+  <script src="/libs/common/codeListings.js"></script>
+</body>
+</html>
