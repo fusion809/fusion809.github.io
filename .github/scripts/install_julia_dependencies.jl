@@ -57,6 +57,10 @@ function scan_julia_packages(root::AbstractString = pwd())
             # Plots.jl loads optional backends by function call; these do not
             # appear as `using` or `import` statements for the backend package.
             occursin(r"\bplotlyjs\s*\(", source) && push!(packages, "PlotlyJS")
+            occursin(r"\bpythonplot\s*\(", source) && push!(packages, "PythonPlot")
+            occursin(r"\bpyplot\s*\(", source) && push!(packages, "PyPlot")
+            occursin(r"\bpgfplotsx\s*\(", source) && push!(packages, "PGFPlotsX")
+            occursin(r"\bunicodeplots\s*\(", source) && push!(packages, "UnicodePlots")
         end
     end
 
