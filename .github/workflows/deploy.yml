@@ -67,6 +67,7 @@ jobs:
         isempty(all_scripts) && error("No codelisting Julia scripts found in Markdown files")
         foreach(all_scripts) do script
             md_file, source_file = script
+            Plots.gr()
             println("Running: ", source_file)
             include_string(Main, read(source_file, String), source_file)
         end
@@ -85,6 +86,8 @@ jobs:
       run: find . -maxdepth 1 -type f -iname '*.gif' -exec cp -t __site/ {} +
     - name: Include generated SVGs in site
       run: find . -maxdepth 1 -type f -iname '*.svg' -exec cp -t __site/ {} +
+    - name: Include generated PNGs in site
+      run: find . -maxdepth 1 -type f -iname '*.png' -exec cp -t __site/ {} +
     - name: Build and Deploy
       uses: JamesIves/github-pages-deploy-action@releases/v3
       with:

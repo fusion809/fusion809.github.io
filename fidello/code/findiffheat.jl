@@ -53,16 +53,18 @@ import Plots
 # Select PythonPlot backend
 Plots.pythonplot()
 
-# Select time steps
+# Select time steps and subsample spatial grid for 3D surface rendering
 indices = 1:100:Nt+1
+x_indices = 1:10:Nx+1
 
 # Transpose solution matrix:
 # rows correspond to time, columns correspond to space
-Z = permutedims(u[:, indices])
+Z = permutedims(u[x_indices, indices])
 
 # 3D surface plot
+Plots.gr()
 p = Plots.surface(
-    x,
+    x[x_indices],
     t[indices],
     Z,
     xlabel = "x",
