@@ -191,19 +191,9 @@ residual = norm(Xmat * transpose(DtI) - α * (Lap * Xmat) + u0vec * transpose(d0
 
 println("Number of unknowns: ", length(Xmat))
 println("Spatial Laplacian dimensions: ", size(Lap))
-println("Linear-system residual: ", residual)
+println("Residual (error estimate): ", residual)
 
-# --------------------------------------------------
-# Display the time nodes and solution dimensions
-# --------------------------------------------------
-
-println("\nTime nodes:")
-display(t)
-
-println("\nSolution tensor dimensions:")
-println(size(U))
-
-
+# Plotting
 using Plots
 Plots.gr()
 

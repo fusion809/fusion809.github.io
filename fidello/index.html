@@ -3243,19 +3243,9 @@ residual &#61; norm&#40;Xmat * transpose&#40;DtI&#41; - α * &#40;Lap * Xmat&#41
 
 println&#40;&quot;Number of unknowns: &quot;, length&#40;Xmat&#41;&#41;
 println&#40;&quot;Spatial Laplacian dimensions: &quot;, size&#40;Lap&#41;&#41;
-println&#40;&quot;Linear-system residual: &quot;, residual&#41;
+println&#40;&quot;Residual &#40;error estimate&#41;: &quot;, residual&#41;
 
-# --------------------------------------------------
-# Display the time nodes and solution dimensions
-# --------------------------------------------------
-
-println&#40;&quot;\nTime nodes:&quot;&#41;
-display&#40;t&#41;
-
-println&#40;&quot;\nSolution tensor dimensions:&quot;&#41;
-println&#40;size&#40;U&#41;&#41;
-
-
+# Plotting
 using Plots
 Plots.gr&#40;&#41;
 
@@ -3554,12 +3544,7 @@ end</code></pre>
 <p>As you can see from the output below, the matrices with \(N=15\) are huge with over 40,000 rows and columns.</p>
 <pre><code class="plaintext code-output">Number of unknowns: 41160
 Spatial Laplacian dimensions: (2744, 2744)
-Linear-system residual: 3.0305038636401064e-9
-
-Time nodes:
-
-Solution tensor dimensions:
-(16, 16, 16, 16)
+Residual (error estimate): 3.0305038636401064e-9
 Minimum temperature: 0.00000000
 Maximum temperature: 155.94201717
 </code></pre>
