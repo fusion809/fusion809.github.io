@@ -390,23 +390,13 @@ Pt = barycentric_matrix(t, frame_times)
 # NVIS × NVIS × NVIS × NUMBER_OF_FRAMES
 # ============================================================
 
-println("Interpolating temporal dimension...")
-
 V = interpolate_axis(U, Pt, 4)
-
-println("Interpolating x dimension...")
 
 V = interpolate_axis(V, Px, 1)
 
-println("Interpolating y dimension...")
-
 V = interpolate_axis(V, Py, 2)
 
-println("Interpolating z dimension...")
-
 V = interpolate_axis(V, Pz, 3)
-
-println("Interpolation complete.")
 
 # ============================================================
 # Temperature range
@@ -508,15 +498,4 @@ GLMakie.record(
         current_time
     )
 
-    @printf(
-        "Frame %3d/%d | t = %.4f | Maximum u = %.8f\n",
-        frame_number,
-        NUMBER_OF_FRAMES,
-        current_time,
-        maximum(@view V[:, :, :, frame_number])
-    )
-
 end
-
-println()
-println("Animation written to: ", abspath(OUTPUT_FILE))
