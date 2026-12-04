@@ -147,27 +147,20 @@ Lap = Lx + Ly + Lz
 ns = nsx * nsy * nsz
 
 # --------------------------------------------------
-# Construct the space-time Kronecker system
+# Solve the space-time Sylvester system
+#
+# The Kronecker system
+#     (kron(DtI, Is) - α * kron(It, Lap)) * vec(X) = -kron(d0, u0vec)
+# is equivalent to the matrix equation
+#     (-α * Lap) * X + X * transpose(DtI) + u0vec * transpose(d0) = 0,
+# which avoids forming the dense (ns*nt) × (ns*nt) matrix A.
 # --------------------------------------------------
 
-Is = Matrix{Float64}(I, ns, ns)
-It = Matrix{Float64}(I, nt, nt)
-
-A = kron(DtI, Is) - α * kron(It, Lap)
-
-# Right-hand side
-
-b = -kron(d0, u0vec)
-
-# --------------------------------------------------
-# Solve the simultaneous equations
-# --------------------------------------------------
-
-uvec = A \ b
+Xmat = sylvester(-α * Lap, Matrix(transpose(DtI)), u0vec * transpose(d0))
 
 # Reshape into the interior solution tensor
 
-X = reshape(uvec, nsx, nsy, nsz, nt)
+X = reshape(Xmat, nsx, nsy, nsz, nt)
 
 # --------------------------------------------------
 # Reconstruct the complete solution tensor
@@ -194,10 +187,10 @@ U[2:Nx, 2:Ny, 2:Nz, Nt+1] .= u0
 # Check the residual
 # --------------------------------------------------
 
-residual = norm(A * uvec - b)
+residual = norm(Xmat * transpose(DtI) - α * (Lap * Xmat) + u0vec * transpose(d0))
 
-println("Number of unknowns: ", length(uvec))
-println("Matrix dimensions: ", size(A))
+println("Number of unknowns: ", length(Xmat))
+println("Spatial Laplacian dimensions: ", size(Lap))
 println("Linear-system residual: ", residual)
 
 # --------------------------------------------------
