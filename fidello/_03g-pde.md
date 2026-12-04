@@ -45,10 +45,12 @@ Solving in higher dimensions can be achieved by simply extending these approache
 \end{align*}
 We will solve it with the initial and boundary conditions:
 \begin{align*}
-u(x, y, z, 0) &= \dfrac{1}{100} x(10-x)y(10-y)z(10-z) \\
-u(0, y, z, t) &= u(10, y, z,t) &= 0 \\
-u(x, 0, z, t) &= u(x, 10, z,t) &= 0 \\
-u(x, y, 0, t) &= u(x, y, 10,t) &= 0.
+u(x, y, z, 0) &= \dfrac{1}{100} x(10-x)y(10-y)z(10-z)
+\end{align*}
+\begin{align*}
+u(0, y, z, t) &= u(10, y, z,t) &&= 0 \\
+u(x, 0, z, t) &= u(x, 10, z,t) &&= 0 \\
+u(x, y, 0, t) &= u(x, y, 10,t) &&= 0.
 \end{align*}
 By discretizing in $t$, $x$, $y$ and $z$ coordinates and approximating derivatives using Chebyshev differentiation matrices, we can form a system of equations for the grid point values. Code Listing \coderef{chebyshevheat3d} implements this. 
 
