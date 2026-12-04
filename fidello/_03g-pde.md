@@ -1,2 +1,57 @@
 ## Numerical solution methods for partial differential equations
 The methods for numerically integrating partial differential equations (PDEs) tend to be more complex than those for solving ODEs due to the added complexity of needing to work with more than one independent variable. The finite difference, finite element, spectral and spectral element methods can be applied directly to PDEs, especially linear PDEs. Although the matrices become more complex when we add additional independent variables. Further, some of the other methods used to numerically integrate PDEs utilize ODE methods in some way. For instance, the code in Code Listing \coderef{heat} solves the heat equation by approximating spatial derivatives using the fast Fourier transform and its inverse and then integrates on time using RKF45. 
+
+### Example: heat equation using finite difference method
+Say we used a second-order approximation for the spatial and time derivatives and $u_{i,j}=u(x_i, t_j)$. Let $h_x$ denote the step size in the $x$ direction and $h_t$ denote the step size in the $t$ direction.
+\begin{align*}
+\dfrac{\partial u}{\partial t} \Big|_{x=x_i, t=t_j} &= \dfrac{u_{i,j+1}-u_{i,j-1}}{2h_t} \\
+\dfrac{\partial^2 u}{\partial x^2} \Big|_{x=x_i, t=t_j} &= \dfrac{u_{i+1,j}-2u_{i,j}+u_{i-1,j}}{h_x^2}.
+\end{align*}
+Hence the heat equation becomes:
+\begin{align}
+\dfrac{u_{i,j+1}-u_{i,j-1}}{2h_t} &= \alpha \dfrac{u_{i+1,j}-2u_{i,j}+u_{i-1,j}}{h_x^2} \nonumber\\
+u_{i,j+1}-u_{i,j-1} &= \dfrac{2\alpha h_t}{h_x^2} (u_{i+1,j}-2u_{i,j}+u_{i-1,j}) \nonumber\\
+u_{i,j+1} &= u_{i,j-1} + \dfrac{2\alpha h_t}{h_x^2} (u_{i+1,j}-2u_{i,j}+u_{i-1,j}). \label{leapfrogfindiff}
+\end{align}
+Suppose we have the initial and boundary conditions:
+\begin{align*}
+u(x,0) &= 90x(10-x) \\
+u(0,t) &= u(10,t) \\
+&= 0.
+\end{align*}
+Alternatively, we can set this up as a matrix equation. This is especially useful when we apply higher-order approximations for the derivatives, as these require so many different future time grid point values that the leap frog approach becomes impractical. We can also use Chebyshev differentiation matrices to calculate $\dfrac{\partial u}{\partial t}$ and $\dfrac{\partial^2 u}{\partial x^2}$ in terms of grid values.
+
+The leap frog approach to solving the 1D heat equation contained within Equation \eqref{leapfrogfindiff} leads to Code Listing \coderef{findiffheat}. Figure \figref{findiffheat} shows a surface plot of the solution $u(x,t)$ against $x$ and $t$.
+
+\codelisting{findiffheat}{Finite difference method solution to 1D heat equation}{./code/findiffheat}{fidello/code/findiffheat.jl}
+
+\figure{findiffheat}{right}{600px}{/heat_equation_surface.png}{Second-order finite difference method solution to 1D heat equation.}
+
+A Chebyshev differentiation matrix-based approach to solving this 1D heat equation problem is provided in Code Listing \coderef{chebyshevheat}. Figure \figref{chebyshevheat} shows a surface plot of the solution $u(x,t)$ against $x$ and $t$.
+
+\codelisting{chebyshevheat}{Chebyshev differentiation matrix-based solution to 1D heat equation}{./code/chebyshevheat}{fidello/code/chebyshevheat.jl}
+
+\figure{chebyshevheat}{right}{600px}{/chebyshev_heat_equation_surface.png}{Chebyshev differentiation matrix-based solution to 1D heat equation.}
+
+Solving in higher dimensions can be achieved by simply extending this approach to additional dimensions. For instance, we can solve the heat equation in 3D:
+\begin{align*}
+\dfrac{\partial u}{\partial t} &= \alpha\left(\dfrac{\partial^2 u}{\partial x^2} + \dfrac{\partial^2 u}{\partial y^2} + \dfrac{\partial^2 u}{\partial z^2}\right).
+\end{align*}
+With the initial and boundary conditions:
+\begin{align*}
+u(x, y, z, 0) &= \dfrac{1}{100} x(10-x)y(10-y)z(10-z) \\
+u(0, y, z, t) &= u(10, y, z,t) &= 0 \\
+u(x, 0, z, t) &= u(x, 10, z,t) &= 0 \\
+u(x, y, 0, t) &= u(x, y, 10,t) &= 0.
+\end{align*}
+By discretizing in $t$, $x$, $y$ and $z$ coordinates and approximating derivatives using Chebyshev differentiation matrices, we can form a system of equations for the grid point values. Code Listing \coderef{chebyshevheat3d} implements this. 
+
+\codelisting{chebyshevheat3d}{Chebyshev differentiation matrix-based solution to 3D heat equation}{./code/chebyshevheat3d}{fidello/code/chebyshevheat3d.jl}
+
+As you can see from the output below, the matrices with $N=15$ are huge with over 40,000 rows and columns.
+
+\output{./code/chebyshevheat3d}
+
+Figure \figref{chebyshevheat3d} shows how the heat distribution changes over time. 
+
+\figure{chebyshevheat3d}{right}{600px}{/chebyshev_heat_3d.gif}{Chebyshev differentiation matrix-based solution to the 3D heat equation.}
