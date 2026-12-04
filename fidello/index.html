@@ -3044,11 +3044,12 @@ Plots.savefig&#40;p, &quot;chebyshev_heat_equation_surface.png&quot;&#41;</code>
 <p>Alternatively, we can use Chebyshev differentiation matrices to calculate spatial derivatives and integrate on time using an initial value problem ODE scheme such as RKF45.</p>
 <p>Solving in higher dimensions can be achieved by simply extending these approaches to additional dimensions. For instance, we can solve the heat equation in 3D using the Chebyshev differentiation matrix-based approached we used to solve the 1D heat equation. Specifically, this is the 3D heat equation: <div class="nonumber">\[\begin{aligned}
 \dfrac{\partial u}{\partial t} &= \alpha\left(\dfrac{\partial^2 u}{\partial x^2} + \dfrac{\partial^2 u}{\partial y^2} + \dfrac{\partial^2 u}{\partial z^2}\right). 
-\end{aligned}\]</div> We will solve it with the initial and boundary conditions: <div class="nonumber">\[\begin{alignedat}{2}
-u(x, y, z, 0) &= \dfrac{1}{100} x(10-x)y(10-y)z(10-z)  \\
-u(0, y, z, t) &= u(10, y, z,t) &= 0  \\
-u(x, 0, z, t) &= u(x, 10, z,t) &= 0  \\
-u(x, y, 0, t) &= u(x, y, 10,t) &= 0. 
+\end{aligned}\]</div> We will solve it with the initial and boundary conditions: <div class="nonumber">\[\begin{aligned}
+u(x, y, z, 0) &= \dfrac{1}{100} x(10-x)y(10-y)z(10-z) 
+\end{aligned}\]</div> <div class="nonumber">\[\begin{alignedat}{2}
+u(0, y, z, t) &= u(10, y, z,&t) &= 0  \\
+u(x, 0, z, t) &= u(x, 10, z,&t) &= 0  \\
+u(x, y, 0, t) &= u(x, y, 10,&t) &= 0. 
 \end{alignedat}\]</div> By discretizing in \(t\), \(x\), \(y\) and \(z\) coordinates and approximating derivatives using Chebyshev differentiation matrices, we can form a system of equations for the grid point values. Code Listing <span class="code-listing-ref" data-label="chebyshevheat3d"><a class="code-listing-number" href="#"></a></span> implements this. </p>
 <span class="code-listing-marker" data-label="chebyshevheat3d">Chebyshev differentiation matrix-based solution to 3D heat equation</span>
 <pre><code class="language-julia">using LinearAlgebra
