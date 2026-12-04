@@ -33,7 +33,7 @@ end
 
 function scan_julia_packages(root::AbstractString = pwd())
     packages = Set{String}()
-    skipped_dirs = Set([".git", "__site", "node_modules"])
+    skipped_dirs = Set([".git", "__site", "node_modules", ".CondaPkg"])
 
     for (directory, subdirectories, filenames) in walkdir(root)
         filter!(name -> !(name in skipped_dirs), subdirectories)

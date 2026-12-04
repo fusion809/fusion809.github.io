@@ -51,7 +51,7 @@ jobs:
         codelisting_pattern = r"\\codelisting\{[^}]+\}\{[^\n]*?\}\{[^}]+\}\{([^}]+\.jl)\}"
         all_scripts = Tuple{String,String}[]
         for (root, dirs, files) in walkdir(".")
-            filter!(dir -> !(dir in [".git", "__site", "node_modules"]), dirs)
+            filter!(dir -> !(dir in [".git", "__site", "node_modules", ".CondaPkg"]), dirs)
             for name in files
                 endswith(name, ".md") || continue
                 md_file = joinpath(root, name)
