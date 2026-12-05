@@ -22,9 +22,9 @@ Hence the heat equation becomes:
 u_{i,j+1}-u_{i,j-1} &= \dfrac{2\alpha h_t}{h_x^2} (u_{i+1,j}-2u_{i,j}+u_{i-1,j}) \nonumber\\
 u_{i,j+1} &= u_{i,j-1} + \dfrac{2\alpha h_t}{h_x^2} (u_{i+1,j}-2u_{i,j}+u_{i-1,j}). \label{leapfrogfindiff}
 \end{align}
-Alternatively, we can set this up as a matrix equation. This is especially useful when we apply higher-order approximations for the derivatives, as these require so many different future time grid point values that the leap frog approach becomes impractical. 
+We can apply Equation \eqref{leapfrogfindiff} iteratively to each temporal (in time) grid point from $j=1$ onwards. Although, at $j=0$, we cannot as we have no $u_{i,j-1}$ value to call on, so we may have to rely on a first-order approximation to the time derivative for this first step. This sort of approach is called a leap frog method. Unfortunately, the heat equation is not very well suited to this scheme and we end up finding the solution fails to converge towards the analytic solution. So it is actually better to set it up as a matrix equation.
 
-The leap frog approach to solving the 1D heat equation contained within Equation \eqref{leapfrogfindiff} leads to Code Listing \coderef{findiffheat}. Figure \figref{findiffheat} shows a surface plot of the solution $u(x,t)$ against $x$ and $t$.
+The matrix approach to solving the 1D heat equation based on Equation \eqref{leapfrogfindiff} leads to Code Listing \coderef{findiffheat}. Figure \figref{findiffheat} shows a surface plot of the solution $u(x,t)$ against $x$ and $t$.
 
 \codelisting{findiffheat}{Finite difference method solution to 1D heat equation}{./code/findiffheat}{fidello/code/findiffheat.jl}
 
