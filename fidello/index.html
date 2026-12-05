@@ -2757,74 +2757,142 @@ u(0,t) &= u(10,t)  \\
 \dfrac{u_{i,j+1}-u_{i,j-1}}{2h_t} &= \alpha \dfrac{u_{i+1,j}-2u_{i,j}+u_{i-1,j}}{h_x^2} \notag \\
 u_{i,j+1}-u_{i,j-1} &= \dfrac{2\alpha h_t}{h_x^2} (u_{i+1,j}-2u_{i,j}+u_{i-1,j}) \notag \\
 u_{i,j+1} &= u_{i,j-1} + \dfrac{2\alpha h_t}{h_x^2} (u_{i+1,j}-2u_{i,j}+u_{i-1,j}). \tag{42}
-\end{align}\]</div> Alternatively, we can set this up as a matrix equation. This is especially useful when we apply higher-order approximations for the derivatives, as these require so many different future time grid point values that the leap frog approach becomes impractical. </p>
-<p>The leap frog approach to solving the 1D heat equation contained within Equation <span class="eqref">(<a href="#leapfrogfindiff">42</a>)</span> leads to Code Listing <span class="code-listing-ref" data-label="findiffheat"><a class="code-listing-number" href="#"></a></span>. Figure <a class="figref" href="#findiffheat"></a> shows a surface plot of the solution \(u(x,t)\) against \(x\) and \(t\).</p>
+\end{align}\]</div> We can apply Equation <span class="eqref">(<a href="#leapfrogfindiff">42</a>)</span> iteratively to each temporal &#40;in time&#41; grid point from \(j=1\) onwards. Although, at \(j=0\), we cannot as we have no \(u_{i,j-1}\) value to call on, so we may have to rely on a first-order approximation to the time derivative for this first step. This sort of approach is called a leap frog method. Unfortunately, the heat equation is not very well suited to this scheme and we end up finding the solution fails to converge towards the analytic solution. So it is actually better to set it up as a matrix equation.</p>
+<p>The matrix approach to solving the 1D heat equation based on Equation <span class="eqref">(<a href="#leapfrogfindiff">42</a>)</span> leads to Code Listing <span class="code-listing-ref" data-label="findiffheat"><a class="code-listing-number" href="#"></a></span>. Figure <a class="figref" href="#findiffheat"></a> shows a surface plot of the solution \(u(x,t)\) against \(x\) and \(t\).</p>
 <span class="code-listing-marker" data-label="findiffheat">Finite difference method solution to 1D heat equation</span>
-<pre><code class="language-julia">using Plots
+<pre><code class="language-julia">using LinearAlgebra
+using SparseArrays
+using Plots
 
+# --------------------------------------------------
 # Parameters
+# --------------------------------------------------
+
 L &#61; 10.0
 α &#61; 1.0
 T &#61; 10.0
 
-Nx &#61; 1000
+Nx &#61; 100
+Nt &#61; 1000
+
 hx &#61; L / Nx
-
-# Time-step: choose r &lt;&#61; 0.5 for stability
-r &#61; 0.4
-ht &#61; r * hx^2 / α
-
-Nt &#61; ceil&#40;Int, T / ht&#41;
 ht &#61; T / Nt
+
+r &#61; α * ht / hx^2
 
 x &#61; range&#40;0, L, length&#61;Nx&#43;1&#41;
 t &#61; range&#40;0, T, length&#61;Nt&#43;1&#41;
 
-r &#61; α * ht / hx^2
-
+println&#40;&quot;r &#61; &quot;, r&#41;
 
 # --------------------------------------------------
-# Forward-time, centred-space &#40;FTCS&#41; scheme
-# --------------------------------------------------
-
-# Solution matrix: rows correspond to x, columns to t
-u &#61; zeros&#40;Float64, Nx&#43;1, Nt&#43;1&#41;
-
 # Initial condition
-u&#91;:, 1&#93; .&#61; 90 .* x .* &#40;10 .- x&#41;;
+# --------------------------------------------------
 
-# Boundary conditions
-u&#91;1, :&#93; .&#61; 0.0
-u&#91;end, :&#93; .&#61; 0.0
+u0 &#61; 90 .* x .* &#40;L .- x&#41;
 
-# Time integration
-for j in 1:Nt
-    for i in 2:Nx
-        u&#91;i, j&#43;1&#93; &#61; u&#91;i, j&#93; &#43;
-            r * &#40;u&#91;i&#43;1, j&#93; - 2u&#91;i, j&#93; &#43; u&#91;i-1, j&#93;&#41;
+# --------------------------------------------------
+# Unknowns
+#
+# Interior spatial points only
+# Time levels 1,...,Nt
+# --------------------------------------------------
+
+n &#61; Nx - 1
+m &#61; Nt
+
+# Each time level has n unknowns
+# Vector ordering:
+# &#91;u₁¹, ..., uₙ¹, u₁², ..., uₙ², ...&#93;
+#
+# --------------------------------------------------
+# Construct sparse matrix
+# --------------------------------------------------
+
+A &#61; spzeros&#40;n*m, n*m&#41;
+
+b &#61; zeros&#40;n*m&#41;
+
+# First-order forward difference for first time step
+# &#40;u¹ - u⁰&#41;/ht &#61; α Dxx u⁰
+
+for i in 1:n
+
+    row &#61; i
+
+    A&#91;row, i&#93; &#61; 1.0
+
+    b&#91;row&#93; &#61; u0&#91;i&#43;1&#93; &#43;
+        r * &#40;u0&#91;i&#93; - 2u0&#91;i&#43;1&#93; &#43; u0&#91;i&#43;2&#93;&#41;
+
+end
+
+# --------------------------------------------------
+# Centred time differences for subsequent steps
+# --------------------------------------------------
+
+for j in 2:Nt
+
+    for i in 1:n
+
+        row &#61; &#40;j-1&#41;*n &#43; i
+
+        # u_i^&#40;j&#43;1&#41;
+        if j &lt; Nt
+            A&#91;row, j*n &#43; i&#93; &#61; 1.0
+        end
+
+        # u_i^&#40;j-1&#41;
+        if j &gt; 2
+            A&#91;row, &#40;j-2&#41;*n &#43; i&#93; &#61; -1.0
+        else
+            b&#91;row&#93; &#43;&#61; u0&#91;i&#43;1&#93;
+        end
+
+        # Spatial second derivative
+        A&#91;row, &#40;j-1&#41;*n &#43; i&#93; &#61; 4r
+
+        if i &gt; 1
+            A&#91;row, &#40;j-1&#41;*n &#43; i-1&#93; &#61; -2r
+        end
+
+        if i &lt; n
+            A&#91;row, &#40;j-1&#41;*n &#43; i&#43;1&#93; &#61; -2r
+        end
+
     end
 end
 
 # --------------------------------------------------
-# Select plotting backend
+# Solve the simultaneous system
 # --------------------------------------------------
 
-import Plots
+println&#40;&quot;Solving matrix system...&quot;&#41;
 
-# Select PythonPlot backend
-Plots.pythonplot&#40;&#41;
+sol &#61; A \ b
 
-# Select time steps and subsample spatial grid for 3D surface rendering
-indices &#61; 1:100:Nt&#43;1
-x_indices &#61; 1:10:Nx&#43;1
+# --------------------------------------------------
+# Reconstruct solution matrix
+# --------------------------------------------------
 
-# Transpose solution matrix:
-# rows correspond to time, columns correspond to space
+u &#61; zeros&#40;Nx&#43;1, Nt&#43;1&#41;
+
+u&#91;:, 1&#93; .&#61; u0
+
+for j in 1:Nt
+    u&#91;2:Nx, j&#43;1&#93; .&#61; sol&#91;&#40;j-1&#41;*n&#43;1:j*n&#93;
+end
+
+# --------------------------------------------------
+# Plot
+# --------------------------------------------------
+
+indices &#61; 1:10:Nt&#43;1
+x_indices &#61; 1:2:Nx&#43;1
+
 Z &#61; permutedims&#40;u&#91;x_indices, indices&#93;&#41;
 
-# 3D surface plot
-Plots.gr&#40;&#41;
-p &#61; Plots.surface&#40;
+p &#61; surface&#40;
     x&#91;x_indices&#93;,
     t&#91;indices&#93;,
     Z,
@@ -2840,7 +2908,7 @@ p &#61; Plots.surface&#40;
 
 display&#40;p&#41;
 
-Plots.savefig&#40;p, &quot;heat_equation_surface.png&quot;&#41;</code></pre>
+savefig&#40;p, &quot;heat_equation_surface.png&quot;&#41;</code></pre>
 <figure id="findiffheat" style="float: right;"><img src="/heat_equation_surface.png" width="600px"/><figcaption> Second-order finite difference method solution to 1D heat equation.</figcaption></figure>
 <h4 id="chebyshev_collocation_approach"><a href="#chebyshev_collocation_approach" class="header-anchor">Chebyshev collocation approach</a></h4>
 <p>We can also use Chebyshev differentiation matrices to calculate \(\dfrac{\partial u}{\partial t}\) and \(\dfrac{\partial^2 u}{\partial x^2}\) in terms of grid values and use this to formulate the problem as a matrix problem. A Chebyshev differentiation matrix-based approach to solving this 1D heat equation problem is provided in Code Listing <span class="code-listing-ref" data-label="chebyshevheat"><a class="code-listing-number" href="#"></a></span>. Figure <a class="figref" href="#chebyshevheat"></a> shows a surface plot of the solution \(u(x,t)\) against \(x\) and \(t\).</p>
@@ -3551,7 +3619,8 @@ Maximum temperature: 155.94201717
 </code></pre>
 <p>Figure <a class="figref" href="#chebyshevheat3d"></a> shows how the heat distribution changes over time. </p>
 <p><figure id="chebyshevheat3d" style="float: right;"><img src="/chebyshev_heat_3d.gif" width="600px"/><figcaption> Chebyshev differentiation matrix-based solution to the 3D heat equation.</figcaption></figure> <h2 id="newton-kantorovich_method"><a href="#newton-kantorovich_method" class="header-anchor">Newton-Kantorovich method</a></h2></p>
-<p>When we have a nonlinear differential equation and we apply a finite difference method, finite element method, spectral element method or spectral method to solve it, we obtain a nonlinear system of equations. We could solve this using Newton&#39;s method, or alternatively we could first linearize our differential equation to avoid the need to use Newton&#39;s method. This linearization approach is called the Newton-Kantorovich method. </p>
+<p>When we have a nonlinear differential equation and we apply the finite difference method, finite element method, spectral element method or spectral method to fully discretize it, we obtain a nonlinear system of algebraic equations. Sometimes these systems might be integratable using a leap-frog mechanism such as we saw for the heat equation when we applied the second-orer finite difference method. Likewise, sometimes we can avoid this issue by only discretizing our problem in space. Which may leave us with an ODE system in time that we can integrate using initial value problem integration schemes like RKF45. </p>
+<p>If, however, we are stuck with a nonlinear system of algebraic equations to solve, we could solve this using Newton&#39;s method, or alternatively we could first linearize our differential equation to avoid the need to use Newton&#39;s method. This linearization approach is called the Newton-Kantorovich method. </p>
 <p>Linearizing differential equations can be achieved by essentially using the first two terms &#40;the constant term and linear term&#41; of the differential equation&#39;s Taylor series. Specifically, we expand around our \(n\)th approximation to the solution to our differential equation. As an example, consider Equation <span class="eqref">(<a href="#simppen">54</a>)</span>. We will later encounter this differential equation when we study the problem of the simple pendulum. We would define: <div class="nonumber">\[\begin{aligned}
 \theta_{n+1} &\stackrel{\text{def}}{=} \theta_{n} + \Delta. 
 \end{aligned}\]</div> Where \(\Delta\) will be the subject of our linearized differential equation and \(\theta_n\) is our \(n\)th approximation of \(\theta\). Substituting this into Equation <span class="eqref">(<a href="#simppen">54</a>)</span> and expanding the nonlinear term in terms of the first two terms of its Taylor series about \(a=\theta_n\) yields: <div class="nonumber">\[\begin{aligned}
