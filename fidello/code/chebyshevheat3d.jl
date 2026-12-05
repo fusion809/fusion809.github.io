@@ -5,14 +5,14 @@ using LinearAlgebra
 # Parameters
 # --------------------------------------------------
 
-L = 10.0
+L = 20.0
 α = 1.0
-T = 10.0
+T = 20.0
 
-Nx = 15
-Ny = 15
-Nz = 15
-Nt = 15
+Nx = 20
+Ny = 20
+Nz = 20
+Nt = 20
 
 # --------------------------------------------------
 # Chebyshev differentiation matrix
@@ -115,10 +115,10 @@ zi = z[2:Nz]
 
 # u(x,y,z,0) = 90*x*(10-x)*y*(10-y)*z*(10-z)
 
-u0 =1/100  .*
-     reshape(xi .* (10 .- xi), nsx, 1, 1) .*
-     reshape(yi .* (10 .- yi), 1, nsy, 1) .*
-     reshape(zi .* (10 .- zi), 1, 1, nsz)
+u0 =1/400  .*
+     reshape(xi .* (L .- xi), nsx, 1, 1) .*
+     reshape(yi .* (L .- yi), 1, nsy, 1) .*
+     reshape(zi .* (L .- zi), 1, 1, nsz)
 
 # Vectorise the initial condition.
 # Julia's column-major ordering makes x the
