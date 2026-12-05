@@ -1,5 +1,5 @@
-Number of unknowns: 41160
-Spatial derivative matrix dimensions: (2744, 2744)
-Residual (error estimate): 3.0305038636401064e-9
+Number of unknowns: 137180
+Spatial derivative matrix dimensions: (6859, 6859)
+Residual (error estimate): 1.1437728619932828e-7
 Minimum temperature: 0.00000000
-Maximum temperature: 155.94201717
+Maximum temperature: 2495.07227474
