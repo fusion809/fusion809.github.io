@@ -190,7 +190,7 @@ U[2:Nx, 2:Ny, 2:Nz, Nt+1] .= u0
 residual = norm(Xmat * transpose(DtI) - α * (Lap * Xmat) + u0vec * transpose(d0))
 
 println("Number of unknowns: ", length(Xmat))
-println("Spatial Laplacian dimensions: ", size(Lap))
+println("Spatial derivative matrix dimensions: ", size(Lap))
 println("Residual (error estimate): ", residual)
 
 # Plotting
