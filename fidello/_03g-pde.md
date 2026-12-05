@@ -45,7 +45,7 @@ Solving in higher dimensions can be achieved by simply extending these approache
 \end{align*}
 We will solve it with the initial and boundary conditions:
 \begin{align*}
-u(x, y, z, 0) &= \dfrac{1}{100} x(10-x)y(10-y)z(10-z)
+u(x, y, z, 0) &= \dfrac{1}{400} x(10-x)y(10-y)z(10-z)
 \end{align*}
 \begin{align*}
 u(0, y, z, t) &= u(10, y, z,t) &&= 0 \\
