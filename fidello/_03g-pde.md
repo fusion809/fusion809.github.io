@@ -56,7 +56,7 @@ By discretizing in $t$, $x$, $y$ and $z$ coordinates and approximating derivativ
 
 You may notice that the number of unknowns being solved for is markedly greater than for our two-dimensional partial differential equation and ordinary differential equation solver scripts. This is a product of the additional dimensions of our problem. 
 
-In the $x$, $y$ and $z$ directions we have $n+1$ grid points. Two of these grid points &mdash; those corresponding to the endpoints of the grid &mdash; we do not need to solve for as they pertain to our endpoints where we have our boundary conditions imposed. These leaves $n-1$ grid points for each dimension that we need to solve for. 
+In the $x$, $y$ and $z$ directions we have $n+1$ grid points. Two of these grid points &mdash; those corresponding to the endpoints of the grid &mdash; we do not need to solve for as they pertain to our endpoints where we have our boundary conditions imposed. This leaves $n-1$ grid points for each dimension that we need to solve for. 
 
 So this means that in space we have $(n_x-1)(n_y-1)(n_z-1)$ unknowns to solve for (where $n_x$ is $n$ for the $x$ direction, $n_y$ for the $y$ direction, etc.). As for time, well our initial condition means we do not need to solve for $u$ at $t=0$, so this means we have $n_t$ unknowns to solve for in time. So this means in total we have $(n_x-1)(n_y-1)(n_z-1)n_t$ unknowns to solve for. If $n_x=n_y=n_z=n_t=20$ this gives 137,180 which is approaching the limits of what my PC could store comfortably in RAM.
 
