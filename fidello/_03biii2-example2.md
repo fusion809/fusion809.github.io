@@ -51,7 +51,7 @@ a_n &= \left\{ \begin{array}{lll}
 0 & \iff n \bmod 3 & = 2
 \end{array} \right.
 \end{align*}
-If you need help understanding the symbols above, see the [Mathematical symbols](#mathematical_symbols) section. To represent these three possibilities in our sum, we can sum over $k=1$ to $k=\infty$ and replace $n=3k$ for $n \bmod 3=0$ and $n=3k+1$ for $n\bmod 3=1$. As for the $n\bmod 3 = 2$ possibility, since it is just zero we will omit it.
+If you need help understanding the symbols above, see the [Mathematical symbols](#mathematical_symbols) section. To represent these three possibilities in our sum, we can replace $n=3k$ for $n \bmod 3=0$ and $n=3k+1$ for $n\bmod 3=1$ and sum over $k=0$ to $k=\infty$. As for the $n\bmod 3 = 2$ possibility, since it is just zero we will omit it.
 
 \begin{align*}
 y &= \sum_{k=0}^{\infty} \dfrac{a_0 x^{3k}}{\prod_{i=0}^{k-1}(3k-3i)(3k-1-3i)} + \sum_{k=1}^{\infty} \dfrac{a_1 x^{3k+1}}{\prod_{i=0}^{k-1}(3k+1-3i)(3k-3i)} \\
