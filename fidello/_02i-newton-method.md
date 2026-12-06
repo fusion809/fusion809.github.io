@@ -132,9 +132,9 @@ We can rewrite $y$ in terms of $x$ in the second equation, yielding:
 \begin{align*}
 y &= \pm \sqrt{9-x^2}.
 \end{align*}
-Hence $x\in [-3,3]$ and $y\in [-3,3]$. $x+y>0$ thanks the logarithm in the first equation, hence $y>-x$. Let us choose $x=2$ and $y=+\sqrt{9-2^2}=\sqrt{5}$ as a first guess. 
+Hence $x\in [-3,3]$ and $y\in [-3,3]$. $x+y>0$ due to the logarithm in the first equation, hence $y>-x$. Let us choose $x=2$ and $y=+\sqrt{9-2^2}=\sqrt{5}$ as a first guess. 
 
 \codelisting{newtonsystem}{Newton's method solution to $\mathbf{f}=\mathbf{0}$ with initial guess $x=2$ and $y=\sqrt{5}$.}{./code/newtonsystem}{fidello/code/newton-system.jl}
 \output{./code/newtonsystem}
 
-As we can see above, $x=2$ and $y=\sqrt{5}$ are actually pretty poor first guesses, but our solution still luckily converged. 
+As we can see above, $x=2$ and $y=\sqrt{5}$ were actually pretty poor first guesses, but our solution still luckily converged. 
