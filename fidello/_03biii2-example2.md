@@ -62,7 +62,7 @@ Substituting in $x=0$ yields:
 \begin{align*}
 y(0) &= a_0.
 \end{align*}
-If we differentiating $y$ we get:
+If we differentiate $y$, we get:
 \begin{align*}
 y' &= \sum_{k=0}^{\infty} x^{3k-1} \left(\dfrac{3ka_0}{\prod_{i=0}^{k-1}(3k-3i)(3k-1-3i)} + \dfrac{(3k+1)a_1 x}{\prod_{i=0}^{k-1}(3k+1-3i)(3k-3i)}\right).
 \end{align*}
