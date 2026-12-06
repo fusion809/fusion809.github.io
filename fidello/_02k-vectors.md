@@ -39,8 +39,8 @@ b_1 & b_2
 \end{align*}
 It produces a vector that is perpendicular to both $\mathbf{a}$ and $\mathbf{b}$ and has length $|\mathbf{a}||\mathbf{b}|\sin{\theta}$ where $\theta$ is the angle between $\mathbf{a}$ and $\mathbf{b}$. The cross product is also anti-commutative, which means that $\mathbf{a} \times \mathbf{b} = -\mathbf{b} \times \mathbf{a}$.
 
-### Gradient operator
-The gradient operator is denoted as $\nabla$ and it is defined as:
+### Vector calculus
+It is important to note that vectors can have functions for their components. Consequently, concepts we know from calculus can be applied to vectors. We can also construct vectors using scalar functions and a vector operator known as the gradient operator. It is denoted as $\nabla$ and it is defined as:
 \begin{align*}
 \nabla &= \left(\dfrac{\partial}{\partial x}, \dfrac{\partial}{\partial y}, \dfrac{\partial}{\partial z}\right).
 \end{align*}
@@ -64,11 +64,11 @@ Its curl is defined as:
 v_1 & v_2 & v_3
 \end{vmatrix}.
 \end{align*}
-As the name suggests the curl is a measure of its rotational tendency.
+As the name suggests the curl of a vector field is a measure of its rotational tendency.
 
 $\Delta$ is an operator known as the Laplacian. It is defined as:
 \begin{align*}
-\Delta &= \nabla \cdot \nabla
+\Delta &= \nabla \cdot \nabla\\
 &= \left(\dfrac{\partial}{\partial x}, \dfrac{\partial}{\partial y}, \dfrac{\partial}{\partial z}\right) \cdot \left(\dfrac{\partial}{\partial x}, \dfrac{\partial}{\partial y}, \dfrac{\partial}{\partial z}\right) \\
 &= \dfrac{\partial^2}{\partial x^2} + \dfrac{\partial^2}{\partial y^2} + \dfrac{\partial^2}{\partial z^2}.
 \end{align*}
