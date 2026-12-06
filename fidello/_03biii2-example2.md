@@ -42,9 +42,9 @@ As for $n-2$ is divisible by three, then $k=\dfrac{n-2}{3}$ and:
 a_n &= \dfrac{a_2}{\prod_{i=0}^{\frac{n-2}{3}-1}(n-3i)(n-1-3i)} \\
 &= 0.
 \end{align*}
-It is important to note that this will only hold for $n\geq 5$, as otherwise our product upper bound will be less than the lower bound. 
+$a_n$ equals $0$ for this situation because $a_2=0$. It is important to note that this will only hold for $n\geq 5$, as otherwise our product upper bound will be less than the lower bound. 
 
-Remember, however, that $a_2=0$ and hence:
+Hence:
 \begin{align*}
 a_n &= \left\{ \begin{array}{lll}
 a_0 & \iff n & = 0 \\[0.6em]
