@@ -66,7 +66,7 @@ How do we extend this method to solving a system of nonlinear algebraic equation
 \begin{align*}
 \mathbf{x}_{n+1} &= \mathbf{x}_n - \mathbf{J}_n^{-1}\mathbf{f}_n.
 \end{align*}
-$\mathbf{x}_{n}$ is a column vector of our $n$th approximation to the independent variables that our system of equations depends on. $\mathbf{f}_n$ is our system of equations written as a vector of functions we are simultaneously setting to zero evaluated at $\mathbf{x}=\mathbf{x}_n$. $\mathbf{J}_n$ is the Jacobian matrix evaluated at $\mathbf{x}=\mathbf{x}_n$. Let the elements of $\mathbf{x}_n$ and $\mathbf{f}_n$ be numbered $1$ to $m$ (where $m$ is the number of equations we are solving). What is the Jacobian matrix? Well, it is a matrix with elements \cite{boyd_chebyshev_2000}{526}:
+$\mathbf{x}_{n}$ is a column vector of our $n$th approximation to the independent variables that our system of equations depends on. $\mathbf{f}_n$ is our system of equations written as a vector of functions we are simultaneously setting to zero evaluated at $\mathbf{x}=\mathbf{x}_n$. $\mathbf{J}_n$ is the Jacobian matrix evaluated at $\mathbf{x}=\mathbf{x}_n$. What is the Jacobian matrix? Before we address this, let us number the elements of $\mathbf{x}_n$ and $\mathbf{f}_n$ $1$ to $m$. Where $m$ is the number of equations we are solving and the number of unknowns we are solving them for. Then the Jacobian is a matrix with elements \cite{boyd_chebyshev_2000}{526}:
 \begin{align*}
 \mathbf{J} &= \begin{bmatrix}
 \dfrac{\partial f_1}{\partial x_1} & \dfrac{\partial f_1}{\partial x_2} & \dfrac{\partial f_1}{\partial x_3} & ... & \dfrac{\partial f_1}{\partial x_m} \\
