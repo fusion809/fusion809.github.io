@@ -35,7 +35,10 @@
 \includemd{fidello/_03b-analytic-differential.md}
 \includemd{fidello/_03bi-rearranging-integrating.md}
 \includemd{fidello/_03bii-integrating-factor.md}
+\includemd{fidello/_03bii1-example.md}
 \includemd{fidello/_03biii-power-series.md}
+\includemd{fidello/_03biii1-example1.md}
+\includemd{fidello/_03biii2-example2.md}
 \includemd{fidello/_03biv-assuming-exponential.md}
 \includemd{fidello/_03bv-laplace.md}
 \includemd{fidello/_03bv1-example.md}
@@ -63,6 +66,9 @@
 \includemd{fidello/_03ex-eigenvalue.md}
 \includemd{fidello/_03f-fourier.md}
 \includemd{fidello/_03g-pde.md}
+\includemd{fidello/_03gi-heat-equation.md}
+\includemd{fidello/_03gi1-findiff.md}
+\includemd{fidello/_03gi2-chebyshev.md}
 \includemd{fidello/_03h-newton-kantorovich.md}
 \includemd{fidello/_04-lagrangian-mechanics.md}
 \includemd{fidello/_04a-euler-lagrange-equations.md}
