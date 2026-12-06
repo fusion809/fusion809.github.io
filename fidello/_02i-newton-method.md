@@ -84,7 +84,7 @@ Which can be written more succinctly as:
 For example, say we have the equations:
 \begin{align*}
 xy &= \log{(x+y)} \\
-x^2 + y^2 = 9.
+x^2 + y^2 &= 9.
 \end{align*}
 First we would rewrite these equations to set one side of them to zero:
 \begin{align*}
