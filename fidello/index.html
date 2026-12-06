@@ -182,7 +182,7 @@ anim &#61; @animate for i in eachindex&#40;sol.t&#41;
 end
 
 gif&#40;anim, &quot;Double_pendulum.gif&quot;, fps&#61;fps&#41;</code></pre>
-<p><div class="franklin-toc"><ol><li><a href="#prerequisite_mathematics">Prerequisite mathematics</a><ol><li><a href="#mathematical_symbols">Mathematical symbols</a></li><li><a href="#integration_by_parts">Integration by parts</a></li><li><a href="#maclaurin_and_taylor_series">Maclaurin and Taylor series</a></li><li><a href="#complex_numbers">Complex numbers</a><ol><li><a href="#complex_analysis">Complex analysis</a></li></ol></li><li><a href="#partial_derivatives">Partial derivatives</a><ol><li><a href="#heat_equation">Heat equation</a></li></ol></li><li><a href="#product_notation">Product notation</a></li><li><a href="#kronecker_delta_function">Kronecker delta function</a></li><li><a href="#matrices">Matrices</a><ol><li><a href="#basic_terminology">Basic terminology</a></li><li><a href="#additionsubtraction">Addition/subtraction</a></li><li><a href="#scalar_multiplication">Scalar multiplication</a></li><li><a href="#matrix_multiplication">Matrix multiplication</a></li><li><a href="#inversion">Inversion</a></li><li><a href="#simultaneous_equations">Simultaneous equations</a></li><li><a href="#gaussian_elimination">Gaussian elimination</a></li><li><a href="#determinant">Determinant</a></li><li><a href="#eigenvectors_and_eigenvalues">Eigenvectors and eigenvalues</a></li></ol></li><li><a href="#newtons_method">Newton&#39;s method</a></li><li><a href="#fourier_series">Fourier series</a></li></ol></li><li><a href="#differential_equations">Differential equations</a><ol><li><a href="#sturm-liouville_problems">Sturm-Liouville problems</a></li><li><a href="#analytical_solution_methods">Analytical solution methods</a><ol><li><a href="#rearranging_and_integrating">Rearranging and integrating</a></li><li><a href="#integrating_factor_method">Integrating factor method</a><ol><li><a href="#example_yycosx">Example: \(y''+y'=\cos{x}\)</a></li></ol></li><li><a href="#power_series_method">Power series method</a><ol><li><a href="#example_yy">Example: \(y'=y\)</a></li><li><a href="#example_y-xy0">Example: \(y''-xy=0\)</a></li></ol></li><li><a href="#assuming_an_exponential_solution">Assuming an exponential solution</a></li><li><a href="#laplace_transform">Laplace transform</a><ol><li><a href="#example_y-ycosx">Example: \(y''-y=\cos{x}\)</a></li></ol></li><li><a href="#separation_of_variables">Separation of variables</a></li></ol></li><li><a href="#numerical_methods_for_initial_value_problems">Numerical methods for initial value problems</a><ol><li><a href="#eulers_method">Euler&#39;s method</a></li><li><a href="#runge-kutta_methods">Runge-Kutta methods</a></li><li><a href="#runge-kutta-fehlberg_45th-order_method">Runge-Kutta-Fehlberg 4/5th-order method</a></li></ol></li><li><a href="#finite_difference_method">Finite difference method</a><ol><li><a href="#second-order_example">Second-order example</a></li><li><a href="#fourth-order_example">Fourth-order example</a></li><li><a href="#tenth-order_example">Tenth-order example</a></li></ol></li><li><a href="#spectral_methods">Spectral methods</a><ol><li><a href="#collocation_method">Collocation method</a></li><li><a href="#choice_of_basis_functions">Choice of basis functions</a></li><li><a href="#convergence_rates">Convergence rates</a></li><li><a href="#semi-analytical_vs_numerical_methods">Semi-analytical vs numerical methods</a></li><li><a href="#related_methods">Related methods</a></li><li><a href="#caveats">Caveats</a></li><li><a href="#galerkin_method">Galerkin method</a></li><li><a href="#chebyshev_spectral_methods">Chebyshev spectral methods</a></li><li><a href="#example_airy_equation_on_semi-infinite_domain">Example: Airy equation on semi-infinite domain</a><ol><li><a href="#collocation_method__2">Collocation method</a></li><li><a href="#galerkin_method__2">Galerkin method</a></li></ol></li><li><a href="#eigenvalue_problems">Eigenvalue problems</a></li><li><a href="#fourier_transform">Fourier transform</a></li></ol></li><li><a href="#numerical_solution_methods_for_partial_differential_equations">Numerical solution methods for partial differential equations</a><ol><li><a href="#example_heat_equation">Example: heat equation</a><ol><li><a href="#finite_difference_method__2">Finite difference method</a></li><li><a href="#chebyshev_collocation_approach">Chebyshev collocation approach</a></li></ol></li></ol></li><li><a href="#newton-kantorovich_method">Newton-Kantorovich method</a></li></ol></li><li><a href="#lagrangian_mechanics">Lagrangian mechanics</a><ol><li><a href="#euler-lagrange_equations">Euler-Lagrange equations</a></li><li><a href="#derivation">Derivation</a></li><li><a href="#terminology">Terminology</a></li><li><a href="#non-conservative_forces">Non-conservative forces</a></li><li><a href="#examples">Examples</a><ol><li><a href="#single_pendulum">Single pendulum</a><ol><li><a href="#without_air_resistance">Without air resistance</a></li><li><a href="#with_air_resistance">With air resistance</a></li></ol></li><li><a href="#gravitational_two-body_problem">Gravitational two-body problem</a></li><li><a href="#gravitational_three-body_problem">Gravitational three-body problem</a><ol><li><a href="#simulation">Simulation</a></li></ol></li><li><a href="#gravitational_n-body_problem">Gravitational \(n\)-body problem</a><ol><li><a href="#three-body_problem_comparison">Three-body problem comparison</a></li><li><a href="#simulation__2">Simulation</a></li></ol></li><li><a href="#double_pendulum">Double pendulum</a></li></ol></li></ol></li><li><a href="#hamiltonian_mechanics">Hamiltonian mechanics</a><ol><li><a href="#derivation__2">Derivation</a></li><li><a href="#non-conservative_forces__2">Non-conservative forces</a></li><li><a href="#symplectic_integration">Symplectic integration</a></li><li><a href="#examples__2">Examples</a><ol><li><a href="#simple_pendulum">Simple pendulum</a></li><li><a href="#dampened_single_pendulum">Dampened single pendulum</a></li><li><a href="#projectile_motion">Projectile motion</a></li></ol></li></ol></li><li><a href="#poisson_brackets">Poisson brackets</a></li><li><a href="#noethers_theorem">Noether&#39;s theorem</a></li><li><a href="#hamilton-jacobi_equation">Hamilton-Jacobi equation</a><ol><li><a href="#example_simple_pendulum">Example: simple pendulum</a></li></ol></li><li><a href="#connections">Connections</a><ol><li><a href="#special_relativity">Special relativity</a><ol><li><a href="#classical_limit_of_kinetic_energy">Classical limit of kinetic energy</a></li></ol></li><li><a href="#general_relativity">General relativity</a></li><li><a href="#quantum_mechanics">Quantum mechanics</a><ol><li><a href="#path-integral_formulation">Path-integral formulation</a></li><li><a href="#operator_formalism">Operator formalism</a></li></ol></li><li><a href="#quantum_field_theory">Quantum field theory</a></li></ol></li><li><a href="#reference-list-title">Reference list</a></li></ol></div> <h1 id="prerequisite_mathematics"><a href="#prerequisite_mathematics" class="header-anchor">Prerequisite mathematics</a></h1></p>
+<p><div class="franklin-toc"><ol><li><a href="#prerequisite_mathematics">Prerequisite mathematics</a><ol><li><a href="#mathematical_symbols">Mathematical symbols</a></li><li><a href="#integration_by_parts">Integration by parts</a></li><li><a href="#maclaurin_and_taylor_series">Maclaurin and Taylor series</a></li><li><a href="#complex_numbers">Complex numbers</a><ol><li><a href="#complex_analysis">Complex analysis</a></li></ol></li><li><a href="#partial_derivatives">Partial derivatives</a><ol><li><a href="#heat_equation">Heat equation</a></li></ol></li><li><a href="#product_notation">Product notation</a></li><li><a href="#kronecker_delta_function">Kronecker delta function</a></li><li><a href="#matrices">Matrices</a><ol><li><a href="#basic_terminology">Basic terminology</a></li><li><a href="#additionsubtraction">Addition/subtraction</a></li><li><a href="#scalar_multiplication">Scalar multiplication</a></li><li><a href="#matrix_multiplication">Matrix multiplication</a></li><li><a href="#inversion">Inversion</a></li><li><a href="#simultaneous_equations">Simultaneous equations</a></li><li><a href="#gaussian_elimination">Gaussian elimination</a></li><li><a href="#determinant">Determinant</a></li><li><a href="#eigenvectors_and_eigenvalues">Eigenvectors and eigenvalues</a></li></ol></li><li><a href="#newtons_method">Newton&#39;s method</a></li><li><a href="#fourier_series">Fourier series</a></li></ol></li><li><a href="#differential_equations">Differential equations</a><ol><li><a href="#sturm-liouville_problems">Sturm-Liouville problems</a></li><li><a href="#analytical_solution_methods">Analytical solution methods</a><ol><li><a href="#rearranging_and_integrating">Rearranging and integrating</a></li><li><a href="#integrating_factor_method">Integrating factor method</a><ol><li><a href="#example_yycosx">Example: \(y''+y'=\cos{x}\)</a></li></ol></li><li><a href="#power_series_method">Power series method</a><ol><li><a href="#example_yy">Example: \(y'=y\)</a></li><li><a href="#example_y-xy0">Example: \(y''-xy=0\)</a></li></ol></li><li><a href="#assuming_an_exponential_solution">Assuming an exponential solution</a></li><li><a href="#assuming_an_exponential_solution_in_matrix_form">Assuming an exponential solution in matrix form</a></li><li><a href="#laplace_transform">Laplace transform</a><ol><li><a href="#example_y-ycosx">Example: \(y''-y=\cos{x}\)</a></li></ol></li><li><a href="#separation_of_variables">Separation of variables</a></li></ol></li><li><a href="#numerical_methods_for_initial_value_problems">Numerical methods for initial value problems</a><ol><li><a href="#eulers_method">Euler&#39;s method</a></li><li><a href="#runge-kutta_methods">Runge-Kutta methods</a></li><li><a href="#runge-kutta-fehlberg_45th-order_method">Runge-Kutta-Fehlberg 4/5th-order method</a></li></ol></li><li><a href="#finite_difference_method">Finite difference method</a><ol><li><a href="#second-order_example">Second-order example</a></li><li><a href="#fourth-order_example">Fourth-order example</a></li><li><a href="#tenth-order_example">Tenth-order example</a></li></ol></li><li><a href="#spectral_methods">Spectral methods</a><ol><li><a href="#collocation_method">Collocation method</a></li><li><a href="#choice_of_basis_functions">Choice of basis functions</a></li><li><a href="#convergence_rates">Convergence rates</a></li><li><a href="#semi-analytical_vs_numerical_methods">Semi-analytical vs numerical methods</a></li><li><a href="#related_methods">Related methods</a></li><li><a href="#caveats">Caveats</a></li><li><a href="#galerkin_method">Galerkin method</a></li><li><a href="#chebyshev_spectral_methods">Chebyshev spectral methods</a></li><li><a href="#example_airy_equation_on_semi-infinite_domain">Example: Airy equation on semi-infinite domain</a><ol><li><a href="#collocation_method__2">Collocation method</a></li><li><a href="#galerkin_method__2">Galerkin method</a></li></ol></li><li><a href="#eigenvalue_problems">Eigenvalue problems</a></li><li><a href="#fourier_transform">Fourier transform</a></li></ol></li><li><a href="#numerical_solution_methods_for_partial_differential_equations">Numerical solution methods for partial differential equations</a><ol><li><a href="#example_heat_equation">Example: heat equation</a><ol><li><a href="#finite_difference_method__2">Finite difference method</a></li><li><a href="#chebyshev_collocation_approach">Chebyshev collocation approach</a></li></ol></li></ol></li><li><a href="#newton-kantorovich_method">Newton-Kantorovich method</a></li></ol></li><li><a href="#lagrangian_mechanics">Lagrangian mechanics</a><ol><li><a href="#euler-lagrange_equations">Euler-Lagrange equations</a></li><li><a href="#derivation">Derivation</a></li><li><a href="#terminology">Terminology</a></li><li><a href="#non-conservative_forces">Non-conservative forces</a></li><li><a href="#examples">Examples</a><ol><li><a href="#single_pendulum">Single pendulum</a><ol><li><a href="#without_air_resistance">Without air resistance</a></li><li><a href="#with_air_resistance">With air resistance</a></li></ol></li><li><a href="#gravitational_two-body_problem">Gravitational two-body problem</a></li><li><a href="#gravitational_three-body_problem">Gravitational three-body problem</a><ol><li><a href="#simulation">Simulation</a></li></ol></li><li><a href="#gravitational_n-body_problem">Gravitational \(n\)-body problem</a><ol><li><a href="#three-body_problem_comparison">Three-body problem comparison</a></li><li><a href="#simulation__2">Simulation</a></li></ol></li><li><a href="#double_pendulum">Double pendulum</a></li></ol></li></ol></li><li><a href="#hamiltonian_mechanics">Hamiltonian mechanics</a><ol><li><a href="#derivation__2">Derivation</a></li><li><a href="#non-conservative_forces__2">Non-conservative forces</a></li><li><a href="#symplectic_integration">Symplectic integration</a></li><li><a href="#examples__2">Examples</a><ol><li><a href="#simple_pendulum">Simple pendulum</a></li><li><a href="#dampened_single_pendulum">Dampened single pendulum</a></li><li><a href="#projectile_motion">Projectile motion</a></li></ol></li></ol></li><li><a href="#poisson_brackets">Poisson brackets</a></li><li><a href="#noethers_theorem">Noether&#39;s theorem</a></li><li><a href="#hamilton-jacobi_equation">Hamilton-Jacobi equation</a><ol><li><a href="#example_simple_pendulum">Example: simple pendulum</a></li></ol></li><li><a href="#connections">Connections</a><ol><li><a href="#special_relativity">Special relativity</a><ol><li><a href="#classical_limit_of_kinetic_energy">Classical limit of kinetic energy</a></li></ol></li><li><a href="#general_relativity">General relativity</a></li><li><a href="#quantum_mechanics">Quantum mechanics</a><ol><li><a href="#path-integral_formulation">Path-integral formulation</a></li><li><a href="#operator_formalism">Operator formalism</a></li></ol></li><li><a href="#quantum_field_theory">Quantum field theory</a></li></ol></li><li><a href="#reference-list-title">Reference list</a></li></ol></div> <h1 id="prerequisite_mathematics"><a href="#prerequisite_mathematics" class="header-anchor">Prerequisite mathematics</a></h1></p>
 <p>There are several pieces of prerequisite mathematics I need to cover in order for this article to make sense for you.  <h2 id="mathematical_symbols"><a href="#mathematical_symbols" class="header-anchor">Mathematical symbols</a></h2>
 <table><tr><th align="right">Symbol</th><th align="right">Meaning</th></tr><tr><td align="right">\(\bmod\)</td><td align="right">Modulus operator; \(n \bmod 3\) gives the remainder from dividing \(n\) by \(3\).</td></tr><tr><td align="right">\(\stackrel{\text{def}}{=}\)</td><td align="right">Defined as.</td></tr><tr><td align="right">\(\forall\)</td><td align="right">For all.</td></tr><tr><td align="right">\(\implies\)</td><td align="right">Implies or follows.</td></tr><tr><td align="right">\(\in\)</td><td align="right">Element of.</td></tr><tr><td align="right">\(\land\)</td><td align="right">Logical &quot;and&quot;.</td></tr><tr><td align="right">\(\mathbb{R}\)</td><td align="right">Set of all real numbers.</td></tr><tr><td align="right">\(\mathbb{Z}\)</td><td align="right">Set of all integers.</td></tr><tr><td align="right">\(\mathbb{Z}^{+}\)</td><td align="right">Set of all positive integers.</td></tr><tr><td align="right">\(\therefore\)</td><td align="right">Therefore.</td></tr></table>
  <h2 id="integration_by_parts"><a href="#integration_by_parts" class="header-anchor">Integration by parts</a></h2></p>
@@ -1019,7 +1019,8 @@ b
 0 \\
 0
 \end{bmatrix}. 
-\end{alignedat}\]</div> It might seem like we need to solve two equations here, but with eigenvector problems for \(2\times2\) matrices the two equations end up containing the same information. So in this case we only need to solve one. <div class="nonumber">\[\begin{aligned}
+\end{alignedat}\]</div> It might seem like we need to solve two equations here, but with eigenvector problems we end up with a rank-deficient \(\mathbf{A}-\lambda \mathbf{I}\) matrix. This essentially means that a given row can be rewritten as a linear combination of the other rows. In other words, the rows contain some of the same information. So if we form simultaneous equations with our matrix, we will find at least one of the equations are redundant.</p>
+<p>In this situation, with \(\mathbf{A}-\lambda\mathbf{I}\) being a \(2\times 2\) matrix the two equations end up containing the same information. So in this case we only need to solve one equation to get our eigenvectors: <div class="nonumber">\[\begin{aligned}
 \left(1 - \dfrac{5\pm \sqrt{33}}{2}\right)a + 2b &= 0  \\
 b &= -\dfrac{\left(1 - \dfrac{5\pm \sqrt{33}}{2}\right)a}{2}  \\
 &= \dfrac{\left(\dfrac{5\pm \sqrt{33}}{2}\right)a-1}{2}. 
@@ -1331,7 +1332,7 @@ y &= \sum_{n=0}^{\infty} \dfrac{x^n}{n!}.
 \end{aligned}\]</div> and hence: <div class="nonumber">\[\begin{aligned}
 y(x) &= \sum_{n=0}^{\infty} \dfrac{x^n}{n!}. 
 \end{aligned}\]</div> <h4 id="example_y-xy0"><a href="#example_y-xy0" class="header-anchor">Example: \(y''-xy=0\)</a></h4></p>
-<p>\(y''\) is: <div class="nonumber">\[\begin{aligned}
+<p>Let us try to solve the Airy equation \(y''-xy=0\) using the power series method. Differenting \(y'\) again to get \(y''\) yields: <div class="nonumber">\[\begin{aligned}
 y'' &= \sum_{n=2}^{\infty} a_n n (n-1) x^{n-2}  \\
 &= \sum_{n=0}^{\infty} a_{n+2} (n+2)(n+1) x^n. 
 \end{aligned}\]</div> As for \(xy\) it is: <div class="nonumber">\[\begin{aligned}
@@ -1340,7 +1341,7 @@ xy &= \sum_{n=0}^{\infty} a_n x^{n+1}  \\
 \end{aligned}\]</div> Hence our ODE becomes: <div class="nonumber">\[\begin{aligned}
 \sum_{n=0}^{\infty} a_{n+2} (n+2)(n+1) x^n - \sum_{n=1}^{\infty} a_{n-1} x^{n} &= 0  \\
 2a_2 + \sum_{n=1}^{\infty} \left( a_{n+2} (n+2)(n+1) - a_{n-1} \right) x^{n} &= 0. 
-\end{aligned}\]</div> Hence \(a_2=0\) and: <div class="nonumber">\[\begin{aligned}
+\end{aligned}\]</div> Equating coefficients of like powers of \(x\) on both sides yields \(a_2=0\) and: <div class="nonumber">\[\begin{aligned}
 a_{n+2} &= \dfrac{a_{n-1}}{(n+2)(n+1)}  \\
 &= \dfrac{a_{n-4}}{(n+2)(n+1)(n-1)(n-2)}  \\
 &= \dfrac{a_{n-7}}{(n+2)(n+1)(n-1)(n-2)(n-4)(n-5)}  \\
@@ -1349,42 +1350,40 @@ a_{n+2} &= \dfrac{a_{n-1}}{(n+2)(n+1)}  \\
 a_n &= \dfrac{a_{n-3k}}{\prod_{i=0}^{k-1}(n-3i)(n-1-3i)}. 
 \end{aligned}\]</div> Okay, if \(n\) is divisible by three, then the maximum \(k\) value possible is \(k=\dfrac{n}{3}\). Hence: <div class="nonumber">\[\begin{aligned}
 a_n &= \dfrac{a_0}{\prod_{i=0}^{\frac{n}{3}-1}(n-3i)(n-1-3i)}. 
-\end{aligned}\]</div> It is important to note that this will only hold for \(n\geq 3\), as otherwise our product upper bound will be less than the lower bound. </p>
+\end{aligned}\]</div> It is important to note that this will only hold for \(n\geq 3\), as otherwise our product upper bound will be less than the lower bound. Although, interestingly products with upper bounds less than lower bounds equal one, so this will allow us to extend this to \(n=0\) as well. </p>
 <p>If \(n-1\) is divisible by three, then \(k=\dfrac{n-1}{3}\) and: <div class="nonumber">\[\begin{aligned}
 a_n &= \dfrac{a_1}{\prod_{i=0}^{\frac{n-1}{3}-1}(n-3i)(n-1-3i)}. 
-\end{aligned}\]</div> It is important to note that this will only hold for \(n\geq 4\), as otherwise our product upper bound will be less than the lower bound. </p>
+\end{aligned}\]</div></p>
 <p>As for \(n-2\) is divisible by three, then \(k=\dfrac{n-2}{3}\) and: <div class="nonumber">\[\begin{aligned}
 a_n &= \dfrac{a_2}{\prod_{i=0}^{\frac{n-2}{3}-1}(n-3i)(n-1-3i)}  \\
 &= 0. 
-\end{aligned}\]</div> \(a_n\) equals \(0\) for this situation because \(a_2=0\). It is important to note that this will only hold for \(n\geq 5\), as otherwise our product upper bound will be less than the lower bound. </p>
-<p>Hence: <div class="nonumber">\[\begin{alignedat}{6}
+\end{aligned}\]</div> \(a_n\) equals \(0\) for this situation because \(a_2=0\).</p>
+<p>Hence: <div class="nonumber">\[\begin{alignedat}{4}
 a_n &= \left\{ \begin{array}{lll}
-a_0 & \iff n & = 0 \\[0.6em]
-a_1 & \iff n & = 1 \\[0.6em]
-0 & \iff n \bmod 3 & = 2 \\[0.6em]
-\dfrac{a_0}{\prod_{i=0}^{\frac{n}{3}-1}(n-3i)(n-1-3i)} & \iff n \bmod 3 & = 0 \land n \geq 3 \\[1.2em]
-\dfrac{a_1}{\prod_{i=0}^{\frac{n-1}{3}-1}(n-3i)(n-1-3i)} & \iff n \bmod 3 & = 1 \land n \geq 4.
+\dfrac{a_0}{\prod_{i=0}^{\frac{n}{3}-1}(n-3i)(n-1-3i)} & \iff n \bmod 3 & = 0 \\[1.2em]
+\dfrac{a_1}{\prod_{i=0}^{\frac{n-1}{3}-1}(n-3i)(n-1-3i)} & \iff n \bmod 3 & = 1 \\[1.2em]
+0 & \iff n \bmod 3 & = 2
 \end{array} \right. 
 \end{alignedat}\]</div> If you need help understanding the symbols above, see the <a href="#mathematical_symbols">Mathematical symbols</a> section. To represent these three possibilities in our sum, we can sum over \(k=1\) to \(k=\infty\) and replace \(n=3k\) for \(n \bmod 3=0\) and \(n=3k+1\) for \(n\bmod 3=1\). As for the \(n\bmod 3 = 2\) possibility, since it is just zero we will omit it.</p>
 <div class="nonumber">\[\begin{aligned}
-y &= a_0 + a_1 x + \sum_{k=1}^{\infty} \dfrac{a_0 x^{3k}}{\prod_{i=0}^{k-1}(3k-3i)(3k-1-3i)} + \sum_{k=1}^{\infty} \dfrac{a_1 x^{3k+1}}{\prod_{i=0}^{k-1}(3k+1-3i)(3k-3i)}  \\
-&= a_0 + a_1 x + \sum_{k=1}^{\infty} x^{3k} \left(\dfrac{a_0}{\prod_{i=0}^{k-1}(3k-3i)(3k-1-3i)} + \dfrac{a_1 x}{\prod_{i=0}^{k-1}(3k+1-3i)(3k-3i)}\right). 
+y &= \sum_{k=0}^{\infty} \dfrac{a_0 x^{3k}}{\prod_{i=0}^{k-1}(3k-3i)(3k-1-3i)} + \sum_{k=1}^{\infty} \dfrac{a_1 x^{3k+1}}{\prod_{i=0}^{k-1}(3k+1-3i)(3k-3i)}  \\
+&= \sum_{k=0}^{\infty} x^{3k} \left(\dfrac{a_0}{\prod_{i=0}^{k-1}(3k-3i)(3k-1-3i)} + \dfrac{a_1 x}{\prod_{i=0}^{k-1}(3k+1-3i)(3k-3i)}\right). 
 \end{aligned}\]</div>
 <p>Substituting in \(x=0\) yields: <div class="nonumber">\[\begin{aligned}
 y(0) &= a_0. 
 \end{aligned}\]</div> If we differentiating \(y\) we get: <div class="nonumber">\[\begin{aligned}
-y' &= a_1 + \sum_{k=1}^{\infty} x^{3k-1} \left(\dfrac{3ka_0}{\prod_{i=0}^{k-1}(3k-3i)(3k-1-3i)} + \dfrac{(3k+1)a_1 x}{\prod_{i=0}^{k-1}(3k+1-3i)(3k-3i)}\right). 
+y' &= \sum_{k=0}^{\infty} x^{3k-1} \left(\dfrac{3ka_0}{\prod_{i=0}^{k-1}(3k-3i)(3k-1-3i)} + \dfrac{(3k+1)a_1 x}{\prod_{i=0}^{k-1}(3k+1-3i)(3k-3i)}\right). 
 \end{aligned}\]</div> Substituting in \(x=0\) yields: <div class="nonumber">\[\begin{aligned}
 y'(0) &= a_1. 
 \end{aligned}\]</div> Hence we can write \(y\) as: <div class="nonumber">\[\begin{aligned}
-y &= y(0) + y'(0)x + \sum_{k=1}^{\infty} x^{3k} \left(\dfrac{y(0)}{\prod_{i=0}^{k-1}(3k-3i)(3k-1-3i)} + \dfrac{y'(0) x}{\prod_{i=0}^{k-1}(3k+1-3i)(3k-3i)}\right). 
+y &= \sum_{k=0}^{\infty} x^{3k} \left(\dfrac{y(0)}{\prod_{i=0}^{k-1}(3k-3i)(3k-1-3i)} + \dfrac{y'(0) x}{\prod_{i=0}^{k-1}(3k+1-3i)(3k-3i)}\right). 
 \end{aligned}\]</div> We can simplify the denominator a little using the fact that: <div class="nonumber">\[\begin{aligned}
 \prod_{i=0}^{k-1}(3k-3i)(3k-1-3i) &= \dfrac{(3k)!}{\prod_{i=0}^{k-1}(3k-2-3i)}  \\
 \prod_{i=0}^{k-1}(3k+1-3i)(3k-3i) &= \dfrac{(3k+1)!}{\prod_{i=0}^{k-1}(3k-1-3i)}. 
-\end{aligned}\]</div> Hence: <div class="nonumber">\[\begin{aligned}
-y &= y(0) + y'(0)x + \sum_{k=1}^{\infty} x^{3k} \left(\dfrac{y(0)\prod_{i=0}^{k-1}(3k-2-3i)}{(3k)!} + \dfrac{y'(0) x\prod_{i=0}^{k-1}(3k-1-3i)}{(3k+1)!}\right)  \\
+\end{aligned}\]</div> Hence we can rewrite \(y\) as: <div class="nonumber">\[\begin{aligned}
+y &= \sum_{k=0}^{\infty} x^{3k} \left(\dfrac{y(0)\prod_{i=0}^{k-1}(3k-2-3i)}{(3k)!} + \dfrac{y'(0) x\prod_{i=0}^{k-1}(3k-1-3i)}{(3k+1)!}\right)  \\
 &= \sum_{k=0}^{\infty} x^{3k} \left(\dfrac{y(0)\prod_{i=0}^{k-1}(3k-2-3i)}{(3k)!} + \dfrac{y'(0) x\prod_{i=0}^{k-1}(3k-1-3i)}{(3k+1)!}\right). 
-\end{aligned}\]</div> We combined the first two terms into the sum by noting that if the upper bound for the product is less than the bottom bound we define the product as equalling one.  <h3 id="assuming_an_exponential_solution"><a href="#assuming_an_exponential_solution" class="header-anchor">Assuming an exponential solution</a></h3></p>
+\end{aligned}\]</div> <h3 id="assuming_an_exponential_solution"><a href="#assuming_an_exponential_solution" class="header-anchor">Assuming an exponential solution</a></h3></p>
 <p>Another method we could use for this sort of ODE is only applicable to ODEs with constant coefficients. That is, ODEs of the form: <div class="nonumber">\[\begin{aligned}
 \sum_{i=0}^{n} a_i \dfrac{d^i y}{dx^i} &= 0. 
 \end{aligned}\]</div> Where \(a_i\) are constant numbers. In this method, we assume that: <div class="nonumber">\[\begin{aligned}
@@ -1422,7 +1421,68 @@ r_1 &= -1  \\
 r_2 &= -2  \\
 r_3 &= -3. 
 \end{aligned}\]</div></p>
-<p>Hence \(y(x) = C_1 e^{-x} + C_2 e^{-2x} + C_3 e^{-3x}\) where \(C_1\), \(C_2\) and \(C_3\) depend on our initial conditions.  <h3 id="laplace_transform"><a href="#laplace_transform" class="header-anchor">Laplace transform</a></h3></p>
+<p>Hence \(y(x) = C_1 e^{-x} + C_2 e^{-2x} + C_3 e^{-3x}\) where \(C_1\), \(C_2\) and \(C_3\) depend on our initial conditions. <h3 id="assuming_an_exponential_solution_in_matrix_form"><a href="#assuming_an_exponential_solution_in_matrix_form" class="header-anchor">Assuming an exponential solution in matrix form</a></h3></p>
+<p>We can write a homogeneous linear ODE with constant coefficients in matrix form as a system of first-order homogeneous ODEs with constant coefficients and then place them within matrices. Specifically, we can write them in the form: <div class="nonumber">\[\begin{aligned}
+\mathbf{y}' &= \mathbf{A}\mathbf{y}. 
+\end{aligned}\]</div> Say, for example, we had the ODE \(y''+3y'+y=0\). Then we could define \(u=y'\) and rewrite our second-order ODE as: <div class="nonumber">\[\begin{aligned}
+y' &= u  \\
+u' &= -3u - y. 
+\end{aligned}\]</div> Or, in matrix form: <div class="nonumber">\[\begin{alignedat}{2}
+\begin{bmatrix}
+y' \\
+u'
+\end{bmatrix} &= \begin{bmatrix}
+0 & 1 \\
+-1 & -3
+\end{bmatrix} \begin{bmatrix}
+y \\
+u
+\end{bmatrix}. 
+\end{alignedat}\]</div> How do we solve this system? Well, we find the eigenvalues and eigenvectors of our square matrix of coefficients, \(\mathbf{A}\). First, to find the eigenvalues we will solve: <div class="nonumber">\[\begin{alignedat}{2}
+\det(\mathbf{A}-\lambda \mathbf{I}) &= 0  \\
+\begin{vmatrix}
+-\lambda & 1 \\
+-1 & -3-\lambda
+\end{vmatrix} &= 0  \\
+0 &= -\lambda (-3-\lambda) - 1 \times -1  \\
+0 &= 3\lambda + \lambda^2 + 1  \\
+0 &= \lambda^2 + 3\lambda + 1  \\
+\lambda &= \dfrac{-3\pm \sqrt{3^2-4\times 1 \times 1}}{2\times 1}  \\
+&= \dfrac{-3\pm \sqrt{9-4}}{2}  \\
+&= \dfrac{-3\pm \sqrt{5}}{2}. 
+\end{alignedat}\]</div> As for the eigenvectors, we obtain them by solving \((\mathbf{A}-\lambda \mathbf{I})\mathbf{y} =0\). Let the first element of the eigenvectors be 1: <div class="nonumber">\[\begin{alignedat}{2}
+\begin{bmatrix}
+-\dfrac{-3\pm \sqrt{5}}{2} & 1 \\
+-1 & -3-\dfrac{-3\pm \sqrt{5}}{2}
+\end{bmatrix} \begin{bmatrix}
+1 \\
+z
+\end{bmatrix} &= \begin{bmatrix}
+0 \\
+0
+\end{bmatrix}. 
+\end{alignedat}\]</div> We will focus on the first line, as remember the matrix is rank deficient, which means that these equations will both give us the same information: <div class="nonumber">\[\begin{aligned}
+-\dfrac{-3\pm \sqrt{5}}{2} + z &= 0  \\
+z &= \dfrac{-3\pm \sqrt{5}}{2}. 
+\end{aligned}\]</div> Hence our eigenvectors are: <div class="nonumber">\[\begin{aligned}
+\mathbf{v} &= \begin{bmatrix}
+1 \\
+\dfrac{-3\pm \sqrt{5}}{2}
+\end{bmatrix}. 
+\end{aligned}\]</div></p>
+<p>This means that our solution is of the form: <div class="nonumber">\[\begin{aligned}
+\mathbf{y} &= c_1 \mathbf{v}_1 e^{\lambda_1 x} + c_2 \mathbf{v}_2 e^{\lambda_2 x}  \\
+&= c_1 \begin{bmatrix}
+1 \\
+\dfrac{-3+ \sqrt{5}}{2}
+\end{bmatrix} e^{\left(\frac{-3+ \sqrt{5}}{2}\right)x} + c_2 \begin{bmatrix}
+1 \\
+\dfrac{-3- \sqrt{5}}{2}
+\end{bmatrix} e^{\left(\frac{-3- \sqrt{5}}{2}\right)x}. 
+\end{aligned}\]</div> In other words: <div class="nonumber">\[\begin{aligned}
+y &= c_1 e^{\left(\frac{-3+ \sqrt{5}}{2}\right)x} + c_2 e^{\left(\frac{-3- \sqrt{5}}{2}\right)x}  \\
+u &= \frac{-3+ \sqrt{5}}{2} c_1 e^{\left(\frac{-3+ \sqrt{5}}{2}\right)x} + \frac{-3- \sqrt{5}}{2} c_2 e^{\left(\frac{-3- \sqrt{5}}{2}\right)x}. 
+\end{aligned}\]</div> <h3 id="laplace_transform"><a href="#laplace_transform" class="header-anchor">Laplace transform</a></h3></p>
 <p>The Laplace transform provides a method for converting linear ordinary differential equations into algebraic equations. It is defined as: <div class="nonumber">\[\begin{aligned}
 \mathcal{L}(f) &= \int_0^{\infty} f(t) e^{-st} dt. 
 \end{aligned}\]</div> Where \(s\) is a complex number. It is invertible, although the inverse Laplace transform requires some knowledge of complex analysis to define, so I am going to skip the definition. The Lapace transform of derivatives is also well-known: <div class="nonumber">\[\begin{aligned}
