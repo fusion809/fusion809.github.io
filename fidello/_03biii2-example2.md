@@ -77,3 +77,14 @@ Hence we can write $y$ as:
 \begin{align*}
 y &= y(0) + y'(0)x + \sum_{k=1}^{\infty} x^{3k} \left(\dfrac{y(0)}{\prod_{i=0}^{k-1}(3k-3i)(3k-1-3i)} + \dfrac{y'(0) x}{\prod_{i=0}^{k-1}(3k+1-3i)(3k-3i)}\right).
 \end{align*}
+We can simplify the denominator a little using the fact that:
+\begin{align*}
+\prod_{i=0}^{k-1}(3k-3i)(3k-1-3i) &= \dfrac{(3k)!}{\prod_{i=0}^{k-1}(3k-2-3i)} \\
+\prod_{i=0}^{k-1}(3k+1-3i)(3k-3i) &= \dfrac{(3k+1)!}{\prod_{i=0}^{k-1}(3k-1-3i)}.
+\end{align*}
+Hence:
+\begin{align*}
+y &= y(0) + y'(0)x + \sum_{k=1}^{\infty} x^{3k} \left(\dfrac{y(0)\prod_{i=0}^{k-1}(3k-2-3i)}{(3k)!} + \dfrac{y'(0) x\prod_{i=0}^{k-1}(3k-1-3i)}{(3k+1)!}\right) \\
+&= \sum_{k=0}^{\infty} x^{3k} \left(\dfrac{y(0)\prod_{i=0}^{k-1}(3k-2-3i)}{(3k)!} + \dfrac{y'(0) x\prod_{i=0}^{k-1}(3k-1-3i)}{(3k+1)!}\right).
+\end{align*}
+We combined the first two terms into the sum by noting that if the upper bound for the product is less than the bottom bound we define the product as equalling one. 
