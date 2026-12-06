@@ -11,7 +11,7 @@ b_n &= \dfrac{1}{L} \int_{-L}^{L} f(x) \sin{\left(\dfrac{2\pi nx}{L}\right)} dx 
 \end{align}
 The Fourier series can also be represented in terms of complex exponentials as:
 \begin{align*}
-f(x) &= \sum_{n=-\infty}^{\infty} c_n e^{\frac{2\pi n x}{T}}.
+f(x) &= \sum_{n=-\infty}^{\infty} c_n e^{\frac{2\pi i n x}{T}}.
 \end{align*}
 Where:
 \begin{align*}
