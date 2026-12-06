@@ -1,7 +1,9 @@
 ## Vectors and vector calculus
 Vectors can be thought of as arrows in space. They have $n$ components in $n$-dimensional space. So a vector in three-dimensional space will have three components. Vectors have two important qualities: direction and length. If you have a vector $\mathbf{v}$, its magnitude (or length) is denoted as $|\mathbf{v}|$ and is calculated by squaring each component of the vector, adding these squared components together, and taking the square root of the result. This is a result of the Pythagorean theorem. 
 
-Say we have a vector $\mathbf{v}=(1,1,1)$. This means it has length $1$ along the $x$ axis, $1$ along the $y$ axis and $1$ along the $z$ axis. So its overall length is $|\mathbf{v}|=\sqrt{1^2+1^2+1^2}=\sqrt{3}$. The positive signs indicate that it is pointing in the positive $x$, $y$ and $z$ directions, too. We can also write this vector as $\mathbf{v}=1\hat{\mathbf{i}}+1\hat{\mathbf{j}}+1\hat{\mathbf{k}}$, where $\hat{\mathbf{i}}$, $\hat{\mathbf{j}}$ and $\hat{\mathbf{k}}$ are the unit vectors in the $x$, $y$ and $z$ directions, respectively. This means that:
+Say we have a vector $\mathbf{v}=(1,1,1)$. This means it has length $1$ along the $x$ axis, $1$ along the $y$ axis and $1$ along the $z$ axis. So its overall length is $|\mathbf{v}|=\sqrt{1^2+1^2+1^2}=\sqrt{3}$. The positive signs indicate that it is pointing in the positive $x$, $y$ and $z$ directions, too. We can also write this vector as $\mathbf{v}=1\hat{\mathbf{i}}+1\hat{\mathbf{j}}+1\hat{\mathbf{k}}$, where $\hat{\mathbf{i}}$, $\hat{\mathbf{j}}$ and $\hat{\mathbf{k}}$ are the unit vectors in the $x$, $y$ and $z$ directions, respectively. They are unit vectors because they are of length $1$. 
+
+This means that:
 \begin{align*}
 \hat{\mathbf{i}} &= (1,0,0)\\
 \hat{\mathbf{j}} &= (0,1,0)\\
