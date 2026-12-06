@@ -39,7 +39,7 @@ I(x) &= e^{\int 1 dx} \\
 &= e^{x+C_0} \\
 &= C_0 e^{x}.
 \end{align*}
-The $C_0$ between the last two lines are not the same; as they are arbitrary constants we do not need to keep them strictly the same between these lines. 
+The $C_0$ between the last two lines are not the same, as $C_0\neq e^{C_0}$. However, because they are arbitrary constants we do not need to keep them strictly the same between these lines. 
 \begin{align*}
 \dfrac{d}{dx} (C_0 e^x y(x)) &= C_0 e^x \sin{x} + C_1 C_0 e^{x} \\
 C_0 e^xy(x) &= C_0 \int (e^x \sin{x} + C_1 e^{x}) dx.
