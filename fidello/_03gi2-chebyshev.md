@@ -9,7 +9,8 @@ Alternatively, we can use Chebyshev differentiation matrices to calculate spatia
 
 Solving in higher dimensions can be achieved by simply extending these approaches to additional dimensions. For instance, we can solve the heat equation in 3D using the Chebyshev differentiation matrix-based approached we used to solve the 1D heat equation. Specifically, this is the 3D heat equation:
 \begin{align*}
-\dfrac{\partial u}{\partial t} &= \alpha\left(\dfrac{\partial^2 u}{\partial x^2} + \dfrac{\partial^2 u}{\partial y^2} + \dfrac{\partial^2 u}{\partial z^2}\right).
+\dfrac{\partial u}{\partial t} &= \alpha \Delta u \\
+&= \alpha \left(\dfrac{\partial^2 u}{\partial x^2} + \dfrac{\partial^2 u}{\partial y^2} + \dfrac{\partial^2 u}{\partial z^2}\right).
 \end{align*}
 We will solve it with the initial and boundary conditions:
 \begin{align*}
