@@ -16,7 +16,7 @@ Keeping in mind that $I'(x)=P(x)I(x)$. Then, using product rule of differentiati
 \dfrac{d}{dx}(I(x)y(x)) &= I(x)y'(x) + I'(x)y(x) \\
 &= I(x) y'(x) + I(x)P(x) y(x).
 \end{align*}
-Hence:
+Hence Equation \eqref{IntIDE} can be rewritten as:
 \begin{align*}
 \dfrac{d}{dx}(I(x)y(x)) &= I(x)Q(x).
 \end{align*}
