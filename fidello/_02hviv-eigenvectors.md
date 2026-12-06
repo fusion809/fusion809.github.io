@@ -75,7 +75,9 @@ b
 0
 \end{bmatrix}.
 \end{align*}
-It might seem like we need to solve two equations here, but with eigenvector problems for $2\times2$ matrices the two equations end up containing the same information. So in this case we only need to solve one. 
+It might seem like we need to solve two equations here, but with eigenvector problems we end up with a rank-deficient $\mathbf{A}-\lambda \mathbf{I}$ matrix. This essentially means that a given row can be rewritten as a linear combination of the other rows. In other words, the rows contain some of the same information. So if we form simultaneous equations with our matrix, we will find at least one of the equations are redundant.
+
+In this situation, with $\mathbf{A}-\lambda\mathbf{I}$ being a $2\times 2$ matrix the two equations end up containing the same information. So in this case we only need to solve one equation to get our eigenvectors:
 \begin{align*}
 \left(1 - \dfrac{5\pm \sqrt{33}}{2}\right)a + 2b &= 0 \\
 b &= -\dfrac{\left(1 - \dfrac{5\pm \sqrt{33}}{2}\right)a}{2} \\

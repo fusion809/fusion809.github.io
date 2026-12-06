@@ -58,4 +58,4 @@ r_2 &= -2 \\
 r_3 &= -3.
 \end{align*}
 
-Hence $y(x) = C_1 e^{-x} + C_2 e^{-2x} + C_3 e^{-3x}$ where $C_1$, $C_2$ and $C_3$ depend on our initial conditions. 
+Hence $y(x) = C_1 e^{-x} + C_2 e^{-2x} + C_3 e^{-3x}$ where $C_1$, $C_2$ and $C_3$ depend on our initial conditions.

@@ -40,9 +40,10 @@
 \includemd{fidello/_03biii1-example1.md}
 \includemd{fidello/_03biii2-example2.md}
 \includemd{fidello/_03biv-assuming-exponential.md}
-\includemd{fidello/_03bv-laplace.md}
-\includemd{fidello/_03bv1-example.md}
-\includemd{fidello/_03bvi-separation-variables.md}
+\includemd{fidello/_03bv-matrix-exponential.md}
+\includemd{fidello/_03bvi-laplace.md}
+\includemd{fidello/_03bvi1-example.md}
+\includemd{fidello/_03bvii-separation-variables.md}
 \includemd{fidello/_03c-numerical-methods.md}
 \includemd{fidello/_03ci-eulers.md}
 \includemd{fidello/_03cii-runge-kutta.md}
