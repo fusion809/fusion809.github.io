@@ -52,7 +52,7 @@ This is a vector in the direction that $f$ increases most rapidly. The magnitude
 
 If we have a vector $\mathbf{v}$, we can calculate its divergence and curl and denote it using $\nabla$. Specifically the divergence is:
 \begin{align*}
-\nabla \dot \mathbf{v} &= \dfrac{\partial v_1}{\partial x} + \dfrac{\partial v_2}{\partial y} + \dfrac{\partial v_3}{\partial z}.
+\nabla \cdot \mathbf{v} &= \dfrac{\partial v_1}{\partial x} + \dfrac{\partial v_2}{\partial y} + \dfrac{\partial v_3}{\partial z}.
 \end{align*}
 As its name suggests, it is a measure of how much the vector field is diverging or converging at each point.
 
