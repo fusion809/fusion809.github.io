@@ -1378,7 +1378,13 @@ y' &= a_1 + \sum_{k=1}^{\infty} x^{3k-1} \left(\dfrac{3ka_0}{\prod_{i=0}^{k-1}(3
 y'(0) &= a_1. 
 \end{aligned}\]</div> Hence we can write \(y\) as: <div class="nonumber">\[\begin{aligned}
 y &= y(0) + y'(0)x + \sum_{k=1}^{\infty} x^{3k} \left(\dfrac{y(0)}{\prod_{i=0}^{k-1}(3k-3i)(3k-1-3i)} + \dfrac{y'(0) x}{\prod_{i=0}^{k-1}(3k+1-3i)(3k-3i)}\right). 
-\end{aligned}\]</div> <h3 id="assuming_an_exponential_solution"><a href="#assuming_an_exponential_solution" class="header-anchor">Assuming an exponential solution</a></h3></p>
+\end{aligned}\]</div> We can simplify the denominator a little using the fact that: <div class="nonumber">\[\begin{aligned}
+\prod_{i=0}^{k-1}(3k-3i)(3k-1-3i) &= \dfrac{(3k)!}{\prod_{i=0}^{k-1}(3k-2-3i)}  \\
+\prod_{i=0}^{k-1}(3k+1-3i)(3k-3i) &= \dfrac{(3k+1)!}{\prod_{i=0}^{k-1}(3k-1-3i)}. 
+\end{aligned}\]</div> Hence: <div class="nonumber">\[\begin{aligned}
+y &= y(0) + y'(0)x + \sum_{k=1}^{\infty} x^{3k} \left(\dfrac{y(0)\prod_{i=0}^{k-1}(3k-2-3i)}{(3k)!} + \dfrac{y'(0) x\prod_{i=0}^{k-1}(3k-1-3i)}{(3k+1)!}\right)  \\
+&= \sum_{k=0}^{\infty} x^{3k} \left(\dfrac{y(0)\prod_{i=0}^{k-1}(3k-2-3i)}{(3k)!} + \dfrac{y'(0) x\prod_{i=0}^{k-1}(3k-1-3i)}{(3k+1)!}\right). 
+\end{aligned}\]</div> We combined the first two terms into the sum by noting that if the upper bound for the product is less than the bottom bound we define the product as equalling one.  <h3 id="assuming_an_exponential_solution"><a href="#assuming_an_exponential_solution" class="header-anchor">Assuming an exponential solution</a></h3></p>
 <p>Another method we could use for this sort of ODE is only applicable to ODEs with constant coefficients. That is, ODEs of the form: <div class="nonumber">\[\begin{aligned}
 \sum_{i=0}^{n} a_i \dfrac{d^i y}{dx^i} &= 0. 
 \end{aligned}\]</div> Where \(a_i\) are constant numbers. In this method, we assume that: <div class="nonumber">\[\begin{aligned}
