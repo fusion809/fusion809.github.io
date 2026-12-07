@@ -29,8 +29,9 @@
 \includemd{fidello/_02hviii-determinant.md}
 \includemd{fidello/_02hviv-eigenvectors.md}
 \includemd{fidello/_02i-vectors.md}
-\includemd{fidello/_02j-newton-method.md}
-\includemd{fidello/_02k-fourier.md}
+\includemd{fidello/_02j-tensors.md}
+\includemd{fidello/_02k-newton-method.md}
+\includemd{fidello/_02l-fourier.md}
 \includemd{fidello/_03-differential-equations.md}
 \includemd{fidello/_03a-sturm-liouville.md}
 \includemd{fidello/_03b-analytic-differential.md}
