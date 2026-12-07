@@ -11,3 +11,4 @@ In the Einstein summation notation, if we have an index appear in a subscript as
 \begin{align*}
 ds^2 = dx^2 + dy^2 + dz^2.
 \end{align*}
+This concept of distance is extended in relativity to provide a measure of distance in spacetime, which is also known as proper time. In relativity, we usually use Greek letters for subscripts and superscripts when they include elements for both space and time though.
