@@ -182,7 +182,7 @@ anim &#61; @animate for i in eachindex&#40;sol.t&#41;
 end
 
 gif&#40;anim, &quot;Double_pendulum.gif&quot;, fps&#61;fps&#41;</code></pre>
-<p><div class="franklin-toc"><ol><li><a href="#prerequisite_mathematics">Prerequisite mathematics</a><ol><li><a href="#mathematical_symbols">Mathematical symbols</a></li><li><a href="#integration_by_parts">Integration by parts</a></li><li><a href="#maclaurin_and_taylor_series">Maclaurin and Taylor series</a></li><li><a href="#complex_numbers">Complex numbers</a><ol><li><a href="#complex_analysis">Complex analysis</a></li></ol></li><li><a href="#partial_derivatives">Partial derivatives</a><ol><li><a href="#heat_equation">Heat equation</a></li></ol></li><li><a href="#product_notation">Product notation</a></li><li><a href="#kronecker_delta_function">Kronecker delta function</a></li><li><a href="#matrices">Matrices</a><ol><li><a href="#basic_terminology">Basic terminology</a></li><li><a href="#additionsubtraction">Addition/subtraction</a></li><li><a href="#scalar_multiplication">Scalar multiplication</a></li><li><a href="#matrix_multiplication">Matrix multiplication</a></li><li><a href="#inversion">Inversion</a></li><li><a href="#simultaneous_equations">Simultaneous equations</a></li><li><a href="#gaussian_elimination">Gaussian elimination</a></li><li><a href="#determinant">Determinant</a></li><li><a href="#eigenvectors_and_eigenvalues">Eigenvectors and eigenvalues</a></li></ol></li><li><a href="#newtons_method">Newton&#39;s method</a></li><li><a href="#fourier_series">Fourier series</a></li><li><a href="#vectors_and_vector_calculus">Vectors and vector calculus</a><ol><li><a href="#vector_calculus">Vector calculus</a></li></ol></li></ol></li><li><a href="#differential_equations">Differential equations</a><ol><li><a href="#sturm-liouville_problems">Sturm-Liouville problems</a></li><li><a href="#analytical_solution_methods">Analytical solution methods</a><ol><li><a href="#rearranging_and_integrating">Rearranging and integrating</a></li><li><a href="#integrating_factor_method">Integrating factor method</a><ol><li><a href="#example_yycosx">Example: \(y''+y'=\cos{x}\)</a></li></ol></li><li><a href="#power_series_method">Power series method</a><ol><li><a href="#example_yy">Example: \(y'=y\)</a></li><li><a href="#example_y-xy0">Example: \(y''-xy=0\)</a></li></ol></li><li><a href="#assuming_an_exponential_solution">Assuming an exponential solution</a></li><li><a href="#assuming_an_exponential_solution_in_matrix_form">Assuming an exponential solution in matrix form</a></li><li><a href="#laplace_transform">Laplace transform</a><ol><li><a href="#example_y-ycosx">Example: \(y''-y=\cos{x}\)</a></li></ol></li><li><a href="#separation_of_variables">Separation of variables</a></li></ol></li><li><a href="#numerical_methods_for_initial_value_problems">Numerical methods for initial value problems</a><ol><li><a href="#eulers_method">Euler&#39;s method</a></li><li><a href="#runge-kutta_methods">Runge-Kutta methods</a></li><li><a href="#runge-kutta-fehlberg_45th-order_method">Runge-Kutta-Fehlberg 4/5th-order method</a></li></ol></li><li><a href="#finite_difference_method">Finite difference method</a><ol><li><a href="#second-order_example">Second-order example</a></li><li><a href="#fourth-order_example">Fourth-order example</a></li><li><a href="#tenth-order_example">Tenth-order example</a></li></ol></li><li><a href="#spectral_methods">Spectral methods</a><ol><li><a href="#collocation_method">Collocation method</a></li><li><a href="#choice_of_basis_functions">Choice of basis functions</a></li><li><a href="#convergence_rates">Convergence rates</a></li><li><a href="#semi-analytical_vs_numerical_methods">Semi-analytical vs numerical methods</a></li><li><a href="#related_methods">Related methods</a></li><li><a href="#caveats">Caveats</a></li><li><a href="#galerkin_method">Galerkin method</a></li><li><a href="#chebyshev_spectral_methods">Chebyshev spectral methods</a></li><li><a href="#example_airy_equation_on_semi-infinite_domain">Example: Airy equation on semi-infinite domain</a><ol><li><a href="#collocation_method__2">Collocation method</a></li><li><a href="#galerkin_method__2">Galerkin method</a></li></ol></li><li><a href="#eigenvalue_problems">Eigenvalue problems</a></li><li><a href="#fourier_transform">Fourier transform</a></li></ol></li><li><a href="#numerical_solution_methods_for_partial_differential_equations">Numerical solution methods for partial differential equations</a><ol><li><a href="#example_heat_equation">Example: heat equation</a><ol><li><a href="#finite_difference_method__2">Finite difference method</a></li><li><a href="#chebyshev_collocation_approach">Chebyshev collocation approach</a></li></ol></li></ol></li><li><a href="#newton-kantorovich_method">Newton-Kantorovich method</a></li></ol></li><li><a href="#lagrangian_mechanics">Lagrangian mechanics</a><ol><li><a href="#euler-lagrange_equations">Euler-Lagrange equations</a></li><li><a href="#derivation">Derivation</a></li><li><a href="#terminology">Terminology</a></li><li><a href="#non-conservative_forces">Non-conservative forces</a></li><li><a href="#examples">Examples</a><ol><li><a href="#single_pendulum">Single pendulum</a><ol><li><a href="#without_air_resistance">Without air resistance</a></li><li><a href="#with_air_resistance">With air resistance</a></li></ol></li><li><a href="#gravitational_two-body_problem">Gravitational two-body problem</a></li><li><a href="#gravitational_three-body_problem">Gravitational three-body problem</a><ol><li><a href="#simulation">Simulation</a></li></ol></li><li><a href="#gravitational_n-body_problem">Gravitational \(n\)-body problem</a><ol><li><a href="#three-body_problem_comparison">Three-body problem comparison</a></li><li><a href="#simulation__2">Simulation</a></li></ol></li><li><a href="#double_pendulum">Double pendulum</a></li></ol></li></ol></li><li><a href="#hamiltonian_mechanics">Hamiltonian mechanics</a><ol><li><a href="#derivation__2">Derivation</a></li><li><a href="#non-conservative_forces__2">Non-conservative forces</a></li><li><a href="#symplectic_integration">Symplectic integration</a></li><li><a href="#examples__2">Examples</a><ol><li><a href="#simple_pendulum">Simple pendulum</a></li><li><a href="#dampened_single_pendulum">Dampened single pendulum</a></li><li><a href="#projectile_motion">Projectile motion</a></li></ol></li></ol></li><li><a href="#poisson_brackets">Poisson brackets</a></li><li><a href="#noethers_theorem">Noether&#39;s theorem</a></li><li><a href="#hamilton-jacobi_equation">Hamilton-Jacobi equation</a><ol><li><a href="#example_simple_pendulum">Example: simple pendulum</a></li></ol></li><li><a href="#connections">Connections</a><ol><li><a href="#special_relativity">Special relativity</a><ol><li><a href="#classical_limit_of_kinetic_energy">Classical limit of kinetic energy</a></li></ol></li><li><a href="#general_relativity">General relativity</a></li><li><a href="#quantum_mechanics">Quantum mechanics</a><ol><li><a href="#path-integral_formulation">Path-integral formulation</a></li><li><a href="#operator_formalism">Operator formalism</a></li></ol></li><li><a href="#quantum_field_theory">Quantum field theory</a></li></ol></li><li><a href="#reference-list-title">Reference list</a></li></ol></div> <h1 id="prerequisite_mathematics"><a href="#prerequisite_mathematics" class="header-anchor">Prerequisite mathematics</a></h1></p>
+<p><div class="franklin-toc"><ol><li><a href="#prerequisite_mathematics">Prerequisite mathematics</a><ol><li><a href="#mathematical_symbols">Mathematical symbols</a></li><li><a href="#integration_by_parts">Integration by parts</a></li><li><a href="#maclaurin_and_taylor_series">Maclaurin and Taylor series</a></li><li><a href="#complex_numbers">Complex numbers</a><ol><li><a href="#complex_analysis">Complex analysis</a></li></ol></li><li><a href="#partial_derivatives">Partial derivatives</a><ol><li><a href="#heat_equation">Heat equation</a></li></ol></li><li><a href="#product_notation">Product notation</a></li><li><a href="#kronecker_delta_function">Kronecker delta function</a></li><li><a href="#matrices">Matrices</a><ol><li><a href="#basic_terminology">Basic terminology</a></li><li><a href="#additionsubtraction">Addition/subtraction</a></li><li><a href="#scalar_multiplication">Scalar multiplication</a></li><li><a href="#matrix_multiplication">Matrix multiplication</a></li><li><a href="#inversion">Inversion</a></li><li><a href="#simultaneous_equations">Simultaneous equations</a></li><li><a href="#gaussian_elimination">Gaussian elimination</a></li><li><a href="#determinant">Determinant</a></li><li><a href="#eigenvectors_and_eigenvalues">Eigenvectors and eigenvalues</a></li></ol></li><li><a href="#newtons_method">Newton&#39;s method</a></li><li><a href="#fourier_series">Fourier series</a></li><li><a href="#vectors">Vectors</a><ol><li><a href="#vector_calculus">Vector calculus</a></li></ol></li></ol></li><li><a href="#differential_equations">Differential equations</a><ol><li><a href="#sturm-liouville_problems">Sturm-Liouville problems</a></li><li><a href="#analytical_solution_methods">Analytical solution methods</a><ol><li><a href="#rearranging_and_integrating">Rearranging and integrating</a></li><li><a href="#integrating_factor_method">Integrating factor method</a><ol><li><a href="#example_yycosx">Example: \(y''+y'=\cos{x}\)</a></li></ol></li><li><a href="#power_series_method">Power series method</a><ol><li><a href="#example_yy">Example: \(y'=y\)</a></li><li><a href="#example_y-xy0">Example: \(y''-xy=0\)</a></li></ol></li><li><a href="#assuming_an_exponential_solution">Assuming an exponential solution</a></li><li><a href="#assuming_an_exponential_solution_in_matrix_form">Assuming an exponential solution in matrix form</a></li><li><a href="#laplace_transform">Laplace transform</a><ol><li><a href="#example_y-ycosx">Example: \(y''-y=\cos{x}\)</a></li></ol></li><li><a href="#separation_of_variables">Separation of variables</a></li></ol></li><li><a href="#numerical_methods_for_initial_value_problems">Numerical methods for initial value problems</a><ol><li><a href="#eulers_method">Euler&#39;s method</a></li><li><a href="#runge-kutta_methods">Runge-Kutta methods</a></li><li><a href="#runge-kutta-fehlberg_45th-order_method">Runge-Kutta-Fehlberg 4/5th-order method</a></li></ol></li><li><a href="#finite_difference_method">Finite difference method</a><ol><li><a href="#second-order_example">Second-order example</a></li><li><a href="#fourth-order_example">Fourth-order example</a></li><li><a href="#tenth-order_example">Tenth-order example</a></li></ol></li><li><a href="#spectral_methods">Spectral methods</a><ol><li><a href="#collocation_method">Collocation method</a></li><li><a href="#choice_of_basis_functions">Choice of basis functions</a></li><li><a href="#convergence_rates">Convergence rates</a></li><li><a href="#semi-analytical_vs_numerical_methods">Semi-analytical vs numerical methods</a></li><li><a href="#related_methods">Related methods</a></li><li><a href="#caveats">Caveats</a></li><li><a href="#galerkin_method">Galerkin method</a></li><li><a href="#chebyshev_spectral_methods">Chebyshev spectral methods</a></li><li><a href="#example_airy_equation_on_semi-infinite_domain">Example: Airy equation on semi-infinite domain</a><ol><li><a href="#collocation_method__2">Collocation method</a></li><li><a href="#galerkin_method__2">Galerkin method</a></li></ol></li><li><a href="#eigenvalue_problems">Eigenvalue problems</a></li><li><a href="#fourier_transform">Fourier transform</a></li></ol></li><li><a href="#numerical_solution_methods_for_partial_differential_equations">Numerical solution methods for partial differential equations</a><ol><li><a href="#example_heat_equation">Example: heat equation</a><ol><li><a href="#finite_difference_method__2">Finite difference method</a></li><li><a href="#chebyshev_collocation_approach">Chebyshev collocation approach</a></li></ol></li></ol></li><li><a href="#newton-kantorovich_method">Newton-Kantorovich method</a></li></ol></li><li><a href="#lagrangian_mechanics">Lagrangian mechanics</a><ol><li><a href="#euler-lagrange_equations">Euler-Lagrange equations</a></li><li><a href="#derivation">Derivation</a></li><li><a href="#terminology">Terminology</a></li><li><a href="#non-conservative_forces">Non-conservative forces</a></li><li><a href="#examples">Examples</a><ol><li><a href="#single_pendulum">Single pendulum</a><ol><li><a href="#without_air_resistance">Without air resistance</a></li><li><a href="#with_air_resistance">With air resistance</a></li></ol></li><li><a href="#gravitational_two-body_problem">Gravitational two-body problem</a></li><li><a href="#gravitational_three-body_problem">Gravitational three-body problem</a><ol><li><a href="#simulation">Simulation</a></li></ol></li><li><a href="#gravitational_n-body_problem">Gravitational \(n\)-body problem</a><ol><li><a href="#three-body_problem_comparison">Three-body problem comparison</a></li><li><a href="#simulation__2">Simulation</a></li></ol></li><li><a href="#double_pendulum">Double pendulum</a></li></ol></li></ol></li><li><a href="#hamiltonian_mechanics">Hamiltonian mechanics</a><ol><li><a href="#derivation__2">Derivation</a></li><li><a href="#non-conservative_forces__2">Non-conservative forces</a></li><li><a href="#symplectic_integration">Symplectic integration</a></li><li><a href="#examples__2">Examples</a><ol><li><a href="#simple_pendulum">Simple pendulum</a></li><li><a href="#dampened_single_pendulum">Dampened single pendulum</a></li><li><a href="#projectile_motion">Projectile motion</a></li></ol></li></ol></li><li><a href="#poisson_brackets">Poisson brackets</a></li><li><a href="#noethers_theorem">Noether&#39;s theorem</a></li><li><a href="#hamilton-jacobi_equation">Hamilton-Jacobi equation</a><ol><li><a href="#example_simple_pendulum">Example: simple pendulum</a></li></ol></li><li><a href="#electromagnetism_and_maxwells_equations">Electromagnetism and Maxwell&#39;s equations</a><ol><li><a href="#electromagnetic_waves">Electromagnetic waves</a></li></ol></li><li><a href="#connections">Connections</a><ol><li><a href="#special_relativity">Special relativity</a><ol><li><a href="#classical_limit_of_kinetic_energy">Classical limit of kinetic energy</a></li></ol></li><li><a href="#general_relativity">General relativity</a></li><li><a href="#quantum_mechanics">Quantum mechanics</a><ol><li><a href="#path-integral_formulation">Path-integral formulation</a></li><li><a href="#operator_formalism">Operator formalism</a></li></ol></li><li><a href="#quantum_field_theory">Quantum field theory</a></li></ol></li><li><a href="#reference-list-title">Reference list</a></li></ol></div> <h1 id="prerequisite_mathematics"><a href="#prerequisite_mathematics" class="header-anchor">Prerequisite mathematics</a></h1></p>
 <p>There are several pieces of prerequisite mathematics I need to cover in order for this article to make sense for you.  <h2 id="mathematical_symbols"><a href="#mathematical_symbols" class="header-anchor">Mathematical symbols</a></h2>
 <table><tr><th align="right">Symbol</th><th align="right">Meaning</th></tr><tr><td align="right">\(\bmod\)</td><td align="right">Modulus operator; \(n \bmod 3\) gives the remainder from dividing \(n\) by \(3\).</td></tr><tr><td align="right">\(\stackrel{\text{def}}{=}\)</td><td align="right">Defined as.</td></tr><tr><td align="right">\(\forall\)</td><td align="right">For all.</td></tr><tr><td align="right">\(\implies\)</td><td align="right">Implies or follows.</td></tr><tr><td align="right">\(\in\)</td><td align="right">Element of.</td></tr><tr><td align="right">\(\land\)</td><td align="right">Logical &quot;and&quot;.</td></tr><tr><td align="right">\(\mathbb{R}\)</td><td align="right">Set of all real numbers.</td></tr><tr><td align="right">\(\mathbb{Z}\)</td><td align="right">Set of all integers.</td></tr><tr><td align="right">\(\mathbb{Z}^{+}\)</td><td align="right">Set of all positive integers.</td></tr><tr><td align="right">\(\therefore\)</td><td align="right">Therefore.</td></tr></table>
  <h2 id="integration_by_parts"><a href="#integration_by_parts" class="header-anchor">Integration by parts</a></h2></p>
@@ -749,7 +749,7 @@ println&#40;&quot;Animation written to: &#36;OUTPUT_FILE&quot;&#41;</code></pre>
 \end{cases}. 
 \end{aligned}\]</div> <h2 id="matrices"><a href="#matrices" class="header-anchor">Matrices</a></h2></p>
 <p>Matrices are very important in physics and mathematics. In fact, the first formulation of quantum mechanics to be developed was based on matrices and is also called matrix mechanics. Further, vectors are a type of matrix. General relativity and quantum field theory also make extensive use of tensors, which can be thought of as an extension of matrices. Further, when you fit a line of best fit to a scatter plot this involves matrices.  <h3 id="basic_terminology"><a href="#basic_terminology" class="header-anchor">Basic terminology</a></h3></p>
-<p>Matrices have two potential dimensions &mdash; rows and columns. As such the dimensions or size of a matrix is described as being \(m\times n\) where \(m\) is the number of rows and \(n\) is the number of columns. If a matrix has an equal number of rows and columns, it is said to be a square matrix. For instance: <div class="nonumber">\[\begin{alignedat}{2}
+<p>Matrices have two potential dimensions &mdash; rows and columns. As such the dimensions or size of a matrix is described as being \(m\times n\) where \(m\) is the number of rows and \(n\) is the number of columns. If a matrix has an equal number of rows and columns, it is said to be a square matrix. We will denote all vectors and matrices with bold typeface to clearly distinguish them from scalars, which are non-matrix quantities, e.g. 5 is a scalar as it is just a number. For instance: <div class="nonumber">\[\begin{alignedat}{2}
 \mathbf{A} &= \begin{bmatrix}
 1 & 2 \\
 3 & 4
@@ -774,7 +774,7 @@ println&#40;&quot;Animation written to: &#36;OUTPUT_FILE&quot;&#41;</code></pre>
 -2 & -2
 \end{bmatrix}. 
 \end{alignedat}\]</div> <h3 id="scalar_multiplication"><a href="#scalar_multiplication" class="header-anchor">Scalar multiplication</a></h3></p>
-<p>If you multiply a matrix by a scalar, which is simply a number, then you just multiply each element of the matrix by that scalar. For instance: <div class="nonumber">\[\begin{alignedat}{3}
+<p>If you multiply a matrix by a scalar, then you just multiply each element of the matrix by that scalar. For instance: <div class="nonumber">\[\begin{alignedat}{3}
 3\begin{bmatrix}
 2 & 1 \\
 3 & 5
@@ -1203,12 +1203,12 @@ function newton_system&#40;&#41;
 end
 
 x, y &#61; newton_system&#40;&#41;</code></pre> <pre><code class="plaintext code-output">Iteration 1: correction magnitude = 7.171592071160942
-Iteration 2: correction magnitude = 3.3846060587446156
-Iteration 3: correction magnitude = 1.558372734342074
+Iteration 2: correction magnitude = 3.3846060587446165
+Iteration 3: correction magnitude = 1.5583727343420737
 Iteration 4: correction magnitude = 0.6015046278196632
 Iteration 5: correction magnitude = 0.1278352945181429
-Iteration 6: correction magnitude = 0.00634735828336772
-Iteration 7: correction magnitude = 1.5726214269007225e-5
+Iteration 6: correction magnitude = 0.00634735828336773
+Iteration 7: correction magnitude = 1.5726214268923762e-5
 Iteration 8: correction magnitude = 9.653699887703496e-11
 Iteration 9: correction magnitude = 3.006347332366074e-16
 
@@ -1227,7 +1227,7 @@ b_n &= \dfrac{1}{L} \int_{-L}^{L} f(x) \sin{\left(\dfrac{2\pi nx}{L}\right)} dx 
 f(x) &= \sum_{n=-\infty}^{\infty} c_n e^{\frac{2\pi i n x}{T}}. 
 \end{aligned}\]</div> Where: <div class="nonumber">\[\begin{aligned}
 c_n &= \dfrac{1}{T} \int_0^T f(x) e^{-\frac{2\pi i nx}{T}} dx. 
-\end{aligned}\]</div> <h2 id="vectors_and_vector_calculus"><a href="#vectors_and_vector_calculus" class="header-anchor">Vectors and vector calculus</a></h2></p>
+\end{aligned}\]</div> <h2 id="vectors"><a href="#vectors" class="header-anchor">Vectors</a></h2></p>
 <p>Vectors can be thought of as arrows in space. They have \(n\) components in \(n\)-dimensional space. So a vector in three-dimensional space will have three components. Vectors have two important qualities: direction and length. If you have a vector \(\mathbf{v}\), its magnitude &#40;or length&#41; is denoted as \(|\mathbf{v}|\) and is calculated by squaring each component of the vector, adding these squared components together, and taking the square root of the result. This is a result of the Pythagorean theorem. </p>
 <p>Say we have a vector \(\mathbf{v}=(1,1,1)\). This means it has length \(1\) along the \(x\) axis, \(1\) along the \(y\) axis and \(1\) along the \(z\) axis. So its overall length is \(|\mathbf{v}|=\sqrt{1^2+1^2+1^2}=\sqrt{3}\). The positive signs indicate that it is pointing in the positive \(x\), \(y\) and \(z\) directions, too. We can also write this vector as \(\mathbf{v}=1\hat{\mathbf{i}}+1\hat{\mathbf{j}}+1\hat{\mathbf{k}}\), where \(\hat{\mathbf{i}}\), \(\hat{\mathbf{j}}\) and \(\hat{\mathbf{k}}\) are the unit vectors in the \(x\), \(y\) and \(z\) directions, respectively. They are unit vectors because they are of length \(1\). </p>
 <p>This means that: <div class="nonumber">\[\begin{aligned}
@@ -2310,29 +2310,29 @@ println&#40;&quot;\nMaximum difference from cos&#40;x&#41;: &quot;,
         maximum&#40;abs.&#40;y .- y_exact&#41;&#41;&#41;</code></pre> Which produces the output: <pre><code class="plaintext code-output">21×4 DataFrame
  Row │ x         Approximation  Exact         Error
      │ Float64   Float64        Float64       Float64
-─────┼────────────────────────────────────────────────────
+─────┼───────────────────────────────────────────────────
    1 │ 0.0          1.0          1.0          0.0
-   2 │ 0.314159     0.951057     0.951057     2.52621e-10
-   3 │ 0.628319     0.809017     0.809017     2.13372e-9
-   4 │ 0.942478     0.587785     0.587785     4.16658e-9
-   5 │ 1.25664      0.309017     0.309017     5.8179e-9
-   6 │ 1.5708       6.89341e-9   6.12323e-17  6.89341e-9
-   7 │ 1.88496     -0.309017    -0.309017     7.29312e-9
-   8 │ 2.19911     -0.587785    -0.587785     6.99516e-9
-   9 │ 2.51327     -0.809017    -0.809017     6.04367e-9
-  10 │ 2.82743     -0.951057    -0.951057     4.54351e-9
+   2 │ 0.314159     0.951057     0.951057     1.9089e-8
+   3 │ 0.628319     0.809017     0.809017     3.89237e-8
+   4 │ 0.942478     0.587785     0.587785     5.48036e-8
+   5 │ 1.25664      0.309017     0.309017     6.53453e-8
+   6 │ 1.5708       6.94843e-8   6.12323e-17  6.94843e-8
+   7 │ 1.88496     -0.309017    -0.309017     6.68206e-8
+   8 │ 2.19911     -0.587785    -0.587785     5.76322e-8
+   9 │ 2.51327     -0.809017    -0.809017     4.28337e-8
+  10 │ 2.82743     -0.951056    -0.951057     2.38851e-8
   11 │ 3.14159     -1.0         -1.0          2.64906e-9
-  12 │ 3.45575     -0.951057    -0.951057     5.48353e-10
-  13 │ 3.76991     -0.809017    -0.809017     1.55557e-9
-  14 │ 4.08407     -0.587785    -0.587785     3.4643e-9
-  15 │ 4.39823     -0.309017    -0.309017     5.00271e-9
-  16 │ 4.71239     -6.03518e-9  -1.83697e-16  6.03518e-9
-  17 │ 5.02655      0.309017     0.309017     6.47792e-9
-  18 │ 5.34071      0.587785     0.587785     6.29287e-9
-  19 │ 5.65487      0.809017     0.809017     5.46551e-9
-  20 │ 5.96903      0.951057     0.951057     4.24778e-9
+  12 │ 3.45575     -0.951057    -0.951057     1.87933e-8
+  13 │ 3.76991     -0.809017    -0.809017     3.83455e-8
+  14 │ 4.08407     -0.587785    -0.587785     5.41014e-8
+  15 │ 4.39823     -0.309017    -0.309017     6.45301e-8
+  16 │ 4.71239     -6.8626e-8   -1.83697e-16  6.8626e-8
+  17 │ 5.02655      0.309017     0.309017     6.60054e-8
+  18 │ 5.34071      0.587785     0.587785     5.69299e-8
+  19 │ 5.65487      0.809017     0.809017     4.22555e-8
+  20 │ 5.96903      0.951056     0.951057     2.35894e-8
   21 │ 6.28319      1.0          1.0          0.0
-Maximum difference from cos(x): 7.293117609830091e-9
+Maximum difference from cos(x): 6.948426630323398e-8
 </code></pre></p>
 <p>As you can see from Code Listing <span class="code-listing-ref" data-label="findiff10th"><a class="code-listing-number" href="#"></a></span>, I tried implementing higher-order finite difference estimates of the solution and an interesting trend emerged. My matrices became increasingly poorly conditioned. For the tenth-order scheme, for instance, we obtained a condition number of \(6.11\times 10^{10}\). To put this into perspective, the fourth-order method&#39;s condition number was \(1.51\times 10^6\). The second-order method&#39;s condition number was a mere 4,838.</p>
 <p>It is important to note, however, that so far we have only applied the finite difference method to linear differential equations and this is for good reason. When we try to apply it to nonlinear differential equations, we get a nonlinear system of algebraic equations which are much more challenging to solve. There are ways around this, for instance we can use Newton&#39;s method to solve the algebraic equation system that arises, and we can also try linearizing our differential equation using a technique known as the Newton-Kantorovich method (<a class="citation" data-bib-key="Ym95ZF9jaGVieXNoZXZfMjAwMA==" data-bib-entry="Qm95ZCwgSi4gUC4gKDIwMDApLiA8YSBocmVmPSJodHRwczovL2RlcHRzLndhc2hpbmd0b24uZWR1L3BoNTA2L0JveWQucGRmIj48ZW0+Q2hlYnlzaGV2IGFuZCBGb3VyaWVyIFNwZWN0cmFsIE1ldGhvZHM8L2VtPjwvYT4uIERPVkVSIFB1YmxpY2F0aW9ucywgSW5jLg==" href="#reference-626f79645f6368656279736865765f32303030">Boyd, 2000, p. 526-535</a>). Each of these presents its own challenges though.  <h2 id="spectral_methods"><a href="#spectral_methods" class="header-anchor">Spectral methods</a></h2></p>
@@ -2515,20 +2515,20 @@ println&#40;&quot;\nMaximum absolute error: &quot;, maximum&#40;abs.&#40;u .- ue
  Row │ y             x             Approximation  Exact         Error
      │ Float64       Float64       Float64        Float64       Float64
 ─────┼──────────────────────────────────────────────────────────────────────
-   1 │ -1.0             0.0          0.355028     0.355028      0.0
-   2 │ -0.996917        0.0154371    0.351033     0.351033      3.35565e-13
-   3 │ -0.987688        0.0619396    0.339011     0.339011      5.25691e-14
+   1 │ -1.0             0.0          0.355028     0.355028      1.66533e-16
+   2 │ -0.996917        0.0154371    0.351033     0.351033      3.35676e-13
+   3 │ -0.987688        0.0619396    0.339011     0.339011      5.2458e-14
    4 │ -0.97237         0.140086     0.318926     0.318926      4.11449e-13
-   5 │ -0.951057        0.250856     0.290951     0.290951      2.11386e-13
-   6 │ -0.92388         0.395661     0.255767     0.255767      5.68212e-13
-   7 │ -0.891007        0.576378     0.214862     0.214862      4.79644e-13
-   8 │ -0.85264         0.795405     0.170704     0.170704      8.12739e-13
-   9 │ -0.809017        1.05573      0.126633     0.126633      8.5465e-13
-  10 │ -0.760406        1.36102      0.0863562    0.0863562     1.1542e-12
-  11 │ -0.707107        1.71573      0.0531192    0.0531192     1.31124e-12
-  12 │ -0.649448        2.12527      0.0287986    0.0287986     1.57742e-12
-  13 │ -0.587785        2.59616      0.0133761    0.0133761     1.78131e-12
-  14 │ -0.522499        3.1363       0.00513926   0.00513926    1.98337e-12
+   5 │ -0.951057        0.250856     0.290951     0.290951      2.11553e-13
+   6 │ -0.92388         0.395661     0.255767     0.255767      5.67879e-13
+   7 │ -0.891007        0.576378     0.214862     0.214862      4.80088e-13
+   8 │ -0.85264         0.795405     0.170704     0.170704      8.12378e-13
+   9 │ -0.809017        1.05573      0.126633     0.126633      8.54899e-13
+  10 │ -0.760406        1.36102      0.0863562    0.0863562     1.15404e-12
+  11 │ -0.707107        1.71573      0.0531192    0.0531192     1.31132e-12
+  12 │ -0.649448        2.12527      0.0287986    0.0287986     1.57738e-12
+  13 │ -0.587785        2.59616      0.0133761    0.0133761     1.78133e-12
+  14 │ -0.522499        3.1363       0.00513926   0.00513926    1.98336e-12
   15 │ -0.45399         3.75525      0.00156358   0.00156358    2.11517e-12
   16 │ -0.382683        4.46463      0.000356595  0.000356595   2.1652e-12
   17 │ -0.309017        5.27864      5.68688e-5   5.68688e-5    2.12113e-12
@@ -2557,7 +2557,7 @@ println&#40;&quot;\nMaximum absolute error: &quot;, maximum&#40;abs.&#40;u .- ue
   40 │  0.996917     6477.89        -3.83156e-20  0.0           3.83156e-20
   41 │  1.0           Inf            0.0          0.0           0.0
 
-Maximum absolute error: 2.1652029127960937e-12
+Maximum absolute error: 2.165203021216311e-12
 </code></pre></p>
 <p>The condition number of our matrix \(\mathrm{A}\) &#40;\(=\mathbf{D}_x^2 - \mathbf{Diag}{(x_i)}\)&#41; was 15,522.6. Which is much smaller than the matrices we obtained for the fourth and tenth-order finite difference method.  <h4 id="galerkin_method__2"><a href="#galerkin_method__2" class="header-anchor">Galerkin method</a></h4></p>
 <p>Code Listing <span class="code-listing-ref" data-label="galerkinairy"><a class="code-listing-number" href="#"></a></span> was used to implement the Galerkin method for solving Equation <span class="eqref">(<a href="#airy">38</a>)</span>. In this method, we use the test function \(v_j=(1-y^2)T_j(y)\) where \(j=0,1,2,3,...,n-2\). Why the \(1-y^2\) factor? Interestingly, it improves the condition number of the matrix we get. We will cover how later. Why only up to \(n-2\)? With our transformation, our Equation <span class="eqref">(<a href="#airy">38</a>)</span> becomes, in terms of \(y\): <div class="nonumber">\[\begin{aligned}
@@ -2726,20 +2726,20 @@ function report&#40;solution&#41;
 end
 
 solution &#61; airy_galerkin&#40;&#41;
-report&#40;solution&#41;</code></pre> <pre><code class="plaintext code-output">Condition number = 69.70497771118791
+report&#40;solution&#41;</code></pre> <pre><code class="plaintext code-output">Condition number = 69.70497771118792
 n = 40, L = 10.0, quadrature points = 88
 
       x       Galerkin u(x)        Ai(x)          absolute error
-0.0           0.35502805389   0.35502805389  1.6653345369377348e-16
-0.5           0.23169360648   0.23169360648  1.5363821326275229e-12
-1.0           0.13529241631   0.13529241631  5.637157407534232e-13
-2.0          0.034924130425  0.034924130423  1.6261089696989472e-12
-4.0        0.00095156385936  0.0009515638512  8.152091415108975e-12
-8.0         4.6927590647e-8  4.6922076161e-8  5.514485735812245e-12
-12.0      -8.8012166999e-12  1.3931846889000002e-13  8.940535168770522e-12
+0.0           0.35502805389   0.35502805389  1.1102230246251565e-16
+0.5           0.23169360648   0.23169360648  1.5365486660812167e-12
+1.0           0.13529241631   0.13529241631  5.63882274207117e-13
+2.0          0.034924130425  0.034924130423  1.626053458547716e-12
+4.0        0.00095156385936  0.0009515638512  8.15206365953336e-12
+8.0         4.6927590661e-8  4.6922076161e-8  5.514499613600053e-12
+12.0       -8.801209761e-12  1.3931846889000002e-13  8.940528229876618e-12
 
-max error on [0,12]: 1.0991245727811244e-11
-boundary residuals: |u(0)-Ai(0)| = 1.6653345369377348e-16, |u(∞)| = 3.469446951953614e-17
+max error on [0,12]: 1.0991259605599052e-11
+boundary residuals: |u(0)-Ai(0)| = 1.1102230246251565e-16, |u(∞)| = 2.0816681711721685e-17
 </code></pre></p>
 <p>As we can see from the above output, \(\mathbf{A}\) has a condition number of about 70. When I opted for \(v_j(y)=T_j(y)\), the condition number was about \(5.6\times 10^6\). As for \(v_j=(1-y)T_j(y)\) &#40;which just addresses the \(y=1\) and \(x=\infty\) singularity&#41; it gave the condition number of \(33,575.5\). Which suggests that \(v_j(y)=(1-y^2)T_j(y)\) is optimal from a numerical stability perspective. <h3 id="eigenvalue_problems"><a href="#eigenvalue_problems" class="header-anchor">Eigenvalue problems</a></h3></p>
 <p>An important issue I should probably address is how do we solve Sturm-Liouville and other differential equations with eigenvalues? Well, the answer is that we construct an eigenvector equation of the form: <div class="nonumber">\[\begin{aligned}
@@ -3781,7 +3781,7 @@ GLMakie.record&#40;
 end</code></pre>
 <pre><code class="plaintext code-output">Number of unknowns: 137180
 Spatial derivative matrix dimensions: (6859, 6859)
-Residual (error estimate): 1.1437728619932828e-7
+Residual (error estimate): 1.0580074074897487e-7
 Minimum temperature: 0.00000000
 Maximum temperature: 2495.07227474
 </code></pre>
@@ -3962,10 +3962,10 @@ p1 &#61; plot&#40;
     linewidth &#61; 2
 &#41;
 
-savefig&#40;p1, &quot;pendulum_theta.svg&quot;&#41;</code></pre> <pre><code class="plaintext code-output">Iteration 1: correction magnitude = 0.03708233882773175
-Iteration 2: correction magnitude = 0.0009045033128063782
-Iteration 3: correction magnitude = 1.7732329421706107e-7
-Iteration 4: correction magnitude = 8.074207710464491e-13
+savefig&#40;p1, &quot;pendulum_theta.svg&quot;&#41;</code></pre> <pre><code class="plaintext code-output">Iteration 1: correction magnitude = 0.037082338828875024
+Iteration 2: correction magnitude = 0.0009045033139748112
+Iteration 3: correction magnitude = 1.773233192415757e-7
+Iteration 4: correction magnitude = 4.989112079927708e-13
 Newton-Kantorovich iteration converged.
 </code></pre> <figure id="newtonkantorovichplot" style="float: right;"><img src="/pendulum_theta.svg" width="600px"/><figcaption> Newton-Kantorovich solution to the simple pendulum equation.</figcaption></figure></p>
 <p>In this example, we used our knowledge of the problem to determine a viable initial guess. We often do not have this luxury and in this event, we will need to rely on another method. When we have an initial value problem like we did in this case, we can use a method such as Runge-Kutta fourth-order method to provide this initial guess. Alternatively, if we do not have initial conditions but instead have boundary or other conditions, we can try to approximate the corresponding initial conditions and then apply these initial value problem solving methods to get our initial guess. Sometimes we can get away with using a solution to our differential equation that is based on its Taylor series &#40;e.g. Equation <span class="eqref">(<a href="#maclaurinsimppen">56</a>)</span> for the simple pendulum&#41; as our initial guess.  <h1 id="lagrangian_mechanics"><a href="#lagrangian_mechanics" class="header-anchor">Lagrangian mechanics</a></h1></p>
@@ -5610,7 +5610,46 @@ t+\beta &= \pm \sqrt{2m}l\int \dfrac{1}{2\sqrt{E-mgl\sin{\theta}}} d\theta \nota
 &= \dfrac{-2g\cos{\theta}}{l}. \notag
 \end{align}\]</div> Dividing both sides by \(2\) yields: <div class="nonumber numbered-align">\[\begin{align}
 \ddot{\theta} &= -\dfrac{g}{l}\cos{\theta}. \notag
-\end{align}\]</div> Which we can see matches Equation <span class="eqref">(<a href="#simppen">54</a>)</span>. <h1 id="connections"><a href="#connections" class="header-anchor">Connections</a></h1></p>
+\end{align}\]</div> Which we can see matches Equation <span class="eqref">(<a href="#simppen">54</a>)</span>. <h1 id="electromagnetism_and_maxwells_equations"><a href="#electromagnetism_and_maxwells_equations" class="header-anchor">Electromagnetism and Maxwell&#39;s equations</a></h1></p>
+<p>Given I have covered the differential side of vector calculus, I thought I should provide a brief introduction to Maxwell&#39;s equations which utilize divergence and curl.</p>
+<p><div class="nonumber">\[\begin{aligned}
+\nabla \times \mathbf{E} &= -\frac{\partial \mathbf{B}}{\partial t}  \\
+\nabla \cdot \mathbf{E} &= \frac{\rho}{\varepsilon}  \\
+\nabla \times \mathbf{B} &= \mu \mathbf{J} + \mu \varepsilon \frac{\partial \mathbf{E}}{\partial t}  \\
+\nabla \cdot \mathbf{B} &= 0 
+\end{aligned}\]</div> Where \(\mathbf{E}\) is a vector representing the electric field, \(\mathbf{B}\) is a vector representing the magnetic field, \(\mathbf{J}\) is the electric current density vector, \(\rho\) is the electric charge density, \(\varepsilon\) is the dielectric permittivity and \(\mu\) is the magnetic permeability. </p>
+<h2 id="electromagnetic_waves"><a href="#electromagnetic_waves" class="header-anchor">Electromagnetic waves</a></h2>
+<p>In empty space, \(\rho=0\) and \(\mathbf{J}=\mathbf{0}\) as there is no electric charge and current. As for \(\mu\) and \(\varepsilon\) they become \(\mu_0\) and \(\varepsilon_0\) to represent their counterparts in empty space. Hence our equations become: <a id="curle" class="anchor"></a><a id="dive" class="anchor"></a><a id="curlb" class="anchor"></a><a id="divb" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
+\nabla \times \mathbf{E} &= -\frac{\partial \mathbf{B}}{\partial t} \tag{131} \\
+\nabla \cdot \mathbf{E} &= 0 \tag{132} \\
+\nabla \times \mathbf{B} &= \mu_0 \varepsilon_0 \dfrac{\partial \mathbf{E}}{\partial t} \tag{133} \\
+\nabla \cdot \mathbf{B} &= 0. \tag{134}
+\end{align}\]</div> Taking the curl of Equation <span class="eqref">(<a href="#curle">131</a>)</span> yields: <a id="maxwave" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
+\nabla \times (\nabla \times \mathbf{E}) &= \nabla \times \left( -\frac{\partial \mathbf{B}}{\partial t} \right) \notag \\
+&= -\dfrac{\partial}{\partial t} (\nabla \times \mathbf{B}) \notag \\
+&= -\dfrac{\partial}{\partial t} \left(\mu_0 \varepsilon_0 \dfrac{\partial \mathbf{E}}{\partial t}\right) \notag \\
+&= -\mu_0 \varepsilon_0 \dfrac{\partial^2 \mathbf{E}}{\partial t^2}. \tag{135}
+\end{align}\]</div> As for our left-hand side, we will apply the identity that \(\nabla \times \nabla \times \mathbf{F} = \nabla (\nabla \cdot \mathbf{F}) - \nabla^2 \mathbf{F}\). <div class="nonumber">\[\begin{aligned}
+\nabla \times (\nabla \times \mathbf{E}) &= \nabla (\nabla \cdot \mathbf{E}) - \nabla^2 \mathbf{E}. 
+\end{aligned}\]</div> Hence using Equation <span class="eqref">(<a href="#dive">132</a>)</span> we get: <div class="nonumber">\[\begin{aligned}
+\nabla \times (\nabla \times \mathbf{E}) &= \nabla (0) - \nabla^2 \mathbf{E}  \\
+&= -\nabla^2 \mathbf{E}. 
+\end{aligned}\]</div> Remembering that \(\nabla^2 = \Delta\), the Laplacian, Equation <span class="eqref">(<a href="#maxwave">135</a>)</span> becomes: <a id="maxwave2" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
+-\Delta \mathbf{E} &= -\mu_0 \varepsilon_0 \dfrac{\partial^2 \mathbf{E}}{\partial t^2} \notag \\
+\Delta \mathbf{E} &= \mu_0 \varepsilon_0 \dfrac{\partial^2 \mathbf{E}}{\partial t^2}. \tag{136}
+\end{align}\]</div> The wave equation is: <div class="nonumber">\[\begin{aligned}
+\Delta u &= \frac{1}{c^2} \dfrac{\partial^2 u}{\partial t^2}. 
+\end{aligned}\]</div> Where \(c\) is the speed of our wave. Hence Equation <span class="eqref">(<a href="#maxwave2">136</a>)</span> predicts the existence of electric waves with a speed: <div class="nonumber">\[\begin{aligned}
+c &= \frac{1}{\sqrt{\mu_0 \varepsilon_0}}. 
+\end{aligned}\]</div> If we take the curl of Equation <span class="eqref">(<a href="#curlb">133</a>)</span>, we get: <div class="nonumber">\[\begin{aligned}
+\nabla \times (\nabla \times \mathbf{B}) &= \nabla \times \left(\mu_0 \varepsilon_0 \dfrac{\partial \mathbf{E}}{\partial t}\right)  \\
+&= \mu_0 \varepsilon_0 \dfrac{\partial}{\partial t} (\nabla \times \mathbf{E})  \\
+&= \mu_0 \varepsilon_0 \dfrac{\partial}{\partial t} \left(-\dfrac{\partial \mathbf{B}}{\partial t}\right)  \\
+&= -\mu_0 \varepsilon_0 \dfrac{\partial^2 \mathbf{B}}{\partial t^2}. 
+\end{aligned}\]</div> Given Equation <span class="eqref">(<a href="#divb">134</a>)</span> and our later double curl identity, we can replace the left-hand side with \(-\Delta \mathbf{B}\): <div class="nonumber">\[\begin{aligned}
+-\Delta \mathbf{B} &= -\mu_0 \varepsilon_0 \dfrac{\partial^2 \mathbf{B}}{\partial t^2}  \\
+\Delta \mathbf{B} &= \mu_0 \varepsilon_0 \dfrac{\partial^2 \mathbf{B}}{\partial t^2}. 
+\end{aligned}\]</div> Hence Maxwell&#39;s equations also predict the existence of magnetic waves with a speed \(c=\dfrac{1}{\sqrt{\mu_0 \varepsilon_0}}\). Combined this predicts the existence of electromagnetic waves and a formula for calculating their speed, which does indeed yield the speed of light in a vacuum: \(c=299,792,458 \mathrm{m}\cdot \mathrm{s}^{-1}\).  <h1 id="connections"><a href="#connections" class="header-anchor">Connections</a></h1></p>
 <p>Classical mechanics provides the foundation that other fields of physics build on. </p>
 <p>For instance, special relativity provides corrections &#40;often called relativistic corrections&#41; to classical mechanics to account for effects that become pronounced at speeds comparable to \(c\), the speed of light in a vacuum. General relativity accounts for these effects, too, but also accounts for effects most noticeable in strong gravitational fields. </p>
 <p>Quantum mechanics instead focuses on what happens on small scales, namely the scale of atoms and subatomic particles. Like classical mechanics, quantum mechanics does not account for effects that become pronounced at speeds comparable to \(c\). </p>
@@ -5652,17 +5691,17 @@ T(v) &\approx \dfrac{mv^2}{2}.
 <p>In general relativity, we can use the Einstein-Hilbert action to derive the Einstein field equations &#40;EFEs&#41;. The EFEs are a series of partial differential equations that can be used to calculate the components of the metric tensor, \(g_{\mu\nu}\). The metric tensor is a type of matrix with sixteen total components that allow us to define proper time in curved spacetime. It has sixteen components because \(\mu\) and \(\nu\) can take on four different values each, corresponding to the four dimensions of spacetime &#40;e.g. in Cartesian coordinates they are \(t\), \(x\), \(y\) and \(z\)&#41;, so that gives us \(4\times 4=16\) combinations of possible \(\mu\) and \(\nu\) values. Proper time is analogous to distance in spacetime and is the time that passes locally for an observer. </p>
 <p>I should mention, in case you are unfamiliar, that in relativity, the passage of time itself is relative. Objects travelling close to the speed of light or in powerful gravitational fields have time pass substantially slower for them than those at lower velocities and in weaker gravitational fields. </p>
 <p>The Einstein-Hilbert action is: <div class="nonumber numbered-align">\[\begin{align}
-S &= \dfrac{c^4}{16\pi G} \int_{\mathbb{R}^4} R \sqrt{\left|\det{g_{\mu\nu}}\right|} d^4 x. \tag{131}
+S &= \dfrac{c^4}{16\pi G} \int_{\mathbb{R}^4} R \sqrt{\left|\det{g_{\mu\nu}}\right|} d^4 x. \tag{137}
 \end{align}\]</div> One major difference you may notice between the classical action and the Einstein-Hilbert action is that the classical action is integrated over time whereas the Einstein-Hilbert action is integrated over spacetime &#40;that is what the \(d^4x\) and \(\mathbb{R}^4\) are about&#41;. \(R\) is the Ricci scalar which is calculated based on \(g_{\mu\nu}\) and \(\det{g_{\mu\nu}}\) is the determinant of the metric tensor matrix. </p>
 <p>Another application of action in general relativity is that it can be used to calculate the path an object will take in curved spacetime. As the path the object follows will be the path that maximizes its proper time. The action for this calculation is:</p>
 <div class="nonumber numbered-align">\[\begin{align}
-S &= -mc \int_{\lambda_0}^{\lambda_f} \sqrt{\Big| g_{\mu\nu} \dfrac{dx^{\mu}}{d\lambda} \dfrac{dx^{\nu}}{d\lambda}\Big|}d\lambda. \tag{132}
+S &= -mc \int_{\lambda_0}^{\lambda_f} \sqrt{\Big| g_{\mu\nu} \dfrac{dx^{\mu}}{d\lambda} \dfrac{dx^{\nu}}{d\lambda}\Big|}d\lambda. \tag{138}
 \end{align}\]</div>
 <p>Why the \(-mc\) coefficient? Well, the negative sign is to ensure that minimizing \(S\) corresponds to maximizing the proper time. As for the \(mc\), it is to get our units right. See the integral itself is in units of metres. \(m\) is in units of kilograms and \(c\) is in units of metres per second. Consequently our units overall are \(\mathrm{kg} \cdot \mathrm{m}^2 \cdot \mathrm{s}^{-1}\). Action is in units of \(\mathrm{J}\cdot \mathrm{s}\), where \(\mathrm{J}\) denotes Joules, the SI standard unit of energy. Joules are, in turn, defined as \(\mathrm{kg}\cdot \mathrm{m}^2 \cdot \mathrm{s}^{-2}\). So \(\mathrm{J}\cdot \mathrm{s}\) is \(\mathrm{kg}\cdot \mathrm{m}^2 \cdot \mathrm{s}^{-1}\), which matches the units of our \(S\). I should also explain that in this integral, \(\lambda\) is an arbitrary parameter. Often we choose it to be proper time. Setting \(\delta S=0\) yields the geodesic equations which are a series of ordinary differential equations that maximize proper time.  <h2 id="quantum_mechanics"><a href="#quantum_mechanics" class="header-anchor">Quantum mechanics</a></h2></p>
 <p>We have seen in this article that there are multiple different formulations of classical mechanics. Similarly, there are multiple different formulations of quantum mechanics.  <h3 id="path-integral_formulation"><a href="#path-integral_formulation" class="header-anchor">Path-integral formulation</a></h3></p>
 <p>One formulation of quantum mechanics is the path-integral formulation developed by Richard Feynmann. In it, we expect our particle or wave to explore all possible paths and we integrate &#40;or sum&#41; over all those paths in order to compute the probability amplitude of our particle. The exploration of all possible paths is a consequence of the randomness of quantum mechanics. Specifically, we compute the integral:</p>
 <div class="nonumber numbered-align">\[\begin{align}
-K(\mathbf{x}_f, t_f; \mathbf{x}_0, t_0) &= \int_{\mathbf{x}(t_0)=\mathbf{x}_0}^{\mathbf{x}(t_f)=\mathbf{x}_f} e^{\frac{iS(\mathbf{x})}{\hbar}} \mathcal{D}\mathbf{x}. \tag{133}
+K(\mathbf{x}_f, t_f; \mathbf{x}_0, t_0) &= \int_{\mathbf{x}(t_0)=\mathbf{x}_0}^{\mathbf{x}(t_f)=\mathbf{x}_f} e^{\frac{iS(\mathbf{x})}{\hbar}} \mathcal{D}\mathbf{x}. \tag{139}
 \end{align}\]</div>
 <p>Where \(K\) is the propagator, which specifies the probability amplitude for travelling from \(\mathbf{x}_0\) at time \(t_0\) to \(\mathbf{x}_f\) at time \(t_f\). \(S\) is the action of the particle, \(\hbar\) is the reduced Planck&#39;s constant, \(i\) is the imaginary number and \(\mathcal{D}\mathbf{x}\) refers to the fact we are integrating over all possible paths. The probability amplitude is a quantity that, if you take the absolute value of, and square this quantity you get the probability of the particle travelling from \(\mathbf{x}_0\) at time \(t_0\) to \(\mathbf{x}_f\) at time \(t_f\). </p>
 <p>One major strength of the path-integral formulation of quantum mechanics is that it provides an explanation for how quantum mechanics gives rise to classical mechanics on larger scales. </p>
@@ -5671,9 +5710,9 @@ K(\mathbf{x}_f, t_f; \mathbf{x}_0, t_0) &= \int_{\mathbf{x}(t_0)=\mathbf{x}_0}^{
 <p>This leads to the actions of nearby paths often being in opposite directions and cancelling each other when we calculate the path integral. The one exception is the path corresponding to the stationary action. Remember the equation \(\delta S=0\) that we solve to find the path of our classical mechanical system? It says that a tiny change to the stationary action path should make no change &#40;to first order&#41; to the action and consequently, when we integrate \(e^{\frac{iS}{\hbar}}\) for that path and its neighbours, the stationary action path term is the only one that survives. Consequently, in the classical limit our object only explores the path that extremizes the action, and as we have seen an extremized action leads to the equations of motion in classical mechanics. <h3 id="operator_formalism"><a href="#operator_formalism" class="header-anchor">Operator formalism</a></h3></p>
 <p>Another connection between what we have covered and quantum mechanics is in the operator formalism of quantum mechanics. In it, we represent the state of our physical system using a function called the wavefunction which is denoted as \(\psi\), which can also thought of as a vector, as it is a complex number. We can calculate the wavefunction using Schrödinger&#39;s equation:</p>
 <a id="schrod" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
-i\hbar \dfrac{\partial \psi}{\partial t} &= \left(-\dfrac{\hbar^2}{2m}\Delta + V(\mathbf{x})\right)\psi. \tag{134}
+i\hbar \dfrac{\partial \psi}{\partial t} &= \left(-\dfrac{\hbar^2}{2m}\Delta + V(\mathbf{x})\right)\psi. \tag{140}
 \end{align}\]</div>
-<p>\(V(\mathbf{x})\) is the potential energy and \(\Delta\) is the Laplacian which is essentially just \(\dfrac{\partial^2}{\partial x^2} + \dfrac{\partial^2}{\partial y^2}+\dfrac{\partial^2}{\partial z^2}\). The right-hand side of Equation <span class="eqref">(<a href="#schrod">134</a>)</span> can also be represented by \(\hat{H}\psi\) where \(\hat{H}\) is the Hamiltonian operator and calculates, from the wavefunction, the total energy of our system. Another important link to classical mechanics that I have already alluded to is that Schrödinger&#39;s equation was derived using the Hamilton-Jacobi equation. Specifically, Schrödinger used the Hamilton-Jacobi equation to derive an action that he then extremized and out from that popped his equation.  <h2 id="quantum_field_theory"><a href="#quantum_field_theory" class="header-anchor">Quantum field theory</a></h2></p>
+<p>\(V(\mathbf{x})\) is the potential energy and \(\Delta\) is the Laplacian which is essentially just \(\dfrac{\partial^2}{\partial x^2} + \dfrac{\partial^2}{\partial y^2}+\dfrac{\partial^2}{\partial z^2}\). The right-hand side of Equation <span class="eqref">(<a href="#schrod">140</a>)</span> can also be represented by \(\hat{H}\psi\) where \(\hat{H}\) is the Hamiltonian operator and calculates, from the wavefunction, the total energy of our system. Another important link to classical mechanics that I have already alluded to is that Schrödinger&#39;s equation was derived using the Hamilton-Jacobi equation. Specifically, Schrödinger used the Hamilton-Jacobi equation to derive an action that he then extremized and out from that popped his equation.  <h2 id="quantum_field_theory"><a href="#quantum_field_theory" class="header-anchor">Quantum field theory</a></h2></p>
 <p>Lagrangians, Hamiltonians and actions also appear in quantum field theory, including The Standard Model of particle physics. In fact, if you want to see a dauntingly long and complex Lagrangian, Google The Standard Model Lagrangian.</p>
 <section class="reference-list" aria-labelledby="reference-list-title"><h1 id="reference-list-title">Reference list</h1><ul style="list-style:none;margin:0;padding-left:0;"><li id="reference-626f79645f6368656279736865765f32303030" style="padding-left:2em;text-indent:-2em;">Boyd, J. P. (2000). <a href="https://depts.washington.edu/ph506/Boyd.pdf"><em>Chebyshev and Fourier Spectral Methods</em></a>. DOVER Publications, Inc.</li><li id="reference-636c696e655f3135325f32303236" style="padding-left:2em;text-indent:-2em;">Cline, D. (2026). <a href="https://phys.libretexts.org/Bookshelves/Classical_Mechanics/Variational_Principles_in_Classical_Mechanics_(Cline)/15%3A_Advanced_Hamiltonian_Mechanics/15.02%3A_Poisson_bracket_Representation_of_Hamiltonian_Mechanics">15.2: Poisson bracket Representation of Hamiltonian Mechanics</a>. In <em>Variational Principles in Classical Mechanics</em>. LibreTexts.</li><li id="reference-666f726e626572675f636c617373726f6f6d5f31393938" style="padding-left:2em;text-indent:-2em;">Fornberg, B. (1998). <a href="https://doi.org/10.1137/S0036144596322507">Classroom Note:Calculation of Weights in Finite Difference Formulas</a>. <em>SIAM Review</em>, <em>40</em>(3), 685-691. <a href="https://doi.org/10.1137/S0036144596322507">https://doi.org/10.1137/S0036144596322507</a></li><li id="reference-6c65626c5f35315f32303235" style="padding-left:2em;text-indent:-2em;">Lebl, J. (2025). <a href="https://math.libretexts.org/Bookshelves/Differential_Equations/Differential_Equations_for_Engineers_(Lebl)/5%3A_Eigenvalue_problems/5.1%3A_Sturm-Liouville_problems">5.1: Sturm-Liouville problems</a>. In <em>Differential Equations</em>. Mathematics LibreTexts.</li><li id="reference-6c6576657175655f66696e6974655f32303037" style="padding-left:2em;text-indent:-2em;">LeVeque, R. J. (2007). <a href="https://epubs.siam.org/doi/abs/10.1137/1.9780898717839"><em>Finite Difference Methods for Ordinary and Partial Differential Equations</em></a>. Society for Industrial and Applied Mathematics.</li><li id="reference-746174756d5f32365f32303236" style="padding-left:2em;text-indent:-2em;">Tatum, J. (2026). <a href="https://phys.libretexts.org/Bookshelves/Thermodynamics_and_Statistical_Mechanics/Heat_and_Thermodynamics_(Tatum)/02%3A_Partial_Derivatives/2.06%3A_Euler&#39;s_Theorem_for_Homogeneous_Functions">2.6: Euler&#39;s Theorem for Homogeneous Functions</a>. In <em>Heat and Thermodynamics</em>. LibreTexts.</li><li id="reference-74726566657468656e5f737065637472616c5f32303030" style="padding-left:2em;text-indent:-2em;">Trefethen, L. N. (2000). <a href="https://eclass.uoa.gr/modules/document/file.php/PHYS289/%CE%92%CE%B9%CE%B2%CE%BB%CE%AF%CE%B1/Trefethen_Spectral_Methods_in_MATLAB.pdf"><em>Spectral Methods in MATLAB</em></a>. Society for Industrial and Applied Mathematics.</li><li id="reference-7472656e63685f3133325f32303234" style="padding-left:2em;text-indent:-2em;">Trench, W. F. (2024). <a href="https://math.libretexts.org/Bookshelves/Differential_Equations/Elementary_Differential_Equations_with_Boundary_Value_Problems_(Trench)/13%3A_Boundary_Value_Problems_for_Second_Order_Linear_Equations/13.02%3A_Sturm-Liouville_Problems">13.2: Sturm-Liouville Problems</a>. In <em>Differential Equations</em>. Mathematics LibreTexts.</li></ul></section><div class="page-foot">
   <div class="copyright">
@@ -5771,7 +5810,7 @@ i\hbar \dfrac{\partial \psi}{\partial t} &= \left(-\dfrac{\hbar^2}{2m}\Delta + V
     });
   }
 </script>
-    <br/>Last modified: 6 December 2026.
+    <br/>Last modified: 7 December 2026.
   </div>
 </div>
 </div><!-- CONTENT ENDS HERE -->
