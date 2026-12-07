@@ -182,7 +182,7 @@ anim &#61; @animate for i in eachindex&#40;sol.t&#41;
 end
 
 gif&#40;anim, &quot;Double_pendulum.gif&quot;, fps&#61;fps&#41;</code></pre>
-<p><div class="franklin-toc"><ol><li><a href="#prerequisite_mathematics">Prerequisite mathematics</a><ol><li><a href="#mathematical_symbols">Mathematical symbols</a></li><li><a href="#integration_by_parts">Integration by parts</a></li><li><a href="#maclaurin_and_taylor_series">Maclaurin and Taylor series</a></li><li><a href="#complex_numbers">Complex numbers</a><ol><li><a href="#complex_analysis">Complex analysis</a></li></ol></li><li><a href="#partial_derivatives">Partial derivatives</a><ol><li><a href="#heat_equation">Heat equation</a></li></ol></li><li><a href="#product_notation">Product notation</a></li><li><a href="#kronecker_delta_function">Kronecker delta function</a></li><li><a href="#matrices">Matrices</a><ol><li><a href="#basic_terminology">Basic terminology</a></li><li><a href="#additionsubtraction">Addition/subtraction</a></li><li><a href="#scalar_multiplication">Scalar multiplication</a></li><li><a href="#matrix_multiplication">Matrix multiplication</a></li><li><a href="#inversion">Inversion</a></li><li><a href="#simultaneous_equations">Simultaneous equations</a></li><li><a href="#gaussian_elimination">Gaussian elimination</a></li><li><a href="#determinant">Determinant</a></li><li><a href="#eigenvectors_and_eigenvalues">Eigenvectors and eigenvalues</a></li></ol></li><li><a href="#newtons_method">Newton&#39;s method</a></li><li><a href="#fourier_series">Fourier series</a></li><li><a href="#vectors">Vectors</a><ol><li><a href="#vector_calculus">Vector calculus</a></li></ol></li></ol></li><li><a href="#differential_equations">Differential equations</a><ol><li><a href="#sturm-liouville_problems">Sturm-Liouville problems</a></li><li><a href="#analytical_solution_methods">Analytical solution methods</a><ol><li><a href="#rearranging_and_integrating">Rearranging and integrating</a></li><li><a href="#integrating_factor_method">Integrating factor method</a><ol><li><a href="#example_yycosx">Example: \(y''+y'=\cos{x}\)</a></li></ol></li><li><a href="#power_series_method">Power series method</a><ol><li><a href="#example_yy">Example: \(y'=y\)</a></li><li><a href="#example_y-xy0">Example: \(y''-xy=0\)</a></li></ol></li><li><a href="#assuming_an_exponential_solution">Assuming an exponential solution</a></li><li><a href="#assuming_an_exponential_solution_in_matrix_form">Assuming an exponential solution in matrix form</a></li><li><a href="#laplace_transform">Laplace transform</a><ol><li><a href="#example_y-ycosx">Example: \(y''-y=\cos{x}\)</a></li></ol></li><li><a href="#separation_of_variables">Separation of variables</a></li></ol></li><li><a href="#numerical_methods_for_initial_value_problems">Numerical methods for initial value problems</a><ol><li><a href="#eulers_method">Euler&#39;s method</a></li><li><a href="#runge-kutta_methods">Runge-Kutta methods</a></li><li><a href="#runge-kutta-fehlberg_45th-order_method">Runge-Kutta-Fehlberg 4/5th-order method</a></li></ol></li><li><a href="#finite_difference_method">Finite difference method</a><ol><li><a href="#second-order_example">Second-order example</a></li><li><a href="#fourth-order_example">Fourth-order example</a></li><li><a href="#tenth-order_example">Tenth-order example</a></li></ol></li><li><a href="#spectral_methods">Spectral methods</a><ol><li><a href="#collocation_method">Collocation method</a></li><li><a href="#choice_of_basis_functions">Choice of basis functions</a></li><li><a href="#convergence_rates">Convergence rates</a></li><li><a href="#semi-analytical_vs_numerical_methods">Semi-analytical vs numerical methods</a></li><li><a href="#related_methods">Related methods</a></li><li><a href="#caveats">Caveats</a></li><li><a href="#galerkin_method">Galerkin method</a></li><li><a href="#chebyshev_spectral_methods">Chebyshev spectral methods</a></li><li><a href="#example_airy_equation_on_semi-infinite_domain">Example: Airy equation on semi-infinite domain</a><ol><li><a href="#collocation_method__2">Collocation method</a></li><li><a href="#galerkin_method__2">Galerkin method</a></li></ol></li><li><a href="#eigenvalue_problems">Eigenvalue problems</a></li><li><a href="#fourier_transform">Fourier transform</a></li></ol></li><li><a href="#numerical_solution_methods_for_partial_differential_equations">Numerical solution methods for partial differential equations</a><ol><li><a href="#example_heat_equation">Example: heat equation</a><ol><li><a href="#finite_difference_method__2">Finite difference method</a></li><li><a href="#chebyshev_collocation_approach">Chebyshev collocation approach</a></li></ol></li></ol></li><li><a href="#newton-kantorovich_method">Newton-Kantorovich method</a></li></ol></li><li><a href="#lagrangian_mechanics">Lagrangian mechanics</a><ol><li><a href="#euler-lagrange_equations">Euler-Lagrange equations</a></li><li><a href="#derivation">Derivation</a></li><li><a href="#terminology">Terminology</a></li><li><a href="#non-conservative_forces">Non-conservative forces</a></li><li><a href="#examples">Examples</a><ol><li><a href="#single_pendulum">Single pendulum</a><ol><li><a href="#without_air_resistance">Without air resistance</a></li><li><a href="#with_air_resistance">With air resistance</a></li></ol></li><li><a href="#gravitational_two-body_problem">Gravitational two-body problem</a></li><li><a href="#gravitational_three-body_problem">Gravitational three-body problem</a><ol><li><a href="#simulation">Simulation</a></li></ol></li><li><a href="#gravitational_n-body_problem">Gravitational \(n\)-body problem</a><ol><li><a href="#three-body_problem_comparison">Three-body problem comparison</a></li><li><a href="#simulation__2">Simulation</a></li></ol></li><li><a href="#double_pendulum">Double pendulum</a></li></ol></li></ol></li><li><a href="#hamiltonian_mechanics">Hamiltonian mechanics</a><ol><li><a href="#derivation__2">Derivation</a></li><li><a href="#non-conservative_forces__2">Non-conservative forces</a></li><li><a href="#symplectic_integration">Symplectic integration</a></li><li><a href="#examples__2">Examples</a><ol><li><a href="#simple_pendulum">Simple pendulum</a></li><li><a href="#dampened_single_pendulum">Dampened single pendulum</a></li><li><a href="#projectile_motion">Projectile motion</a></li></ol></li></ol></li><li><a href="#poisson_brackets">Poisson brackets</a></li><li><a href="#noethers_theorem">Noether&#39;s theorem</a></li><li><a href="#hamilton-jacobi_equation">Hamilton-Jacobi equation</a><ol><li><a href="#example_simple_pendulum">Example: simple pendulum</a></li></ol></li><li><a href="#electromagnetism_and_maxwells_equations">Electromagnetism and Maxwell&#39;s equations</a><ol><li><a href="#electromagnetic_waves">Electromagnetic waves</a></li></ol></li><li><a href="#connections">Connections</a><ol><li><a href="#special_relativity">Special relativity</a><ol><li><a href="#classical_limit_of_kinetic_energy">Classical limit of kinetic energy</a></li></ol></li><li><a href="#general_relativity">General relativity</a></li><li><a href="#quantum_mechanics">Quantum mechanics</a><ol><li><a href="#path-integral_formulation">Path-integral formulation</a></li><li><a href="#operator_formalism">Operator formalism</a></li></ol></li><li><a href="#quantum_field_theory">Quantum field theory</a></li></ol></li><li><a href="#reference-list-title">Reference list</a></li></ol></div> <h1 id="prerequisite_mathematics"><a href="#prerequisite_mathematics" class="header-anchor">Prerequisite mathematics</a></h1></p>
+<p><div class="franklin-toc"><ol><li><a href="#prerequisite_mathematics">Prerequisite mathematics</a><ol><li><a href="#mathematical_symbols">Mathematical symbols</a></li><li><a href="#integration_by_parts">Integration by parts</a></li><li><a href="#maclaurin_and_taylor_series">Maclaurin and Taylor series</a></li><li><a href="#complex_numbers">Complex numbers</a><ol><li><a href="#complex_analysis">Complex analysis</a></li></ol></li><li><a href="#partial_derivatives">Partial derivatives</a><ol><li><a href="#heat_equation">Heat equation</a></li></ol></li><li><a href="#product_notation">Product notation</a></li><li><a href="#kronecker_delta_function">Kronecker delta function</a></li><li><a href="#matrices">Matrices</a><ol><li><a href="#basic_terminology">Basic terminology</a></li><li><a href="#additionsubtraction">Addition/subtraction</a></li><li><a href="#scalar_multiplication">Scalar multiplication</a></li><li><a href="#matrix_multiplication">Matrix multiplication</a></li><li><a href="#inversion">Inversion</a></li><li><a href="#simultaneous_equations">Simultaneous equations</a></li><li><a href="#gaussian_elimination">Gaussian elimination</a></li><li><a href="#determinant">Determinant</a></li><li><a href="#eigenvectors_and_eigenvalues">Eigenvectors and eigenvalues</a></li></ol></li><li><a href="#newtons_method">Newton&#39;s method</a></li><li><a href="#fourier_series">Fourier series</a></li><li><a href="#vectors">Vectors</a><ol><li><a href="#vector_calculus">Vector calculus</a></li></ol></li></ol></li><li><a href="#differential_equations">Differential equations</a><ol><li><a href="#sturm-liouville_problems">Sturm-Liouville problems</a></li><li><a href="#analytical_solution_methods">Analytical solution methods</a><ol><li><a href="#rearranging_and_integrating">Rearranging and integrating</a></li><li><a href="#integrating_factor_method">Integrating factor method</a><ol><li><a href="#example_yycosx">Example: \(y''+y'=\cos{x}\)</a></li></ol></li><li><a href="#power_series_method">Power series method</a><ol><li><a href="#example_yy">Example: \(y'=y\)</a></li><li><a href="#example_y-xy0">Example: \(y''-xy=0\)</a></li></ol></li><li><a href="#assuming_an_exponential_solution">Assuming an exponential solution</a></li><li><a href="#assuming_an_exponential_solution_in_matrix_form">Assuming an exponential solution in matrix form</a></li><li><a href="#laplace_transform">Laplace transform</a><ol><li><a href="#example_y-ycosx">Example: \(y''-y=\cos{x}\)</a></li></ol></li><li><a href="#separation_of_variables">Separation of variables</a><ol><li><a href="#example_heat_equation_in_1d">Example: heat equation in 1D</a></li><li><a href="#example_wave_equation_in_3d">Example: wave equation in 3D</a></li></ol></li></ol></li><li><a href="#numerical_methods_for_initial_value_problems">Numerical methods for initial value problems</a><ol><li><a href="#eulers_method">Euler&#39;s method</a></li><li><a href="#runge-kutta_methods">Runge-Kutta methods</a></li><li><a href="#runge-kutta-fehlberg_45th-order_method">Runge-Kutta-Fehlberg 4/5th-order method</a></li></ol></li><li><a href="#finite_difference_method">Finite difference method</a><ol><li><a href="#second-order_example">Second-order example</a></li><li><a href="#fourth-order_example">Fourth-order example</a></li><li><a href="#tenth-order_example">Tenth-order example</a></li></ol></li><li><a href="#spectral_methods">Spectral methods</a><ol><li><a href="#collocation_method">Collocation method</a></li><li><a href="#choice_of_basis_functions">Choice of basis functions</a></li><li><a href="#convergence_rates">Convergence rates</a></li><li><a href="#semi-analytical_vs_numerical_methods">Semi-analytical vs numerical methods</a></li><li><a href="#related_methods">Related methods</a></li><li><a href="#caveats">Caveats</a></li><li><a href="#galerkin_method">Galerkin method</a></li><li><a href="#chebyshev_spectral_methods">Chebyshev spectral methods</a></li><li><a href="#example_airy_equation_on_semi-infinite_domain">Example: Airy equation on semi-infinite domain</a><ol><li><a href="#collocation_method__2">Collocation method</a></li><li><a href="#galerkin_method__2">Galerkin method</a></li></ol></li><li><a href="#eigenvalue_problems">Eigenvalue problems</a></li><li><a href="#fourier_transform">Fourier transform</a></li></ol></li><li><a href="#numerical_solution_methods_for_partial_differential_equations">Numerical solution methods for partial differential equations</a><ol><li><a href="#example_heat_equation">Example: heat equation</a><ol><li><a href="#finite_difference_method__2">Finite difference method</a></li><li><a href="#chebyshev_collocation_approach">Chebyshev collocation approach</a></li></ol></li></ol></li><li><a href="#newton-kantorovich_method">Newton-Kantorovich method</a></li></ol></li><li><a href="#lagrangian_mechanics">Lagrangian mechanics</a><ol><li><a href="#euler-lagrange_equations">Euler-Lagrange equations</a></li><li><a href="#derivation">Derivation</a></li><li><a href="#terminology">Terminology</a></li><li><a href="#non-conservative_forces">Non-conservative forces</a></li><li><a href="#examples">Examples</a><ol><li><a href="#single_pendulum">Single pendulum</a><ol><li><a href="#without_air_resistance">Without air resistance</a></li><li><a href="#with_air_resistance">With air resistance</a></li></ol></li><li><a href="#gravitational_two-body_problem">Gravitational two-body problem</a></li><li><a href="#gravitational_three-body_problem">Gravitational three-body problem</a><ol><li><a href="#simulation">Simulation</a></li></ol></li><li><a href="#gravitational_n-body_problem">Gravitational \(n\)-body problem</a><ol><li><a href="#three-body_problem_comparison">Three-body problem comparison</a></li><li><a href="#simulation__2">Simulation</a></li></ol></li><li><a href="#double_pendulum">Double pendulum</a></li></ol></li></ol></li><li><a href="#hamiltonian_mechanics">Hamiltonian mechanics</a><ol><li><a href="#derivation__2">Derivation</a></li><li><a href="#non-conservative_forces__2">Non-conservative forces</a></li><li><a href="#symplectic_integration">Symplectic integration</a></li><li><a href="#examples__2">Examples</a><ol><li><a href="#simple_pendulum">Simple pendulum</a></li><li><a href="#dampened_single_pendulum">Dampened single pendulum</a></li><li><a href="#projectile_motion">Projectile motion</a></li></ol></li></ol></li><li><a href="#poisson_brackets">Poisson brackets</a></li><li><a href="#noethers_theorem">Noether&#39;s theorem</a></li><li><a href="#hamilton-jacobi_equation">Hamilton-Jacobi equation</a><ol><li><a href="#example_simple_pendulum">Example: simple pendulum</a></li></ol></li><li><a href="#electromagnetism_and_maxwells_equations">Electromagnetism and Maxwell&#39;s equations</a><ol><li><a href="#electromagnetic_waves">Electromagnetic waves</a></li></ol></li><li><a href="#connections">Connections</a><ol><li><a href="#special_relativity">Special relativity</a><ol><li><a href="#classical_limit_of_kinetic_energy">Classical limit of kinetic energy</a></li></ol></li><li><a href="#general_relativity">General relativity</a></li><li><a href="#quantum_mechanics">Quantum mechanics</a><ol><li><a href="#path-integral_formulation">Path-integral formulation</a></li><li><a href="#operator_formalism">Operator formalism</a></li></ol></li><li><a href="#quantum_field_theory">Quantum field theory</a></li></ol></li><li><a href="#reference-list-title">Reference list</a></li></ol></div> <h1 id="prerequisite_mathematics"><a href="#prerequisite_mathematics" class="header-anchor">Prerequisite mathematics</a></h1></p>
 <p>There are several pieces of prerequisite mathematics I need to cover in order for this article to make sense for you.  <h2 id="mathematical_symbols"><a href="#mathematical_symbols" class="header-anchor">Mathematical symbols</a></h2>
 <table><tr><th align="right">Symbol</th><th align="right">Meaning</th></tr><tr><td align="right">\(\bmod\)</td><td align="right">Modulus operator; \(n \bmod 3\) gives the remainder from dividing \(n\) by \(3\).</td></tr><tr><td align="right">\(\stackrel{\text{def}}{=}\)</td><td align="right">Defined as.</td></tr><tr><td align="right">\(\forall\)</td><td align="right">For all.</td></tr><tr><td align="right">\(\implies\)</td><td align="right">Implies or follows.</td></tr><tr><td align="right">\(\in\)</td><td align="right">Element of.</td></tr><tr><td align="right">\(\land\)</td><td align="right">Logical &quot;and&quot;.</td></tr><tr><td align="right">\(\mathbb{R}\)</td><td align="right">Set of all real numbers.</td></tr><tr><td align="right">\(\mathbb{Z}\)</td><td align="right">Set of all integers.</td></tr><tr><td align="right">\(\mathbb{Z}^{+}\)</td><td align="right">Set of all positive integers.</td></tr><tr><td align="right">\(\therefore\)</td><td align="right">Therefore.</td></tr></table>
  <h2 id="integration_by_parts"><a href="#integration_by_parts" class="header-anchor">Integration by parts</a></h2></p>
@@ -846,7 +846,7 @@ y
 \mathbf{A}\mathbf{x} &= \mathbf{b}. \tag{19}
 \end{align}\]</div> And yes, \(\mathbf{x}\) and \(\mathbf{b}\) are both column vectors. Typically, in these equations \(\mathbf{A}\) is a square matrix. If it is a square matrix, we will get exact solutions to our equation. </p>
 <p>If it has more rows than columns, then we have an overdetermined system and our solution for \(\mathbf{x}\) will be approximate. Overdetermined systems arise when we are fitting lines of best fit to bivariate data. In that example, you will notice that some of the scatter plot data will not be exactly on the line of best fit. This is precisely because of the approximate nature of our solution. Underdetermined systems have the opposite issue, as we have more columns than rows. This gives us freedom to choose one or more elements of our solution vector \(\mathbf{x}\).  <h3 id="gaussian_elimination"><a href="#gaussian_elimination" class="header-anchor">Gaussian elimination</a></h3></p>
-<p>So how do we invert a matrix? We use something analogous to the elimination method of solving simultaneous equations. Specifically, a technique called Gaussian elimination. We can also adapt this technique to solve matrix equations like Equation <span class="eqref">(<a href="#axb">74</a>)</span>. To invert \(\mathbf{A}\) we first augment it with \(\mathbf{I}\): <div class="nonumber">\[\begin{alignedat}{4}
+<p>So how do we invert a matrix? We use something analogous to the elimination method of solving simultaneous equations. Specifically, a technique called Gaussian elimination. We can also adapt this technique to solve matrix equations like Equation <span class="eqref">(<a href="#axb">80</a>)</span>. To invert \(\mathbf{A}\) we first augment it with \(\mathbf{I}\): <div class="nonumber">\[\begin{alignedat}{4}
 [\mathbf{A}|\mathbf{I}] &= \left[
 \begin{array}{cc|cc}
 1 & 2 & 1 & 0\\
@@ -888,7 +888,7 @@ y
 \dfrac{3}{2} & -\dfrac{1}{2}
 \end{bmatrix}. 
 \end{alignedat}\]</div></p>
-<p>If we want to solve Equation <span class="eqref">(<a href="#axb">74</a>)</span>, we use a similar procedure. Except we put \(\mathbf{b}\) in place of \(\mathbf{I}\) when we form the augmented matrix. The aim is still to convert the \(\mathbf{A}\) to \(\mathbf{I}\): <div class="nonumber">\[\begin{alignedat}{3}
+<p>If we want to solve Equation <span class="eqref">(<a href="#axb">80</a>)</span>, we use a similar procedure. Except we put \(\mathbf{b}\) in place of \(\mathbf{I}\) when we form the augmented matrix. The aim is still to convert the \(\mathbf{A}\) to \(\mathbf{I}\): <div class="nonumber">\[\begin{alignedat}{3}
 \left[
 \begin{array}{cc|c}
 1 & 2 & 4\\
@@ -1580,7 +1580,8 @@ D &= 0.
 y(x) &= y(0) \cosh{x} + y'(0)\sinh{x} + \dfrac{1}{2}\left(\cosh{x} - \cos{x}\right)  \\
 &= \left(y(0)+\dfrac{1}{2}\right)\cosh{x} + y'(0)\sinh{x} - \dfrac{1}{2}\cos{x}. 
 \end{aligned}\]</div> <h3 id="separation_of_variables"><a href="#separation_of_variables" class="header-anchor">Separation of variables</a></h3></p>
-<p>I thought I should cover one technique for solving partial differential equations, too. Say we had the heat equation, Equation <span class="eqref">(<a href="#heat">18</a>)</span>. Then, if we are using the separation of variables technique, we would assume that \(u(x,t)\) can be written as \(u(x,t)=X(x)T(t)\). Then Equation <span class="eqref">(<a href="#heat">18</a>)</span> becomes: <div class="nonumber">\[\begin{aligned}
+<p>I thought I should cover one technique for solving partial differential equations, too, specifically the separation of variables technique. In it, we assume our solution can be written as a product of functions that depend on only one of the independent variables of our PDE. For instance, for a PDE for which \(u(x,t)\) is its subject we would rewrite \(u(x,t)=X(x)T(t)\). Then we substitute this into our PDE and separate dependence on \(x\) and \(t\) into opposite sides of the equation. Then we equate the two sides, one which depends only on \(x\) and the other which depends only on \(t\), to a constant which we will call \(\lambda\). This, in turn, gives us one ODE for each independent variable of our PDE. We then solve these ODEs for both the functions we have split \(u\) into as well as \(\lambda\).  <h4 id="example_heat_equation_in_1d"><a href="#example_heat_equation_in_1d" class="header-anchor">Example: heat equation in 1D</a></h4></p>
+<p>Say we had the heat equation, Equation <span class="eqref">(<a href="#heat">18</a>)</span>. Then, if we are using the separation of variables technique, we would assume that \(u(x,t)\) can be written as \(u(x,t)=X(x)T(t)\). Then Equation <span class="eqref">(<a href="#heat">18</a>)</span> becomes: <div class="nonumber">\[\begin{aligned}
 X(x)\dot{T}(t) &= \alpha X''(x)T(t). 
 \end{aligned}\]</div> Dividing both sides by \(u(x,t)\) yields: <div class="nonumber">\[\begin{aligned}
 \dfrac{\dot{T}(t)}{T(t)} &= \alpha \dfrac{X''(x)}{X(x)}. 
@@ -1661,7 +1662,58 @@ b_n &= \dfrac{1}{L} \left[\int_{L}^{0} f(-x) \sin{\left(-\dfrac{2\pi nx}{L}\righ
 &= \dfrac{2}{L} \int_{0}^L f(x) \sin{\left(\dfrac{2\pi nx}{L}\right)} dx. 
 \end{aligned}\]</div> So we see that our \(a_n\) from \(u_n(x,t)\) are in fact equivalent to \(b_n\), at least for odd functions. </p>
 <p>I should also mention that while Fourier series are technically intended for periodic functions, our function actually does not need to repeat itself within the domain we are calculating it for. Further, how the function behaves outside that domain is irrelevant to the calculation of Fourier series. So the Fourier series can, in fact, match our function perfectly within our domain despite not actually being periodic. Although, this lack of periodicity will cause the Fourier series and the original function to not match outside the domain in which we calculated the series. </p>
-<p>Interestingly, our differential equation for \(X_n\) is an example of a Sturm-Liouville problem. \(X_n\) were the eigenfunctions and \(\lambda_n\) were the eigenvalues. The orthogonality quality of eigenfunctions is quite useful to us when we are solving linear partial differential equations using separation of variables and at least one of the equations we get from this is a Sturm-Liouville problem. As it often makes finding the coefficients of the series expansion of our solution easier. Another partial differential equation whose solution gives rise to Sturm-Liouville problems is the Schrödinger equation. <h2 id="numerical_methods_for_initial_value_problems"><a href="#numerical_methods_for_initial_value_problems" class="header-anchor">Numerical methods for initial value problems</a></h2></p>
+<p>Interestingly, our differential equation for \(X_n\) is an example of a Sturm-Liouville problem. \(X_n\) were the eigenfunctions and \(\lambda_n\) were the eigenvalues. The orthogonality quality of eigenfunctions is quite useful to us when we are solving linear partial differential equations using separation of variables and at least one of the equations we get from this is a Sturm-Liouville problem. As it often makes finding the coefficients of the series expansion of our solution easier. Another partial differential equation whose solution gives rise to Sturm-Liouville problems is the Schrödinger equation. <h4 id="example_wave_equation_in_3d"><a href="#example_wave_equation_in_3d" class="header-anchor">Example: wave equation in 3D</a></h4></p>
+<p><a id="wave" class="anchor"></a><a id="boundx" class="anchor"></a><a id="boundy" class="anchor"></a><a id="boundz" class="anchor"></a><a id="boundu" class="anchor"></a><a id="boundudot" class="anchor"></a><div class="nonumber numbered-align">\[\begin{alignat}{2}
+\Delta u &= \dfrac{1}{c^2} \dfrac{\partial^2 u}{\partial t^2} \tag{34} \\
+u(0,y,z,t) &= u(L_x,y,z,&t) &= 0 \tag{35} \\
+u(x,0,z,t) &= u(x,L_y,z,&t) &= 0 \tag{36} \\
+u(x,y,0,t) &= u(x,y,L_z,&t) &= 0 \tag{37} \\
+u(x,y,z,0) &= f(x, y, z) \tag{38} \\
+\dot{u}(x,y,z,0) &= g(x,y,z). \tag{39}
+\end{alignat}\]</div> Equation <span class="eqref">(<a href="#wave">34</a>)</span> can be solved using \(u(x,y,z,t)=X(x)Y(y)Z(z)T(t)\). Hence Equation <span class="eqref">(<a href="#wave">34</a>)</span> becomes: <div class="nonumber">\[\begin{aligned}
+X''(x)Y(y)Z(z)T(t) + X(x)Y''(y)Z(z)T(t) + X(x)Y(y)Z''(z)T(t) &= \dfrac{1}{c^2} X(x)Y(y)Z(z)\ddot{T}(t). 
+\end{aligned}\]</div> Dividing by \(u(x,y,z,t)\) gives: <div class="nonumber">\[\begin{aligned}
+\dfrac{X''(x)}{X(x)} + \dfrac{Y''(y)}{Y(y)} + \dfrac{Z''(z)}{Z(z)} &= \dfrac{1}{c^2} \dfrac{\ddot{T}(t)}{T(t)}. 
+\end{aligned}\]</div> The left-hand side depends on \(x\), \(y\) and \(z\) whereas the right-hand side depends on \(t\). Hence we can equate both sides to a constant \(-\Lambda\). This also implies that \(\dfrac{X''}{X}\), \(\dfrac{Y''}{Y}\) and \(\dfrac{Z''}{Z}\) must equal a constant that adds to \(-\Lambda\). Let these constants be called \(-\lambda_x\), \(-\lambda_y\) and \(-\lambda_z\) respectively: <div class="nonumber">\[\begin{aligned}
+\dfrac{X''(x)}{X(x)} &= -\lambda_x  \\
+\dfrac{Y''(y)}{Y(y)} &= -\lambda_y  \\
+\dfrac{Z''(z)}{Z(z)} &= -\lambda_z  \\
+\dfrac{1}{c^2}\dfrac{\ddot{T}(t)}{T(t)} &= -\Lambda. 
+\end{aligned}\]</div> Hence we have the \(X\) ODE: <div class="nonumber">\[\begin{aligned}
+X''(x) + \lambda_x X(x) &= 0  \\
+X(0) &= 0  \\
+X(L_x) &= 0. 
+\end{aligned}\]</div> Hence: <div class="nonumber">\[\begin{aligned}
+X(x) &= C_1 \sin{\left(\sqrt{\lambda_x}x\right)}. 
+\end{aligned}\]</div> There are no cosine terms because of the \(X(0)=0\) condition. As for \(X(L_x)=0\) it implies: <div class="nonumber">\[\begin{aligned}
+\sin{\left(\sqrt{\lambda_x}L_x\right)} &= 0  \\
+\implies \sqrt{\lambda_x}L_x &= n_x \pi  \\
+\lambda_{n_x} &= \dfrac{n_x^2\pi^2}{L_x^2}  \\
+X_{n_x}(x) &= C_{1,n_x} \sin{\left(\dfrac{n_x \pi x}{L_x}\right)}. 
+\end{aligned}\]</div> Due to the symmetry in our problem, we know that: <div class="nonumber">\[\begin{aligned}
+\lambda_{n_y} &= \dfrac{n_y^2\pi^2}{L_y^2}  \\
+Y_{n_y}(y) &= C_{1,n_y} \sin{\left(\dfrac{n_y \pi y}{L_y}\right)}  \\
+\lambda_{n_z} &= \dfrac{n_z^2 \pi^2}{L_z^2}  \\
+Z_{n_z}(z) &= C_{1,n_z} \sin{\left(\dfrac{n_z \pi z}{L_z}\right)}. 
+\end{aligned}\]</div> As for out \(T(t)\) equation, it is: <div class="nonumber">\[\begin{aligned}
+\ddot{T}(t) + \dfrac{\dfrac{n_x^2 \pi^2}{L_x^2}+\dfrac{n_y^2 \pi^2}{L_y^2}+\dfrac{n_z^2 \pi^2}{L_z^2}}{c^2} T(t) &= 0  \\
+T_n(t) &= C_{1,n} \sin{\left(\sqrt{\dfrac{\dfrac{n_x^2 \pi^2}{L_x^2}+\dfrac{n_y^2 \pi^2}{L_y^2}+\dfrac{n_z^2 \pi^2}{L_z^2}}{c^2}}t\right)} + C_{2,n} \cos{\left(\sqrt{\dfrac{\dfrac{n_x^2 \pi^2}{L_x^2}+\dfrac{n_y^2 \pi^2}{L_y^2}+\dfrac{n_z^2 \pi^2}{L_z^2}}{c^2}}t\right)}  \\
+&= C_{1,n} \sin{\left(\dfrac{\pi t}{c}\sqrt{\dfrac{n_x^2}{L_x^2}+\dfrac{n_y^2}{L_y^2}+\dfrac{n_z^2}{l_z^2}}\right)} + C_{2,n} \cos{\left(\dfrac{\pi t}{c}\sqrt{\dfrac{n_x^2}{L_x^2}+\dfrac{n_y^2}{L_y^2}+\dfrac{n_z^2}{L_z^2}}\right)}. 
+\end{aligned}\]</div> Hence \(u_n(x,y,z,t)\) is: <div class="nonumber">\[\begin{aligned}
+u_n(x,y,z,t) &= X_{n_x}(x)Y_{n_y}(y)Z_{n_z}(z)T_{n}(t)  \\
+&= C_{1,n} \sin{\left(\dfrac{n_x \pi x}{L_x}\right)}\sin{\left(\dfrac{n_y \pi y}{L_y}\right)}\sin{\left(\dfrac{n_z \pi z}{L_z}\right)} \sin{\left(\dfrac{\pi t}{c}\sqrt{\dfrac{n_x^2}{L_x^2}+\dfrac{n_y^2}{L_y^2}+\dfrac{n_z^2}{l_z^2}}\right)} + C_{2,n}\sin{\left(\dfrac{n_x \pi x}{L_x}\right)}\sin{\left(\dfrac{n_y \pi y}{L_y}\right)}\sin{\left(\dfrac{n_z \pi z}{L_z}\right)} \cos{\left(\dfrac{\pi t}{c}\sqrt{\dfrac{n_x^2}{L_x^2}+\dfrac{n_y^2}{L_y^2}+\dfrac{n_z^2}{L_z^2}}\right)}. 
+\end{aligned}\]</div> And \(u(x,y,z,t)\) is: <div class="nonumber">\[\begin{aligned}
+u(x,y,z,t) &= \sum_{n_x=1}^{\infty} \sum_{n_y=1}^{\infty} \sum_{n_z=1}^{\infty} C_{1,n} \sin{\left(\dfrac{n_x \pi x}{L_x}\right)}\sin{\left(\dfrac{n_y \pi y}{L_y}\right)}\sin{\left(\dfrac{n_z \pi z}{L_z}\right)} \sin{\left(\dfrac{\pi t}{c}\sqrt{\dfrac{n_x^2}{L_x^2}+\dfrac{n_y^2}{L_y^2}+\dfrac{n_z^2}{l_z^2}}\right)} + C_{2,n}\sin{\left(\dfrac{n_x \pi x}{L_x}\right)}\sin{\left(\dfrac{n_y \pi y}{L_y}\right)}\sin{\left(\dfrac{n_z \pi z}{L_z}\right)} \cos{\left(\dfrac{\pi t}{c}\sqrt{\dfrac{n_x^2}{L_x^2}+\dfrac{n_y^2}{L_y^2}+\dfrac{n_z^2}{L_z^2}}\right)}. 
+\end{aligned}\]</div> Using our initial conditions, we get: <div class="nonumber">\[\begin{aligned}
+\sum_{n_x=1}^{\infty} \sum_{n_y=1}^{\infty} \sum_{n_z=1}^{\infty} C_{2,n}\sin{\left(\dfrac{n_x \pi x}{L_x}\right)}\sin{\left(\dfrac{n_y \pi y}{L_y}\right)}\sin{\left(\dfrac{n_z \pi z}{L_z}\right)} &= f(x,y,z). 
+\end{aligned}\]</div> If we take the inner product between the \(\sin\) functions in \(X_{n_x}\), \(Y_{n_y}\) and \(Z_{n_z}\), we should get our \(C_{2,n}\) coefficients. Hence: <div class="nonumber">\[\begin{aligned}
+C_{2,n} &= \dfrac{8}{L_xL_yL_z} \int_0^{L_x}\int_0^{L_y}\int_0^{L_z} f(x,y,z) \sin{\left(\dfrac{n_x \pi x}{L_x}\right)}\sin{\left(\dfrac{n_y \pi y}{L_y}\right)}\sin{\left(\dfrac{n_z \pi z}{L_z}\right)} dx dy dz. 
+\end{aligned}\]</div> As for \(\dot{u}(x,y,z,0)\): <div class="nonumber">\[\begin{aligned}
+\dot{u}(x,y,z,0) &= \sum_{n_x=1}^{\infty} \sum_{n_y=1}^{\infty} \sum_{n_z=1}^{\infty} C_{1,n}\dfrac{\pi}{c}\sqrt{\dfrac{n_x^2}{L_x^2}+\dfrac{n_y^2}{L_y^2}+\dfrac{n_z^2}{L_z^2}} \sin{\left(\dfrac{n_x \pi x}{L_x}\right)}\sin{\left(\dfrac{n_y \pi y}{L_y}\right)}\sin{\left(\dfrac{n_z \pi z}{L_z}\right)}  \\
+&= g(x,y,z). 
+\end{aligned}\]</div> Hence: <div class="nonumber">\[\begin{aligned}
+C_{1,n} &= \dfrac{8c}{L_xL_yL_z \pi\sqrt{\dfrac{n_x^2}{L_x^2}+\dfrac{n_y^2}{L_y^2}+\dfrac{n_z^2}{L_z^2}}} \int_0^{L_x}\int_0^{L_y}\int_0^{L_z} g(x,y,z) \sin{\left(\dfrac{n_x \pi x}{L_x}\right)}\sin{\left(\dfrac{n_y \pi y}{L_y}\right)}\sin{\left(\dfrac{n_z \pi z}{L_z}\right)} dx dy dz. 
+\end{aligned}\]</div> <h2 id="numerical_methods_for_initial_value_problems"><a href="#numerical_methods_for_initial_value_problems" class="header-anchor">Numerical methods for initial value problems</a></h2></p>
 <p>In this article, however, we will encounter differential equations that have no exact solutions and for which numerical solutions are necessary. Numerical solution methods approximate the solution to a differential equations, and as such they are not exact. Although, quite often we can make them as accurate as we need them to be &#40;even greater than ten significant figures&#41;.</p>
 <p>Typically for classical mechanical systems, we will have initial value problems, so in this section we will cover numerical methods for initial value problems. <h3 id="eulers_method"><a href="#eulers_method" class="header-anchor">Euler&#39;s method</a></h3></p>
 <p>Numerical solutions are actually quite interesting, because they typically involve applications of the Taylor series that we have covered. For instance, say we wanted to numerically integrate the differential equation \(y'=y\) with initial condition \(y(0)=1\). Then if we wanted to approximate \(y(h)\) for some small \(h\), we could use the Maclaurin series of \(y\): <div class="nonumber">\[\begin{aligned}
@@ -2337,15 +2389,15 @@ Maximum difference from cos(x): 6.948426630323398e-8
 <p>As you can see from Code Listing <span class="code-listing-ref" data-label="findiff10th"><a class="code-listing-number" href="#"></a></span>, I tried implementing higher-order finite difference estimates of the solution and an interesting trend emerged. My matrices became increasingly poorly conditioned. For the tenth-order scheme, for instance, we obtained a condition number of \(6.11\times 10^{10}\). To put this into perspective, the fourth-order method&#39;s condition number was \(1.51\times 10^6\). The second-order method&#39;s condition number was a mere 4,838.</p>
 <p>It is important to note, however, that so far we have only applied the finite difference method to linear differential equations and this is for good reason. When we try to apply it to nonlinear differential equations, we get a nonlinear system of algebraic equations which are much more challenging to solve. There are ways around this, for instance we can use Newton&#39;s method to solve the algebraic equation system that arises, and we can also try linearizing our differential equation using a technique known as the Newton-Kantorovich method (<a class="citation" data-bib-key="Ym95ZF9jaGVieXNoZXZfMjAwMA==" data-bib-entry="Qm95ZCwgSi4gUC4gKDIwMDApLiA8YSBocmVmPSJodHRwczovL2RlcHRzLndhc2hpbmd0b24uZWR1L3BoNTA2L0JveWQucGRmIj48ZW0+Q2hlYnlzaGV2IGFuZCBGb3VyaWVyIFNwZWN0cmFsIE1ldGhvZHM8L2VtPjwvYT4uIERPVkVSIFB1YmxpY2F0aW9ucywgSW5jLg==" href="#reference-626f79645f6368656279736865765f32303030">Boyd, 2000, p. 526-535</a>). Each of these presents its own challenges though.  <h2 id="spectral_methods"><a href="#spectral_methods" class="header-anchor">Spectral methods</a></h2></p>
 <p>Sturm-Liouville problems also give rise to infinite sets of orthogonal functions that are useful when numerically approximating the solution to other differential equations (<a class="citation" data-bib-key="Ym95ZF9jaGVieXNoZXZfMjAwMA==" data-bib-entry="Qm95ZCwgSi4gUC4gKDIwMDApLiA8YSBocmVmPSJodHRwczovL2RlcHRzLndhc2hpbmd0b24uZWR1L3BoNTA2L0JveWQucGRmIj48ZW0+Q2hlYnlzaGV2IGFuZCBGb3VyaWVyIFNwZWN0cmFsIE1ldGhvZHM8L2VtPjwvYT4uIERPVkVSIFB1YmxpY2F0aW9ucywgSW5jLg==" href="#reference-626f79645f6368656279736865765f32303030">Boyd, 2000, p. 66-67</a>). If \(\{\phi_i\}\), \(i\in \{0,1,2,...\}\) is our orthogonal function set, we assume our solution, \(u\), to some ordinary differential equation can be written as: <a id="spectral" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
-u(x) &= \sum_{j=0}^{\infty} a_j \phi_j(x). \tag{34}
+u(x) &= \sum_{j=0}^{\infty} a_j \phi_j(x). \tag{40}
 \end{align}\]</div> Methods that approximate the solution to a differential equation over the entire domain of the problem using a single sum of basis functions whose number of terms is equal to the number of grid points like this are called spectral methods. </p>
-<p>After we write our solution as Equation <span class="eqref">(<a href="#spectral">34</a>)</span>, we discretize our grid into points \(x_i\) &#40;\(i \in \{0, 1, 2,...,n\}\)&#41; and truncate the above series expansion to \(j\in \{0, 1, 2, ..., n\}\). What we do next depends on the precise method we are using.  <h3 id="collocation_method"><a href="#collocation_method" class="header-anchor">Collocation method</a></h3></p>
+<p>After we write our solution as Equation <span class="eqref">(<a href="#spectral">40</a>)</span>, we discretize our grid into points \(x_i\) &#40;\(i \in \{0, 1, 2,...,n\}\)&#41; and truncate the above series expansion to \(j\in \{0, 1, 2, ..., n\}\). What we do next depends on the precise method we are using.  <h3 id="collocation_method"><a href="#collocation_method" class="header-anchor">Collocation method</a></h3></p>
 <p>The simplest spectral method we can use is called the collocation method. It involves writing a matrix equation for \(\mathbf{a}\) &#40;a vector containing \(a_j\), the series coefficients&#41; by enforcing that the differential equation holds exactly at an equal number of grid points to the number of terms in our series expansion, \(n+1\). Then this equation would be: <a id="speca" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
-\mathbf{A}\mathbf{a} &= \mathbf{b}. \tag{35}
-\end{align}\]</div> Where \(\mathbf{A}\) would be a square matrix containing values of \(T_j\) and other functions that multiply our series coefficients when we substitute Equation <span class="eqref">(<a href="#spectral">34</a>)</span> into our differential equation. \(\mathbf{b}\) would contain any terms in our differential equation that does not involve our series coefficients.  </p>
-<p>We can rewrite Equation <span class="eqref">(<a href="#speca">35</a>)</span> in terms of the grid point values of our solution instead of the series coefficients. Let \(\boldsymbol{\phi}\) be a matrix containing \(\phi_j(x_i)\) and \(\mathbf{u}\) be a vector of \(u(x_i)\) values. Then we can write: <a id="afromu" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
-\mathbf{a} &=\boldsymbol{\phi}^{-1} \mathbf{u}. \tag{36}
-\end{align}\]</div> We can substitute Equation <span class="eqref">(<a href="#afromu">36</a>)</span> into Equation <span class="eqref">(<a href="#speca">35</a>)</span>, yielding: <div class="nonumber">\[\begin{aligned}
+\mathbf{A}\mathbf{a} &= \mathbf{b}. \tag{41}
+\end{align}\]</div> Where \(\mathbf{A}\) would be a square matrix containing values of \(T_j\) and other functions that multiply our series coefficients when we substitute Equation <span class="eqref">(<a href="#spectral">40</a>)</span> into our differential equation. \(\mathbf{b}\) would contain any terms in our differential equation that does not involve our series coefficients.  </p>
+<p>We can rewrite Equation <span class="eqref">(<a href="#speca">41</a>)</span> in terms of the grid point values of our solution instead of the series coefficients. Let \(\boldsymbol{\phi}\) be a matrix containing \(\phi_j(x_i)\) and \(\mathbf{u}\) be a vector of \(u(x_i)\) values. Then we can write: <a id="afromu" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
+\mathbf{a} &=\boldsymbol{\phi}^{-1} \mathbf{u}. \tag{42}
+\end{align}\]</div> We can substitute Equation <span class="eqref">(<a href="#afromu">42</a>)</span> into Equation <span class="eqref">(<a href="#speca">41</a>)</span>, yielding: <div class="nonumber">\[\begin{aligned}
 \mathbf{A}\boldsymbol{\phi}^{-1}\mathbf{u} &= \mathbf{b}. 
 \end{aligned}\]</div> <h3 id="choice_of_basis_functions"><a href="#choice_of_basis_functions" class="header-anchor">Choice of basis functions</a></h3></p>
 <p>Why do we choose orthogonal function sets as our basis set for spectral methods? Well, orthogonality means our basis functions will be very different to one another and we want our basis functions to be as different from one another as possible to ensure that they can, as accurately as possible, represent all the variation in our solution. </p>
@@ -2354,19 +2406,19 @@ u(x) &= \sum_{j=0}^{\infty} a_j \phi_j(x). \tag{34}
 <p>What does exponential and polynomial convergence mean? Remember how the truncation error for Euler&#39;s method, Runge-Kutta methods, Runge-Kutta-Fehlberg method, finite difference method, etc. were all of the form \(\mathcal{O}(h^k)\) where \(k\) is some fixed number that depends on the precise method used and \(h\) is the step size? Well, this is what we call polynomial convergence.</p>
 <p>Let us switch to using \(n\), where \(n+1\) is our number of grid points &#40;including the endpoints of our domain&#41;, to describe the truncation error. Why? Because spectral methods typically do not involve a fixed step size, instead we use \(n+1\) grid points specific to our orthogonal basis set. For instance, if using Chebyshev spectral methods, we often use the set of grid values that extremize the \(n\)th Chebyshev polynomial of the first kind. </p>
 <p>As \(h \propto n^{-1}\), we can rewrite our polynomial truncation error as \(\mathcal{O}(n^{-k})\). Spectral methods, however, can have a truncation error of \(O(e^{-qn^{r}})\) where \(q>0\) and \(r>0\) (<a class="citation" data-bib-key="Ym95ZF9jaGVieXNoZXZfMjAwMA==" data-bib-entry="Qm95ZCwgSi4gUC4gKDIwMDApLiA8YSBocmVmPSJodHRwczovL2RlcHRzLndhc2hpbmd0b24uZWR1L3BoNTA2L0JveWQucGRmIj48ZW0+Q2hlYnlzaGV2IGFuZCBGb3VyaWVyIFNwZWN0cmFsIE1ldGhvZHM8L2VtPjwvYT4uIERPVkVSIFB1YmxpY2F0aW9ucywgSW5jLg==" href="#reference-626f79645f6368656279736865765f32303030">Boyd, 2000, p. 25</a>).  <h3 id="semi-analytical_vs_numerical_methods"><a href="#semi-analytical_vs_numerical_methods" class="header-anchor">Semi-analytical vs numerical methods</a></h3></p>
-<p>As we can represent our spectral method solution to a differential equation as a function &#40;the sum in Equation <span class="eqref">(<a href="#spectral">34</a>)</span>&#41; that approximates the true solution, spectral methods are sometimes called semi-analytical methods instead of true numerical methods. This is because true numerical methods only give us approximated values of our solution. </p>
+<p>As we can represent our spectral method solution to a differential equation as a function &#40;the sum in Equation <span class="eqref">(<a href="#spectral">40</a>)</span>&#41; that approximates the true solution, spectral methods are sometimes called semi-analytical methods instead of true numerical methods. This is because true numerical methods only give us approximated values of our solution. </p>
 <p>Personally, I question this distinction as with true numerical solutions we can always approximate the value of our solution at other points by fitting interpolating functions such as splines. Further, spectral methods can be formulated to solve for grid point values of our solution instead of the coefficients of its series expansion, which somewhat eliminates this distinction between spectral methods and true numerical methods.  <h3 id="related_methods"><a href="#related_methods" class="header-anchor">Related methods</a></h3></p>
-<p>If we instead split the domain up into smaller sections with a separate function of the form Equation <span class="eqref">(<a href="#spectral">34</a>)</span> defined on each, then we are said to be using a spectral element method. Finite element methods are very similar as they do split the domain up and define a series-based solution on each part of the domain. The difference is that the series usually has fewer terms and achieves lower accuracy than their spectral element counterparts. <h3 id="caveats"><a href="#caveats" class="header-anchor">Caveats</a></h3></p>
+<p>If we instead split the domain up into smaller sections with a separate function of the form Equation <span class="eqref">(<a href="#spectral">40</a>)</span> defined on each, then we are said to be using a spectral element method. Finite element methods are very similar as they do split the domain up and define a series-based solution on each part of the domain. The difference is that the series usually has fewer terms and achieves lower accuracy than their spectral element counterparts. <h3 id="caveats"><a href="#caveats" class="header-anchor">Caveats</a></h3></p>
 <p>Like with the finite difference method, spectral methods, spectral element methods and finite element methods are also easiest applied to linear differential equations. This is because they result in a system of equations &mdash; if the differential equation is linear, this system is linear, but if not the system is nonlinear, which requires the application of <a href="#newtons-method">Newton&#39;s method</a>. Either that or we can linearize our differential equation using the <a href="#newton-kantorovich_method">Newton-Kantorovich method</a>. <h3 id="galerkin_method"><a href="#galerkin_method" class="header-anchor">Galerkin method</a></h3></p>
 <p>So far we have discussed collocation-based spectral methods. In these methods, we formulate our differential equation as a system of simultaneous equations that arise from enforcing that our differential equation holds at every grid point. There are other spectral methods out there, some of which are based on the Galerkin method. In the Galerkin method, we rewrite our differential equation so that one side of it is zero. Then we compute the inner product between our rewritten differential equation and a test function &#40;which is usually a member of our orthogonal basis set&#41; and set this to zero. We may also simplify this inner product using integration by parts.  <h3 id="chebyshev_spectral_methods"><a href="#chebyshev_spectral_methods" class="header-anchor">Chebyshev spectral methods</a></h3></p>
 <p>Many different orthogonal functions can be used when applying spectral methods. Among the most popular are Chebyshev polynomials of the first kind and Fourier series functions. Chebyshev polynomials of the first kind, \(T_i(x)\), are defined on \(x\in [-1,1]\) as: <a id="tj" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
-T_j(x) = \cos(j\cos^{-1}{x}). \tag{37}
+T_j(x) = \cos(j\cos^{-1}{x}). \tag{43}
 \end{align}\]</div> They are the solution to the Sturm-Liouville problem: <div class="nonumber">\[\begin{aligned}
 \dfrac{d}{dx}\left(\sqrt{1-x^2}\dfrac{du}{dx}\right) &= -\dfrac{\lambda}{\sqrt{1-x^2}}u. 
 \end{aligned}\]</div> The eigenvalues \(\lambda\) are given by: <div class="nonumber">\[\begin{aligned}
 \lambda_j &= j^2. 
 \end{aligned}\]</div></p>
-<p>I would imagine that you are looking at Equation <span class="eqref">(<a href="#tj">37</a>)</span> and wondering, how can \(T_j\) be a polynomial when it is defined in terms of cosine and its inverse? Say \(j=0\), we get: <div class="nonumber">\[\begin{aligned}
+<p>I would imagine that you are looking at Equation <span class="eqref">(<a href="#tj">43</a>)</span> and wondering, how can \(T_j\) be a polynomial when it is defined in terms of cosine and its inverse? Say \(j=0\), we get: <div class="nonumber">\[\begin{aligned}
 T_0 &= \cos{0}  \\
 &=1. 
 \end{aligned}\]</div>  If \(j=1\), we get: <div class="nonumber">\[\begin{aligned}
@@ -2411,7 +2463,7 @@ D_{ij} = \begin{cases}
 \end{cases} 
 \end{alignedat}\]</div> <h3 id="example_airy_equation_on_semi-infinite_domain"><a href="#example_airy_equation_on_semi-infinite_domain" class="header-anchor">Example: Airy equation on semi-infinite domain</a></h3></p>
 <p>Say we wish to solve: <a id="airy" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
-u''-xu &= 0 \tag{38}
+u''-xu &= 0 \tag{44}
 \end{align}\]</div> on \(x\in[0,\infty)\). The exact solution to this differential equation is: <div class="nonumber">\[\begin{aligned}
 u(x) &= C_1 \mathrm{Ai}(x) + C_2 \mathrm{Bi}(x). 
 \end{aligned}\]</div> Where \(\mathrm{Ai}(x)\) and \(\mathrm{Bi}(x)\) are Airy functions, which are actually defined as the solution to this exact ODE. Say we have the boundary conditions \(u(0)=\mathrm{Ai}(0)\) and \(u(\infty)=0\). Then the solution would be \(u(x)=\mathrm{Ai}(x)\). This is because: <div class="nonumber">\[\begin{aligned}
@@ -2560,7 +2612,7 @@ println&#40;&quot;\nMaximum absolute error: &quot;, maximum&#40;abs.&#40;u .- ue
 Maximum absolute error: 2.165203021216311e-12
 </code></pre></p>
 <p>The condition number of our matrix \(\mathrm{A}\) &#40;\(=\mathbf{D}_x^2 - \mathbf{Diag}{(x_i)}\)&#41; was 15,522.6. Which is much smaller than the matrices we obtained for the fourth and tenth-order finite difference method.  <h4 id="galerkin_method__2"><a href="#galerkin_method__2" class="header-anchor">Galerkin method</a></h4></p>
-<p>Code Listing <span class="code-listing-ref" data-label="galerkinairy"><a class="code-listing-number" href="#"></a></span> was used to implement the Galerkin method for solving Equation <span class="eqref">(<a href="#airy">38</a>)</span>. In this method, we use the test function \(v_j=(1-y^2)T_j(y)\) where \(j=0,1,2,3,...,n-2\). Why the \(1-y^2\) factor? Interestingly, it improves the condition number of the matrix we get. We will cover how later. Why only up to \(n-2\)? With our transformation, our Equation <span class="eqref">(<a href="#airy">38</a>)</span> becomes, in terms of \(y\): <div class="nonumber">\[\begin{aligned}
+<p>Code Listing <span class="code-listing-ref" data-label="galerkinairy"><a class="code-listing-number" href="#"></a></span> was used to implement the Galerkin method for solving Equation <span class="eqref">(<a href="#airy">44</a>)</span>. In this method, we use the test function \(v_j=(1-y^2)T_j(y)\) where \(j=0,1,2,3,...,n-2\). Why the \(1-y^2\) factor? Interestingly, it improves the condition number of the matrix we get. We will cover how later. Why only up to \(n-2\)? With our transformation, our Equation <span class="eqref">(<a href="#airy">44</a>)</span> becomes, in terms of \(y\): <div class="nonumber">\[\begin{aligned}
 \dfrac{(1-y)^2}{2L} \dfrac{d}{dy} \left( \dfrac{(1-y)^2}{2L} \dfrac{du}{dy} \right) - L\dfrac{1+y}{1-y}u &= 0  \\
 \left(\dfrac{(1-y)^2}{2L}\right)^2 u''(y) - \dfrac{(1-y)^3}{2L^2}u'(y) - L\dfrac{1+y}{1-y}u &= 0  \\
 \dfrac{(1-y)^4}{4L^2} u''(y) - \dfrac{(1-y)^3}{2L^2}u'(y) - L\dfrac{1+y}{1-y}u &= 0. 
@@ -2569,7 +2621,7 @@ Maximum absolute error: 2.165203021216311e-12
 \sum_{i=0}^n \int_{-1}^1 \dfrac{(1-y^2) T_j(y)\left(\dfrac{(1-y)^4}{4L^2}T''_i(y) - \dfrac{(1-y)^3}{2L^2}T'_i(y) - L \dfrac{1+y}{1-y}T_i(y)\right)}{\sqrt{1-y^2}}a_i dy &= 0  \\
 \sum_{i=0}^n \int_{-1}^1 \sqrt{1-y^2} T_j(y)\left(\dfrac{(1-y)^4}{4L^2}T''_i(y) - \dfrac{(1-y)^3}{2L^2}T'_i(y) - L \dfrac{1+y}{1-y}T_i(y)\right)a_i dy &= 0. 
 \end{aligned}\]</div> If we define: <a id="aij" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
-A_{i,j} &= \int_{-1}^1 T_i(y)\sqrt{1-y^2}\left(\dfrac{(1-y)^4}{4L^2}T''_j(y) - \dfrac{(1-y)^3}{2L^2}T'_j(y) - L \dfrac{1+y}{1-y}T_j(y)\right)dy \tag{39} \\
+A_{i,j} &= \int_{-1}^1 T_i(y)\sqrt{1-y^2}\left(\dfrac{(1-y)^4}{4L^2}T''_j(y) - \dfrac{(1-y)^3}{2L^2}T'_j(y) - L \dfrac{1+y}{1-y}T_j(y)\right)dy \tag{45} \\
 b_i &= 0, \hspace{0.1cm}i\in\{0, 1, 2, ..., n-2\}, j\in\{0, 1, 2, ..., n\}. \notag
 \end{align}\]</div> Whereas for the boundary conditions we have: <div class="nonumber">\[\begin{aligned}
 A_{n-1,j} &= T_j(-1)  \\
@@ -2582,7 +2634,7 @@ b_{n} &= 0.
 \mathbf{a} &= \mathbf{T}^{-1} \mathbf{u}  \\
 \mathbf{A} \mathbf{T}^{-1}\mathbf{u} &= \mathbf{b}. 
 \end{aligned}\]</div></p>
-<p>An important question arises from Equation <span class="eqref">(<a href="#aij">39</a>)</span>: how do we calculate the integrals involved? Well, this is where we apply Chebyshev-Gauss quadrature. Chebyshev-Gauss quadrature is a type of Gaussian quadrature, which are schemes for numerically integrating functions using techniques that are exact for polynomials of degree \(2n-1\) or below. In Chebyshev-Gauss quadrature, we apply the formula: <div class="nonumber">\[\begin{aligned}
+<p>An important question arises from Equation <span class="eqref">(<a href="#aij">45</a>)</span>: how do we calculate the integrals involved? Well, this is where we apply Chebyshev-Gauss quadrature. Chebyshev-Gauss quadrature is a type of Gaussian quadrature, which are schemes for numerically integrating functions using techniques that are exact for polynomials of degree \(2n-1\) or below. In Chebyshev-Gauss quadrature, we apply the formula: <div class="nonumber">\[\begin{aligned}
 \int_{-1}^1 \dfrac{f(y)}{\sqrt{1-y^2}} dy &\approx \dfrac{\pi}{n}\sum_{i=1}^n f(y_i). 
 \end{aligned}\]</div> Where \(y_i\) are the zeros of the \(n\)th Chebyshev polynomial of the first kind. These zeros are given by: <div class="nonumber">\[\begin{aligned}
 y_i = \cos\left(\dfrac{(2i-1)\pi}{2n}\right), \hspace{0.1cm}i\in\{1,2,3,...,n\}. 
@@ -2747,8 +2799,8 @@ boundary residuals: |u(0)-Ai(0)| = 1.1102230246251565e-16, |u(∞)| = 2.08166817
 \end{aligned}\]</div> Where \(\mathbf{u}\) is our vector of values of our function at our grid values and \(\mathbf{R}=\mathbf{Diag}(r(x_i))\). These eigenvalue matrix problems can be solved by first multiplying by \(\mathbf{R}^{-1}\) before applying the techniques previously mentioned. Typically, we omit the endpoints from our matrices to impose our boundary conditions when those boundary conditions are of the form \(u(a)=u(b)=0\). We can impose other boundary conditions by including them in the first and final row of our matrix and if they are zero, the corresponding rows of \(\mathbf{R}\) should be zero, too. </p>
 <p>Then we use established techniques for finding eigenvalues and eigenvectors of matrices. We can construct such an equation when we apply finite difference, spectral, finite element and spectral element methods to our linear eigenvalue differential equation problem. </p>
 <p>For example, say we have: <a id="airyeig" class="anchor"></a><a id="airyeigbc" class="anchor"></a><div class="nonumber numbered-align">\[\begin{alignat}{2}
-u'' - xu &= \lambda u \tag{40} \\
-u(0) &= u(\infty) && = 0. \tag{41}
+u'' - xu &= \lambda u \tag{46} \\
+u(0) &= u(\infty) && = 0. \tag{47}
 \end{alignat}\]</div> Rearranging yields: <div class="nonumber">\[\begin{aligned}
 u'' - (x+\lambda)u &= 0 
 \end{aligned}\]</div> If we define a new variable, say \(y=x+\lambda\) then: <div class="nonumber">\[\begin{aligned}
@@ -2764,7 +2816,7 @@ u(x) &= C_1 \mathrm{Ai}(x+\lambda) + C_2 \mathrm{Bi}(x+\lambda).
 u'(x) &= C_1 \mathrm{Ai}'(x+\lambda)  \\
 u'(0) &= C_1 \mathrm{Ai}'(\lambda)  \\
 &= 0. 
-\end{aligned}\]</div> Which implies that \(\lambda_n\) will be the turning points of the Airy \(\mathrm{Ai}(x)\) function. <span class="code-listing-marker" data-label="airyeigen">Solution to Equations <a class="eqref" href="#airyeig">(40)</a> and <a class="eqref" href="#airyeigbc">(41)</a>.</span>
+\end{aligned}\]</div> Which implies that \(\lambda_n\) will be the turning points of the Airy \(\mathrm{Ai}(x)\) function. <span class="code-listing-marker" data-label="airyeigen">Solution to Equations <a class="eqref" href="#airyeig">(46)</a> and <a class="eqref" href="#airyeigbc">(47)</a>.</span>
 <pre><code class="language-julia">using LinearAlgebra
 using DataFrames
 using SpecialFunctions, Plots
@@ -2921,9 +2973,9 @@ u(0,t) &= u(10,t)  \\
 \end{aligned}\]</div> Hence the heat equation becomes: <a id="leapfrogfindiff" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
 \dfrac{u_{i,j+1}-u_{i,j-1}}{2h_t} &= \alpha \dfrac{u_{i+1,j}-2u_{i,j}+u_{i-1,j}}{h_x^2} \notag \\
 u_{i,j+1}-u_{i,j-1} &= \dfrac{2\alpha h_t}{h_x^2} (u_{i+1,j}-2u_{i,j}+u_{i-1,j}) \notag \\
-u_{i,j+1} &= u_{i,j-1} + \dfrac{2\alpha h_t}{h_x^2} (u_{i+1,j}-2u_{i,j}+u_{i-1,j}). \tag{42}
-\end{align}\]</div> We can apply Equation <span class="eqref">(<a href="#leapfrogfindiff">42</a>)</span> iteratively to each temporal &#40;in time&#41; grid point from \(j=1\) onwards. Although, at \(j=0\), we cannot as we have no \(u_{i,j-1}\) value to call on, so we may have to rely on a first-order approximation to the time derivative for this first step. This sort of approach is called a leap frog method. Unfortunately, the heat equation is not well suited to this scheme. I attempted implementing this scheme and it failed to converge. Meaning that it failed to get close to the analytical solution and instead drifted off to wildly impossible values &#40;e.g. \(<-1\times 10^6\)&#41;. So it is actually better to set it up as a matrix equation.</p>
-<p>The matrix approach to solving the 1D heat equation based on Equation <span class="eqref">(<a href="#leapfrogfindiff">42</a>)</span> leads to Code Listing <span class="code-listing-ref" data-label="findiffheat"><a class="code-listing-number" href="#"></a></span>. Figure <a class="figref" href="#findiffheat"></a> shows a surface plot of the solution \(u(x,t)\) against \(x\) and \(t\).</p>
+u_{i,j+1} &= u_{i,j-1} + \dfrac{2\alpha h_t}{h_x^2} (u_{i+1,j}-2u_{i,j}+u_{i-1,j}). \tag{48}
+\end{align}\]</div> We can apply Equation <span class="eqref">(<a href="#leapfrogfindiff">48</a>)</span> iteratively to each temporal &#40;in time&#41; grid point from \(j=1\) onwards. Although, at \(j=0\), we cannot as we have no \(u_{i,j-1}\) value to call on, so we may have to rely on a first-order approximation to the time derivative for this first step. This sort of approach is called a leap frog method. Unfortunately, the heat equation is not well suited to this scheme. I attempted implementing this scheme and it failed to converge. Meaning that it failed to get close to the analytical solution and instead drifted off to wildly impossible values &#40;e.g. \(<-1\times 10^6\)&#41;. So it is actually better to set it up as a matrix equation.</p>
+<p>The matrix approach to solving the 1D heat equation based on Equation <span class="eqref">(<a href="#leapfrogfindiff">48</a>)</span> leads to Code Listing <span class="code-listing-ref" data-label="findiffheat"><a class="code-listing-number" href="#"></a></span>. Figure <a class="figref" href="#findiffheat"></a> shows a surface plot of the solution \(u(x,t)\) against \(x\) and \(t\).</p>
 <span class="code-listing-marker" data-label="findiffheat">Finite difference method solution to 1D heat equation</span>
 <pre><code class="language-julia">using LinearAlgebra
 using SparseArrays
@@ -3789,9 +3841,9 @@ Maximum temperature: 2495.07227474
 <p><figure id="chebyshevheat3d" style="float: right;"><img src="/chebyshev_heat_3d.gif" width="600px"/><figcaption> Chebyshev differentiation matrix-based solution to the 3D heat equation.</figcaption></figure> <h2 id="newton-kantorovich_method"><a href="#newton-kantorovich_method" class="header-anchor">Newton-Kantorovich method</a></h2></p>
 <p>When we have a nonlinear differential equation and we apply the finite difference method, finite element method, spectral element method or spectral method to fully discretize it, we obtain a nonlinear system of algebraic equations. Sometimes these systems might be integratable using a leap-frog mechanism such as we saw for the heat equation when we applied the second-orer finite difference method. Likewise, sometimes we can avoid this issue by only discretizing our problem in space. Which may leave us with an ODE system in time that we can integrate using initial value problem integration schemes like RKF45. </p>
 <p>If, however, we are stuck with a nonlinear system of algebraic equations to solve, we could solve this using Newton&#39;s method, or alternatively we could first linearize our differential equation to avoid the need to use Newton&#39;s method. This linearization approach is called the Newton-Kantorovich method. </p>
-<p>Linearizing differential equations can be achieved by essentially using the first two terms &#40;the constant term and linear term&#41; of the differential equation&#39;s Taylor series. Specifically, we expand around our \(n\)th approximation to the solution to our differential equation. As an example, consider Equation <span class="eqref">(<a href="#simppen">54</a>)</span>. We will later encounter this differential equation when we study the problem of the simple pendulum. We would define: <div class="nonumber">\[\begin{aligned}
+<p>Linearizing differential equations can be achieved by essentially using the first two terms &#40;the constant term and linear term&#41; of the differential equation&#39;s Taylor series. Specifically, we expand around our \(n\)th approximation to the solution to our differential equation. As an example, consider Equation <span class="eqref">(<a href="#simppen">60</a>)</span>. We will later encounter this differential equation when we study the problem of the simple pendulum. We would define: <div class="nonumber">\[\begin{aligned}
 \theta_{n+1} &\stackrel{\text{def}}{=} \theta_{n} + \Delta. 
-\end{aligned}\]</div> Where \(\Delta\) will be the subject of our linearized differential equation and \(\theta_n\) is our \(n\)th approximation of \(\theta\). Substituting this into Equation <span class="eqref">(<a href="#simppen">54</a>)</span> and expanding the nonlinear term in terms of the first two terms of its Taylor series about \(a=\theta_n\) yields: <div class="nonumber">\[\begin{aligned}
+\end{aligned}\]</div> Where \(\Delta\) will be the subject of our linearized differential equation and \(\theta_n\) is our \(n\)th approximation of \(\theta\). Substituting this into Equation <span class="eqref">(<a href="#simppen">60</a>)</span> and expanding the nonlinear term in terms of the first two terms of its Taylor series about \(a=\theta_n\) yields: <div class="nonumber">\[\begin{aligned}
 \ddot{\theta}_n + \ddot{\Delta} &= -\dfrac{g}{l}\left[\cos{\theta_{n}} + \dfrac{d}{d\theta} \cos{\theta} \Big|_{\theta=\theta_n} \Delta\right]  \\
 &= -\dfrac{g}{l}\left[\cos{\theta_{n}} - \sin{\theta_n} \Delta\right]. 
 \end{aligned}\]</div> Expanding the brackets yields: <div class="nonumber">\[\begin{aligned}
@@ -3814,7 +3866,7 @@ dt &= \dfrac{dt}{dx} dx  \\
 \dot{\Delta}(0) &= -\dot{\theta}_n(0). 
 \end{aligned}\]</div> Why? Because then \(\theta_{n+1}\) should automatically satisfy the initial conditions. An important question to answer is what should be our first guess as to the solution? In the Newton-Kantorovich method, the first guess matters a lot. A poor first guess can lead to the method failing to converge, which means we will not actually get a solution. We know, from our solution in the <a href="#without_air_resistance">Without air resistance</a> section, that the simple pendulum under these initial conditions goes to a minimum angle of \(-\pi\) and maximum angle of \(0\). The curve looks roughly like a cosine wave, too. A decent first guess might be: <div class="nonumber">\[\begin{aligned}
 \theta(t) &= -\dfrac{\pi}{2}\left[1-\cos{\left(\dfrac{2\pi t}{T}\right)}\right]. 
-\end{aligned}\]</div> How would we determine \(T\)? We can use Equation <span class="eqref">(<a href="#tsimppen">127</a>)</span>. Ignoring \(\beta\) &#40;which is a product of the indefinite nature of the integral&#41;, making our integral definite from \(-\pi\) to \(0\) and assuming \(t\) must be positive gives: <div class="nonumber">\[\begin{aligned}
+\end{aligned}\]</div> How would we determine \(T\)? We can use Equation <span class="eqref">(<a href="#tsimppen">133</a>)</span>. Ignoring \(\beta\) &#40;which is a product of the indefinite nature of the integral&#41;, making our integral definite from \(-\pi\) to \(0\) and assuming \(t\) must be positive gives: <div class="nonumber">\[\begin{aligned}
 t &= \int_{-\pi}^0 \sqrt{\dfrac{ml^2}{2(E-mgl\sin{\theta})}} d\theta 
 \end{aligned}\]</div> This should be half our period, as a full period should take us back to \(0\), but we cannot integrate from \(0\) to \(0\) as when the upper and lower bounds are the same, integrals return \(0\). \(\theta(0)=0\) and hence \(V=mgl\sin{\theta}\) should also be zero at \(t=0\). \(\dot{\theta}(0)=0\) would also imply that \(T=\dfrac{ml^2\dot{\theta}^2}{2}\) is zero. Hence the total energy of the system, \(E\), is \(0\). Hence: <div class="nonumber">\[\begin{aligned}
 t &= \int_{-\pi}^0 \sqrt{\dfrac{ml^2}{2(-mgl\sin{\theta})}} d\theta  \\
@@ -3968,27 +4020,27 @@ Iteration 3: correction magnitude = 1.773233192415757e-7
 Iteration 4: correction magnitude = 4.989112079927708e-13
 Newton-Kantorovich iteration converged.
 </code></pre> <figure id="newtonkantorovichplot" style="float: right;"><img src="/pendulum_theta.svg" width="600px"/><figcaption> Newton-Kantorovich solution to the simple pendulum equation.</figcaption></figure></p>
-<p>In this example, we used our knowledge of the problem to determine a viable initial guess. We often do not have this luxury and in this event, we will need to rely on another method. When we have an initial value problem like we did in this case, we can use a method such as Runge-Kutta fourth-order method to provide this initial guess. Alternatively, if we do not have initial conditions but instead have boundary or other conditions, we can try to approximate the corresponding initial conditions and then apply these initial value problem solving methods to get our initial guess. Sometimes we can get away with using a solution to our differential equation that is based on its Taylor series &#40;e.g. Equation <span class="eqref">(<a href="#maclaurinsimppen">56</a>)</span> for the simple pendulum&#41; as our initial guess.  <h1 id="lagrangian_mechanics"><a href="#lagrangian_mechanics" class="header-anchor">Lagrangian mechanics</a></h1></p>
+<p>In this example, we used our knowledge of the problem to determine a viable initial guess. We often do not have this luxury and in this event, we will need to rely on another method. When we have an initial value problem like we did in this case, we can use a method such as Runge-Kutta fourth-order method to provide this initial guess. Alternatively, if we do not have initial conditions but instead have boundary or other conditions, we can try to approximate the corresponding initial conditions and then apply these initial value problem solving methods to get our initial guess. Sometimes we can get away with using a solution to our differential equation that is based on its Taylor series &#40;e.g. Equation <span class="eqref">(<a href="#maclaurinsimppen">62</a>)</span> for the simple pendulum&#41; as our initial guess.  <h1 id="lagrangian_mechanics"><a href="#lagrangian_mechanics" class="header-anchor">Lagrangian mechanics</a></h1></p>
 <p>Lagrangian mechanics is one of four major formulations of classical mechanics with the others being Newtonian mechanics, Hamiltonian mechanics and the Hamilton-Jacobi equation. In Lagrangian mechanics, we define a quantity known as the Lagrangian of our physical system: <a id="l" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
-L &\stackrel{\text{def}}{=} T - V. \tag{43}
+L &\stackrel{\text{def}}{=} T - V. \tag{49}
 \end{align}\]</div> Where \(T\) is kinetic energy and \(V\) is potential energy of our entire physical system. It is important to note that only conservative forces contribute to \(V\). Lagrangian mechanics <strong>can</strong> account for non-conservative &#40;i.e. dissipative&#41; forces, too, but we will get to how one handles them later. </p>
 <p>The distinction between conservative and non-conservative forces is whether they change the net energy of your system. For instance, gravity does not because any increase in kinetic energy it causes is balanced by a corresponding reduction in potential energy. Likewise, any loss of kinetic energy caused by gravity is balanced by an increase in potential energy. Consequently, it is a conservative force. Air resistance, however, is a non-conservative force because the losses it causes in kinetic energy are not balanced by increases in potential energy.  <h2 id="euler-lagrange_equations"><a href="#euler-lagrange_equations" class="header-anchor">Euler-Lagrange equations</a></h2></p>
 <p>When there are no non-conservative forces, the equations of motion can be derived by first determining our system&#39;s Lagrangian and then applying a set of partial differential equations known as the Euler-Lagrange equations to this Lagrangian. The Euler-Lagrange equations are: <a id="ele" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
-\hspace{4cm}\dfrac{d}{dt} \dfrac{\partial L}{\partial \dot{q}_i} - \dfrac{\partial L}{\partial q_i} &= 0, \hspace{2cm} i\in \{1,2,3,...,n\}. \tag{44}
+\hspace{4cm}\dfrac{d}{dt} \dfrac{\partial L}{\partial \dot{q}_i} - \dfrac{\partial L}{\partial q_i} &= 0, \hspace{2cm} i\in \{1,2,3,...,n\}. \tag{50}
 \end{align}\]</div> \(q_i\) are the \(n\) degrees of freedom &#40;or generalized coordinates&#41; of our problem and \(\dot{q}_i\) are their time derivatives &#40;or the generalized velocities&#41;. The \(\dfrac{d}{dt}\) is not a partial derivative and this is purposeful, as when we differentiate \(\dfrac{\partial L}{\partial \dot{q}_i}\) with respect to \(t\), we treat \(q_i\) and \(\dot{q}_i\) as functions of \(t\) and wherever they appear in \(\dfrac{\partial L}{\partial \dot{q}_i}\) we differentiate them against \(t\). </p>
 <p>Next, I should explain what &quot;degrees of freedom&quot; are. They are essentially our variables of interest. For simpler problems, the degrees of freedom in our problem are often the spatial dimensions of our problem. For instance, if we were to study an object in free fall and we were to try to simplify our problem as much as possible and not consider any movement in the horizontal directions then \(n\) could be 1 and \(q_1\) would just be the height of the object above ground level.</p>
 <p>Likewise, when we study the simple pendulum &mdash; which is a problem in which we have an idealized rigid pendulum whose rod has zero mass, zero friction and for which there is absolutely no air resistance &mdash; typically we only consider a single degree of freedom, which is the angle our pendulum&#39;s rod makes with either the negative \(y\) axis or the positive \(x\) axis, depending on the preferences of whoever is setting up the problem. </p>
 <p>Of course, the Euler-Lagrange equations can also be written as: <a id="eler" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
-\dfrac{d}{dt}\dfrac{\partial L}{\partial \dot{q}_i} &= \dfrac{\partial L}{\partial q_i}. \tag{45}
+\dfrac{d}{dt}\dfrac{\partial L}{\partial \dot{q}_i} &= \dfrac{\partial L}{\partial q_i}. \tag{51}
 \end{align}\]</div> Which is usually the form I use when I apply them to specific problems as usually the highest order time derivatives will be on the left-hand side of this equation. <h2 id="derivation"><a href="#derivation" class="header-anchor">Derivation</a></h2></p>
 <figure id="stationary-action" style="float: right;"><img src="/fidello/Stationary%20action.svg" width="400px"/><figcaption> Some of the paths a system could take.</figcaption></figure>
-<p>The derivation of Equations <span class="eqref">(<a href="#ele">44</a>)</span> requires knowledge of a field of mathematics known as the calculus of variations as well as a physics principle known as the stationary action principle. I will provide my own derivation here; although, I would suggest checking out <a href="https://www.youtube.com/watch?v&#61;Q10_srZ-pbs">Veritasium&#39;s video on this topic</a> as it provides a more accessible introduction to this topic.</p>
+<p>The derivation of Equations <span class="eqref">(<a href="#ele">50</a>)</span> requires knowledge of a field of mathematics known as the calculus of variations as well as a physics principle known as the stationary action principle. I will provide my own derivation here; although, I would suggest checking out <a href="https://www.youtube.com/watch?v&#61;Q10_srZ-pbs">Veritasium&#39;s video on this topic</a> as it provides a more accessible introduction to this topic.</p>
 <p>There is a quantity known as the action &mdash; which is denoted as \(S\) &mdash; that is defined as: <a id="act" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
-S &\stackrel{\text{def}}{=} \int_{t_0}^{t_f} L(q_i, \dot{q}_i, t) dt. \tag{46}
+S &\stackrel{\text{def}}{=} \int_{t_0}^{t_f} L(q_i, \dot{q}_i, t) dt. \tag{52}
 \end{align}\]</div></p>
 <p>One interesting property of the action is that nature consistently sets it to its stationary point, and this is regardless of context. Regardless of whether we are examining the motion of planets with Newton&#39;s second law, or studying the behaviour of black holes with general relativity, or checking out the behaviour of subatomic particles, there is always an action that is at its stationary point. If you would like an explanation for how this arises in classical mechanics, I suggest checking out <a href="https://www.youtube.com/watch?v&#61;QbnkIdw0HJQ">this excellent video</a> by Dr Jorge S Diaz. Traditionally, this stationary point is typically thought of as a minimum &#40;hence why this is also known as the principle of <strong>least</strong> action&#41;, but strictly speaking it is not always a minimum. </p>
 <p>Of all the paths that an object could explore, the one that it actually explores is the one that sets the action to its stationary point. Figure <a class="figref" href="#stationary-action"></a> provides some example paths that we examine when applying the principle of stationary action. In the terminology of the calculus of variations, we can express the fact the action is at its stationary point as: <a id="deltas" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
-\delta S &= 0. \tag{47}
+\delta S &= 0. \tag{53}
 \end{align}\]</div> This is analogous to saying, in regular calculus, that our function&#39;s first derivative is zero. Which, as you may remember from your maths classes, is an equation we can solve to find the stationary point&#40;s&#41; of our function. The difference is that \(S\) is not a function that takes some value of an independent variable &#40;e.g. \(x\)&#41; and returns a value, instead \(S\) is a <em>functional</em>. Which means that it takes a function as its input and returns a value. In this case, the function it takes as its input are the \(q_i(t)\) that specify our path. This is what distinguishes calculus of variations from regular calculus. In calculus of variations, we are working with functionals, whereas in regular calculus we are working with functions. </p>
 <p>Say we add functions \(\delta q_i\) to \(q_i\), thereby adjusting the path our object takes. Crucially, however, the end times and end points of our path will be unchanged. The new, adjusted action we will denote by \(S'\) and it is: <div class="nonumber">\[\begin{aligned}
 S' &= \int_{t_0}^{t_f} L(q_i+\delta q_i, \dot{q}_i+\delta \dot{q}_i, t) dt 
@@ -4002,24 +4054,24 @@ S' &\approx \int_{t_0}^{t_f} L(q_i, \dot{q}_i, t) + \sum_{i=1}^n\dfrac{\partial 
 \end{aligned}\]</div> The first of these terms is present in \(S\), too. Hence: <div class="nonumber">\[\begin{aligned}
 S' - S &\approx \int_{t_0}^{t_f}\sum_{i=1}^n\delta q_i \left(\dfrac{\partial L}{\partial q_i} - \dfrac{d}{dt} \dfrac{\partial L}{\partial \dot{q}_i}\right) dt. 
 \end{aligned}\]</div> We can denote this first-order approximation to how much \(S\) changes as \(\delta S\). It is a first-order approximation as this is the highest power of \(\delta q_i\) and \(\delta \dot{q}_i\) it depends on. First order also describes the highest order derivatives of \(L\) with respect to \(q_i\) and \(\dot{q}_i\) that our approximation depends upon. Hence: <a id="deltasele" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
-\delta S &= \int_{t_0}^{t_f} \sum_{i=1}^n\delta q_i \left(\dfrac{\partial L}{\partial q_i} - \dfrac{d}{dt} \dfrac{\partial L}{\partial \dot{q}_i}\right) dt. \tag{48}
-\end{align}\]</div> Hence \(\delta S\) will equal zero irrespective of \(\delta q_i\) if and only if Equations <span class="eqref">(<a href="#ele">44</a>)</span> hold. Hence from setting \(\delta S=0\) we get the Euler-Lagrange equations.  <h2 id="terminology"><a href="#terminology" class="header-anchor">Terminology</a></h2></p>
-<p>In Equation <span class="eqref">(<a href="#ele">44</a>)</span>: <a id="canmom" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
-p_i \stackrel{\text{def}}{=} \dfrac{\partial L}{\partial \dot{q}_i} \tag{49}
+\delta S &= \int_{t_0}^{t_f} \sum_{i=1}^n\delta q_i \left(\dfrac{\partial L}{\partial q_i} - \dfrac{d}{dt} \dfrac{\partial L}{\partial \dot{q}_i}\right) dt. \tag{54}
+\end{align}\]</div> Hence \(\delta S\) will equal zero irrespective of \(\delta q_i\) if and only if Equations <span class="eqref">(<a href="#ele">50</a>)</span> hold. Hence from setting \(\delta S=0\) we get the Euler-Lagrange equations.  <h2 id="terminology"><a href="#terminology" class="header-anchor">Terminology</a></h2></p>
+<p>In Equation <span class="eqref">(<a href="#ele">50</a>)</span>: <a id="canmom" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
+p_i \stackrel{\text{def}}{=} \dfrac{\partial L}{\partial \dot{q}_i} \tag{55}
 \end{align}\]</div> is known as the canonical &#40;or generalized&#41; momentum. It becomes especially relevant later when we cover Hamiltonian mechanics. <h2 id="non-conservative_forces"><a href="#non-conservative_forces" class="header-anchor">Non-conservative forces</a></h2></p>
-<p>I guess next I should explain how we account for non-conservative forces. Essentially we replace the \(0\) in Equations <span class="eqref">(<a href="#ele">44</a>)</span> with the generalized force \(Q_i\). It is defined as: <a id="qir" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
-Q_i &\stackrel{\text{def}}{=} \sum_{j=1}^m \textbf{F}_j \cdot \dfrac{\partial \textbf{r}_j}{\partial q_i}. \tag{50}
+<p>I guess next I should explain how we account for non-conservative forces. Essentially we replace the \(0\) in Equations <span class="eqref">(<a href="#ele">50</a>)</span> with the generalized force \(Q_i\). It is defined as: <a id="qir" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
+Q_i &\stackrel{\text{def}}{=} \sum_{j=1}^m \textbf{F}_j \cdot \dfrac{\partial \textbf{r}_j}{\partial q_i}. \tag{56}
 \end{align}\]</div> Where \(\textbf{F}_j\) represents the vector of the \(j\)th non-conservative force we wish to account for in our equations of motion. As you can see by the summation bounds, we have \(m\) non-conservative forces we wish to account for. \(\textbf{r}_j\) is the position vector for force \(j\). \(\textbf{F}_j\cdot\dfrac{\partial \textbf{r}_j}{\partial q_i}\) denotes the dot product between \(\textbf{F}_j\) and \(\dfrac{\partial \textbf{r}_j}{\partial q_i}\) &#40;which can be called the covariant basis vector&#41;. Alternatively, to calculate \(Q_i\) we can use velocities instead of positions: <a id="qirdot" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
-Q_i &\stackrel{\text{def}}{=} \sum_{j=1}^m \textbf{F}_j \cdot \dfrac{\partial \dot{\textbf{r}}_j}{\partial \dot{q}_i}. \tag{51}
-\end{align}\]</div> \(\dot{\textbf{r}}_j\) is the time derivative of the position vector &#40;that is, the velocity vector&#41; for force \(j\). Hence the more generalized form of Equations <span class="eqref">(<a href="#ele">44</a>)</span> is: <a id="elencf" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
-\hspace{4cm}\dfrac{d}{dt} \dfrac{\partial L}{\partial \dot{q}_i} - \dfrac{\partial L}{\partial q_i} &= \sum_{j=1}^m \textbf{F}_j \cdot \dfrac{\partial \textbf{r}_j}{\partial q_i}, \hspace{2cm} i\in\{1,2,3,...,n\}. \tag{52}
+Q_i &\stackrel{\text{def}}{=} \sum_{j=1}^m \textbf{F}_j \cdot \dfrac{\partial \dot{\textbf{r}}_j}{\partial \dot{q}_i}. \tag{57}
+\end{align}\]</div> \(\dot{\textbf{r}}_j\) is the time derivative of the position vector &#40;that is, the velocity vector&#41; for force \(j\). Hence the more generalized form of Equations <span class="eqref">(<a href="#ele">50</a>)</span> is: <a id="elencf" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
+\hspace{4cm}\dfrac{d}{dt} \dfrac{\partial L}{\partial \dot{q}_i} - \dfrac{\partial L}{\partial q_i} &= \sum_{j=1}^m \textbf{F}_j \cdot \dfrac{\partial \textbf{r}_j}{\partial q_i}, \hspace{2cm} i\in\{1,2,3,...,n\}. \tag{58}
 \end{align}\]</div> The velocity-based definition of the covariant basis vectors can also be used, which yields: <a id="elencfrdot" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
-\hspace{4cm}\dfrac{d}{dt} \dfrac{\partial L}{\partial \dot{q}_i} - \dfrac{\partial L}{\partial q_i} &= \sum_{j=1}^m \textbf{F}_j \cdot \dfrac{\partial \dot{\textbf{r}}_j}{\partial \dot{q}_i}, \hspace{2cm} i\in\{1,2,3,...,n\}. \tag{53}
+\hspace{4cm}\dfrac{d}{dt} \dfrac{\partial L}{\partial \dot{q}_i} - \dfrac{\partial L}{\partial q_i} &= \sum_{j=1}^m \textbf{F}_j \cdot \dfrac{\partial \dot{\textbf{r}}_j}{\partial \dot{q}_i}, \hspace{2cm} i\in\{1,2,3,...,n\}. \tag{59}
 \end{align}\]</div> <h2 id="examples"><a href="#examples" class="header-anchor">Examples</a></h2></p>
 <p>To illustrate these concepts, we will go over some examples of how to apply the Euler-Lagrange equations.  <h3 id="single_pendulum"><a href="#single_pendulum" class="header-anchor">Single pendulum</a></h3></p>
 <figure id="fig1" style="float: right;"><img src="/fidello/pendulum.svg" width="500px"/><figcaption> Single pendulum.</figcaption></figure>
-<p>So to punctuate how one applies Equations <span class="eqref">(<a href="#ele">44</a>)</span> and <span class="eqref">(<a href="#elencf">52</a>)</span>, I thought I would give you a nice, simple example: the single pendulum.  <h4 id="without_air_resistance"><a href="#without_air_resistance" class="header-anchor">Without air resistance</a></h4></p>
-<p>To apply Equations <span class="eqref">(<a href="#ele">44</a>)</span>, we will treat it as a simple pendulum with no friction, a massless rod and no air resistance. The pendulum will consist of a rod with a bob at one end and freely rotating around a central point. We will define this central point as being the origin in Cartesian coordinates. Say the rod is of fixed length \(l\) metres. The pendulum bob will be of mass \(m\) kilograms. As you can see in Figure <a class="figref" href="#fig1"></a>, we have defined \(\theta\) as the angle between the rod and the positive \(x\)-axis going counter-clockwise. Hence the \(x\) and \(y\) coordinates of the pendulum bobs are: <div class="nonumber">\[\begin{aligned}
+<p>So to punctuate how one applies Equations <span class="eqref">(<a href="#ele">50</a>)</span> and <span class="eqref">(<a href="#elencf">58</a>)</span>, I thought I would give you a nice, simple example: the single pendulum.  <h4 id="without_air_resistance"><a href="#without_air_resistance" class="header-anchor">Without air resistance</a></h4></p>
+<p>To apply Equations <span class="eqref">(<a href="#ele">50</a>)</span>, we will treat it as a simple pendulum with no friction, a massless rod and no air resistance. The pendulum will consist of a rod with a bob at one end and freely rotating around a central point. We will define this central point as being the origin in Cartesian coordinates. Say the rod is of fixed length \(l\) metres. The pendulum bob will be of mass \(m\) kilograms. As you can see in Figure <a class="figref" href="#fig1"></a>, we have defined \(\theta\) as the angle between the rod and the positive \(x\)-axis going counter-clockwise. Hence the \(x\) and \(y\) coordinates of the pendulum bobs are: <div class="nonumber">\[\begin{aligned}
 x &= l\cos{\theta}  \\
 y &= l\sin{\theta}. 
 \end{aligned}\]</div> Hence: <div class="nonumber">\[\begin{aligned}
@@ -4044,12 +4096,12 @@ L &= T - V  \\
 \dfrac{d}{dt}\dfrac{\partial L}{\partial \dot{\theta}} = ml^2 \ddot{\theta}. 
 \end{aligned}\]</div> As for the \(\dfrac{\partial L}{\partial \theta}\) term it is: <div class="nonumber">\[\begin{aligned}
 \dfrac{\partial L}{\partial \theta} &= -mgl\cos{\theta}. 
-\end{aligned}\]</div> So Equations <span class="eqref">(<a href="#ele">44</a>)</span> becomes: <div class="nonumber">\[\begin{aligned}
+\end{aligned}\]</div> So Equations <span class="eqref">(<a href="#ele">50</a>)</span> becomes: <div class="nonumber">\[\begin{aligned}
 ml^2 \ddot{\theta} + mgl\cos{\theta} &= 0. 
 \end{aligned}\]</div> Dividing by \(ml^2\) and taking the second term to the right-hand side yields: <a id="simppen" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
-\ddot{\theta} &= -\dfrac{g}{l}\cos{\theta}. \tag{54}
-\end{align}\]</div> Equation <span class="eqref">(<a href="#simppen">54</a>)</span> has, as its highest order derivative, a second-order derivative. It also only involves ordinary derivatives &#40;not partial derivatives&#41;. Hence it is a second-order ordinary differential equation &#40;ODE&#41;. Second-order ODEs are typically obtained in both Newtonian and Lagrangian mechanics. The number of second-order ODEs obtained for a given system depends on the number of degrees of freedom of the system. </p>
-<p>Technically speaking it is possible to analytically solve Equation <span class="eqref">(<a href="#simppen">54</a>)</span>, but it requires the use of non-standard functions called elliptic integrals. Another option is we can use the Taylor series around \(a=-\dfrac{\pi}{2}\). Why \(-\dfrac{\pi}{2}\)? Because this corresponds to the pendulum being on the negative \(y\) axis. This is an equilibrium point of the simple pendulum, as if the pendulum has no kinetic energy &#40;in other words \(\dot{\theta}=0\)&#41; when it is at this point, it will stay perfectly still and remain at \(\theta=-\dfrac{\pi}{2}\) forever. So what we want to study with the Taylor series is what happens if we only slightly perturb the pendulum from this equilibrium point, as a slight perturbation from this point should keep \(\cos{\theta}\) well approximated by the first couple of terms of its Taylor series. Okay, so we already know the \(n\)th derivative of \(\cos{\theta}\) with respect to \(\theta\) from the <a href="#maclaurin_and_taylor_series">Maclaurin and Taylor series</a> section, it is: <div class="nonumber">\[\begin{aligned}
+\ddot{\theta} &= -\dfrac{g}{l}\cos{\theta}. \tag{60}
+\end{align}\]</div> Equation <span class="eqref">(<a href="#simppen">60</a>)</span> has, as its highest order derivative, a second-order derivative. It also only involves ordinary derivatives &#40;not partial derivatives&#41;. Hence it is a second-order ordinary differential equation &#40;ODE&#41;. Second-order ODEs are typically obtained in both Newtonian and Lagrangian mechanics. The number of second-order ODEs obtained for a given system depends on the number of degrees of freedom of the system. </p>
+<p>Technically speaking it is possible to analytically solve Equation <span class="eqref">(<a href="#simppen">60</a>)</span>, but it requires the use of non-standard functions called elliptic integrals. Another option is we can use the Taylor series around \(a=-\dfrac{\pi}{2}\). Why \(-\dfrac{\pi}{2}\)? Because this corresponds to the pendulum being on the negative \(y\) axis. This is an equilibrium point of the simple pendulum, as if the pendulum has no kinetic energy &#40;in other words \(\dot{\theta}=0\)&#41; when it is at this point, it will stay perfectly still and remain at \(\theta=-\dfrac{\pi}{2}\) forever. So what we want to study with the Taylor series is what happens if we only slightly perturb the pendulum from this equilibrium point, as a slight perturbation from this point should keep \(\cos{\theta}\) well approximated by the first couple of terms of its Taylor series. Okay, so we already know the \(n\)th derivative of \(\cos{\theta}\) with respect to \(\theta\) from the <a href="#maclaurin_and_taylor_series">Maclaurin and Taylor series</a> section, it is: <div class="nonumber">\[\begin{aligned}
 \dfrac{d^n}{d\theta^n} \cos{\theta} &= \begin{cases}
 (-1)^{\lfloor \dfrac{n+1}{2}\rfloor} \cos{\theta}, \hspace{0.2cm}n\hspace{0.1cm}\mathrm{even}\\
 (-1)^{\lfloor \dfrac{n+1}{2}\rfloor} \sin{\theta}, \hspace{0.2cm}n\hspace{0.1cm}\mathrm{odd}
@@ -4066,15 +4118,15 @@ ml^2 \ddot{\theta} + mgl\cos{\theta} &= 0.
 \end{aligned}\]</div> Hence our Taylor series is: <div class="nonumber">\[\begin{aligned}
 \cos{\theta} &= \sum_{n=0}^{\infty} \dfrac{(-1)^{n} \left(\theta-(-\dfrac{\pi}{2})\right)^{2n+1}}{(2n+1)!}  \\
 &= \sum_{n=0}^{\infty} \dfrac{(-1)^{n} \left(\theta+\dfrac{\pi}{2}\right)^{2n+1}}{(2n+1)!}. 
-\end{aligned}\]</div> Now we want to make our differential equation as simple as possible, so we will only consider the first term in this Taylor series, the \(n=0\) term. In which case \(\cos{\theta} \approx \theta + \dfrac{\pi}{2}\). Hence Equation <span class="eqref">(<a href="#simppen">54</a>)</span> becomes: <a id="simppenlin" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
-\ddot{\theta} &=-\dfrac{g}{l}\theta - \dfrac{g\pi}{2l}. \tag{55}
+\end{aligned}\]</div> Now we want to make our differential equation as simple as possible, so we will only consider the first term in this Taylor series, the \(n=0\) term. In which case \(\cos{\theta} \approx \theta + \dfrac{\pi}{2}\). Hence Equation <span class="eqref">(<a href="#simppen">60</a>)</span> becomes: <a id="simppenlin" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
+\ddot{\theta} &=-\dfrac{g}{l}\theta - \dfrac{g\pi}{2l}. \tag{61}
 \end{align}\]</div> What function if double differentiated yields the original function back with \(-\dfrac{g}{l}\) coefficient and a constant term? The answer is: <div class="nonumber">\[\begin{aligned}
 \theta(t) &= C_1 \cos{\left(\sqrt{\dfrac{g}{l}}t\right)} + C_2 \sin{\left(\sqrt{\dfrac{g}{l}}t\right)} + C_3. 
 \end{aligned}\]</div> Where \(C_1\) and \(C_2\) are constants that depend on our initial conditions &#40;similarly to the arbitrary constants of integration you get when using indefinite integrals&#41; and \(C_3\) is a constant we will work out next, right after differentiating \(\theta(t)\) for later use: <div class="nonumber">\[\begin{aligned}
 \dot{\theta}(t) &= -\sqrt{\dfrac{g}{l}}C_1\sin{\left(\sqrt{\dfrac{g}{l}}t\right)} + \sqrt{\dfrac{g}{l}}C_2 \cos{\left(\sqrt{\dfrac{g}{l}}t\right)}. 
-\end{aligned}\]</div> \(C_3\) is a constant, so double differentiating it will remove it. Hence we know that \(C_3\) only enters Equation <span class="eqref">(<a href="#simppenlin">55</a>)</span> via the \(\theta\) term on the right-hand side. So we need to impose the condition that: <div class="nonumber">\[\begin{aligned}
+\end{aligned}\]</div> \(C_3\) is a constant, so double differentiating it will remove it. Hence we know that \(C_3\) only enters Equation <span class="eqref">(<a href="#simppenlin">61</a>)</span> via the \(\theta\) term on the right-hand side. So we need to impose the condition that: <div class="nonumber">\[\begin{aligned}
 -\dfrac{g}{l}C_3 - \dfrac{g\pi}{2l} &= 0 
-\end{aligned}\]</div> to ensure that the left-hand side and right-hand sides of Equation <span class="eqref">(<a href="#simppenlin">55</a>)</span> match. Multiplying by \(-\dfrac{l}{g}\) yields: <div class="nonumber">\[\begin{aligned}
+\end{aligned}\]</div> to ensure that the left-hand side and right-hand sides of Equation <span class="eqref">(<a href="#simppenlin">61</a>)</span> match. Multiplying by \(-\dfrac{l}{g}\) yields: <div class="nonumber">\[\begin{aligned}
 C_3 + \dfrac{\pi}{2} &= 0. 
 \end{aligned}\]</div> Subtracting \(\dfrac{\pi}{2}\) yields: <div class="nonumber">\[\begin{aligned}
 C_3 &= -\dfrac{\pi}{2}. 
@@ -4089,7 +4141,7 @@ C_1 &= \theta_0 + \dfrac{\pi}{2}.
 \end{aligned}\]</div> Multiplying both sides \(\sqrt{\dfrac{l}{g}}\): <div class="nonumber">\[\begin{aligned}
 C_2 &= \sqrt{\dfrac{l}{g}} \dot{\theta}_0. 
 \end{aligned}\]</div> Hence: <a id="maclaurinsimppen" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
-\theta(t) &= \left(\theta_0 + \dfrac{\pi}{2}\right)\cos{\left(\sqrt{\dfrac{g}{l}}t\right)} + \dot{\theta}_0 \sqrt{\dfrac{l}{g}} \sin{\left(\sqrt{\dfrac{g}{l}}t\right)} -\dfrac{\pi}{2}. \tag{56}
+\theta(t) &= \left(\theta_0 + \dfrac{\pi}{2}\right)\cos{\left(\sqrt{\dfrac{g}{l}}t\right)} + \dot{\theta}_0 \sqrt{\dfrac{l}{g}} \sin{\left(\sqrt{\dfrac{g}{l}}t\right)} -\dfrac{\pi}{2}. \tag{62}
 \end{align}\]</div> So we can see \(\theta(t)\) is approximated, when it deviates only slightly from \(\theta=-\dfrac{\pi}{2}\), quite well by sine and cosine functions. More generally, we can use numerical techniques to approximate our solution. Below is some Julia code that numerically approximates the solution for \(\theta_0=\dot{\theta}_0=0\), \(g=9.81\mathrm{m}\cdot \mathrm{s}^{-2}\), \(l=1\mathrm{m}\) and \(m=1\mathrm{kg}\). These initial conditions means the pendulum starts stationary on the positive \(x\)-axis. Then gravity pulls it down and up towards the negative \(x\)-axis &#40;at \(\theta=-\pi\)&#41; and then back down and towards the positive \(x\)-axis &#40;\(\theta=0\)&#41; and over and over. <span class="code-listing-marker" data-label="simppen">Simple pendulum simulation code.</span>
 <pre><code class="language-julia">using DifferentialEquations, Plots, LaTeXStrings
 ENV&#91;&quot;GKSwstype&quot;&#93; &#61; &quot;100&quot;
@@ -4145,8 +4197,8 @@ gif&#40;anim, &quot;Simple_pendulum.gif&quot;; fps&#61;fps&#41;</code></pre> Fig
 Q_{\theta} &= \textbf{F}_D \cdot \dfrac{\partial \textbf{r}}{\partial \theta} \notag \\
 &= \dfrac{\rho C_D Al^2|\dot{\theta}|\dot{\theta}}{2} (\sin{\theta}, -\cos{\theta}) \cdot (-l\sin{\theta}, l\cos{\theta}) \notag \\
 &= \dfrac{\rho C_D Al^2|\dot{\theta}|\dot{\theta}}{2}(-l\sin^2{\theta}-l\cos^2{\theta}) \notag \\
-&= -\dfrac{\rho C_D Al^3|\dot{\theta}|\dot{\theta}}{2}. \tag{57}
-\end{align}\]</div> Hence Equations <span class="eqref">(<a href="#elencf">52</a>)</span> become: <div class="nonumber">\[\begin{aligned}
+&= -\dfrac{\rho C_D Al^3|\dot{\theta}|\dot{\theta}}{2}. \tag{63}
+\end{align}\]</div> Hence Equations <span class="eqref">(<a href="#elencf">58</a>)</span> become: <div class="nonumber">\[\begin{aligned}
 ml^2 \ddot{\theta} + mgl\cos{\theta} &= -\dfrac{\rho C_D Al^3|\dot{\theta}|\dot{\theta}}{2}. 
 \end{aligned}\]</div> Dividing by \(ml^2\) yields: <div class="nonumber">\[\begin{aligned}
 \ddot{\theta} + \dfrac{g}{l}\cos{\theta} &= -\dfrac{\rho C_D Al|\dot{\theta}|\dot{\theta}}{2m}. 
@@ -4220,7 +4272,7 @@ p_{\theta} &= \dfrac{\partial L}{\partial \dot{\theta}}  \\
 \end{aligned}\]</div> Hence the Euler-Lagrange equation for \(\theta\) is: <div class="nonumber">\[\begin{aligned}
 \dfrac{d}{dt}\left(mr^2\dot{\theta}\right) &= 0. 
 \end{aligned}\]</div> Which implies that \(mr^2 \dot{\theta}\), which is also called the angular momentum, is constant. We will denote this by \(p_{\theta}\). Hence: <a id="thetadottwobody" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
-\dot{\theta} &= \dfrac{p_{\theta}}{mr^2}. \tag{58}
+\dot{\theta} &= \dfrac{p_{\theta}}{mr^2}. \tag{64}
 \end{align}\]</div> Hence the momentum canonical to \(r\) is: <div class="nonumber">\[\begin{aligned}
 p_r &= \dfrac{\partial L}{\partial \dot{r}}  \\
 &= m\dot{r}. 
@@ -4229,15 +4281,15 @@ p_r &= \dfrac{\partial L}{\partial \dot{r}}  \\
 \end{aligned}\]</div> Hence the Euler-Lagrange equation for \(r\) is: <div class="nonumber">\[\begin{aligned}
 m\ddot{r} - mr\dot{\theta}^2 + \dfrac{GMm}{r^2} &= 0. 
 \end{aligned}\]</div> Dividing by \(m\) yields: <a id="twobodyeq" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
-\ddot{r} - r\dot{\theta}^2 + \dfrac{GM}{r^2} &= 0. \tag{59}
-\end{align}\]</div> Substituting in Equation <span class="eqref">(<a href="#thetadottwobody">58</a>)</span>: <div class="nonumber">\[\begin{aligned}
+\ddot{r} - r\dot{\theta}^2 + \dfrac{GM}{r^2} &= 0. \tag{65}
+\end{align}\]</div> Substituting in Equation <span class="eqref">(<a href="#thetadottwobody">64</a>)</span>: <div class="nonumber">\[\begin{aligned}
 \ddot{r} - r\dfrac{p_{\theta}^2}{m^2r^4} + \dfrac{GM}{r^2} &= 0  \\
 \ddot{r} - \dfrac{p_{\theta}^2}{m^2r^3} + \dfrac{GM}{r^2} &= 0. 
 \end{aligned}\]</div> Let \(u=\dfrac{1}{r}\). Then \(r=\dfrac{1}{u}\) and \(\dot{r}=-\dfrac{\dot{u}}{u^2}\). We are going to focus on geometrically solving this problem, so we will convert our differential equation from being with respect to \(t\) to being with respect to \(\theta\). Hence:</p>
 <p><div class="nonumber">\[\begin{aligned}
 \dot{u} &= \dfrac{du}{dt}  \\
 &= \dfrac{du}{d\theta} \dfrac{d\theta}{dt}. 
-\end{aligned}\]</div> We will denote \(\dfrac{du}{d\theta}\) as \(u'\). Using Equation <span class="eqref">(<a href="#thetadottwobody">58</a>)</span> we get: <div class="nonumber">\[\begin{aligned}
+\end{aligned}\]</div> We will denote \(\dfrac{du}{d\theta}\) as \(u'\). Using Equation <span class="eqref">(<a href="#thetadottwobody">64</a>)</span> we get: <div class="nonumber">\[\begin{aligned}
 \dot{u} &= u' \dfrac{p_{\theta}}{mr^2}  \\
 &= \dfrac{p_{\theta} u'u^2}{m}. 
 \end{aligned}\]</div> Hence: <div class="nonumber">\[\begin{aligned}
@@ -4252,7 +4304,7 @@ m\ddot{r} - mr\dot{\theta}^2 + \dfrac{GMm}{r^2} &= 0.
 &= \dfrac{p_{\theta} u'' u^2}{m}. 
 \end{aligned}\]</div> Hence: <div class="nonumber">\[\begin{aligned}
 \ddot{r} &= -\dfrac{p_{\theta}^2 u''u^2}{m^2}. 
-\end{aligned}\]</div> Substituting this into Equation <span class="eqref">(<a href="#twobodyeq">59</a>)</span> yields: <div class="nonumber">\[\begin{aligned}
+\end{aligned}\]</div> Substituting this into Equation <span class="eqref">(<a href="#twobodyeq">65</a>)</span> yields: <div class="nonumber">\[\begin{aligned}
 -\dfrac{p_{\theta}^2 u''u^2}{m^2} - \dfrac{p_{\theta}^2 u^3}{m^2} + GMu^2 &= 0 
 \end{aligned}\]</div>. Dividing both sides by \(u^2\) yields: <div class="nonumber">\[\begin{aligned}
 -\dfrac{p_{\theta}^2 u''}{m^2} - \dfrac{p_{\theta}^2 u}{m^2} + GM &= 0 
@@ -4290,8 +4342,8 @@ r_{12} &= \sqrt{r_1^2 + r_2^2 - 2r_1 r_2 \cos{(\theta_2-\theta_1)}}.
 V &= -\dfrac{GMm_1}{r_1} - \dfrac{GMm_2}{r_2} - \dfrac{Gm_1m_2}{r_{12}}. 
 \end{aligned}\]</div> The first of these terms is the potential energy for the gravitational attraction between the central mass and \(m_1\). The second is the potential energy for the gravitational attraction between the central mass and \(m_2\). The third is the potential energy for the gravitational attraction between \(m_1\) and \(m_2\). </p>
 <p>Hence the Lagrangian is: <div class="nonumber numbered-align">\[\begin{align}
-L &= T - V \tag{60} \\
-&= \dfrac{m_1}{2}(\dot{r}_1^2 + r_1^2 \dot{\theta}_1^2) + \dfrac{m_2}{2}(\dot{r}_2^2+r_2^2\dot{\theta}_2^2) + \dfrac{GMm_1}{r_1} + \dfrac{GMm_2}{r_2} + \dfrac{Gm_1m_2}{r_{12}}. \tag{61}
+L &= T - V \tag{66} \\
+&= \dfrac{m_1}{2}(\dot{r}_1^2 + r_1^2 \dot{\theta}_1^2) + \dfrac{m_2}{2}(\dot{r}_2^2+r_2^2\dot{\theta}_2^2) + \dfrac{GMm_1}{r_1} + \dfrac{GMm_2}{r_2} + \dfrac{Gm_1m_2}{r_{12}}. \tag{67}
 \end{align}\]</div> We will calculate \(\dfrac{\partial r_{12}}{\partial q_i}\) as this will come in handy when finding \(\dfrac{\partial L}{\partial q_i}\).</p>
 <p>For \(r_1\): <div class="nonumber">\[\begin{aligned}
 \dfrac{\partial r_{12}}{\partial r_1} &= \dfrac{2r_1-2r_2\cos{(\theta_2-\theta_1)}}{2\sqrt{r_1^2 + r_2^2 - 2r_1 r_2 \cos{(\theta_2-\theta_1)}}}  \\
@@ -4324,36 +4376,36 @@ p_{\theta_2} &= \dfrac{\partial L}{\partial \dot{\theta}_2}  \\
 \dfrac{\partial L}{\partial \theta_2} &= - \dfrac{Gm_1 m_2}{r_{12}^2} \cdot \dfrac{\partial r_{12}}{\partial \theta_2}  \\
 &= -\dfrac{Gm_1 m_2r_1r_2\sin{(\theta_2-\theta_1)}}{r_{12}^3}. 
 \end{aligned}\]</div> Hence the \(r_1\) Euler-Lagrange equation is: <a id="d2r1" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
-\dfrac{d}{dt} \dfrac{\partial L}{\partial \dot{r}_1} &= \dfrac{\partial L}{\partial r_1} \tag{62} \\
+\dfrac{d}{dt} \dfrac{\partial L}{\partial \dot{r}_1} &= \dfrac{\partial L}{\partial r_1} \tag{68} \\
 m_1 \ddot{r}_1 &= m_1 r_1 \dot{\theta}_1^2 - \dfrac{GMm_1}{r_1^2} - \dfrac{Gm_1 m_2( r_1-r_2 \cos{(\theta_2-\theta_1)})}{r_{12}^3} \notag \\
-\ddot{r}_1 &= r_1 \dot{\theta}_1^2 - \dfrac{GM}{r_1^2} - \dfrac{Gm_2( r_1-r_2 \cos{(\theta_2-\theta_1)})}{r_{12}^3}. \tag{63}
+\ddot{r}_1 &= r_1 \dot{\theta}_1^2 - \dfrac{GM}{r_1^2} - \dfrac{Gm_2( r_1-r_2 \cos{(\theta_2-\theta_1)})}{r_{12}^3}. \tag{69}
 \end{align}\]</div> Hence the \(r_2\) Euler-Lagrange equation is: <a id="d2r2" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
-\dfrac{d}{dt} \dfrac{\partial L}{\partial \dot{r}_2} &= \dfrac{\partial L}{\partial r_2} \tag{64} \\
+\dfrac{d}{dt} \dfrac{\partial L}{\partial \dot{r}_2} &= \dfrac{\partial L}{\partial r_2} \tag{70} \\
 m_2 \ddot{r}_2 &= m_2 r_2 \dot{\theta}_2^2 - \dfrac{GMm_2}{r_2^2} - \dfrac{Gm_1 m_2( r_2-r_1 \cos{(\theta_2-\theta_1)})}{r_{12}^3} \notag \\
-\ddot{r}_2 &= r_2 \dot{\theta}_2^2 - \dfrac{GM}{r_2^2} - \dfrac{Gm_1( r_2-r_1 \cos{(\theta_2-\theta_1)})}{r_{12}^3}. \tag{65}
+\ddot{r}_2 &= r_2 \dot{\theta}_2^2 - \dfrac{GM}{r_2^2} - \dfrac{Gm_1( r_2-r_1 \cos{(\theta_2-\theta_1)})}{r_{12}^3}. \tag{71}
 \end{align}\]</div> As for the \(\theta_1\) Euler-Lagrange equation, it is: <div class="nonumber">\[\begin{aligned}
 \dfrac{d}{dt} \dfrac{\partial L}{\partial \dot{\theta}_1} &= \dfrac{\partial L}{\partial \theta_1}  \\
 2m_1 r_1\dot{r}_1 \dot{\theta}_1 + m_1 r_1^2 \ddot{\theta}_1 &= \dfrac{Gm_1 m_2 r_1r_2\sin{(\theta_2-\theta_1)}}{r_{12}^3}. 
 \end{aligned}\]</div> Divide both sides by \(m_1r_1^2\): <a id="d2theta1" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
 \dfrac{2\dot{r}_1 \dot{\theta}_1}{r_1} + \ddot{\theta}_1 &= \dfrac{Gm_2 r_2\sin{(\theta_2-\theta_1)}}{r_1 r_{12}^3} \notag \\
-\ddot{\theta}_1 &= -\dfrac{2\dot{r}_1 \dot{\theta}_1}{r_1} + \dfrac{Gm_2 r_2\sin{(\theta_2-\theta_1)}}{r_1 r_{12}^3}. \tag{66}
+\ddot{\theta}_1 &= -\dfrac{2\dot{r}_1 \dot{\theta}_1}{r_1} + \dfrac{Gm_2 r_2\sin{(\theta_2-\theta_1)}}{r_1 r_{12}^3}. \tag{72}
 \end{align}\]</div> As for \(\theta_2\): <div class="nonumber">\[\begin{aligned}
 \dfrac{d}{dt} \dfrac{\partial L}{\partial \dot{\theta}_2} &= \dfrac{\partial L}{\partial \theta_2}  \\
 2m_2 r_2\dot{r}_2 \dot{\theta}_2 + m_2 r_2^2 \ddot{\theta}_2 &= \dfrac{Gm_1 m_2 r_1r_2\sin{(\theta_2-\theta_1)}}{r_{12}^3}. 
 \end{aligned}\]</div> Dividing both sides by \(m_2r_2^2\): <a id="d2theta2" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
 \dfrac{2\dot{r}_2 \dot{\theta}_2}{r_2} + \ddot{\theta}_2 &= -\dfrac{Gm_1 r_1\sin{(\theta_2-\theta_1)}}{r_2 r_{12}^3} \notag \\
-\ddot{\theta}_2 &= -\dfrac{2\dot{r}_2 \dot{\theta}_2}{r_2} -\dfrac{Gm_1 r_1\sin{(\theta_2-\theta_1)}}{r_2 r_{12}^3}. \tag{67}
+\ddot{\theta}_2 &= -\dfrac{2\dot{r}_2 \dot{\theta}_2}{r_2} -\dfrac{Gm_1 r_1\sin{(\theta_2-\theta_1)}}{r_2 r_{12}^3}. \tag{73}
 \end{align}\]</div></p>
-<p>Equations <span class="eqref">(<a href="#d2r1">63</a>)</span>, <span class="eqref">(<a href="#d2r2">65</a>)</span>, <span class="eqref">(<a href="#d2theta1">66</a>)</span> and <span class="eqref">(<a href="#d2theta2">67</a>)</span> cannot be analytically solved, unlike the equations we obtained for the two-body problem. Consequently, we are forced to resort to numerical methods to solve this system. </p>
+<p>Equations <span class="eqref">(<a href="#d2r1">69</a>)</span>, <span class="eqref">(<a href="#d2r2">71</a>)</span>, <span class="eqref">(<a href="#d2theta1">72</a>)</span> and <span class="eqref">(<a href="#d2theta2">73</a>)</span> cannot be analytically solved, unlike the equations we obtained for the two-body problem. Consequently, we are forced to resort to numerical methods to solve this system. </p>
 <h4 id="simulation"><a href="#simulation" class="header-anchor">Simulation</a></h4>
 <p>Code Listing <span class="code-listing-ref" data-label="threebody"><a class="code-listing-number" href="#"></a></span> is Julia code to numerically solve the system for a made-up example of the three-body problem. We assume each of the orbits start out elliptical and \(a\) is their semi-major axis and \(e\) is their eccentricity. These parts of the initial conditions are: <div class="nonumber">\[\begin{alignedat}{2}
 a_1 &= 5,&\hspace{0.2cm} a_2 &= 5  \\
 e_1 &= 0.15,&\hspace{0.2cm} e_2 &= 0.10. 
 \end{alignedat}\]</div> We will start the simulation with each of the moving masses at their periapsis. Which is when they are at their closest point to the central mass. From this, we get the following initial conditions: <a id="rit0" class="anchor"></a><a id="drit0" class="anchor"></a><a id="vit0" class="anchor"></a><a id="thetait0" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
-r_i(t_0) &= a_i(1-e_i) \tag{68} \\
-\dot{r}_i(t_0) &= 0 \tag{69} \\
-v_i(t_0) &= \sqrt{\dfrac{GM(1+e_i)}{r_i(t_0)}} \tag{70} \\
-\dot{\theta}_i(t_0) &= \dfrac{v_i(t_0)}{r_i(t_0)}. \tag{71}
+r_i(t_0) &= a_i(1-e_i) \tag{74} \\
+\dot{r}_i(t_0) &= 0 \tag{75} \\
+v_i(t_0) &= \sqrt{\dfrac{GM(1+e_i)}{r_i(t_0)}} \tag{76} \\
+\dot{\theta}_i(t_0) &= \dfrac{v_i(t_0)}{r_i(t_0)}. \tag{77}
 \end{align}\]</div> As for \(G\) and the masses: <div class="nonumber">\[\begin{alignedat}{3}
 G &= 1,& \hspace{0.2cm} M &= 3,& \hspace{0.2cm} m_1 &= 1.5,  \\
 m_2 &= 2.0. 
@@ -4740,14 +4792,14 @@ p_{\theta_k} &= \dfrac{\partial L}{\partial \dot{\theta}_k}  \\
 \end{aligned}\]</div> Hence the \(r_k\) equation of motion is: <div class="nonumber">\[\begin{aligned}
 m_k\ddot{r}_k &= m_k r_k \dot{\theta}_k^2 - \dfrac{GMm_k}{r_k^2} - \sum_{\substack{i=1 \\ i\neq k}}^{n-1} \dfrac{Gm_{i}m_k (r_k-r_i\cos{(\theta_k-\theta_i)})}{r_{ik}^3}. 
 \end{aligned}\]</div> Dividing by \(m_k\) yields: <a id="d2rk" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
-\ddot{r}_k &= r_k \dot{\theta}_k^2 - \dfrac{GM}{r_k^2} - \sum_{\substack{i=1 \\ i\neq k}}^{n-1} \dfrac{Gm_{i} (r_k-r_i\cos{(\theta_k-\theta_i)})}{r_{ik}^3}. \tag{72}
+\ddot{r}_k &= r_k \dot{\theta}_k^2 - \dfrac{GM}{r_k^2} - \sum_{\substack{i=1 \\ i\neq k}}^{n-1} \dfrac{Gm_{i} (r_k-r_i\cos{(\theta_k-\theta_i)})}{r_{ik}^3}. \tag{78}
 \end{align}\]</div> As for \(\theta_k\), the canonical momentum and its time derivative are: <div class="nonumber">\[\begin{aligned}
 p_{\theta_k} &= \dfrac{\partial L}{\partial \dot{\theta}_k}  \\
 &= \sum_{i=1}^{n-1} \left(\dfrac{2m_i r_i^2 \dot{\theta}_i \delta_{ik}}{2}\right)  \\
 &= m_k r_k^2 \dot{\theta}_k. 
 \end{aligned}\]</div> Hence the time derivative of \(p_{\theta_k}\) is: <div class="nonumber">\[\begin{aligned}
 \dot{p}_{\theta_k} &= 2m_kr_k \dot{r}_k \dot{\theta}_k + mr_k^2 \ddot{\theta}_k. 
-\end{aligned}\]</div> As for the other component of Equations <span class="eqref">(<a href="#ele">44</a>)</span>: <div class="nonumber">\[\begin{aligned}
+\end{aligned}\]</div> As for the other component of Equations <span class="eqref">(<a href="#ele">50</a>)</span>: <div class="nonumber">\[\begin{aligned}
 \dfrac{\partial L}{\partial \theta_k} &= -\sum_{i=1}^{n-1} \sum_{j>i}^{n-1} \dfrac{Gm_im_j}{r_{ij}^2} \dfrac{\partial r_{ij}}{\partial \theta_k}  \\
 &= -\sum_{i=1}^{n-1} \sum_{j>i}^{n-1} \dfrac{Gm_im_jr_i r_j\sin{(\theta_j-\theta_i)}(\delta_{jk}-\delta_{ik})}{r_{ij}^3}  \\
 &= \sum_{j=k+1}^{n-1}\dfrac{Gm_k m_jr_k r_j\sin{(\theta_j-\theta_k)}}{r_{kj}^3} - \sum_{i=1}^{k-1} \dfrac{Gm_i m_kr_i r_k\sin{(\theta_k-\theta_i)}}{r_{ik}^3}  \\
@@ -4757,26 +4809,26 @@ p_{\theta_k} &= \dfrac{\partial L}{\partial \dot{\theta}_k}  \\
 \end{aligned}\]</div> Dividing both sides by \(mr_k^2\) yields: <div class="nonumber">\[\begin{aligned}
 \dfrac{2\dot{r}_k\dot{\theta}_k}{r_k} + \ddot{\theta}_k &= \sum_{\substack{i=1\\i\neq k}}^{n-1} \dfrac{Gm_i r_i \sin{(\theta_i-\theta_k)}}{r_k r_{ik}^3}. 
 \end{aligned}\]</div> Moving the first term on the left-hand side to the right-hand side yields: <a id="d2thetak" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
-\ddot{\theta}_k &= -\dfrac{2\dot{r}_k\dot{\theta}_k}{r_k} + \sum_{\substack{i=1\\i\neq k}}^{n-1} \dfrac{Gm_i r_i \sin{(\theta_i-\theta_k)}}{r_k r_{ik}^3}. \tag{73}
+\ddot{\theta}_k &= -\dfrac{2\dot{r}_k\dot{\theta}_k}{r_k} + \sum_{\substack{i=1\\i\neq k}}^{n-1} \dfrac{Gm_i r_i \sin{(\theta_i-\theta_k)}}{r_k r_{ik}^3}. \tag{79}
 \end{align}\]</div></p>
 <h4 id="three-body_problem_comparison"><a href="#three-body_problem_comparison" class="header-anchor">Three-body problem comparison</a></h4>
 <p>An important verification of our working is that if \(n=3\), we should get the same equations as we obtained in <a href="#gravitational_three-body_problem">gravitational three-body problem</a>. If \(n=3\), we get for \(\ddot{r}_1\):</p>
 <p><div class="nonumber">\[\begin{aligned}
 \ddot{r}_1 &= r_1\dot{\theta}_1^2 - \dfrac{GM}{r_1^2} - \dfrac{Gm_2(r_1 - r_2\cos{(\theta_1-\theta_2)})}{r_{12}^3}  \\
 &= r_1\dot{\theta}_1^2 - \dfrac{GM}{r_1^2} - \dfrac{Gm_2(r_1 - r_2\cos{(\theta_2-\theta_1)})}{r_{12}^3}. 
-\end{aligned}\]</div> This matches Equation <span class="eqref">(<a href="#d2r1">63</a>)</span>. As for \(\ddot{r}_2\): <div class="nonumber">\[\begin{aligned}
+\end{aligned}\]</div> This matches Equation <span class="eqref">(<a href="#d2r1">69</a>)</span>. As for \(\ddot{r}_2\): <div class="nonumber">\[\begin{aligned}
 \ddot{r}_2 &= r_2\dot{\theta}_2^2 - \dfrac{GM}{r_2^2} - \dfrac{Gm_1(r_2 - r_1\cos{(\theta_2-\theta_1)})}{r_{12}^3}. 
-\end{aligned}\]</div> Which matches Equation <span class="eqref">(<a href="#d2r2">65</a>)</span>. As for \(\ddot{\theta}_1\): <div class="nonumber">\[\begin{aligned}
+\end{aligned}\]</div> Which matches Equation <span class="eqref">(<a href="#d2r2">71</a>)</span>. As for \(\ddot{\theta}_1\): <div class="nonumber">\[\begin{aligned}
 \ddot{\theta}_1 &= -\dfrac{2\dot{r}_1\dot{\theta}_1}{r_1} + \dfrac{Gm_2r_2 \sin{(\theta_2-\theta_1)}}{r_1 r_{12}^3}. 
-\end{aligned}\]</div> Which matches Equation <span class="eqref">(<a href="#d2theta1">66</a>)</span>. As for \(\ddot{\theta}_2\): <div class="nonumber">\[\begin{aligned}
+\end{aligned}\]</div> Which matches Equation <span class="eqref">(<a href="#d2theta1">72</a>)</span>. As for \(\ddot{\theta}_2\): <div class="nonumber">\[\begin{aligned}
 \ddot{\theta}_2 &= -\dfrac{2\dot{r}_2\dot{\theta}_2}{r_2} + \dfrac{Gm_1r_1 \sin{(\theta_1-\theta_2)}}{r_2 r_{12}^3}  \\
 &= -\dfrac{2\dot{r}_2\dot{\theta}_2}{r_2} - \dfrac{Gm_1r_1 \sin{(\theta_2-\theta_1)}}{r_2 r_{12}^3}. 
-\end{aligned}\]</div> Which matches Equation <span class="eqref">(<a href="#d2theta2">67</a>)</span>. Hence our \(n\)-body problem equations match our three-body problem equations when \(n=3\). </p>
+\end{aligned}\]</div> Which matches Equation <span class="eqref">(<a href="#d2theta2">73</a>)</span>. Hence our \(n\)-body problem equations match our three-body problem equations when \(n=3\). </p>
 <h4 id="simulation__2"><a href="#simulation__2" class="header-anchor">Simulation</a></h4>
-<p>Code Listing <span class="code-listing-ref" data-label="nbody"><a class="code-listing-number" href="#"></a></span> produces the animation in Figure <a class="figref" href="#nbodyan"></a>. It solves Equations <span class="eqref">(<a href="#d2rk">72</a>)</span> and <span class="eqref">(<a href="#d2thetak">73</a>)</span> for \(n=4\) with the following initial conditions. We assume each of the orbits start out elliptical and \(a\) is their semi-major axis and \(e\) is their eccentricity. These parts of the initial conditions are: <div class="nonumber">\[\begin{alignedat}{3}
+<p>Code Listing <span class="code-listing-ref" data-label="nbody"><a class="code-listing-number" href="#"></a></span> produces the animation in Figure <a class="figref" href="#nbodyan"></a>. It solves Equations <span class="eqref">(<a href="#d2rk">78</a>)</span> and <span class="eqref">(<a href="#d2thetak">79</a>)</span> for \(n=4\) with the following initial conditions. We assume each of the orbits start out elliptical and \(a\) is their semi-major axis and \(e\) is their eccentricity. These parts of the initial conditions are: <div class="nonumber">\[\begin{alignedat}{3}
 a_1 &= 5,&\hspace{0.2cm} a_2 &= 5,& \hspace{0.2cm} a_3 &= 10  \\
 e_1 &= 0.20,&\hspace{0.2cm} e_2 &= 0.05,& \hspace{0.2cm} e_3 &= 0.01. 
-\end{alignedat}\]</div> We will start each of the moving masses at their periapsis. From this, we get the initial conditions Equations <span class="eqref">(<a href="#rit0">68</a>)</span>, <span class="eqref">(<a href="#drit0">69</a>)</span>, <span class="eqref">(<a href="#vit0">70</a>)</span>, and <span class="eqref">(<a href="#thetait0">71</a>)</span>. As for \(G\) and the masses, they are the same as for the three-body problem simulation, except: <div class="nonumber">\[\begin{aligned}
+\end{alignedat}\]</div> We will start each of the moving masses at their periapsis. From this, we get the initial conditions Equations <span class="eqref">(<a href="#rit0">74</a>)</span>, <span class="eqref">(<a href="#drit0">75</a>)</span>, <span class="eqref">(<a href="#vit0">76</a>)</span>, and <span class="eqref">(<a href="#thetait0">77</a>)</span>. As for \(G\) and the masses, they are the same as for the three-body problem simulation, except: <div class="nonumber">\[\begin{aligned}
 m_3 &= 0.01. 
 \end{aligned}\]</div> This relatively small \(m_3\) was chosen to represent potentially a planet in this system whereas the other masses are potentially stars. Why did I choose this? Because this system reminds me of the Netflix series <em>3 Body Problem</em>. As for the initial angles they are the same as for the three-body problem simulation, except: <div class="nonumber">\[\begin{aligned}
 \theta_3(t_0) &= \dfrac{\pi}{3} + 0.06. 
@@ -5186,8 +5238,8 @@ m_2 l_1l_2 \cos{(\theta_2-\theta_1)} & m_2 l_2^2
 \end{bmatrix} &= \begin{bmatrix}
 m_2 l_1l_2 \dot{\theta}_2^2\sin{(\theta_2-\theta_1)} - (m_1+m_2)gl_1\cos{\theta_1} \\
 -m_2 l_1l_2 \dot{\theta}_1^2\sin{(\theta_2-\theta_1)} - m_2 gl_2\cos{\theta_2}
-\end{bmatrix}. \tag{74}
-\end{alignat}\]</div> Inverting the square matrix on the left of Equation <span class="eqref">(<a href="#axb">74</a>)</span>, which we will call \(\mathbf{A}\), we get: <div class="nonumber">\[\begin{alignedat}{2}
+\end{bmatrix}. \tag{80}
+\end{alignat}\]</div> Inverting the square matrix on the left of Equation <span class="eqref">(<a href="#axb">80</a>)</span>, which we will call \(\mathbf{A}\), we get: <div class="nonumber">\[\begin{alignedat}{2}
 \mathbf{A}^{-1} &= \dfrac{1}{(m_1+m_2)l_1^2 \cdot m_2 l_2^2 - (m_2 l_1 l_2 \cos{(\theta_2-\theta_1)})^2} \begin{bmatrix}
 m_2 l_2^2 & -m_2 l_1 l_2 \cos{(\theta_2-\theta_1)}\\
 -m_2 l_1l_2 \cos{(\theta_2-\theta_1)} & (m_1+m_2)l_1^2 
@@ -5204,7 +5256,7 @@ m_2 l_2^2 & -m_2 l_1 l_2 \cos{(\theta_2-\theta_1)}\\
 m_2 l_2^2 & -m_2 l_1 l_2 \cos{(\theta_2-\theta_1)}\\
 -m_2 l_1l_2 \cos{(\theta_2-\theta_1)} & (m_1+m_2)l_1^2 
 \end{bmatrix}. 
-\end{alignedat}\]</div> We will call the right-hand side of Equation <span class="eqref">(<a href="#axb">74</a>)</span> \(\mathbf{b}\). Hence the solution to this system of equations is: <div class="nonumber">\[\begin{alignedat}{2}
+\end{alignedat}\]</div> We will call the right-hand side of Equation <span class="eqref">(<a href="#axb">80</a>)</span> \(\mathbf{b}\). Hence the solution to this system of equations is: <div class="nonumber">\[\begin{alignedat}{2}
 \ddot{\boldsymbol{\theta}} &= \mathbf{A}^{-1}\mathbf{b}  \\
 \begin{bmatrix}
 \ddot{\theta_1} \\
@@ -5246,56 +5298,56 @@ l_2 \sin{(\theta_2-\theta_1)} \left[l_2 \dot{\theta}_2^2 + l_1 \dot{\theta}_1^2 
 \end{bmatrix}. 
 \end{alignedat}\]</div> <h1 id="hamiltonian_mechanics"><a href="#hamiltonian_mechanics" class="header-anchor">Hamiltonian mechanics</a></h1></p>
 <p>In Hamiltonian mechanics, we can <em>usually</em> define the Hamiltonian as: <a id="h" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
-H &= T + V. \tag{75}
+H &= T + V. \tag{81}
 \end{align}\]</div> Which is the total energy of our system. More generally we define the Hamiltonian as: <a id="hleq" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
-H &\stackrel{\text{def}}{=} \sum_{i=1}^n p_i \dot{q}_i - L. \tag{76}
-\end{align}\]</div> Equation <span class="eqref">(<a href="#hleq">76</a>)</span> is called the Legendre transformation of the Lagrangian. So when are Equations <span class="eqref">(<a href="#h">75</a>)</span> and <span class="eqref">(<a href="#hleq">76</a>)</span> not equivalent? The answer is when our potential energy depends, at least in part, on the generalized velocities. Another difference from Lagrangian mechanics is that we define \(H\) in terms of \(p_i\) and \(q_i\) instead of \(q_i\) and \(\dot{q}_i\). </p>
+H &\stackrel{\text{def}}{=} \sum_{i=1}^n p_i \dot{q}_i - L. \tag{82}
+\end{align}\]</div> Equation <span class="eqref">(<a href="#hleq">82</a>)</span> is called the Legendre transformation of the Lagrangian. So when are Equations <span class="eqref">(<a href="#h">81</a>)</span> and <span class="eqref">(<a href="#hleq">82</a>)</span> not equivalent? The answer is when our potential energy depends, at least in part, on the generalized velocities. Another difference from Lagrangian mechanics is that we define \(H\) in terms of \(p_i\) and \(q_i\) instead of \(q_i\) and \(\dot{q}_i\). </p>
 <p>So what is the Legendre transformation? It takes a function, say \(f(x)\), and it uses its tangent lines and their \(y\) intercepts to create a new function, \(g(p)\) that incorporates all the information that \(f(x)\) contained. <a href="https://www.youtube.com/watch?v&#61;P2HZelQm7Lw">Here</a> is a great video that explains the Legendre transformation and its derivation. </p>
 <p>The equations of motion with no non-conservative forces are: <a id="heq1" class="anchor"></a><a id="heq2" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
-\dot{p}_i &= -\dfrac{\partial H}{\partial q_i} \tag{77} \\
-\dot{q}_i &= \dfrac{\partial H}{\partial p_i}. \tag{78}
-\end{align}\]</div> Equations <span class="eqref">(<a href="#heq1">77</a>)</span> and <span class="eqref">(<a href="#heq2">78</a>)</span> are known as Hamilton&#39;s equations. <h2 id="derivation__2"><a href="#derivation__2" class="header-anchor">Derivation</a></h2></p>
+\dot{p}_i &= -\dfrac{\partial H}{\partial q_i} \tag{83} \\
+\dot{q}_i &= \dfrac{\partial H}{\partial p_i}. \tag{84}
+\end{align}\]</div> Equations <span class="eqref">(<a href="#heq1">83</a>)</span> and <span class="eqref">(<a href="#heq2">84</a>)</span> are known as Hamilton&#39;s equations. <h2 id="derivation__2"><a href="#derivation__2" class="header-anchor">Derivation</a></h2></p>
 <p>We can derive these equations of motion by considering an infinitesimal change to our path and its effect on \(H\), which we will denote as \(dH\): <a id="dh1" class="anchor"></a><a id="dh2" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
-dH &= \sum_{i=1}^n d(p_i\dot{q}_i) - dL \tag{79} \\
-&= \sum_{i=1}^n dp_i \dot{q}_i + p_i d\dot{q}_i - dL \tag{80} \\
+dH &= \sum_{i=1}^n d(p_i\dot{q}_i) - dL \tag{85} \\
+&= \sum_{i=1}^n dp_i \dot{q}_i + p_i d\dot{q}_i - dL \tag{86} \\
 &= \sum_{i=1}^n \dot{q}_i dp_i + p_i d\dot{q}_i - \dfrac{\partial L}{\partial q_i} dq_i - \dfrac{\partial L}{\partial \dot{q}_i}d\dot{q}_i. \notag
-\end{align}\]</div> To go from Equations <span class="eqref">(<a href="#dh1">79</a>)</span> to <span class="eqref">(<a href="#dh2">80</a>)</span>, we used the product rule of differentiation, in case you were wondering. Next we use the definition of canonical momentum: <div class="nonumber">\[\begin{aligned}
+\end{align}\]</div> To go from Equations <span class="eqref">(<a href="#dh1">85</a>)</span> to <span class="eqref">(<a href="#dh2">86</a>)</span>, we used the product rule of differentiation, in case you were wondering. Next we use the definition of canonical momentum: <div class="nonumber">\[\begin{aligned}
 dH &= \sum_{i=1}^n \dot{q}_i dp_i + p_i d\dot{q}_i - \dfrac{\partial L}{\partial q_i} dq_i - p_i d\dot{q}_i  \\
 &= \sum_{i=1}^n \dot{q}_i dp_i - \dfrac{\partial L}{\partial q_i} dq_i  \\
 &= \sum_{i=1}^n - \dfrac{\partial L}{\partial q_i} dq_i + \dot{q}_i dp_i. 
-\end{aligned}\]</div> Next we can use Equations <span class="eqref">(<a href="#ele">44</a>)</span> to simplify our \(\dfrac{\partial L}{\partial q_i}\) term. As remember this, according to Equations <span class="eqref">(<a href="#ele">44</a>)</span> is equal to \(\dfrac{d}{dt}\dfrac{\partial L}{\partial \dot{q}_i}\) which can also be written as \(\dot{p}_i\): <a id="dh3" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
-dH &= \sum_{i=1}^n \dot{q}_i dp_i - \dot{p}_i dq_i. \tag{81}
+\end{aligned}\]</div> Next we can use Equations <span class="eqref">(<a href="#ele">50</a>)</span> to simplify our \(\dfrac{\partial L}{\partial q_i}\) term. As remember this, according to Equations <span class="eqref">(<a href="#ele">50</a>)</span> is equal to \(\dfrac{d}{dt}\dfrac{\partial L}{\partial \dot{q}_i}\) which can also be written as \(\dot{p}_i\): <a id="dh3" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
+dH &= \sum_{i=1}^n \dot{q}_i dp_i - \dot{p}_i dq_i. \tag{87}
 \end{align}\]</div> Assuming our Hamiltonian does not explicitly depend on \(t\), we can also write \(dH\) as: <a id="dh4" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
-dH &= \sum_{i=1}^n \dfrac{\partial H}{\partial q_i} dq_i + \dfrac{\partial H}{\partial p_i}dp_i. \tag{82}
-\end{align}\]</div> As this is just the change in \(H\) caused directly by the change in \(q_i\) plus the change in \(H\) that is directly caused by the change in \(p_i\).  Equating like terms in the right-hand sides of Equations <span class="eqref">(<a href="#dh3">81</a>)</span> and <span class="eqref">(<a href="#dh4">82</a>)</span> yields: <div class="nonumber">\[\begin{aligned}
+dH &= \sum_{i=1}^n \dfrac{\partial H}{\partial q_i} dq_i + \dfrac{\partial H}{\partial p_i}dp_i. \tag{88}
+\end{align}\]</div> As this is just the change in \(H\) caused directly by the change in \(q_i\) plus the change in \(H\) that is directly caused by the change in \(p_i\).  Equating like terms in the right-hand sides of Equations <span class="eqref">(<a href="#dh3">87</a>)</span> and <span class="eqref">(<a href="#dh4">88</a>)</span> yields: <div class="nonumber">\[\begin{aligned}
 \dot{p}_i &= -\dfrac{\partial H}{\partial q_i}  \\
 \dot{q}_i &= \dfrac{\partial H}{\partial p_i}. 
-\end{aligned}\]</div> Which are Equations <span class="eqref">(<a href="#heq1">77</a>)</span> and <span class="eqref">(<a href="#heq2">78</a>)</span>. I should mention this is not the only way to derive Hamilton&#39;s equations; it is also possible to derive them directly from the stationary action principle, for instance.  <h2 id="non-conservative_forces__2"><a href="#non-conservative_forces__2" class="header-anchor">Non-conservative forces</a></h2></p>
-<p>To account for non-conservative forces, we merely add the corresponding generalized force terms to the right-hand side of Equation <span class="eqref">(<a href="#heq1">77</a>)</span>. In other words: <a id="hnconseq1" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
-\dot{p}_i &= -\dfrac{\partial H}{\partial q_i} + Q_i. \tag{83}
+\end{aligned}\]</div> Which are Equations <span class="eqref">(<a href="#heq1">83</a>)</span> and <span class="eqref">(<a href="#heq2">84</a>)</span>. I should mention this is not the only way to derive Hamilton&#39;s equations; it is also possible to derive them directly from the stationary action principle, for instance.  <h2 id="non-conservative_forces__2"><a href="#non-conservative_forces__2" class="header-anchor">Non-conservative forces</a></h2></p>
+<p>To account for non-conservative forces, we merely add the corresponding generalized force terms to the right-hand side of Equation <span class="eqref">(<a href="#heq1">83</a>)</span>. In other words: <a id="hnconseq1" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
+\dot{p}_i &= -\dfrac{\partial H}{\partial q_i} + Q_i. \tag{89}
 \end{align}\]</div> Hamilton&#39;s equations creates a new kind of space that we can visualize our solution on that has dimensions \(q_i\) and \(p_i\). This type of space is known as phase space. <h2 id="symplectic_integration"><a href="#symplectic_integration" class="header-anchor">Symplectic integration</a></h2></p>
 <p>There is a class of methods for numerically integrating Hamilton&#39;s equations specifically; they are called symplectic integration schemes. Unlike the numerical integration schemes we have previously covered, symplectic integration schemes are designed to specifically keep the Hamiltonian unchanged over time. Other numerical integration techniques when applied to Hamilton&#39;s equations with small step sizes or low error tolerances will largely leave the Hamiltonian unchanged in the short-term, simply because the differential equation itself keeps the Hamiltonian unchanged. Over the long-term small errors from approximating the solution with these schemes can accumulate to markedly change the Hamiltonian, however. <h2 id="examples__2"><a href="#examples__2" class="header-anchor">Examples</a></h2></p>
 <p>Next we will go over some examples to hopefully help to illustrate how the Hamiltonian approach to mechanics works and its implications.  <h3 id="simple_pendulum"><a href="#simple_pendulum" class="header-anchor">Simple pendulum</a></h3></p>
 <p>The Hamiltonian for the simple pendulum is: <a id="hsimp" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
-H &= T + V \tag{84} \\
-&= \dfrac{ml^2 \dot{\theta}^2}{2} + mgl\sin{\theta}. \tag{85}
-\end{align}\]</div> We can use Equation <span class="eqref">(<a href="#h">75</a>)</span> to determine our Hamiltonian here because our potential energy, \(V\), is independent of the generalized velocities. Problem is, however, that this is written in terms of \(q_i\) and \(\dot{q}_i\) not \(q_i\) and \(p_i\). First we need to determine what our canonical momentum is. Equations <span class="eqref">(<a href="#canmom">49</a>)</span> yields: <a id="pthetasimp" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
+H &= T + V \tag{90} \\
+&= \dfrac{ml^2 \dot{\theta}^2}{2} + mgl\sin{\theta}. \tag{91}
+\end{align}\]</div> We can use Equation <span class="eqref">(<a href="#h">81</a>)</span> to determine our Hamiltonian here because our potential energy, \(V\), is independent of the generalized velocities. Problem is, however, that this is written in terms of \(q_i\) and \(\dot{q}_i\) not \(q_i\) and \(p_i\). First we need to determine what our canonical momentum is. Equations <span class="eqref">(<a href="#canmom">55</a>)</span> yields: <a id="pthetasimp" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
 p_{\theta} &= \dfrac{\partial L}{\partial \dot{\theta}} \notag \\
-p_{\theta} &= ml^2\dot{\theta}. \tag{86}
-\end{align}\]</div> Rewriting Equation <span class="eqref">(<a href="#pthetasimp">86</a>)</span> with \(\dot{\theta}\) as its subject: <a id="thetadotsimp" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
-\dot{\theta} &= \dfrac{p_{\theta}}{ml^2}. \tag{87}
-\end{align}\]</div> Substituting Equation <span class="eqref">(<a href="#thetadotsimp">90</a>)</span> into Equation <span class="eqref">(<a href="#hsimp">85</a>)</span> yields: <div class="nonumber">\[\begin{aligned}
+p_{\theta} &= ml^2\dot{\theta}. \tag{92}
+\end{align}\]</div> Rewriting Equation <span class="eqref">(<a href="#pthetasimp">92</a>)</span> with \(\dot{\theta}\) as its subject: <a id="thetadotsimp" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
+\dot{\theta} &= \dfrac{p_{\theta}}{ml^2}. \tag{93}
+\end{align}\]</div> Substituting Equation <span class="eqref">(<a href="#thetadotsimp">96</a>)</span> into Equation <span class="eqref">(<a href="#hsimp">91</a>)</span> yields: <div class="nonumber">\[\begin{aligned}
 H &= \dfrac{ml^2}{2} \left( \dfrac{p_{\theta}}{ml^2} \right)^2 + mgl\sin{\theta}  \\
 &= \dfrac{ml^2}{2} \dfrac{p_{\theta}^2}{m^2l^4} + mgl\sin{\theta}. 
 \end{aligned}\]</div> Cancelling out common factors in the numerator and denominator of the kinetic energy term yields: <a id="hsimpf" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
-H &= \dfrac{p_{\theta}^2}{2ml^2} + mgl\sin{\theta}. \tag{88}
+H &= \dfrac{p_{\theta}^2}{2ml^2} + mgl\sin{\theta}. \tag{94}
 \end{align}\]</div> Hence the equations of motion are: <a id="pdotthetasimp" class="anchor"></a><a id="thetadotsimp" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
 \dot{p}_{\theta} &= -\dfrac{\partial H}{\partial \theta} \notag \\
-&= - mgl\cos{\theta} \tag{89} \\
+&= - mgl\cos{\theta} \tag{95} \\
 \dot{\theta} &= \dfrac{\partial H}{\partial p_{\theta}} \notag \\
-&= \dfrac{p_{\theta}}{ml^2}. \tag{90}
-\end{align}\]</div> As we can see, Hamiltonian mechanics yields a series of first-order ODEs instead of second-order ODEs. Which is important because Lagrangian mechanics and Newtonian mechanics both yield second-order ODE systems. That being said, if you rewrite Equation <span class="eqref">(<a href="#thetadotsimp">90</a>)</span> to make \(p_{\theta}\) its subject and substitute it into Equation <span class="eqref">(<a href="#pdotthetasimp">89</a>)</span> and rearrange it to make \(\ddot{\theta}\) the subject, you will obtain Equation <span class="eqref">(<a href="#simppen">54</a>)</span>.</p>
-<p>Code Listing <span class="code-listing-ref" data-label="phaseplot"><a class="code-listing-number" href="#"></a></span> is Julia code for solving Equations <span class="eqref">(<a href="#pdotthetasimp">89</a>)</span> and <span class="eqref">(<a href="#thetadotsimp">90</a>)</span> with \(-\dfrac{\pi}{2} + 0.1 \leq \theta_0 \leq \dfrac{\pi}{2}-0.1\) and \(-0.1 \leq p_{\theta_0} \leq 0.1\) and producing a phase plot for the solutions. For all the solutions the gravitational acceleration &#40;\(g\)&#41; was assumed to be 9.81\(\mathrm{m}\cdot \mathrm{s}^{-2}\), \(l\) was assumed to be \(1\)m and \(m\) was assumed to be \(1\)kg. <span class="code-listing-marker" data-label="phaseplot">Phase plot for the simple pendulum.</span>
+&= \dfrac{p_{\theta}}{ml^2}. \tag{96}
+\end{align}\]</div> As we can see, Hamiltonian mechanics yields a series of first-order ODEs instead of second-order ODEs. Which is important because Lagrangian mechanics and Newtonian mechanics both yield second-order ODE systems. That being said, if you rewrite Equation <span class="eqref">(<a href="#thetadotsimp">96</a>)</span> to make \(p_{\theta}\) its subject and substitute it into Equation <span class="eqref">(<a href="#pdotthetasimp">95</a>)</span> and rearrange it to make \(\ddot{\theta}\) the subject, you will obtain Equation <span class="eqref">(<a href="#simppen">60</a>)</span>.</p>
+<p>Code Listing <span class="code-listing-ref" data-label="phaseplot"><a class="code-listing-number" href="#"></a></span> is Julia code for solving Equations <span class="eqref">(<a href="#pdotthetasimp">95</a>)</span> and <span class="eqref">(<a href="#thetadotsimp">96</a>)</span> with \(-\dfrac{\pi}{2} + 0.1 \leq \theta_0 \leq \dfrac{\pi}{2}-0.1\) and \(-0.1 \leq p_{\theta_0} \leq 0.1\) and producing a phase plot for the solutions. For all the solutions the gravitational acceleration &#40;\(g\)&#41; was assumed to be 9.81\(\mathrm{m}\cdot \mathrm{s}^{-2}\), \(l\) was assumed to be \(1\)m and \(m\) was assumed to be \(1\)kg. <span class="code-listing-marker" data-label="phaseplot">Phase plot for the simple pendulum.</span>
 <pre><code class="language-julia">using DifferentialEquations, Plots, LaTeXStrings
 ENV&#91;&quot;GKSwstype&quot;&#93; &#61; &quot;100&quot;
 g, m, l &#61; 9.81, 1.0, 1.0
@@ -5317,11 +5369,11 @@ end
 xlabel&#33;&#40;L&quot;\theta &#40;\mathrm&#123;rad&#125;&#41;&quot;&#41;
 ylabel&#33;&#40;L&quot;p_&#123;\theta&#125;&#40;\mathrm&#123;kg&#125;\cdot\mathrm&#123;m&#125;^2\cdot\mathrm&#123;rad&#125;\cdot\mathrm&#123;s&#125;^&#123;-1&#125;&#41;&quot;&#41;
 savefig&#40;&quot;Phase_plot.svg&quot;&#41;</code></pre> Figure <a class="figref" href="#phaseplot"></a> shows the phase plot generated by the above Julia code. Each differently-coloured line represents a different value of \(\theta_0\) and \(p_{\theta_0}\). These elliptical lines are called &quot;orbits&quot; in the phase plot. \(H\) is constant for a given orbit and the different orbits correspond to different \(H\) values. <figure id="phaseplot" style="float: right;"><img src="/Phase_plot.svg" width="100%"/><figcaption> Phase plot for the simple pendulum.</figcaption></figure> <h3 id="dampened_single_pendulum"><a href="#dampened_single_pendulum" class="header-anchor">Dampened single pendulum</a></h3></p>
-<p>In Figure <a class="figref" href="#phaseplot"></a>, we see the orbits for a given set of initial conditions are closed systems. But this is for a conservative system; for non-conservative systems, where the Hamiltonian is not constant, the orbits are not closed systems and instead spiral towards the origin. Say we add Equation <span class="eqref">(<a href="#qtheta">57</a>)</span> to the right-hand side of Equation <span class="eqref">(<a href="#pdotthetasimp">89</a>)</span>. This yields: <a id="pdotthetadamp" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
+<p>In Figure <a class="figref" href="#phaseplot"></a>, we see the orbits for a given set of initial conditions are closed systems. But this is for a conservative system; for non-conservative systems, where the Hamiltonian is not constant, the orbits are not closed systems and instead spiral towards the origin. Say we add Equation <span class="eqref">(<a href="#qtheta">63</a>)</span> to the right-hand side of Equation <span class="eqref">(<a href="#pdotthetasimp">95</a>)</span>. This yields: <a id="pdotthetadamp" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
 \dot{p}_{\theta} &= -\dfrac{\partial H}{\partial \theta} + Q_{\theta} \notag \\
-&= - mgl\cos{\theta} -\dfrac{\rho C_D Al^3|\dot{\theta}|\dot{\theta}}{2} \tag{91} \\
-&= - mgl\cos{\theta} -\dfrac{\rho C_D Al^3\Big|\dfrac{p_{\theta}}{ml^2}\Big|\dfrac{p_{\theta}}{ml^2}}{2} \tag{92} \\
-&= - mgl\cos{\theta} -\dfrac{\rho C_D A|p_{\theta}|p_{\theta}}{2m^2 l}. \tag{93}
+&= - mgl\cos{\theta} -\dfrac{\rho C_D Al^3|\dot{\theta}|\dot{\theta}}{2} \tag{97} \\
+&= - mgl\cos{\theta} -\dfrac{\rho C_D Al^3\Big|\dfrac{p_{\theta}}{ml^2}\Big|\dfrac{p_{\theta}}{ml^2}}{2} \tag{98} \\
+&= - mgl\cos{\theta} -\dfrac{\rho C_D A|p_{\theta}|p_{\theta}}{2m^2 l}. \tag{99}
 \end{align}\]</div></p>
 <p><span class="code-listing-marker" data-label="phaseplotdampened">Phase plot for the dampened pendulum.</span>
 <pre><code class="language-julia">using DifferentialEquations, Plots, LaTeXStrings
@@ -5374,12 +5426,12 @@ Q_y &= -\dfrac{\rho C_D A\sqrt{\dot{x}^2+\dot{y}^2}}{2} (\dot{x}, \dot{y}) \cdot
 \dot{p}_x &= -\dfrac{\partial H}{\partial x} + Q_x  \\
 \dot{p}_y &= -\dfrac{\partial H}{\partial y} + Q_y. 
 \end{aligned}\]</div> Hence for projectile motion they become: <a id="dxpm" class="anchor"></a><a id="dypm" class="anchor"></a><a id="dpxpm" class="anchor"></a><a id="dpypm" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
-\dot{x} &= \dfrac{p_x}{m} \tag{94} \\
-\dot{y} &= \dfrac{p_y}{m} \tag{95} \\
-\dot{p}_x &= -\dfrac{\rho C_D A p_x\sqrt{p_x^2+p_y^2}}{2m^2} \tag{96} \\
-\dot{p}_y &= -mg -\dfrac{\rho C_D A p_y\sqrt{p_x^2+p_y^2}}{2m^2}. \tag{97}
+\dot{x} &= \dfrac{p_x}{m} \tag{100} \\
+\dot{y} &= \dfrac{p_y}{m} \tag{101} \\
+\dot{p}_x &= -\dfrac{\rho C_D A p_x\sqrt{p_x^2+p_y^2}}{2m^2} \tag{102} \\
+\dot{p}_y &= -mg -\dfrac{\rho C_D A p_y\sqrt{p_x^2+p_y^2}}{2m^2}. \tag{103}
 \end{align}\]</div></p>
-<p>Code Listing <span class="code-listing-ref" data-label="projmotion"><a class="code-listing-number" href="#"></a></span> is Julia code for implementing an animation based on Equations <span class="eqref">(<a href="#dxpm">94</a>)</span>, <span class="eqref">(<a href="#dypm">95</a>)</span>, <span class="eqref">(<a href="#dpxpm">96</a>)</span> and <span class="eqref">(<a href="#dpypm">97</a>)</span>.</p>
+<p>Code Listing <span class="code-listing-ref" data-label="projmotion"><a class="code-listing-number" href="#"></a></span> is Julia code for implementing an animation based on Equations <span class="eqref">(<a href="#dxpm">100</a>)</span>, <span class="eqref">(<a href="#dypm">101</a>)</span>, <span class="eqref">(<a href="#dpxpm">102</a>)</span> and <span class="eqref">(<a href="#dpypm">103</a>)</span>.</p>
 <p><span class="code-listing-marker" data-label="projmotion">Projectile motion simulation code.</span>
 <pre><code class="language-julia">using DifferentialEquations
 using Plots
@@ -5473,94 +5525,94 @@ gif&#40;anim, &quot;projectile_motion.gif&quot;, fps&#61;fps&#41;</code></pre> F
 <p>Poisson brackets provide us an elegant and powerful way to rewrite Hamilton&#39;s equations. If we have \(n\) degrees of freedom and two functions \(f\) and \(g\) that depend on \(p_i\) and \(q_i\) (<a class="citation" data-bib-key="Y2xpbmVfMTUyXzIwMjY=" data-bib-entry="Q2xpbmUsIEQuICgyMDI2KS4gPGEgaHJlZj0iaHR0cHM6Ly9waHlzLmxpYnJldGV4dHMub3JnL0Jvb2tzaGVsdmVzL0NsYXNzaWNhbF9NZWNoYW5pY3MvVmFyaWF0aW9uYWxfUHJpbmNpcGxlc19pbl9DbGFzc2ljYWxfTWVjaGFuaWNzXyhDbGluZSkvMTUlM0FfQWR2YW5jZWRfSGFtaWx0b25pYW5fTWVjaGFuaWNzLzE1LjAyJTNBX1BvaXNzb25fYnJhY2tldF9SZXByZXNlbnRhdGlvbl9vZl9IYW1pbHRvbmlhbl9NZWNoYW5pY3MiPjE1LjI6IFBvaXNzb24gYnJhY2tldCBSZXByZXNlbnRhdGlvbiBvZiBIYW1pbHRvbmlhbiBNZWNoYW5pY3M8L2E+LiBJbiA8ZW0+VmFyaWF0aW9uYWwgUHJpbmNpcGxlcyBpbiBDbGFzc2ljYWwgTWVjaGFuaWNzPC9lbT4uIExpYnJlVGV4dHMu" href="#reference-636c696e655f3135325f32303236">Cline, 2026</a>)
 :</p>
 <a id="poissonfg" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
-\{f, g\} &\stackrel{\text{def}}{=} \sum_{i=1}^n \left( \dfrac{\partial f}{\partial q_i} \dfrac{\partial g}{\partial p_i} - \dfrac{\partial f}{\partial p_i}\dfrac{\partial g}{\partial q_i} \right). \tag{98}
+\{f, g\} &\stackrel{\text{def}}{=} \sum_{i=1}^n \left( \dfrac{\partial f}{\partial q_i} \dfrac{\partial g}{\partial p_i} - \dfrac{\partial f}{\partial p_i}\dfrac{\partial g}{\partial q_i} \right). \tag{104}
 \end{align}\]</div>
 <p>Poisson brackets also have several interesting properties, such as antisymmetry: <a id="asym" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
-\{A, B\} &= -\{B, A\}. \tag{99}
+\{A, B\} &= -\{B, A\}. \tag{105}
 \end{align}\]</div> Consequently: <div class="nonumber numbered-align">\[\begin{align}
-\{A,A\} &= 0. \tag{100}
+\{A,A\} &= 0. \tag{106}
 \end{align}\]</div> Further, assuming each of the coordinates of the phase space are independent, it follows that: <a id="qjpk" class="anchor"></a><a id="qjqk" class="anchor"></a><a id="pjpk" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
 \{q_j, p_k\} &= \sum_{i=1}^n \left( \dfrac{\partial q_j}{\partial q_i} \dfrac{\partial p_k}{\partial p_i} - \dfrac{\partial q_j}{\partial p_i} \dfrac{\partial p_k}{\partial q_i} \right) \notag \\
 &= \sum_{i=1}^n \delta_{ij}\delta_{ik} \notag \\
-&= \delta_{jk}. \tag{101} \\
+&= \delta_{jk}. \tag{107} \\
 \{q_j, q_k\} &= \sum_{i=1}^n \left( \dfrac{\partial q_j}{\partial q_i} \dfrac{\partial q_k}{\partial p_i} - \dfrac{\partial q_j}{\partial p_i} \dfrac{\partial q_k}{\partial q_i} \right) \notag \\
-&= 0 \tag{102} \\
+&= 0 \tag{108} \\
 \{p_j, p_k\} &= \sum_{i=1}^n \left(\dfrac{\partial p_j}{\partial q_i}\dfrac{\partial p_k}{\partial p_i} - \dfrac{\partial p_j}{\partial p_i}\dfrac{\partial p_k}{\partial q_i}\right) \notag \\
-&= 0. \tag{103}
+&= 0. \tag{109}
 \end{align}\]</div> The quality of two functions, say \(f\) and \(g\), having a Poisson bracket that equals zero is phrased as \(f\) and \(g\)  <strong>commuting</strong> under the Poisson bracket. </p>
 <p>If a function \(f(q_i, p_i)\) is not explicitly dependent on \(t\) and only depends on \(t\) indirectly through \(q_i\) and \(p_i\), then, via the chain rule: <div class="nonumber numbered-align">\[\begin{align}
-\dfrac{df}{dt} &= \sum_{i=1}^n \dfrac{\partial f}{\partial q_i}\dfrac{d q_i}{dt} + \dfrac{\partial f}{\partial p_i}\dfrac{dp_i}{dt}. \tag{104}
+\dfrac{df}{dt} &= \sum_{i=1}^n \dfrac{\partial f}{\partial q_i}\dfrac{d q_i}{dt} + \dfrac{\partial f}{\partial p_i}\dfrac{dp_i}{dt}. \tag{110}
 \end{align}\]</div> We can use Hamilton&#39;s equations to replace \(\dfrac{dq_i}{dt}\) and \(\dfrac{dp_i}{dt}\): <div class="nonumber numbered-align">\[\begin{align}
-\dfrac{df}{dt} &= \sum_{i=1}^n \dfrac{\partial f}{\partial q_i}\dfrac{\partial H}{\partial p_i} - \dfrac{\partial f}{\partial p_i}\dfrac{\partial H}{\partial q_i}. \tag{105}
+\dfrac{df}{dt} &= \sum_{i=1}^n \dfrac{\partial f}{\partial q_i}\dfrac{\partial H}{\partial p_i} - \dfrac{\partial f}{\partial p_i}\dfrac{\partial H}{\partial q_i}. \tag{111}
 \end{align}\]</div> Interestingly, the right-hand side is equal to the Poisson bracket of \(f\) with \(H\), in other words: <a id="dfdt" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
-\dfrac{df}{dt} &= \{f, H\}. \tag{106}
+\dfrac{df}{dt} &= \{f, H\}. \tag{112}
 \end{align}\]</div> Hence commuting with the Hamiltonian under the Poisson bracket is a sufficient condition for a quantity that does not explicitly depend on time to have a zero time derivative. A zero time derivative means the quantity is static over time which means it is conserved.</p>
 <p>This quality makes it unsurprising that Hamilton&#39;s equations can be rewritten as:</p>
 <p><a id="qdotk" class="anchor"></a><a id="pdotk" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
-\dot{q}_k &= \{q_k, H\} \tag{107} \\
-\dot{p}_k &= \{p_k, H\}. \tag{108}
+\dot{q}_k &= \{q_k, H\} \tag{113} \\
+\dot{p}_k &= \{p_k, H\}. \tag{114}
 \end{align}\]</div> <h1 id="noethers_theorem"><a href="#noethers_theorem" class="header-anchor">Noether&#39;s theorem</a></h1></p>
 <p>Noether&#39;s theorem essentially states that for every continuous symmetry in the Lagrangian, there is a corresponding conservation law. For instance, time translation symmetry of the Lagrangian yields the conservation of energy. To show this, we will assume our Lagrangian does not explicitly depend on \(t\). That is, \(t\) itself does not appear directly in our Lagrangian. The only time dependence \(L\) has on \(t\) is through the dependence of \(q_i\) and \(\dot{q}_i\) on time. If the Lagrangian did explicitly depend on time, we would expect it not to have time translation symmetry. Say we increase time according to the transformation: \(t\rightarrow t+dt\) where \(dt\) is an infinitesimal change in \(t\). </p>
 <p><a id="lshift" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
-L(q_i(t+dt), \dot{q}_i(t+dt)) &= L(q_i(t), \dot{q}_i(t)) + \dfrac{dL}{dt} dt \tag{109} \\
-&= L(q_i(t), \dot{q}_i(t)) + \sum_{i=1}^n\dfrac{\partial L}{\partial q_i} \dfrac{dq_i}{dt} dt + \dfrac{\partial L}{\partial \dot{q}_i} \dfrac{d\dot{q}_i}{dt} dt . \tag{110}
-\end{align}\]</div> Subtracting \(L(q_i(t), \dot{q}_i(t))\) from both sides of Equation <span class="eqref">(<a href="#lshift">110</a>)</span> yields: <a id="diffl" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
-L(q_i(t+dt), \dot{q}_i(t+dt)) - L(q_i(t), \dot{q}_i(t)) &= \sum_{i=1}^n\dfrac{\partial L}{\partial q_i} \dfrac{dq_i}{dt} dt + \dfrac{\partial L}{\partial \dot{q}_i} \dfrac{d\dot{q}_i}{dt} dt. \tag{111}
-\end{align}\]</div> We will call the left-hand side of Equation <span class="eqref">(<a href="#diffl">111</a>)</span> \(dL\), hence Equation <span class="eqref">(<a href="#diffl">111</a>)</span> becomes: <a id="deltal1" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
-dL &= \sum_{i=1}^n \dfrac{\partial L}{\partial q_i} \dfrac{dq_i}{dt} dt + \dfrac{\partial L}{\partial \dot{q}_i} \dfrac{d\dot{q}_i}{dt} dt. \tag{112}
-\end{align}\]</div> We will substitute Equations <span class="eqref">(<a href="#eler">45</a>)</span> into Equation <span class="eqref">(<a href="#deltal1">112</a>)</span>, which yields: <a id="deltal2" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
-dL &= \sum_{i=1}^n dt\left(\dfrac{d}{dt}\dfrac{\partial L}{\partial \dot{q}_i}\dot{q}_i + \dfrac{\partial L}{\partial \dot{q}_i}\ddot{q}_i\right). \tag{113}
-\end{align}\]</div> If you are wondering what about if we have non-conservative forces? Would that not mean Equations <span class="eqref">(<a href="#eler">45</a>)</span> would not hold as there would be a missing generalized force term? Yes and in that event the Lagrangian would indeed change in time and conservation of energy would not hold, as our system would be losing energy to those non-conservative forces.  Substituting Equations <span class="eqref">(<a href="#canmom">49</a>)</span> into Equation <span class="eqref">(<a href="#deltal2">113</a>)</span> yields: <a id="deltal3" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
+L(q_i(t+dt), \dot{q}_i(t+dt)) &= L(q_i(t), \dot{q}_i(t)) + \dfrac{dL}{dt} dt \tag{115} \\
+&= L(q_i(t), \dot{q}_i(t)) + \sum_{i=1}^n\dfrac{\partial L}{\partial q_i} \dfrac{dq_i}{dt} dt + \dfrac{\partial L}{\partial \dot{q}_i} \dfrac{d\dot{q}_i}{dt} dt . \tag{116}
+\end{align}\]</div> Subtracting \(L(q_i(t), \dot{q}_i(t))\) from both sides of Equation <span class="eqref">(<a href="#lshift">116</a>)</span> yields: <a id="diffl" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
+L(q_i(t+dt), \dot{q}_i(t+dt)) - L(q_i(t), \dot{q}_i(t)) &= \sum_{i=1}^n\dfrac{\partial L}{\partial q_i} \dfrac{dq_i}{dt} dt + \dfrac{\partial L}{\partial \dot{q}_i} \dfrac{d\dot{q}_i}{dt} dt. \tag{117}
+\end{align}\]</div> We will call the left-hand side of Equation <span class="eqref">(<a href="#diffl">117</a>)</span> \(dL\), hence Equation <span class="eqref">(<a href="#diffl">117</a>)</span> becomes: <a id="deltal1" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
+dL &= \sum_{i=1}^n \dfrac{\partial L}{\partial q_i} \dfrac{dq_i}{dt} dt + \dfrac{\partial L}{\partial \dot{q}_i} \dfrac{d\dot{q}_i}{dt} dt. \tag{118}
+\end{align}\]</div> We will substitute Equations <span class="eqref">(<a href="#eler">51</a>)</span> into Equation <span class="eqref">(<a href="#deltal1">118</a>)</span>, which yields: <a id="deltal2" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
+dL &= \sum_{i=1}^n dt\left(\dfrac{d}{dt}\dfrac{\partial L}{\partial \dot{q}_i}\dot{q}_i + \dfrac{\partial L}{\partial \dot{q}_i}\ddot{q}_i\right). \tag{119}
+\end{align}\]</div> If you are wondering what about if we have non-conservative forces? Would that not mean Equations <span class="eqref">(<a href="#eler">51</a>)</span> would not hold as there would be a missing generalized force term? Yes and in that event the Lagrangian would indeed change in time and conservation of energy would not hold, as our system would be losing energy to those non-conservative forces.  Substituting Equations <span class="eqref">(<a href="#canmom">55</a>)</span> into Equation <span class="eqref">(<a href="#deltal2">119</a>)</span> yields: <a id="deltal3" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
 dL &= dt\sum_{i=1}^n \left(\dfrac{dp_i}{dt} \dot{q}_i + p_i \ddot{q}_i\right) \notag \\
-&= dt\sum_{i=1}^n \left(\dot{p}_i \dot{q}_i + p_i \ddot{q}_i\right). \tag{114}
-\end{align}\]</div> We can rewrite the bracketed expression on the right-hand side of Equation <span class="eqref">(<a href="#deltal3">114</a>)</span> using the product rule of differentiation as: <div class="nonumber">\[\begin{aligned}
+&= dt\sum_{i=1}^n \left(\dot{p}_i \dot{q}_i + p_i \ddot{q}_i\right). \tag{120}
+\end{align}\]</div> We can rewrite the bracketed expression on the right-hand side of Equation <span class="eqref">(<a href="#deltal3">120</a>)</span> using the product rule of differentiation as: <div class="nonumber">\[\begin{aligned}
 dL &= dt\sum_{i=1}^n \dfrac{d}{dt}\left(p_i \dot{q}_i\right)  \\
 &= dt\dfrac{d}{dt}\sum_{i=1}^n p_i \dot{q}_i. 
 \end{aligned}\]</div> If \(L\) does not change in time, \(\Delta L=0\), and hence: <a id="epsdtdt" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
-dt \dfrac{d}{dt} \sum_{i=1}^n p_i \dot{q}_i &= 0. \tag{115}
-\end{align}\]</div> Dividing both sides of Equations <span class="eqref">(<a href="#epsdtdt">115</a>)</span> by \(dt\) yields: <div class="nonumber">\[\begin{aligned}
+dt \dfrac{d}{dt} \sum_{i=1}^n p_i \dot{q}_i &= 0. \tag{121}
+\end{align}\]</div> Dividing both sides of Equations <span class="eqref">(<a href="#epsdtdt">121</a>)</span> by \(dt\) yields: <div class="nonumber">\[\begin{aligned}
 \dfrac{d}{dt} \sum_{i=1}^n p_i \dot{q}_i &= 0. 
 \end{aligned}\]</div> \(L\) does not change, so \(\dfrac{dL}{dt}=0\), too. Hence: <a id="conste" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
-\dfrac{d}{dt} \left(\sum_{i=1}^n p_i \dot{q}_i - L\right) &= 0. \tag{116}
-\end{align}\]</div> We could now use Equation <span class="eqref">(<a href="#hleq">76</a>)</span> to simplify Equation <span class="eqref">(<a href="#conste">116</a>)</span>, but I would like to use this as an opportunity to show you how Equations <span class="eqref">(<a href="#h">75</a>)</span> and <span class="eqref">(<a href="#hleq">76</a>)</span> are usually equivalent. Interestingly, \(\displaystyle\sum_{i=1}^n p_i \dot{q}_i=2T\), that is it is twice the kinetic energy of our system. We can establish this identity using Euler&#39;s theorem for homogeneous functions. </p>
+\dfrac{d}{dt} \left(\sum_{i=1}^n p_i \dot{q}_i - L\right) &= 0. \tag{122}
+\end{align}\]</div> We could now use Equation <span class="eqref">(<a href="#hleq">82</a>)</span> to simplify Equation <span class="eqref">(<a href="#conste">122</a>)</span>, but I would like to use this as an opportunity to show you how Equations <span class="eqref">(<a href="#h">81</a>)</span> and <span class="eqref">(<a href="#hleq">82</a>)</span> are usually equivalent. Interestingly, \(\displaystyle\sum_{i=1}^n p_i \dot{q}_i=2T\), that is it is twice the kinetic energy of our system. We can establish this identity using Euler&#39;s theorem for homogeneous functions. </p>
 <p>Say we have a homogeneous function \(f\) of degree \(m\) of the form: <div class="nonumber">\[\begin{aligned}
 f = a_{m+1,1,1,...,1} x_1^m + a_{m,2,1,...,1}x_1^{m-1}x_2 + a_{m-1,2,2,...,1}x_1^{m-2}x_2 x_3 + ... + a_{1,m+1,1,...,1}x_2^m  + ... + a_{1, 1, 1, ..., m+1}x_n^m 
 \end{aligned}\]</div> where \(a_{i,j,k,...,}\) are coefficients that do not depend on our variables. In other words, \(f\) is a polynomial function of \(x_i\) &#40;\(i\in\{1, 2, 3, ..., n\}\)&#41; with a maximum total power of \(m\).  Then Euler&#39;s theorem states that (<a class="citation" data-bib-key="dGF0dW1fMjZfMjAyNg==" data-bib-entry="VGF0dW0sIEouICgyMDI2KS4gPGEgaHJlZj0iaHR0cHM6Ly9waHlzLmxpYnJldGV4dHMub3JnL0Jvb2tzaGVsdmVzL1RoZXJtb2R5bmFtaWNzX2FuZF9TdGF0aXN0aWNhbF9NZWNoYW5pY3MvSGVhdF9hbmRfVGhlcm1vZHluYW1pY3NfKFRhdHVtKS8wMiUzQV9QYXJ0aWFsX0Rlcml2YXRpdmVzLzIuMDYlM0FfRXVsZXImIzM5O3NfVGhlb3JlbV9mb3JfSG9tb2dlbmVvdXNfRnVuY3Rpb25zIj4yLjY6IEV1bGVyJiMzOTtzIFRoZW9yZW0gZm9yIEhvbW9nZW5lb3VzIEZ1bmN0aW9uczwvYT4uIEluIDxlbT5IZWF0IGFuZCBUaGVybW9keW5hbWljczwvZW0+LiBMaWJyZVRleHRzLg==" href="#reference-746174756d5f32365f32303236">Tatum, 2026</a>)
 : <div class="nonumber numbered-align">\[\begin{align}
-\sum_{i=1}^n x_i \dfrac{\partial f}{\partial x_i} &= mf. \tag{117}
+\sum_{i=1}^n x_i \dfrac{\partial f}{\partial x_i} &= mf. \tag{123}
 \end{align}\]</div> Kinetic energy is a homogeneous function, in terms of \(\dot{q}_i\), of second order, specifically it can be written as: <div class="nonumber numbered-align">\[\begin{align}
-T &= \sum_{i=1}^n \sum_{j=1}^n a_{ij} \dot{q}_i \dot{q}_j. \tag{118}
+T &= \sum_{i=1}^n \sum_{j=1}^n a_{ij} \dot{q}_i \dot{q}_j. \tag{124}
 \end{align}\]</div> Here also \(a_{ij}\) refers to coefficients that do not depend on \(\dot{q}_i\). Hence: <a id="etheoremkin" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
-\sum_{i=1}^n \dot{q}_i \dfrac{\partial T}{\partial \dot{q}_i} &= 2T. \tag{119}
+\sum_{i=1}^n \dot{q}_i \dfrac{\partial T}{\partial \dot{q}_i} &= 2T. \tag{125}
 \end{align}\]</div> If we assume that potential energy is independent of \(\dot{q}_i\), then: <a id="ldotqtdotqequiv" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
-\dfrac{\partial L}{\partial \dot{q}_i}&=\dfrac{\partial T}{\partial \dot{q}_i}. \tag{120}
-\end{align}\]</div> Plugging Equations <span class="eqref">(<a href="#ldotqtdotqequiv">120</a>)</span> into Equations <span class="eqref">(<a href="#etheoremkin">119</a>)</span> gives: <a id="letheoremkin" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
-\sum_{i=1}^n \dot{q}_i \dfrac{\partial L}{\partial \dot{q}_i} &= 2T. \tag{121}
-\end{align}\]</div> Substituting Equations <span class="eqref">(<a href="#canmom">49</a>)</span> into Equations <span class="eqref">(<a href="#letheoremkin">121</a>)</span> we get: <div class="nonumber numbered-align">\[\begin{align}
-\sum_{i=1}^n p_i \dot{q}_i &= 2T \tag{122}
+\dfrac{\partial L}{\partial \dot{q}_i}&=\dfrac{\partial T}{\partial \dot{q}_i}. \tag{126}
+\end{align}\]</div> Plugging Equations <span class="eqref">(<a href="#ldotqtdotqequiv">126</a>)</span> into Equations <span class="eqref">(<a href="#etheoremkin">125</a>)</span> gives: <a id="letheoremkin" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
+\sum_{i=1}^n \dot{q}_i \dfrac{\partial L}{\partial \dot{q}_i} &= 2T. \tag{127}
+\end{align}\]</div> Substituting Equations <span class="eqref">(<a href="#canmom">55</a>)</span> into Equations <span class="eqref">(<a href="#letheoremkin">127</a>)</span> we get: <div class="nonumber numbered-align">\[\begin{align}
+\sum_{i=1}^n p_i \dot{q}_i &= 2T \tag{128}
 \end{align}\]</div></p>
-<p>Hence if we substitute Equation <span class="eqref">(<a href="#l">43</a>)</span> into Equation <span class="eqref">(<a href="#conste">116</a>)</span>, we obtain: <a id="conste2" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
+<p>Hence if we substitute Equation <span class="eqref">(<a href="#l">49</a>)</span> into Equation <span class="eqref">(<a href="#conste">122</a>)</span>, we obtain: <a id="conste2" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
 \dfrac{d}{dt} \left(2T-(T-V)\right) &= 0 \notag \\
-\dfrac{d}{dt} \left(T+V\right) &= 0. \tag{123}
-\end{align}\]</div> Hence substituting Equation <span class="eqref">(<a href="#h">75</a>)</span> into Equation <span class="eqref">(<a href="#conste2">123</a>)</span> yields: <a id="conste3" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
-\dfrac{dH}{dt} &= 0. \tag{124}
-\end{align}\]</div> So we see that Equations <span class="eqref">(<a href="#h">75</a>)</span> and <span class="eqref">(<a href="#hleq">76</a>)</span> are equivalent if and only if potential energy is independent of generalized velocity. We also obtain that the Hamiltonian &mdash; which is the total energy of the system if potential energy is independent of generalized velocity &mdash; does not change when the Lagrangian is time symmetric, hence it is conserved.</p>
-<p>I should also mention that the Hamiltonian formulation of Noether&#39;s theorem uses Equation <span class="eqref">(<a href="#dfdt">106</a>)</span>. As if a quantity that does not explictly depend on time commutes with the Hamiltonian under the Poisson bracket, this means it does not change over time and hence is conserved.  <h1 id="hamilton-jacobi_equation"><a href="#hamilton-jacobi_equation" class="header-anchor">Hamilton-Jacobi equation</a></h1></p>
+\dfrac{d}{dt} \left(T+V\right) &= 0. \tag{129}
+\end{align}\]</div> Hence substituting Equation <span class="eqref">(<a href="#h">81</a>)</span> into Equation <span class="eqref">(<a href="#conste2">129</a>)</span> yields: <a id="conste3" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
+\dfrac{dH}{dt} &= 0. \tag{130}
+\end{align}\]</div> So we see that Equations <span class="eqref">(<a href="#h">81</a>)</span> and <span class="eqref">(<a href="#hleq">82</a>)</span> are equivalent if and only if potential energy is independent of generalized velocity. We also obtain that the Hamiltonian &mdash; which is the total energy of the system if potential energy is independent of generalized velocity &mdash; does not change when the Lagrangian is time symmetric, hence it is conserved.</p>
+<p>I should also mention that the Hamiltonian formulation of Noether&#39;s theorem uses Equation <span class="eqref">(<a href="#dfdt">112</a>)</span>. As if a quantity that does not explictly depend on time commutes with the Hamiltonian under the Poisson bracket, this means it does not change over time and hence is conserved.  <h1 id="hamilton-jacobi_equation"><a href="#hamilton-jacobi_equation" class="header-anchor">Hamilton-Jacobi equation</a></h1></p>
 <p>There is a final formulation of classical mechanics that I should probably cover. It is based around the so called Hamilton-Jacobi equation which is of the form: <a id="hje" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
-\dfrac{\partial S}{\partial t} + H\left(q_i, \dfrac{\partial S}{\partial q_i}, t\right) &= 0. \tag{125}
+\dfrac{\partial S}{\partial t} + H\left(q_i, \dfrac{\partial S}{\partial q_i}, t\right) &= 0. \tag{131}
 \end{align}\]</div> Where \(S\) is the action, which is also called Hamilton&#39;s principal function. In this approach, we essentially write our Hamiltonian in terms of \(p_i\) and \(q_i\) and then replace the \(p_i\) with \(\dfrac{\partial S}{\partial q_i}\). If our Hamiltonian does not explicitly depend on time, which is usually the case, we then use a separation of variables of the form: <a id="swe" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
-S(q_i, t) &= W(q_i)-Et. \tag{126}
+S(q_i, t) &= W(q_i)-Et. \tag{132}
 \end{align}\]</div> Where \(W\) is called Hamilton&#39;s characteristic function or the abbreviated action and \(E\) is the constant energy. </p>
 <p>This approach to mechanics actually lead directly to the Schrödinger equation. Schrödinger actually derived his equation from the Hamilton-Jacobi equation. Why? Well, out of the formulations of classical mechanics, the Hamilton-Jacobi equation allows us to describe mechanical systems in a way that is analogous to light waves. The wave-particle duality &mdash; the idea that every quantum particle, including electrons and photons, exhibit both wave and particle properties &mdash; is a fundamental part of quantum mechanics and hence the Hamilton-Jacobi equation provides a particularly natural starting point for the development of the central equation of quantum mechanics. For an explanation for how we can describe a mechanical system in a way analogous to light waves, I suggest you check out <a href="https://www.youtube.com/watch?v&#61;mkpKR_8z6GU">this excellent video</a> by Abide by Reason.  <h2 id="example_simple_pendulum"><a href="#example_simple_pendulum" class="header-anchor">Example: simple pendulum</a></h2></p>
 <p>To see the Hamilton-Jacobi equation in action, let us apply it to the simple pendulum. Replacing \(p_{\theta}\) with \(\dfrac{\partial S}{\partial \theta}\):</p>
 <div class="nonumber">\[\begin{aligned}
 H &= \dfrac{\left(\dfrac{\partial S}{\partial \theta}\right)^2}{2ml^2}+mgl\sin{\theta}. 
 \end{aligned}\]</div>
-<p>Substituting into Equation <span class="eqref">(<a href="#hje">125</a>)</span> yields:</p>
+<p>Substituting into Equation <span class="eqref">(<a href="#hje">131</a>)</span> yields:</p>
 <div class="nonumber">\[\begin{aligned}
 \dfrac{\left(\dfrac{\partial S}{\partial \theta}\right)^2}{2ml^2}+mgl\sin{\theta} + \dfrac{\partial S}{\partial t} &= 0. 
 \end{aligned}\]</div>
-<p>Substituting Equation <span class="eqref">(<a href="#swe">126</a>)</span> yields:</p>
+<p>Substituting Equation <span class="eqref">(<a href="#swe">132</a>)</span> yields:</p>
 <div class="nonumber">\[\begin{aligned}
 \dfrac{\left(\dfrac{dW}{d\theta}\right)^2}{2ml^2}+mgl\sin{\theta} -E &= 0. 
 \end{aligned}\]</div>
@@ -5580,7 +5632,7 @@ H &= \dfrac{\left(\dfrac{\partial S}{\partial \theta}\right)^2}{2ml^2}+mgl\sin{\
 <div class="nonumber">\[\begin{aligned}
 W(\theta) &= \pm\sqrt{2m}l \int \sqrt{E-mgl\sin{\theta}} d\theta. 
 \end{aligned}\]</div>
-<p>Next, we assume \(\dfrac{\partial S}{\partial E}\) will equal a constant, say \(\beta\). Then we differentiate Equation <span class="eqref">(<a href="#swe">126</a>)</span>: <div class="nonumber">\[\begin{aligned}
+<p>Next, we assume \(\dfrac{\partial S}{\partial E}\) will equal a constant, say \(\beta\). Then we differentiate Equation <span class="eqref">(<a href="#swe">132</a>)</span>: <div class="nonumber">\[\begin{aligned}
 \dfrac{\partial W}{\partial E} - t &= \beta. 
 \end{aligned}\]</div></p>
 <p>Rearranging yields:</p>
@@ -5589,28 +5641,28 @@ t+\beta &= \dfrac{\partial W}{\partial E}.
 \end{aligned}\]</div>
 <p>Hence: <a id="tsimppen" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
 t+\beta &= \pm \sqrt{2m}l\int \dfrac{1}{2\sqrt{E-mgl\sin{\theta}}} d\theta \notag \\
-&= \pm \int \sqrt{\dfrac{ml^2}{2(E-mgl\sin{\theta})}} d\theta. \tag{127}
+&= \pm \int \sqrt{\dfrac{ml^2}{2(E-mgl\sin{\theta})}} d\theta. \tag{133}
 \end{align}\]</div> The integrand &mdash; given it is integrated with respect to \(\theta\) to obtain \(t\) &#40;plus some constant&#41; &mdash; must be \(\dfrac{dt}{d\theta}\) which is one over \(\dfrac{d\theta}{dt}\) or \(\dot{\theta}\). Therefore:</p>
 <div class="nonumber">\[\begin{aligned}
 \dfrac{dt}{d\theta} &= \pm \sqrt{\dfrac{ml^2}{2(E-mgl\sin{\theta})}}. 
 \end{aligned}\]</div>
 <p>Hence \(\dot{\theta}\) is:</p>
 <a id="dtheta" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
-\dot{\theta} &= \pm \sqrt{\dfrac{2(E-mgl\sin{\theta})}{ml^2}}. \tag{128}
+\dot{\theta} &= \pm \sqrt{\dfrac{2(E-mgl\sin{\theta})}{ml^2}}. \tag{134}
 \end{align}\]</div>
-<p>Squaring Equation <span class="eqref">(<a href="#dtheta">128</a>)</span> yields: <a id="dtheta2" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
-\dot{\theta}^2 &= \dfrac{2(E-mgl\sin{\theta})}{ml^2}. \tag{129}
-\end{align}\]</div> Differentiating the left-hand side of Equation <span class="eqref">(<a href="#dtheta2">129</a>)</span> with respect to \(\theta\): <a id="2ddottheta" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
+<p>Squaring Equation <span class="eqref">(<a href="#dtheta">134</a>)</span> yields: <a id="dtheta2" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
+\dot{\theta}^2 &= \dfrac{2(E-mgl\sin{\theta})}{ml^2}. \tag{135}
+\end{align}\]</div> Differentiating the left-hand side of Equation <span class="eqref">(<a href="#dtheta2">135</a>)</span> with respect to \(\theta\): <a id="2ddottheta" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
 \dfrac{d\dot{\theta}^2}{d\theta} &= 2\dot{\theta}\dfrac{d\dot{\theta}}{d\theta} \notag \\
 &= 2\dfrac{d\dot{\theta}}{d\theta}\dfrac{d\theta}{dt} \notag \\
 &= 2\dfrac{d\dot{\theta}}{dt} \notag \\
-&= 2\ddot{\theta}. \tag{130}
-\end{align}\]</div> Differentiating the right-hand side of Equation <span class="eqref">(<a href="#dtheta2">129</a>)</span> and equating to the right-hand side of Equation <span class="eqref">(<a href="#2ddottheta">130</a>)</span> yields: <div class="nonumber numbered-align">\[\begin{align}
+&= 2\ddot{\theta}. \tag{136}
+\end{align}\]</div> Differentiating the right-hand side of Equation <span class="eqref">(<a href="#dtheta2">135</a>)</span> and equating to the right-hand side of Equation <span class="eqref">(<a href="#2ddottheta">136</a>)</span> yields: <div class="nonumber numbered-align">\[\begin{align}
 2\ddot{\theta} &= -\dfrac{-2mgl\cos{\theta}}{ml^2} \notag \\
 &= \dfrac{-2g\cos{\theta}}{l}. \notag
 \end{align}\]</div> Dividing both sides by \(2\) yields: <div class="nonumber numbered-align">\[\begin{align}
 \ddot{\theta} &= -\dfrac{g}{l}\cos{\theta}. \notag
-\end{align}\]</div> Which we can see matches Equation <span class="eqref">(<a href="#simppen">54</a>)</span>. <h1 id="electromagnetism_and_maxwells_equations"><a href="#electromagnetism_and_maxwells_equations" class="header-anchor">Electromagnetism and Maxwell&#39;s equations</a></h1></p>
+\end{align}\]</div> Which we can see matches Equation <span class="eqref">(<a href="#simppen">60</a>)</span>. <h1 id="electromagnetism_and_maxwells_equations"><a href="#electromagnetism_and_maxwells_equations" class="header-anchor">Electromagnetism and Maxwell&#39;s equations</a></h1></p>
 <p>Given I have covered the differential side of vector calculus, I thought I should provide a brief introduction to Maxwell&#39;s equations which utilize divergence and curl.</p>
 <p><div class="nonumber">\[\begin{aligned}
 \nabla \times \mathbf{E} &= -\frac{\partial \mathbf{B}}{\partial t}  \\
@@ -5620,33 +5672,33 @@ t+\beta &= \pm \sqrt{2m}l\int \dfrac{1}{2\sqrt{E-mgl\sin{\theta}}} d\theta \nota
 \end{aligned}\]</div> Where \(\mathbf{E}\) is a vector representing the electric field, \(\mathbf{B}\) is a vector representing the magnetic field, \(\mathbf{J}\) is the electric current density vector, \(\rho\) is the electric charge density, \(\varepsilon\) is the dielectric permittivity and \(\mu\) is the magnetic permeability. </p>
 <h2 id="electromagnetic_waves"><a href="#electromagnetic_waves" class="header-anchor">Electromagnetic waves</a></h2>
 <p>In empty space, \(\rho=0\) and \(\mathbf{J}=\mathbf{0}\) as there is no electric charge and current. As for \(\mu\) and \(\varepsilon\) they become \(\mu_0\) and \(\varepsilon_0\) to represent their counterparts in empty space. Hence our equations become: <a id="curle" class="anchor"></a><a id="dive" class="anchor"></a><a id="curlb" class="anchor"></a><a id="divb" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
-\nabla \times \mathbf{E} &= -\frac{\partial \mathbf{B}}{\partial t} \tag{131} \\
-\nabla \cdot \mathbf{E} &= 0 \tag{132} \\
-\nabla \times \mathbf{B} &= \mu_0 \varepsilon_0 \dfrac{\partial \mathbf{E}}{\partial t} \tag{133} \\
-\nabla \cdot \mathbf{B} &= 0. \tag{134}
-\end{align}\]</div> Taking the curl of Equation <span class="eqref">(<a href="#curle">131</a>)</span> yields: <a id="maxwave" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
+\nabla \times \mathbf{E} &= -\frac{\partial \mathbf{B}}{\partial t} \tag{137} \\
+\nabla \cdot \mathbf{E} &= 0 \tag{138} \\
+\nabla \times \mathbf{B} &= \mu_0 \varepsilon_0 \dfrac{\partial \mathbf{E}}{\partial t} \tag{139} \\
+\nabla \cdot \mathbf{B} &= 0. \tag{140}
+\end{align}\]</div> Taking the curl of Equation <span class="eqref">(<a href="#curle">137</a>)</span> yields: <a id="maxwave" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
 \nabla \times (\nabla \times \mathbf{E}) &= \nabla \times \left( -\frac{\partial \mathbf{B}}{\partial t} \right) \notag \\
 &= -\dfrac{\partial}{\partial t} (\nabla \times \mathbf{B}) \notag \\
 &= -\dfrac{\partial}{\partial t} \left(\mu_0 \varepsilon_0 \dfrac{\partial \mathbf{E}}{\partial t}\right) \notag \\
-&= -\mu_0 \varepsilon_0 \dfrac{\partial^2 \mathbf{E}}{\partial t^2}. \tag{135}
+&= -\mu_0 \varepsilon_0 \dfrac{\partial^2 \mathbf{E}}{\partial t^2}. \tag{141}
 \end{align}\]</div> As for our left-hand side, we will apply the identity that \(\nabla \times \nabla \times \mathbf{F} = \nabla (\nabla \cdot \mathbf{F}) - \nabla^2 \mathbf{F}\). <div class="nonumber">\[\begin{aligned}
 \nabla \times (\nabla \times \mathbf{E}) &= \nabla (\nabla \cdot \mathbf{E}) - \nabla^2 \mathbf{E}. 
-\end{aligned}\]</div> Hence using Equation <span class="eqref">(<a href="#dive">132</a>)</span> we get: <div class="nonumber">\[\begin{aligned}
+\end{aligned}\]</div> Hence using Equation <span class="eqref">(<a href="#dive">138</a>)</span> we get: <div class="nonumber">\[\begin{aligned}
 \nabla \times (\nabla \times \mathbf{E}) &= \nabla (0) - \nabla^2 \mathbf{E}  \\
 &= -\nabla^2 \mathbf{E}. 
-\end{aligned}\]</div> Remembering that \(\nabla^2 = \Delta\), the Laplacian, Equation <span class="eqref">(<a href="#maxwave">135</a>)</span> becomes: <a id="maxwave2" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
+\end{aligned}\]</div> Remembering that \(\nabla^2 = \Delta\), the Laplacian, Equation <span class="eqref">(<a href="#maxwave">141</a>)</span> becomes: <a id="maxwave2" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
 -\Delta \mathbf{E} &= -\mu_0 \varepsilon_0 \dfrac{\partial^2 \mathbf{E}}{\partial t^2} \notag \\
-\Delta \mathbf{E} &= \mu_0 \varepsilon_0 \dfrac{\partial^2 \mathbf{E}}{\partial t^2}. \tag{136}
+\Delta \mathbf{E} &= \mu_0 \varepsilon_0 \dfrac{\partial^2 \mathbf{E}}{\partial t^2}. \tag{142}
 \end{align}\]</div> The wave equation is: <div class="nonumber">\[\begin{aligned}
 \Delta u &= \frac{1}{c^2} \dfrac{\partial^2 u}{\partial t^2}. 
-\end{aligned}\]</div> Where \(c\) is the speed of our wave. Hence Equation <span class="eqref">(<a href="#maxwave2">136</a>)</span> predicts the existence of electric waves with a speed: <div class="nonumber">\[\begin{aligned}
+\end{aligned}\]</div> Where \(c\) is the speed of our wave. Hence Equation <span class="eqref">(<a href="#maxwave2">142</a>)</span> predicts the existence of electric waves with a speed: <div class="nonumber">\[\begin{aligned}
 c &= \frac{1}{\sqrt{\mu_0 \varepsilon_0}}. 
-\end{aligned}\]</div> If we take the curl of Equation <span class="eqref">(<a href="#curlb">133</a>)</span>, we get: <div class="nonumber">\[\begin{aligned}
+\end{aligned}\]</div> If we take the curl of Equation <span class="eqref">(<a href="#curlb">139</a>)</span>, we get: <div class="nonumber">\[\begin{aligned}
 \nabla \times (\nabla \times \mathbf{B}) &= \nabla \times \left(\mu_0 \varepsilon_0 \dfrac{\partial \mathbf{E}}{\partial t}\right)  \\
 &= \mu_0 \varepsilon_0 \dfrac{\partial}{\partial t} (\nabla \times \mathbf{E})  \\
 &= \mu_0 \varepsilon_0 \dfrac{\partial}{\partial t} \left(-\dfrac{\partial \mathbf{B}}{\partial t}\right)  \\
 &= -\mu_0 \varepsilon_0 \dfrac{\partial^2 \mathbf{B}}{\partial t^2}. 
-\end{aligned}\]</div> Given Equation <span class="eqref">(<a href="#divb">134</a>)</span> and our later double curl identity, we can replace the left-hand side with \(-\Delta \mathbf{B}\): <div class="nonumber">\[\begin{aligned}
+\end{aligned}\]</div> Given Equation <span class="eqref">(<a href="#divb">140</a>)</span> and our later double curl identity, we can replace the left-hand side with \(-\Delta \mathbf{B}\): <div class="nonumber">\[\begin{aligned}
 -\Delta \mathbf{B} &= -\mu_0 \varepsilon_0 \dfrac{\partial^2 \mathbf{B}}{\partial t^2}  \\
 \Delta \mathbf{B} &= \mu_0 \varepsilon_0 \dfrac{\partial^2 \mathbf{B}}{\partial t^2}. 
 \end{aligned}\]</div> Hence Maxwell&#39;s equations also predict the existence of magnetic waves with a speed \(c=\dfrac{1}{\sqrt{\mu_0 \varepsilon_0}}\). Combined this predicts the existence of electromagnetic waves and a formula for calculating their speed, which does indeed yield the speed of light in a vacuum: \(c=299,792,458 \mathrm{m}\cdot \mathrm{s}^{-1}\).  <h1 id="connections"><a href="#connections" class="header-anchor">Connections</a></h1></p>
@@ -5691,17 +5743,17 @@ T(v) &\approx \dfrac{mv^2}{2}.
 <p>In general relativity, we can use the Einstein-Hilbert action to derive the Einstein field equations &#40;EFEs&#41;. The EFEs are a series of partial differential equations that can be used to calculate the components of the metric tensor, \(g_{\mu\nu}\). The metric tensor is a type of matrix with sixteen total components that allow us to define proper time in curved spacetime. It has sixteen components because \(\mu\) and \(\nu\) can take on four different values each, corresponding to the four dimensions of spacetime &#40;e.g. in Cartesian coordinates they are \(t\), \(x\), \(y\) and \(z\)&#41;, so that gives us \(4\times 4=16\) combinations of possible \(\mu\) and \(\nu\) values. Proper time is analogous to distance in spacetime and is the time that passes locally for an observer. </p>
 <p>I should mention, in case you are unfamiliar, that in relativity, the passage of time itself is relative. Objects travelling close to the speed of light or in powerful gravitational fields have time pass substantially slower for them than those at lower velocities and in weaker gravitational fields. </p>
 <p>The Einstein-Hilbert action is: <div class="nonumber numbered-align">\[\begin{align}
-S &= \dfrac{c^4}{16\pi G} \int_{\mathbb{R}^4} R \sqrt{\left|\det{g_{\mu\nu}}\right|} d^4 x. \tag{137}
+S &= \dfrac{c^4}{16\pi G} \int_{\mathbb{R}^4} R \sqrt{\left|\det{g_{\mu\nu}}\right|} d^4 x. \tag{143}
 \end{align}\]</div> One major difference you may notice between the classical action and the Einstein-Hilbert action is that the classical action is integrated over time whereas the Einstein-Hilbert action is integrated over spacetime &#40;that is what the \(d^4x\) and \(\mathbb{R}^4\) are about&#41;. \(R\) is the Ricci scalar which is calculated based on \(g_{\mu\nu}\) and \(\det{g_{\mu\nu}}\) is the determinant of the metric tensor matrix. </p>
 <p>Another application of action in general relativity is that it can be used to calculate the path an object will take in curved spacetime. As the path the object follows will be the path that maximizes its proper time. The action for this calculation is:</p>
 <div class="nonumber numbered-align">\[\begin{align}
-S &= -mc \int_{\lambda_0}^{\lambda_f} \sqrt{\Big| g_{\mu\nu} \dfrac{dx^{\mu}}{d\lambda} \dfrac{dx^{\nu}}{d\lambda}\Big|}d\lambda. \tag{138}
+S &= -mc \int_{\lambda_0}^{\lambda_f} \sqrt{\Big| g_{\mu\nu} \dfrac{dx^{\mu}}{d\lambda} \dfrac{dx^{\nu}}{d\lambda}\Big|}d\lambda. \tag{144}
 \end{align}\]</div>
 <p>Why the \(-mc\) coefficient? Well, the negative sign is to ensure that minimizing \(S\) corresponds to maximizing the proper time. As for the \(mc\), it is to get our units right. See the integral itself is in units of metres. \(m\) is in units of kilograms and \(c\) is in units of metres per second. Consequently our units overall are \(\mathrm{kg} \cdot \mathrm{m}^2 \cdot \mathrm{s}^{-1}\). Action is in units of \(\mathrm{J}\cdot \mathrm{s}\), where \(\mathrm{J}\) denotes Joules, the SI standard unit of energy. Joules are, in turn, defined as \(\mathrm{kg}\cdot \mathrm{m}^2 \cdot \mathrm{s}^{-2}\). So \(\mathrm{J}\cdot \mathrm{s}\) is \(\mathrm{kg}\cdot \mathrm{m}^2 \cdot \mathrm{s}^{-1}\), which matches the units of our \(S\). I should also explain that in this integral, \(\lambda\) is an arbitrary parameter. Often we choose it to be proper time. Setting \(\delta S=0\) yields the geodesic equations which are a series of ordinary differential equations that maximize proper time.  <h2 id="quantum_mechanics"><a href="#quantum_mechanics" class="header-anchor">Quantum mechanics</a></h2></p>
 <p>We have seen in this article that there are multiple different formulations of classical mechanics. Similarly, there are multiple different formulations of quantum mechanics.  <h3 id="path-integral_formulation"><a href="#path-integral_formulation" class="header-anchor">Path-integral formulation</a></h3></p>
 <p>One formulation of quantum mechanics is the path-integral formulation developed by Richard Feynmann. In it, we expect our particle or wave to explore all possible paths and we integrate &#40;or sum&#41; over all those paths in order to compute the probability amplitude of our particle. The exploration of all possible paths is a consequence of the randomness of quantum mechanics. Specifically, we compute the integral:</p>
 <div class="nonumber numbered-align">\[\begin{align}
-K(\mathbf{x}_f, t_f; \mathbf{x}_0, t_0) &= \int_{\mathbf{x}(t_0)=\mathbf{x}_0}^{\mathbf{x}(t_f)=\mathbf{x}_f} e^{\frac{iS(\mathbf{x})}{\hbar}} \mathcal{D}\mathbf{x}. \tag{139}
+K(\mathbf{x}_f, t_f; \mathbf{x}_0, t_0) &= \int_{\mathbf{x}(t_0)=\mathbf{x}_0}^{\mathbf{x}(t_f)=\mathbf{x}_f} e^{\frac{iS(\mathbf{x})}{\hbar}} \mathcal{D}\mathbf{x}. \tag{145}
 \end{align}\]</div>
 <p>Where \(K\) is the propagator, which specifies the probability amplitude for travelling from \(\mathbf{x}_0\) at time \(t_0\) to \(\mathbf{x}_f\) at time \(t_f\). \(S\) is the action of the particle, \(\hbar\) is the reduced Planck&#39;s constant, \(i\) is the imaginary number and \(\mathcal{D}\mathbf{x}\) refers to the fact we are integrating over all possible paths. The probability amplitude is a quantity that, if you take the absolute value of, and square this quantity you get the probability of the particle travelling from \(\mathbf{x}_0\) at time \(t_0\) to \(\mathbf{x}_f\) at time \(t_f\). </p>
 <p>One major strength of the path-integral formulation of quantum mechanics is that it provides an explanation for how quantum mechanics gives rise to classical mechanics on larger scales. </p>
@@ -5710,9 +5762,9 @@ K(\mathbf{x}_f, t_f; \mathbf{x}_0, t_0) &= \int_{\mathbf{x}(t_0)=\mathbf{x}_0}^{
 <p>This leads to the actions of nearby paths often being in opposite directions and cancelling each other when we calculate the path integral. The one exception is the path corresponding to the stationary action. Remember the equation \(\delta S=0\) that we solve to find the path of our classical mechanical system? It says that a tiny change to the stationary action path should make no change &#40;to first order&#41; to the action and consequently, when we integrate \(e^{\frac{iS}{\hbar}}\) for that path and its neighbours, the stationary action path term is the only one that survives. Consequently, in the classical limit our object only explores the path that extremizes the action, and as we have seen an extremized action leads to the equations of motion in classical mechanics. <h3 id="operator_formalism"><a href="#operator_formalism" class="header-anchor">Operator formalism</a></h3></p>
 <p>Another connection between what we have covered and quantum mechanics is in the operator formalism of quantum mechanics. In it, we represent the state of our physical system using a function called the wavefunction which is denoted as \(\psi\), which can also thought of as a vector, as it is a complex number. We can calculate the wavefunction using Schrödinger&#39;s equation:</p>
 <a id="schrod" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
-i\hbar \dfrac{\partial \psi}{\partial t} &= \left(-\dfrac{\hbar^2}{2m}\Delta + V(\mathbf{x})\right)\psi. \tag{140}
+i\hbar \dfrac{\partial \psi}{\partial t} &= \left(-\dfrac{\hbar^2}{2m}\Delta + V(\mathbf{x})\right)\psi. \tag{146}
 \end{align}\]</div>
-<p>\(V(\mathbf{x})\) is the potential energy and \(\Delta\) is the Laplacian which is essentially just \(\dfrac{\partial^2}{\partial x^2} + \dfrac{\partial^2}{\partial y^2}+\dfrac{\partial^2}{\partial z^2}\). The right-hand side of Equation <span class="eqref">(<a href="#schrod">140</a>)</span> can also be represented by \(\hat{H}\psi\) where \(\hat{H}\) is the Hamiltonian operator and calculates, from the wavefunction, the total energy of our system. Another important link to classical mechanics that I have already alluded to is that Schrödinger&#39;s equation was derived using the Hamilton-Jacobi equation. Specifically, Schrödinger used the Hamilton-Jacobi equation to derive an action that he then extremized and out from that popped his equation.  <h2 id="quantum_field_theory"><a href="#quantum_field_theory" class="header-anchor">Quantum field theory</a></h2></p>
+<p>\(V(\mathbf{x})\) is the potential energy and \(\Delta\) is the Laplacian which is essentially just \(\dfrac{\partial^2}{\partial x^2} + \dfrac{\partial^2}{\partial y^2}+\dfrac{\partial^2}{\partial z^2}\). The right-hand side of Equation <span class="eqref">(<a href="#schrod">146</a>)</span> can also be represented by \(\hat{H}\psi\) where \(\hat{H}\) is the Hamiltonian operator and calculates, from the wavefunction, the total energy of our system. Another important link to classical mechanics that I have already alluded to is that Schrödinger&#39;s equation was derived using the Hamilton-Jacobi equation. Specifically, Schrödinger used the Hamilton-Jacobi equation to derive an action that he then extremized and out from that popped his equation.  <h2 id="quantum_field_theory"><a href="#quantum_field_theory" class="header-anchor">Quantum field theory</a></h2></p>
 <p>Lagrangians, Hamiltonians and actions also appear in quantum field theory, including The Standard Model of particle physics. In fact, if you want to see a dauntingly long and complex Lagrangian, Google The Standard Model Lagrangian.</p>
 <section class="reference-list" aria-labelledby="reference-list-title"><h1 id="reference-list-title">Reference list</h1><ul style="list-style:none;margin:0;padding-left:0;"><li id="reference-626f79645f6368656279736865765f32303030" style="padding-left:2em;text-indent:-2em;">Boyd, J. P. (2000). <a href="https://depts.washington.edu/ph506/Boyd.pdf"><em>Chebyshev and Fourier Spectral Methods</em></a>. DOVER Publications, Inc.</li><li id="reference-636c696e655f3135325f32303236" style="padding-left:2em;text-indent:-2em;">Cline, D. (2026). <a href="https://phys.libretexts.org/Bookshelves/Classical_Mechanics/Variational_Principles_in_Classical_Mechanics_(Cline)/15%3A_Advanced_Hamiltonian_Mechanics/15.02%3A_Poisson_bracket_Representation_of_Hamiltonian_Mechanics">15.2: Poisson bracket Representation of Hamiltonian Mechanics</a>. In <em>Variational Principles in Classical Mechanics</em>. LibreTexts.</li><li id="reference-666f726e626572675f636c617373726f6f6d5f31393938" style="padding-left:2em;text-indent:-2em;">Fornberg, B. (1998). <a href="https://doi.org/10.1137/S0036144596322507">Classroom Note:Calculation of Weights in Finite Difference Formulas</a>. <em>SIAM Review</em>, <em>40</em>(3), 685-691. <a href="https://doi.org/10.1137/S0036144596322507">https://doi.org/10.1137/S0036144596322507</a></li><li id="reference-6c65626c5f35315f32303235" style="padding-left:2em;text-indent:-2em;">Lebl, J. (2025). <a href="https://math.libretexts.org/Bookshelves/Differential_Equations/Differential_Equations_for_Engineers_(Lebl)/5%3A_Eigenvalue_problems/5.1%3A_Sturm-Liouville_problems">5.1: Sturm-Liouville problems</a>. In <em>Differential Equations</em>. Mathematics LibreTexts.</li><li id="reference-6c6576657175655f66696e6974655f32303037" style="padding-left:2em;text-indent:-2em;">LeVeque, R. J. (2007). <a href="https://epubs.siam.org/doi/abs/10.1137/1.9780898717839"><em>Finite Difference Methods for Ordinary and Partial Differential Equations</em></a>. Society for Industrial and Applied Mathematics.</li><li id="reference-746174756d5f32365f32303236" style="padding-left:2em;text-indent:-2em;">Tatum, J. (2026). <a href="https://phys.libretexts.org/Bookshelves/Thermodynamics_and_Statistical_Mechanics/Heat_and_Thermodynamics_(Tatum)/02%3A_Partial_Derivatives/2.06%3A_Euler&#39;s_Theorem_for_Homogeneous_Functions">2.6: Euler&#39;s Theorem for Homogeneous Functions</a>. In <em>Heat and Thermodynamics</em>. LibreTexts.</li><li id="reference-74726566657468656e5f737065637472616c5f32303030" style="padding-left:2em;text-indent:-2em;">Trefethen, L. N. (2000). <a href="https://eclass.uoa.gr/modules/document/file.php/PHYS289/%CE%92%CE%B9%CE%B2%CE%BB%CE%AF%CE%B1/Trefethen_Spectral_Methods_in_MATLAB.pdf"><em>Spectral Methods in MATLAB</em></a>. Society for Industrial and Applied Mathematics.</li><li id="reference-7472656e63685f3133325f32303234" style="padding-left:2em;text-indent:-2em;">Trench, W. F. (2024). <a href="https://math.libretexts.org/Bookshelves/Differential_Equations/Elementary_Differential_Equations_with_Boundary_Value_Problems_(Trench)/13%3A_Boundary_Value_Problems_for_Second_Order_Linear_Equations/13.02%3A_Sturm-Liouville_Problems">13.2: Sturm-Liouville Problems</a>. In <em>Differential Equations</em>. Mathematics LibreTexts.</li></ul></section><div class="page-foot">
   <div class="copyright">
