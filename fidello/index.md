@@ -45,6 +45,8 @@
 \includemd{fidello/_03bvi-laplace.md}
 \includemd{fidello/_03bvi1-example.md}
 \includemd{fidello/_03bvii-separation-variables.md}
+\includemd{fidello/_03bvii1-heat.md}
+\includemd{fidello/_03bvii2-wave.md}
 \includemd{fidello/_03c-numerical-methods.md}
 \includemd{fidello/_03ci-eulers.md}
 \includemd{fidello/_03cii-runge-kutta.md}
