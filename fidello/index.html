@@ -1663,56 +1663,73 @@ b_n &= \dfrac{1}{L} \left[\int_{L}^{0} f(-x) \sin{\left(-\dfrac{2\pi nx}{L}\righ
 \end{aligned}\]</div> So we see that our \(a_n\) from \(u_n(x,t)\) are in fact equivalent to \(b_n\), at least for odd functions. </p>
 <p>I should also mention that while Fourier series are technically intended for periodic functions, our function actually does not need to repeat itself within the domain we are calculating it for. Further, how the function behaves outside that domain is irrelevant to the calculation of Fourier series. So the Fourier series can, in fact, match our function perfectly within our domain despite not actually being periodic. Although, this lack of periodicity will cause the Fourier series and the original function to not match outside the domain in which we calculated the series. </p>
 <p>Interestingly, our differential equation for \(X_n\) is an example of a Sturm-Liouville problem. \(X_n\) were the eigenfunctions and \(\lambda_n\) were the eigenvalues. The orthogonality quality of eigenfunctions is quite useful to us when we are solving linear partial differential equations using separation of variables and at least one of the equations we get from this is a Sturm-Liouville problem. As it often makes finding the coefficients of the series expansion of our solution easier. Another partial differential equation whose solution gives rise to Sturm-Liouville problems is the Schrödinger equation. <h4 id="example_wave_equation_in_3d"><a href="#example_wave_equation_in_3d" class="header-anchor">Example: wave equation in 3D</a></h4></p>
-<p><a id="wave" class="anchor"></a><a id="boundx" class="anchor"></a><a id="boundy" class="anchor"></a><a id="boundz" class="anchor"></a><a id="boundu" class="anchor"></a><a id="boundudot" class="anchor"></a><div class="nonumber numbered-align">\[\begin{alignat}{2}
-\Delta u &= \dfrac{1}{c^2} \dfrac{\partial^2 u}{\partial t^2} \tag{34} \\
+<p>The 3D wave equation is: <a id="wave" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
+\Delta u &= \dfrac{1}{c^2} \dfrac{\partial^2 u}{\partial t^2}. \tag{34}
+\end{align}\]</div> Where \(c\) is the speed of the wave. Let our boundary and initial conditions be: <a id="boundx" class="anchor"></a><a id="boundy" class="anchor"></a><a id="boundz" class="anchor"></a><a id="boundu" class="anchor"></a><a id="boundudot" class="anchor"></a><div class="nonumber numbered-align">\[\begin{alignat}{2}
 u(0,y,z,t) &= u(L_x,y,z,&t) &= 0 \tag{35} \\
 u(x,0,z,t) &= u(x,L_y,z,&t) &= 0 \tag{36} \\
 u(x,y,0,t) &= u(x,y,L_z,&t) &= 0 \tag{37} \\
 u(x,y,z,0) &= f(x, y, z) \tag{38} \\
 \dot{u}(x,y,z,0) &= g(x,y,z). \tag{39}
 \end{alignat}\]</div> Equation <span class="eqref">(<a href="#wave">34</a>)</span> can be solved using \(u(x,y,z,t)=X(x)Y(y)Z(z)T(t)\). Hence Equation <span class="eqref">(<a href="#wave">34</a>)</span> becomes: <div class="nonumber">\[\begin{aligned}
+\left(\dfrac{\partial^2}{\partial x^2} + \dfrac{\partial^2}{\partial y^2} + \dfrac{\partial^2}{\partial z^2}\right)X(x)Y(y)Z(z)T(t) &= \dfrac{\partial^2}{\partial t^2}\dfrac{1}{c^2} X(x)Y(y)Z(z)T(t)  \\
 X''(x)Y(y)Z(z)T(t) + X(x)Y''(y)Z(z)T(t) + X(x)Y(y)Z''(z)T(t) &= \dfrac{1}{c^2} X(x)Y(y)Z(z)\ddot{T}(t). 
 \end{aligned}\]</div> Dividing by \(u(x,y,z,t)\) gives: <div class="nonumber">\[\begin{aligned}
 \dfrac{X''(x)}{X(x)} + \dfrac{Y''(y)}{Y(y)} + \dfrac{Z''(z)}{Z(z)} &= \dfrac{1}{c^2} \dfrac{\ddot{T}(t)}{T(t)}. 
-\end{aligned}\]</div> The left-hand side depends on \(x\), \(y\) and \(z\) whereas the right-hand side depends on \(t\). Hence we can equate both sides to a constant \(-\Lambda\). This also implies that \(\dfrac{X''}{X}\), \(\dfrac{Y''}{Y}\) and \(\dfrac{Z''}{Z}\) must equal a constant that adds to \(-\Lambda\). Let these constants be called \(-\lambda_x\), \(-\lambda_y\) and \(-\lambda_z\) respectively: <div class="nonumber">\[\begin{aligned}
+\end{aligned}\]</div> The left-hand side depends on \(x\), \(y\) and \(z\) whereas the right-hand side depends on \(t\). Hence we can equate both sides to a constant \(-\Lambda\). This also implies that \(\dfrac{X''}{X}\), \(\dfrac{Y''}{Y}\) and \(\dfrac{Z''}{Z}\) must equal constants that add up to \(-\Lambda\). Let these constants be called \(-\lambda_x\), \(-\lambda_y\) and \(-\lambda_z\) respectively: <div class="nonumber">\[\begin{aligned}
 \dfrac{X''(x)}{X(x)} &= -\lambda_x  \\
 \dfrac{Y''(y)}{Y(y)} &= -\lambda_y  \\
 \dfrac{Z''(z)}{Z(z)} &= -\lambda_z  \\
-\dfrac{1}{c^2}\dfrac{\ddot{T}(t)}{T(t)} &= -\Lambda. 
+\dfrac{1}{c^2}\dfrac{\ddot{T}(t)}{T(t)} &= -\Lambda  \\
+\Lambda &= \lambda_x + \lambda_y + \lambda_z. 
 \end{aligned}\]</div> Hence we have the \(X\) ODE: <div class="nonumber">\[\begin{aligned}
 X''(x) + \lambda_x X(x) &= 0  \\
 X(0) &= 0  \\
 X(L_x) &= 0. 
-\end{aligned}\]</div> Hence: <div class="nonumber">\[\begin{aligned}
-X(x) &= C_1 \sin{\left(\sqrt{\lambda_x}x\right)}. 
+\end{aligned}\]</div> Hence, following similar working to the previous section, we get: <div class="nonumber">\[\begin{aligned}
+X(x) &= C \sin{\left(\sqrt{\lambda_x}x\right)}. 
 \end{aligned}\]</div> There are no cosine terms because of the \(X(0)=0\) condition. As for \(X(L_x)=0\) it implies: <div class="nonumber">\[\begin{aligned}
 \sin{\left(\sqrt{\lambda_x}L_x\right)} &= 0  \\
 \implies \sqrt{\lambda_x}L_x &= n_x \pi  \\
 \lambda_{n_x} &= \dfrac{n_x^2\pi^2}{L_x^2}  \\
-X_{n_x}(x) &= C_{1,n_x} \sin{\left(\dfrac{n_x \pi x}{L_x}\right)}. 
-\end{aligned}\]</div> Due to the symmetry in our problem, we know that: <div class="nonumber">\[\begin{aligned}
+X_{n_x}(x) &= C_{n_x} \sin{\left(\dfrac{n_x \pi x}{L_x}\right)}. 
+\end{aligned}\]</div> As for the heat equation, \(n_x \in \mathbb{Z}^{+}\). Due to the symmetry in our problem, we know that: <div class="nonumber">\[\begin{aligned}
 \lambda_{n_y} &= \dfrac{n_y^2\pi^2}{L_y^2}  \\
-Y_{n_y}(y) &= C_{1,n_y} \sin{\left(\dfrac{n_y \pi y}{L_y}\right)}  \\
+Y_{n_y}(y) &= C_{n_y} \sin{\left(\dfrac{n_y \pi y}{L_y}\right)}  \\
 \lambda_{n_z} &= \dfrac{n_z^2 \pi^2}{L_z^2}  \\
-Z_{n_z}(z) &= C_{1,n_z} \sin{\left(\dfrac{n_z \pi z}{L_z}\right)}. 
-\end{aligned}\]</div> As for out \(T(t)\) equation, it is: <div class="nonumber">\[\begin{aligned}
+Z_{n_z}(z) &= C_{n_z} \sin{\left(\dfrac{n_z \pi z}{L_z}\right)}. 
+\end{aligned}\]</div> As for our \(T(t)\) equation, it is: <div class="nonumber">\[\begin{aligned}
 \ddot{T}(t) + \dfrac{\dfrac{n_x^2 \pi^2}{L_x^2}+\dfrac{n_y^2 \pi^2}{L_y^2}+\dfrac{n_z^2 \pi^2}{L_z^2}}{c^2} T(t) &= 0  \\
 T_n(t) &= C_{1,n} \sin{\left(\sqrt{\dfrac{\dfrac{n_x^2 \pi^2}{L_x^2}+\dfrac{n_y^2 \pi^2}{L_y^2}+\dfrac{n_z^2 \pi^2}{L_z^2}}{c^2}}t\right)} + C_{2,n} \cos{\left(\sqrt{\dfrac{\dfrac{n_x^2 \pi^2}{L_x^2}+\dfrac{n_y^2 \pi^2}{L_y^2}+\dfrac{n_z^2 \pi^2}{L_z^2}}{c^2}}t\right)}  \\
 &= C_{1,n} \sin{\left(\dfrac{\pi t}{c}\sqrt{\dfrac{n_x^2}{L_x^2}+\dfrac{n_y^2}{L_y^2}+\dfrac{n_z^2}{L_z^2}}\right)} + C_{2,n} \cos{\left(\dfrac{\pi t}{c}\sqrt{\dfrac{n_x^2}{L_x^2}+\dfrac{n_y^2}{L_y^2}+\dfrac{n_z^2}{L_z^2}}\right)}. 
-\end{aligned}\]</div> Hence \(u_n(x,y,z,t)\) is: <div class="nonumber">\[\begin{aligned}
+\end{aligned}\]</div> We will merge constants, so that \(C_{n_x}C_{n_y}C_{n_z}C_{1,n}\) will be replaced with \(C_{1,n_x,n_y,n_z}\) and \(C_{n_x}C_{n_y}C_{n_z}C_{2,n}\) will be replaced with \(C_{2,n_x,n_y,n_z}\). Hence \(u_n(x,y,z,t)\) is: <div class="nonumber">\[\begin{aligned}
 u_n(x,y,z,t) &= X_{n_x}(x)Y_{n_y}(y)Z_{n_z}(z)T_{n}(t)  \\
-&= C_{1,n} \sin{\left(\dfrac{n_x \pi x}{L_x}\right)}\sin{\left(\dfrac{n_y \pi y}{L_y}\right)}\sin{\left(\dfrac{n_z \pi z}{L_z}\right)} \sin{\left(\dfrac{\pi t}{c}\sqrt{\dfrac{n_x^2}{L_x^2}+\dfrac{n_y^2}{L_y^2}+\dfrac{n_z^2}{L_z^2}}\right)} + C_{2,n}\sin{\left(\dfrac{n_x \pi x}{L_x}\right)}\sin{\left(\dfrac{n_y \pi y}{L_y}\right)}\sin{\left(\dfrac{n_z \pi z}{L_z}\right)} \cos{\left(\dfrac{\pi t}{c}\sqrt{\dfrac{n_x^2}{L_x^2}+\dfrac{n_y^2}{L_y^2}+\dfrac{n_z^2}{L_z^2}}\right)}. 
+&= C_{1,n_x,n_y,n_z} \sin{\left(\dfrac{n_x \pi x}{L_x}\right)}\sin{\left(\dfrac{n_y \pi y}{L_y}\right)}\sin{\left(\dfrac{n_z \pi z}{L_z}\right)} \sin{\left(\dfrac{\pi t}{c}\sqrt{\dfrac{n_x^2}{L_x^2}+\dfrac{n_y^2}{L_y^2}+\dfrac{n_z^2}{L_z^2}}\right)} + C_{2,n_x,n_y,n_z}\sin{\left(\dfrac{n_x \pi x}{L_x}\right)}\sin{\left(\dfrac{n_y \pi y}{L_y}\right)}\sin{\left(\dfrac{n_z \pi z}{L_z}\right)} \cos{\left(\dfrac{\pi t}{c}\sqrt{\dfrac{n_x^2}{L_x^2}+\dfrac{n_y^2}{L_y^2}+\dfrac{n_z^2}{L_z^2}}\right)}. 
 \end{aligned}\]</div> And \(u(x,y,z,t)\) is: <div class="nonumber">\[\begin{aligned}
-u(x,y,z,t) &= \sum_{n_x=1}^{\infty} \sum_{n_y=1}^{\infty} \sum_{n_z=1}^{\infty} C_{1,n} \sin{\left(\dfrac{n_x \pi x}{L_x}\right)}\sin{\left(\dfrac{n_y \pi y}{L_y}\right)}\sin{\left(\dfrac{n_z \pi z}{L_z}\right)} \sin{\left(\dfrac{\pi t}{c}\sqrt{\dfrac{n_x^2}{L_x^2}+\dfrac{n_y^2}{L_y^2}+\dfrac{n_z^2}{L_z^2}}\right)} + C_{2,n}\sin{\left(\dfrac{n_x \pi x}{L_x}\right)}\sin{\left(\dfrac{n_y \pi y}{L_y}\right)}\sin{\left(\dfrac{n_z \pi z}{L_z}\right)} \cos{\left(\dfrac{\pi t}{c}\sqrt{\dfrac{n_x^2}{L_x^2}+\dfrac{n_y^2}{L_y^2}+\dfrac{n_z^2}{L_z^2}}\right)}. 
+u(x,y,z,t) &= \sum_{n_x=1}^{\infty} \sum_{n_y=1}^{\infty} \sum_{n_z=1}^{\infty} C_{1,n_x,n_y,n_z} \sin{\left(\dfrac{n_x \pi x}{L_x}\right)}\sin{\left(\dfrac{n_y \pi y}{L_y}\right)}\sin{\left(\dfrac{n_z \pi z}{L_z}\right)} \sin{\left(\dfrac{\pi t}{c}\sqrt{\dfrac{n_x^2}{L_x^2}+\dfrac{n_y^2}{L_y^2}+\dfrac{n_z^2}{L_z^2}}\right)} + C_{2,n_x,n_y,n_z}\sin{\left(\dfrac{n_x \pi x}{L_x}\right)}\sin{\left(\dfrac{n_y \pi y}{L_y}\right)}\sin{\left(\dfrac{n_z \pi z}{L_z}\right)} \cos{\left(\dfrac{\pi t}{c}\sqrt{\dfrac{n_x^2}{L_x^2}+\dfrac{n_y^2}{L_y^2}+\dfrac{n_z^2}{L_z^2}}\right)}. 
 \end{aligned}\]</div> Using our initial conditions, we get: <div class="nonumber">\[\begin{aligned}
-\sum_{n_x=1}^{\infty} \sum_{n_y=1}^{\infty} \sum_{n_z=1}^{\infty} C_{2,n}\sin{\left(\dfrac{n_x \pi x}{L_x}\right)}\sin{\left(\dfrac{n_y \pi y}{L_y}\right)}\sin{\left(\dfrac{n_z \pi z}{L_z}\right)} &= f(x,y,z). 
-\end{aligned}\]</div> If we take the inner product between the \(\sin\) functions in \(X_{n_x}\), \(Y_{n_y}\) and \(Z_{n_z}\), we should get our \(C_{2,n}\) coefficients. Hence: <div class="nonumber">\[\begin{aligned}
-C_{2,n} &= \dfrac{8}{L_xL_yL_z} \int_0^{L_x}\int_0^{L_y}\int_0^{L_z} f(x,y,z) \sin{\left(\dfrac{n_x \pi x}{L_x}\right)}\sin{\left(\dfrac{n_y \pi y}{L_y}\right)}\sin{\left(\dfrac{n_z \pi z}{L_z}\right)} dx dy dz. 
-\end{aligned}\]</div> As for \(\dot{u}(x,y,z,0)\): <div class="nonumber">\[\begin{aligned}
-\dot{u}(x,y,z,0) &= \sum_{n_x=1}^{\infty} \sum_{n_y=1}^{\infty} \sum_{n_z=1}^{\infty} C_{1,n}\dfrac{\pi}{c}\sqrt{\dfrac{n_x^2}{L_x^2}+\dfrac{n_y^2}{L_y^2}+\dfrac{n_z^2}{L_z^2}} \sin{\left(\dfrac{n_x \pi x}{L_x}\right)}\sin{\left(\dfrac{n_y \pi y}{L_y}\right)}\sin{\left(\dfrac{n_z \pi z}{L_z}\right)}  \\
-&= g(x,y,z). 
+\sum_{n_x=1}^{\infty} \sum_{n_y=1}^{\infty} \sum_{n_z=1}^{\infty} C_{2,n_x,n_y,n_z}\sin{\left(\dfrac{n_x \pi x}{L_x}\right)}\sin{\left(\dfrac{n_y \pi y}{L_y}\right)}\sin{\left(\dfrac{n_z \pi z}{L_z}\right)} &= f(x,y,z). 
+\end{aligned}\]</div> If we take the inner product between the sine functions in \(X_{n_x}\), \(Y_{n_y}\) and \(Z_{n_z}\), we should get our \(C_{2,n}\) coefficients. Taking the inner product with \(X_{n_x}\)&#39;s sine function and dividing by the norm of this sine function yields &#40;we will call \(n_x\) \(m_x\) in the sine function&#41;: <div class="nonumber">\[\begin{aligned}
+\dfrac{\Big\langle f(x,y,z)\Big| \sin{\dfrac{\pi m_x x}{L_x}} \Big\rangle}{\Big\langle \sin{\dfrac{\pi m_x x}{L_x}}\Big| \sin{\dfrac{\pi m_x x}{L_x}}\Big\rangle} &= \dfrac{2}{L_x} \int_0^{L_x} f(x,y,z)\sin{\dfrac{\pi m_x x}{L_x}} dx  \\
+&= \sum_{n_x=1}^{\infty} \sum_{n_y=1}^{\infty} \sum_{n_z=1}^{\infty} C_{2,n_x,n_y,n_z}\delta_{n_x, m_x}\sin{\left(\dfrac{n_y \pi y}{L_y}\right)}\sin{\left(\dfrac{n_z \pi z}{L_z}\right)}  \\
+&= \sum_{n_y=1}^{\infty} \sum_{n_z=1}^{\infty} C_{2,m_x,n_y,n_z}\sin{\left(\dfrac{n_y \pi y}{L_y}\right)}\sin{\left(\dfrac{n_z \pi z}{L_z}\right)}. 
+\end{aligned}\]</div> Taking the inner product with \(Y_{m_y}\)&#39;s sine function yields: <div class="nonumber">\[\begin{aligned}
+\dfrac{\Big\langle \Big\langle f(x,y,z)\Big| \sin{\dfrac{\pi m_x x}{L_x}} \Big\rangle \Big| \sin{\dfrac{\pi m_y y}{L_y}}\Big\rangle}{\Big\langle \sin{\dfrac{\pi m_x x}{L_x}}\Big| \sin{\dfrac{\pi m_x x}{L_x}}\Big\rangle \Big\langle \sin{\dfrac{\pi m_y y}{L_y}}\Big| \sin{\dfrac{\pi m_y y}{L_y}}\Big\rangle} &= \dfrac{4}{L_x L_y} \int_0^{L_x} \int_0^{L_y} f(x,y,z) \sin{\left(\dfrac{m_x \pi x}{L_x}\right)}\sin{\left(\dfrac{m_y \pi y}{L_y}\right)} dx dy  \\
+&= \sum_{n_y=1}^{\infty} \sum_{n_z=1}^{\infty} C_{2,m_x,n_y,n_z}\delta_{n_y, m_y}\sin{\left(\dfrac{n_z \pi z}{L_z}\right)}  \\
+&= \sum_{n_z=1}^{\infty} C_{2,m_x,m_y,n_z}\sin{\left(\dfrac{n_z \pi z}{L_z}\right)}. 
+\end{aligned}\]</div> Next, we will take the inner product with \(Z_{m_z}\)&#39;s sine function and divide it by its norm: <div class="nonumber">\[\begin{aligned}
+\dfrac{\Big\langle \Big\langle \Big\langle f(x,y,z)\Big| \sin{\dfrac{\pi m_x x}{L_x}} \Big\rangle \Big| \sin{\dfrac{\pi m_y y}{L_y}}\Big\rangle \Big| \sin{\dfrac{\pi m_z z}{L_z}} \Big\rangle}{\Big\langle \sin{\dfrac{\pi m_x x}{L_x}}\Big| \sin{\dfrac{\pi m_x x}{L_x}}\Big\rangle \Big\langle \sin{\dfrac{\pi m_y y}{L_y}}\Big| \sin{\dfrac{\pi m_y y}{L_y}}\Big\rangle \Big\langle \sin{\dfrac{\pi m_z z}{L_z}}\Big| \sin{\dfrac{\pi m_z z}{L_z}}\Big\rangle} &= \dfrac{8}{L_x L_yL_z} \int_0^{L_x} \int_0^{L_y} \int_0^{L_z} f(x,y,z) \sin{\left(\dfrac{m_x \pi x}{L_x}\right)}\sin{\left(\dfrac{m_y \pi y}{L_y}\right)}\sin{\left(\dfrac{m_z \pi z}{L_z}\right)} dx dy dz  \\
+&= \sum_{n_z=1}^{\infty} C_{2,m_x,m_y,n_z}\delta_{m_z, n_z}  \\
+&= C_{2,m_x,m_y,m_z}. 
+\end{aligned}\]</div> Hence, switching back to \(n_x\), \(n_y\) and \(n_z\) yields: <div class="nonumber">\[\begin{aligned}
+C_{2,n_x,n_y,n_z} &= \dfrac{8}{L_xL_yL_z} \int_0^{L_x}\int_0^{L_y}\int_0^{L_z} f(x,y,z) \sin{\left(\dfrac{n_x \pi x}{L_x}\right)}\sin{\left(\dfrac{n_y \pi y}{L_y}\right)}\sin{\left(\dfrac{n_z \pi z}{L_z}\right)} dx dy dz. 
+\end{aligned}\]</div> As for \(\dot{u}(x,y,z,0)\), we will first find \(\dot{u}(x,y,z,t)\): <div class="nonumber">\[\begin{aligned}
+\dot{u}(x,y,z,t) &= \sum_{n_x=1}^{\infty} \sum_{n_y=1}^{\infty} \sum_{n_z=1}^{\infty} C_{1,n_x,n_y,n_z}\dfrac{\pi}{c}\sqrt{\dfrac{n_x^2}{L_x^2}+\dfrac{n_y^2}{L_y^2}+\dfrac{n_z^2}{L_z^2}} \sin{\left(\dfrac{n_x \pi x}{L_x}\right)}\sin{\left(\dfrac{n_y \pi y}{L_y}\right)}\sin{\left(\dfrac{n_z \pi z}{L_z}\right)} \cos{\left(\dfrac{\pi t}{c}\sqrt{\dfrac{n_x^2}{L_x^2}+\dfrac{n_y^2}{L_y^2}+\dfrac{n_z^2}{L_z^2}}\right)} + C_{2,n_x,n_y,n_z}\dfrac{\pi}{c}\sqrt{\dfrac{n_x^2}{L_x^2}+\dfrac{n_y^2}{L_y^2}+\dfrac{n_z^2}{L_z^2}} \sin{\left(\dfrac{n_x \pi x}{L_x}\right)}\sin{\left(\dfrac{n_y \pi y}{L_y}\right)}\sin{\left(\dfrac{n_z \pi z}{L_z}\right)} \sin{\left(\dfrac{\pi t}{c}\sqrt{\dfrac{n_x^2}{L_x^2}+\dfrac{n_y^2}{L_y^2}+\dfrac{n_z^2}{L_z^2}}\right)}. 
+\end{aligned}\]</div> Substituting in \(t=0\): <div class="nonumber">\[\begin{aligned}
+\dot{u}(x,y,z,0) &= \sum_{n_x=1}^{\infty} \sum_{n_y=1}^{\infty} \sum_{n_z=1}^{\infty} C_{1,n_x,n_y,n_z}\dfrac{\pi}{c}\sqrt{\dfrac{n_x^2}{L_x^2}+\dfrac{n_y^2}{L_y^2}+\dfrac{n_z^2}{L_z^2}} \sin{\left(\dfrac{n_x \pi x}{L_x}\right)}\sin{\left(\dfrac{n_y \pi y}{L_y}\right)}\sin{\left(\dfrac{n_z \pi z}{L_z}\right)}. 
 \end{aligned}\]</div> Hence: <div class="nonumber">\[\begin{aligned}
-C_{1,n} &= \dfrac{8c}{L_xL_yL_z \pi\sqrt{\dfrac{n_x^2}{L_x^2}+\dfrac{n_y^2}{L_y^2}+\dfrac{n_z^2}{L_z^2}}} \int_0^{L_x}\int_0^{L_y}\int_0^{L_z} g(x,y,z) \sin{\left(\dfrac{n_x \pi x}{L_x}\right)}\sin{\left(\dfrac{n_y \pi y}{L_y}\right)}\sin{\left(\dfrac{n_z \pi z}{L_z}\right)} dx dy dz. 
+C_{1,n_x,n_y,n_z} &= \dfrac{8c}{L_xL_yL_z \pi\sqrt{\dfrac{n_x^2}{L_x^2}+\dfrac{n_y^2}{L_y^2}+\dfrac{n_z^2}{L_z^2}}} \int_0^{L_x}\int_0^{L_y}\int_0^{L_z} g(x,y,z) \sin{\left(\dfrac{n_x \pi x}{L_x}\right)}\sin{\left(\dfrac{n_y \pi y}{L_y}\right)}\sin{\left(\dfrac{n_z \pi z}{L_z}\right)} dx dy dz  \\
+&= \dfrac{8c}{\pi\sqrt{n_x^2 L_y^2 L_z^2+n_y^2 L_x^2 L_z^2 +n_z^2 L_x^2 L_y^2}} \int_0^{L_x}\int_0^{L_y}\int_0^{L_z} g(x,y,z) \sin{\left(\dfrac{n_x \pi x}{L_x}\right)}\sin{\left(\dfrac{n_y \pi y}{L_y}\right)}\sin{\left(\dfrac{n_z \pi z}{L_z}\right)} dx dy dz. 
 \end{aligned}\]</div> <h2 id="numerical_methods_for_initial_value_problems"><a href="#numerical_methods_for_initial_value_problems" class="header-anchor">Numerical methods for initial value problems</a></h2></p>
 <p>In this article, however, we will encounter differential equations that have no exact solutions and for which numerical solutions are necessary. Numerical solution methods approximate the solution to a differential equations, and as such they are not exact. Although, quite often we can make them as accurate as we need them to be &#40;even greater than ten significant figures&#41;.</p>
 <p>Typically for classical mechanical systems, we will have initial value problems, so in this section we will cover numerical methods for initial value problems. <h3 id="eulers_method"><a href="#eulers_method" class="header-anchor">Euler&#39;s method</a></h3></p>
