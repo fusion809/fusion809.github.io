@@ -1,5 +1,5 @@
 ### Gaussian elimination
-So how do we invert a matrix? We use something analogous to the elimination method of solving simultaneous equations. Specifically, a technique called Gaussian elimination. We can also adapt this technique to solve matrix equations like Equation \eqref{Axb}. To invert $\mathbf{A}$ we first augment it with $\mathbf{I}$:
+So how do we invert a matrix? There are a few approaches but we can use something analogous to the elimination method of solving simultaneous equations. Specifically, a technique called Gaussian elimination. We can also adapt this technique to solve matrix equations like Equation \eqref{Axb}. To invert $\mathbf{A}$ we first augment it with $\mathbf{I}$:
 \begin{align*}
 [\mathbf{A}|\mathbf{I}] &= \left[
 \begin{array}{cc|cc}

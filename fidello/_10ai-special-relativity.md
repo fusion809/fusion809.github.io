@@ -37,4 +37,4 @@ As the Minkowski metric is diagonal and composed of $1$ and $-1$, $\eta^{\mu\nu}
 \dfrac{\partial^2 u}{\partial (ct)^2} - \dfrac{\partial^2 u}{\partial x^2} - \dfrac{\partial^2 u}{\partial y^2} - \dfrac{\partial^2 u}{\partial z^2} &= 0 \\
 \dfrac{1}{c^2} \dfrac{\partial^2 u}{\partial t^2} - \Delta u &= 0.
 \end{align*}
-Interestingly, $\eta^{\mu\nu} \partial_{\mu} \partial_{\nu} u$ can also be written as $\Box u=0$ where $\Box$ is the d'Alembertian operator. 
+Interestingly, $\eta^{\mu\nu} \partial_{\mu} \partial_{\nu} u$ can also be written as $\Box u=0$ where $\Box$ is the d'Alembertian operator. We can also shorten $\eta^{\mu\nu} \partial_{\mu} \partial_{\nu} u$ to $\partial^{\nu} \partial_{\nu} u$.
