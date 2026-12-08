@@ -15,7 +15,9 @@ In the above equation, because $a$ and $b$ appear in both a subscript and supers
 ds^2 &= 1 dx^1 dx^1 + 0 dx^1 dx^2 + 0 dx^1 dx^3 + 0 dx^2 dx^1 + 1 dx^2 dx^2 + 0 dx^2 dx^3 + 0 dx^3 dx^1 + 0 dx^3 dx^2 + 1 dx^3 dx^3 \\
 &= dx^2 + dy^2 + dz^2.
 \end{align*}
-As $dx^1=dx$, $dx^2=dy$ and $dx^3=dz$. In the last line the superscripts represent powers. This concept of distance is extended in relativity to provide a measure of distance in spacetime, which is also known as proper time. In relativity, we usually use Greek letters for subscripts and superscripts when they include elements for both space and time though.
+As $dx^1=dx$, $dx^2=dy$ and $dx^3=dz$. In the last line the superscripts represent powers. We can see that this is essentially just the Pythagorean theorem.
+
+This concept of distance is extended in relativity to provide a measure of distance in spacetime, which is also known as proper time. In relativity, we usually use Greek letters for subscripts and superscripts when they include elements for both space and time though.
 For polar coordinates, we use the metric tensor:
 \begin{align*}
 (g_{ab}) &= \begin{bmatrix}
