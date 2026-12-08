@@ -64,6 +64,7 @@ You may be wondering whether the position of indices (whether they are subscript
 1 & 0 \\
 0 & \dfrac{1}{r^2}
 \end{bmatrix}.
+\end{align*}
 For other tensors, we can raise subscript using the inverted metric tensor and lower it using the metric tensor itself. For example:
 \begin{align*}
 g^{ab} u_b &= u^a \\
