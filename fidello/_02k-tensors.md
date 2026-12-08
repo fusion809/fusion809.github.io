@@ -87,5 +87,5 @@ Due to the fact that $g^{ab}$ is the inverse of $g_{ab}$ we have:
 \begin{align*}
 g_{ab} g^{bc} &= \delta_a^c.
 \end{align*}
-Where ${\delta}_a^c$ is the Kronecker delta. It is equal to one if the indices match and zero otehrwise and hence the matrix formed by the elements of $\delta_a^c$ is the identity matrix.
+Where ${\delta}_a^c$ is the Kronecker delta. It is equal to one if the indices match and zero otherwise and hence the matrix formed by the elements of $\delta_a^c$ is the identity matrix.
 Further, $\dfrac{\partial f}{\partial x^a}=\partial_a f$ and makes up the components of $\nabla f$.  
