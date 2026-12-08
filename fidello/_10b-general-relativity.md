@@ -7,7 +7,11 @@ The Einstein-Hilbert action is:
 \begin{align}
 S &= \dfrac{c^4}{16\pi G} \int_{\mathbb{R}^4} R \sqrt{\left|\det{g_{\mu\nu}}\right|} d^4 x.
 \end{align}
-One major difference you may notice between the classical action and the Einstein-Hilbert action is that the classical action is integrated over time whereas the Einstein-Hilbert action is integrated over spacetime (that is what the $d^4x$ and $\mathbb{R}^4$ are about). $R$ is the Ricci scalar which is calculated based on $g_{\mu\nu}$ and $\det{g_{\mu\nu}}$ is the determinant of the metric tensor matrix. 
+One major difference you may notice between the classical action and the Einstein-Hilbert action is that the classical action is integrated over time whereas the Einstein-Hilbert action is integrated over spacetime (that is what the $d^4x$ and $\mathbb{R}^4$ are about). $R$ is the Ricci scalar which is calculated based on $g_{\mu\nu}$ and $\det{g_{\mu\nu}}$ is the determinant of the metric tensor matrix. The stationary point of this action yields the Einstein Field Equations:
+\begin{align*}
+G_{\mu\nu} + \Lambda g_{\mu\nu} &= \dfrac{8\piG}{c^4} T_{\mu\nu}.
+\end{align*}
+Where $\Lambda$ is the cosmological constant, $G_{\mu\nu}$ is the Einstein tensor which describes spacetime curvature and $T_{\mu\nu}$ is the stress-energy tensor which describes the distribution of mass-energy. This equation relates the curvature of spacetime to the distribution of mass-energy. When you fill in the definition of each of these tensors you end up getting a series of coupled, nonlinear, partial differential equations for the components of the metric tensor. These equations are notoriously difficult to solve. Einstein originally thought that, aside from trivial solutions such as the Minkowski metric (which is the metric tensor in empty spacetime in Cartesian coordinates), no exact solution would ever be obtained to his equations. Later in the same year that Einstein published his theory of general relativity, Karl Schwarzchild came up with an exact solution to the field equations for a spherical, non-rotating and non-charged mass. This solution became known as the Schwarzchild metric.
 
 Another application of action in general relativity is that it can be used to calculate the path an object will take in curved spacetime. As the path the object follows will be the path that maximizes its proper time. The action for this calculation is:
 
