@@ -74,3 +74,7 @@ $\Delta$ is an operator known as the Laplacian. It is defined as:
 &= \left(\dfrac{\partial}{\partial x}, \dfrac{\partial}{\partial y}, \dfrac{\partial}{\partial z}\right) \cdot \left(\dfrac{\partial}{\partial x}, \dfrac{\partial}{\partial y}, \dfrac{\partial}{\partial z}\right) \\
 &= \dfrac{\partial^2}{\partial x^2} + \dfrac{\partial^2}{\partial y^2} + \dfrac{\partial^2}{\partial z^2}.
 \end{align*}
+Directional derivatives give us the gradient of our function in a specified direction. We specify the direction using a unit vector (vector of length 1) $\hat{\mathbf{u}}$. Then the directional derivative in $\hat{\mathbf{u}}$'s direction:
+\begin{align*}
+\nabla_{\hat{\mathbf{u}}} f &= \hat{\mathbf{u}} \cdot \nabla f.
+\end{align*} 
