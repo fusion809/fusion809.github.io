@@ -11,7 +11,7 @@ This can be expressed more compactly using Einstein summation notation as:
 \begin{align*}
 ds^2 &= g_{ab} dx^a dx^b.
 \end{align*}
-In the Einstein summation notation, repeated indices are summed over \cite{kay_schaums_1988}{1}. So in the above $ds^2$ equation both $a$ and $b$ appear twice in the term $g_{ab} dx^a dx^b$, so we sum over $a$ and $b$. 
+In the Einstein summation notation (or convention), repeated indices are summed over \cite{kay_schaums_1988}{1}. So in the above $ds^2$ equation both $a$ and $b$ appear twice in the term $g_{ab} dx^a dx^b$, so we sum over $a$ and $b$. 
 
 In the above equation, because $a$ and $b$ appear in both a subscript and superscript, we sum over both of them. When we are in the Cartesian coordinate system with a perfectly flat geometry, the metric tensor is actually the identity matrix. Hence:
 \begin{align*}
