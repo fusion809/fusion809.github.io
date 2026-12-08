@@ -5765,10 +5765,25 @@ c &= \frac{1}{\sqrt{\mu_0 \varepsilon_0}}.
 <p>Quantum mechanics instead focuses on what happens on small scales, namely the scale of atoms and subatomic particles. Like classical mechanics, quantum mechanics does not account for effects that become pronounced at speeds comparable to \(c\). </p>
 <p>Quantum field theory focuses on quantum fields, such as those pertaining to electromagnetism, the strong nuclear force and the weak nuclear force. It also has the distinction of being relativistic &mdash; that is, it accounts for effects that become pronounced at speeds comparable to \(c\).  <h2 id="special_relativity"><a href="#special_relativity" class="header-anchor">Special relativity</a></h2></p>
 <p>As previously mentioned, in special relativity we can make relativistic corrections to kinetic energy in our Lagrangian and Hamiltonians. Namely, we can define it as:</p>
-<p><div class="nonumber">\[\begin{aligned}
+<div class="nonumber">\[\begin{aligned}
 T(v) &= \dfrac{mc^2}{\sqrt{1-\dfrac{v^2}{c^2}}} - mc^2  \\
 &= mc^2\left(\dfrac{1}{\sqrt{1-\dfrac{v^2}{c^2}}}-1\right). 
-\end{aligned}\]</div> <h3 id="classical_limit_of_kinetic_energy"><a href="#classical_limit_of_kinetic_energy" class="header-anchor">Classical limit of kinetic energy</a></h3></p>
+\end{aligned}\]</div>
+<p>The metric tensor used in special relativity in Cartesian coordinates is the Minkowski metric: <div class="nonumber">\[\begin{alignedat}{7}
+\eta_{\mu\nu} = \begin{bmatrix}
+1 & 0 & 0 & 0 \\
+0 & -1 & 0 & 0 \\
+0 & 0 & -1 & 0 \\
+0 & 0 & 0 & -1
+\end{bmatrix}, \hspace{0.1cm} \mu, \nu \in \{0, 1, 2, 3\}. 
+\end{alignedat}\]</div> Where the \(0\) index corresponds to \(ct\) where \(t\) is time. As for: <div class="nonumber">\[\begin{aligned}
+(x^{\mu}) &= (ct, x, y, z)  \\
+(dx^{\mu}) &= (cdt, dx, dy, dz). 
+\end{aligned}\]</div> Hence: <div class="nonumber">\[\begin{aligned}
+ds^2 &= \eta_{\mu\nu} dx^{\mu} dx^{\nu}  \\
+&= \eta_{00} dx^0 dx^0 + \eta_{01} dx^0 dx^1 + \eta_{02} dx^0 dx^2 + \eta_{03} dx^0 dx^3 + \eta_{10} dx^1 dx^0 + \eta_{11} dx^1 dx^1 + ... + \eta_{33} dx^3 dx^3  \\
+&= c^2 dt^2 - dx^2 - dy^2 - dz^2. 
+\end{aligned}\]</div> Where \(ds\) is the infinitesimal change in proper time, the time that passes for the particle with coordinates \(x^{\mu} + dx^{\mu}\).  <h3 id="classical_limit_of_kinetic_energy"><a href="#classical_limit_of_kinetic_energy" class="header-anchor">Classical limit of kinetic energy</a></h3></p>
 <p>Using the Maclaurin series, we are going to show that \(T(v)\) is well approximated by \(T=\dfrac{mv^2}{2}\) when \(v << c\). To make things simpler for ourselves, we will consider the Maclaurin series of the function:</p>
 <div class="nonumber">\[\begin{aligned}
 f(x) &= \dfrac{1}{\sqrt{1-x}}  \\
@@ -5802,7 +5817,9 @@ T(v) &\approx \dfrac{mv^2}{2}.
 <p>I should mention, in case you are unfamiliar, that in relativity, the passage of time itself is relative. Objects travelling close to the speed of light or in powerful gravitational fields have time pass substantially slower for them than those at lower velocities and in weaker gravitational fields. </p>
 <p>The Einstein-Hilbert action is: <div class="nonumber numbered-align">\[\begin{align}
 S &= \dfrac{c^4}{16\pi G} \int_{\mathbb{R}^4} R \sqrt{\left|\det{g_{\mu\nu}}\right|} d^4 x. \tag{143}
-\end{align}\]</div> One major difference you may notice between the classical action and the Einstein-Hilbert action is that the classical action is integrated over time whereas the Einstein-Hilbert action is integrated over spacetime &#40;that is what the \(d^4x\) and \(\mathbb{R}^4\) are about&#41;. \(R\) is the Ricci scalar which is calculated based on \(g_{\mu\nu}\) and \(\det{g_{\mu\nu}}\) is the determinant of the metric tensor matrix. </p>
+\end{align}\]</div> One major difference you may notice between the classical action and the Einstein-Hilbert action is that the classical action is integrated over time whereas the Einstein-Hilbert action is integrated over spacetime &#40;that is what the \(d^4x\) and \(\mathbb{R}^4\) are about&#41;. \(R\) is the Ricci scalar which is calculated based on \(g_{\mu\nu}\) and \(\det{g_{\mu\nu}}\) is the determinant of the metric tensor matrix. The stationary point of this action yields the Einstein Field Equations: <div class="nonumber">\[\begin{aligned}
+G_{\mu\nu} + \Lambda g_{\mu\nu} &= \dfrac{8\piG}{c^4} T_{\mu\nu}. 
+\end{aligned}\]</div> Where \(\Lambda\) is the cosmological constant, \(G_{\mu\nu}\) is the Einstein tensor which describes spacetime curvature and \(T_{\mu\nu}\) is the stress-energy tensor which describes the distribution of mass-energy. This equation relates the curvature of spacetime to the distribution of mass-energy. When you fill in the definition of each of these tensors you end up getting a series of coupled, nonlinear, partial differential equations for the components of the metric tensor. These equations are notoriously difficult to solve. Einstein originally thought that, aside from trivial solutions such as the Minkowski metric &#40;which is the metric tensor in empty spacetime in Cartesian coordinates&#41;, no exact solution would ever be obtained to his equations. Later in the same year that Einstein published his theory of general relativity, Karl Schwarzchild came up with an exact solution to the field equations for a spherical, non-rotating and non-charged mass. This solution became known as the Schwarzchild metric.</p>
 <p>Another application of action in general relativity is that it can be used to calculate the path an object will take in curved spacetime. As the path the object follows will be the path that maximizes its proper time. The action for this calculation is:</p>
 <div class="nonumber numbered-align">\[\begin{align}
 S &= -mc \int_{\lambda_0}^{\lambda_f} \sqrt{\Big| g_{\mu\nu} \dfrac{dx^{\mu}}{d\lambda} \dfrac{dx^{\nu}}{d\lambda}\Big|}d\lambda. \tag{144}
