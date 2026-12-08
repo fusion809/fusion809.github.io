@@ -64,4 +64,13 @@ You may be wondering whether the position of indices (whether they are subscript
 1 & 0 \\
 0 & \dfrac{1}{r^2}
 \end{bmatrix}.
+For other tensors, we can raise subscript using the inverted metric tensor and lower it using the metric tensor itself. For example:
+\begin{align*}
+g^{ab} u_b &= u^a \\
+g_{ab} x^a &= x_b.
 \end{align*}
+Due to the fact that $g^{ab}$ is the inverse of $g_{ab}$ we have:
+\begin{align*}
+g_{ab} g^{bc} &= \delta_a^c.
+\end{align*}
+Where ${\delta}_a^c$ is the Kronecker delta. It is equal to one if the indices match and zero otehrwise and hence the matrix formed by the elements of $\delta_a^c$ is the identity matrix. 
