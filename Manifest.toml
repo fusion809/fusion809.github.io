@@ -1633,10 +1633,10 @@ version = "2.42.4+0"
 
 [[deps.LineSearch]]
 deps = ["ADTypes", "CommonSolve", "ConcreteStructs", "FastClosures", "LinearAlgebra", "MaybeInplace", "PrecompileTools", "ReactantCore", "SciMLBase", "SciMLJacobianOperators", "StaticArraysCore"]
-git-tree-sha1 = "53cf132c453dcfcf10f1cb9a701a07c99b7e842e"
+git-tree-sha1 = "6af323d13c3186d167c037c55cdfc178c6105cce"
 registries = "General"
 uuid = "87fe0de2-c867-4266-b59a-2f0a94fc965b"
-version = "0.1.20"
+version = "0.1.21"
 
     [deps.LineSearch.extensions]
     LineSearchLineSearchesExt = "LineSearches"
