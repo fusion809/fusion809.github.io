@@ -61,11 +61,11 @@ As for dot product, say we have $\mathbf{u}=(u_i)$ and $\mathbf{v}=(v_i)$ then:
 \begin{align*}
 \mathbf{u}\cdot\mathbf{v} &= u_i v_i.
 \end{align*}
-You may be wondering whether the position of indices (whether they are subscripts or superscripts) is arbitrary. It is not. This brings us to a major strength of tensors, which is that they are easy to transform to new coordinate systems. Subscripts denote covariant components whereas superscripts denote contravariant components. This distinction is relevant when it comes to changing coordinate systems. If we have any tensor from the $y^a$ coordinate system with with can transform its covariant components like this:
+You may be wondering whether the position of indices (whether they are subscripts or superscripts) is arbitrary. It is not. This brings us to a major strength of tensors, which is that they are easy to transform to new coordinate systems. Subscripts denote covariant components whereas superscripts denote contravariant components. This distinction is relevant when it comes to changing coordinate systems. If we have any tensor from the $y^a$ coordinate system with with can transform its covariant components like this \cite{kay_schaums_1988}{29}:
 \begin{align*}
 \bar{T}_c &= T_a \dfrac{\partial y^a}{\partial \bar{y}^c}.
 \end{align*}
-Likewise if the contravariant components can be transformed like this:
+Likewise if the contravariant components can be transformed like this \cite{kay_schaums_1988}{29}:
 \begin{align*}
 \bar{T}^c &= T^a \dfrac{\partial \bar{y}^a}{\partial y^c}.
 \end{align*}
