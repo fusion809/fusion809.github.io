@@ -33,6 +33,7 @@
 \includemd{fidello/_02j-newton-method.md}
 \includemd{fidello/_02k-tensors.md}
 \includemd{fidello/_02l-fourier.md}
+\includemd{fidello/_02m-multiple-integrals.md}
 \includemd{fidello/_03-differential-equations.md}
 \includemd{fidello/_03a-sturm-liouville.md}
 \includemd{fidello/_03b-analytic-differential.md}
