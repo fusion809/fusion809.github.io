@@ -56,3 +56,5 @@ Hence $le^{i\theta} = x+iy$. For instance, for the complex number $2+3i$ we can 
 \begin{align*}
 2+3i &= \sqrt{13}e^{i\tan^{-1}{\frac{3}{2}}}.
 \end{align*}
+
+I should also teach you about complex conjugation. Say we have $z=2+3i$ then its complex conjugate, $z^{*}$ is $2-3i$. Essentially the sign of the imaginary sign is flipped when we take the complex conjugate. 
