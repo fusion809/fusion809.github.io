@@ -1341,7 +1341,7 @@ f(x) &= \sum_{n=-\infty}^{\infty} c_n e^{\frac{2\pi i n x}{T}}.
 \end{aligned}\]</div> Where: <div class="nonumber">\[\begin{aligned}
 c_n &= \dfrac{1}{T} \int_0^T f(x) e^{-\frac{2\pi i nx}{T}} dx. 
 \end{aligned}\]</div> <h2 id="multiple_integrals"><a href="#multiple_integrals" class="header-anchor">Multiple integrals</a></h2></p>
-<p>We have explored a little how differentiation is adapted to higher dimensional functions, I guess it is only fitting we also cover how integration changes. With a one-dimensional function, we can integrate with respect to a single variable, whereeas with a function with multiple different variables as inputs we can integrate with respect to each of these variables. </p>
+<p>We have explored a little how differentiation is adapted to multivariable functions, I guess it is only fitting we also cover how integration changes. With a one-dimensional function, we can integrate with respect to a single variable, whereeas with a function with multiple different variables as inputs we can integrate with respect to each of these variables. </p>
 <p>We can also integrate with respect to volume in three-dimensional space, or surface area. Integrating with respect to volume when we are in Cartesian coordinates is equivalent to integrating on \(x\), \(y\) and \(z\). We can also integrate with respect to area in two-dimensional space. Again, in Cartesian coordinates this would be the equivalent ot just integrating with respect to two of three of our Cartesian coordinates, such as \(x\) and \(y\). </p>
 <p>Say, for instance, we wished to integrate \(x^2y \cos{z}\) with respect to \(x\), \(y\) and \(z\) with the bounds \(0 \leq x \leq 3\) and \(0 \leq y \leq 2\) and \(0 \leq z \leq 2\pi\). Then we would write this as: <div class="nonumber">\[\begin{aligned}
 \int_0^{2\pi} \int_0^2 \int_0^3 x^2 y \cos{z} dx dy dz &= \int_0^{2\pi} \int_0^2 \left[ \frac{x^3 y}{3} \cos{z} \right]_0^3 dy dz  \\
@@ -1352,7 +1352,7 @@ c_n &= \dfrac{1}{T} \int_0^T f(x) e^{-\frac{2\pi i nx}{T}} dx.
 &= \int_0^{2\pi} 18 \cos{z} dz  \\
 &= \left[ 18 \sin{z} \right]_0^{2\pi}  \\
 &= 0. 
-\end{aligned}\]</div> <h1 id="differential_equations"><a href="#differential_equations" class="header-anchor">Differential equations</a></h1></p>
+\end{aligned}\]</div> Note how whenever we integrate with respect to a variable, we treat the other variables like they are constants.  <h1 id="differential_equations"><a href="#differential_equations" class="header-anchor">Differential equations</a></h1></p>
 <p>As this article involves a lot of differential equations, I thought I should cover how we categorize and solve differential equations. Originally, this was in the prerequisite mathematics section but given how important differential equations are in physics, I decided to give it its own separate section. This is definitely not intended to be a comprehensive covering of this topic. As this is a topic so broad that entire textbooks are written about even just one method for solving differential equations. </p>
 <p>Differential equations are equations that involve the derivatives of a function and typically the aim in solving them is to determine the original function they pertain to. For instance, say you had the uncoupled, linear, homogeneous, first-order ordinary differential equation: <a id="firstde" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
 y' &= y. \tag{23}
