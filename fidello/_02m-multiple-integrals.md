@@ -1,5 +1,5 @@
 ## Multiple integrals
-We have explored a little how differentiation is adapted to higher dimensional functions, I guess it is only fitting we also cover how integration changes. With a one-dimensional function, we can integrate with respect to a single variable, whereeas with a function with multiple different variables as inputs we can integrate with respect to each of these variables. 
+We have explored a little how differentiation is adapted to multivariable functions, I guess it is only fitting we also cover how integration changes. With a one-dimensional function, we can integrate with respect to a single variable, whereeas with a function with multiple different variables as inputs we can integrate with respect to each of these variables. 
 
 We can also integrate with respect to volume in three-dimensional space, or surface area. Integrating with respect to volume when we are in Cartesian coordinates is equivalent to integrating on $x$, $y$ and $z$. We can also integrate with respect to area in two-dimensional space. Again, in Cartesian coordinates this would be the equivalent ot just integrating with respect to two of three of our Cartesian coordinates, such as $x$ and $y$. 
 
@@ -14,3 +14,4 @@ Say, for instance, we wished to integrate $x^2y \cos{z}$ with respect to $x$, $y
 &= \left[ 18 \sin{z} \right]_0^{2\pi} \\
 &= 0.
 \end{align*}
+Note how whenever we integrate with respect to a variable, we treat the other variables like they are constants. 
