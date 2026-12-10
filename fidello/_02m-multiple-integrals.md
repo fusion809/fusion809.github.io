@@ -29,9 +29,29 @@ I^2 &= \int_{-\infty}^{\infty} e^{-x^2} dx \int_{-\infty}^{\infty} e^{-y^2} dy \
 Changing to polar coordinates, $x^2+y^2=r^2$ and:
 \begin{align*}
 dxdy &= |\mathbf{J}| drd\theta
-&= rdrd\theta.
+\end{align*}
+Where $\mathbf{J}$ is the Jacobian for transforming from Cartesian coordinates to polar coordinates. So it is:
+\begin{align*}
+\begin{bmatrix}
+\dfrac{\partial x}{\partial r} & \dfrac{\partial x}{\partial \theta} \\
+\dfrac{\partial y}{\partial r} & \dfrac{\partial y}{\partial \theta}
+\end{bmatrix} &= \begin{bmatrix}
+\cos{\theta} & -r\sin{\theta} \\
+\sin{\theta} & r\cos{\theta}
+\end{bmatrix}.
+\end{align*}
+Hence its determinant is:
+\begin{align*}
+\det{\mathbf{J}} &= \cos{\theta}(r\cos{\theta}) - (-r\sin{\theta})\sin{\theta} \\
+&= r\cos^2{\theta} + r\sin^2{\theta} \\
+&= r(\cos^2{\theta} + \sin^2{\theta}) \\
+&= r.
+\end{align*}
+Hence $dxdy$ is:
+\begin{align*}
+dxdy &= rdrd\theta.
 \end{align*} 
-Where $\mathbf{J}$ is the Jacobian for transforming from Cartesian coordinates to polar coordinates. Our bounds go from $-\infty < x < \infty$ to $-\infty < y < \infty$ to $0 \leq r < \infty$ and $0 \leq \theta \leq 2\pi$.
+Our bounds go from $-\infty < x < \infty$ to $-\infty < y < \infty$ to $0 \leq r < \infty$ and $0 \leq \theta \leq 2\pi$.
 
 \begin{align*}
 I^2 &= \int_0^{2\pi} \int_0^\infty e^{-r^2} rdrd\theta
