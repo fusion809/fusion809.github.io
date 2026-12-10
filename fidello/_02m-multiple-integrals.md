@@ -15,3 +15,27 @@ Say, for instance, we wished to integrate $x^2y \cos{z}$ with respect to $x$, $y
 &= 0.
 \end{align*}
 Note how whenever we integrate with respect to a variable, we treat the other variables like they are constants. 
+
+### Gaussian integral
+To demonstrate the power of double integrals, we will evaluate the Gaussian integral $\int_{-\infty}^{\infty} e^{-x^2}dx$ using double integration. This integral comes up when we are dealing with the normal distribution and there is no exact antiderivative for this funciton in terms of standard functions. Technically, there is a function called the error function tha is defined as the antiderivative for this very integral, but it is more of a definition than a solution in terms of basic functions.
+
+If we define $I=\int_{-\infty}^{\infty} e^{-x^2} dx$, then:
+\begin{align*}
+I &= \int_{-\infty}^{\infty} e^{-y^2} dy \\
+I^2 &= \int_{-\infty}^{\infty} e^{-x^2} dx \int_{-\infty}^{\infty} e^{-y^2} dy \\
+&= \int_{-\infty}^{\infty} \int_{-\infty}^{\infty} e^{-x^2} e^{-y^2} dx dy \\
+&= \int_{-\infty}^{\infty} \int_{-\infty}^{\infty} e^{-(x^2+y^2)} dx dy.
+\end{align*}
+Changing to polar coordinates, $x^2+y^2=r^2$ and $dxdy=rdrd\theta$ and our bounds go from $-\infty < x < \infty$ to $-\infty < y < \infty$ to $0 \leq r < \infty$ and $0 \leq \theta \leq 2\pi$.
+
+\begin{align*}
+I^2 &= \int_0^{2\pi} \int_0^\infty e^{-r^2} rdrd\theta
+\end{align*}
+Let $u=r^2$, then $du=2rdr$. Hence $re^{-r^2}dr=\dfrac{1}{2} e^{-u} du$. The bounds will be $0 \leq u < \infty$:
+\begin{align*}
+I^2 &= \int_0^{2\pi} \left[ -\frac{e^{-u}}{2} \right]_0^\infty d\theta \\
+&= \int_0^{2\pi} \frac{1}{2} d\theta \\
+&= \left[ \frac{\theta}{2} \right]_0^{2\pi} \\
+&= \pi.
+\end{align*}
+Since $I^2=\pi$, we have $I=\sqrt{\pi}$.
