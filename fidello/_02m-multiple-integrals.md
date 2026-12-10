@@ -28,7 +28,7 @@ I^2 &= \int_{-\infty}^{\infty} e^{-x^2} dx \int_{-\infty}^{\infty} e^{-y^2} dy \
 \end{align*}
 Changing to polar coordinates, $x^2+y^2=r^2$ and:
 \begin{align*}
-dxdy &= |\mathbf{J}| drd\theta
+dxdy &= \det{\mathbf{J}} drd\theta
 \end{align*}
 Where $\mathbf{J}$ is the Jacobian for transforming from Cartesian coordinates to polar coordinates. So it is:
 \begin{align*}
