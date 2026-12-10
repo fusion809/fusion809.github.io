@@ -1361,7 +1361,10 @@ I &= \int_{-\infty}^{\infty} e^{-y^2} dy  \\
 I^2 &= \int_{-\infty}^{\infty} e^{-x^2} dx \int_{-\infty}^{\infty} e^{-y^2} dy  \\
 &= \int_{-\infty}^{\infty} \int_{-\infty}^{\infty} e^{-x^2} e^{-y^2} dx dy  \\
 &= \int_{-\infty}^{\infty} \int_{-\infty}^{\infty} e^{-(x^2+y^2)} dx dy. 
-\end{aligned}\]</div> Changing to polar coordinates, \(x^2+y^2=r^2\) and \(dxdy=rdrd\theta\) and our bounds go from \(-\infty < x < \infty\) to \(-\infty < y < \infty\) to \(0 \leq r < \infty\) and \(0 \leq \theta \leq 2\pi\).</p>
+\end{aligned}\]</div> Changing to polar coordinates, \(x^2+y^2=r^2\) and: <div class="nonumber">\[\begin{alignedat}{2}
+dxdy &= |\mathbf{J}| drd\theta
+&= rdrd\theta. 
+\end{alignedat}\]</div>  Where \(\mathbf{J}\) is the Jacobian for transforming from Cartesian coordinates to polar coordinates. Our bounds go from \(-\infty < x < \infty\) to \(-\infty < y < \infty\) to \(0 \leq r < \infty\) and \(0 \leq \theta \leq 2\pi\).</p>
 <p><div class="nonumber">\[\begin{aligned}
 I^2 &= \int_0^{2\pi} \int_0^\infty e^{-r^2} rdrd\theta 
 \end{aligned}\]</div> Let \(u=r^2\), then \(du=2rdr\). Hence \(re^{-r^2}dr=\dfrac{1}{2} e^{-u} du\). The bounds will be \(0 \leq u < \infty\): <div class="nonumber">\[\begin{aligned}
@@ -1369,7 +1372,7 @@ I^2 &= \int_0^{2\pi} \left[ -\frac{e^{-u}}{2} \right]_0^\infty d\theta  \\
 &= \int_0^{2\pi} \frac{1}{2} d\theta  \\
 &= \left[ \frac{\theta}{2} \right]_0^{2\pi}  \\
 &= \pi. 
-\end{aligned}\]</div> Since \(I^2=\pi\), we have \(I=\sqrt{\pi}\). <h1 id="differential_equations"><a href="#differential_equations" class="header-anchor">Differential equations</a></h1></p>
+\end{aligned}\]</div> Since \(I^2=\pi\), we have \(I=\sqrt{\pi}\). We disregarding the negative possibility since the function \(e^{-x^2}\) is always positive. <h1 id="differential_equations"><a href="#differential_equations" class="header-anchor">Differential equations</a></h1></p>
 <p>As this article involves a lot of differential equations, I thought I should cover how we categorize and solve differential equations. Originally, this was in the prerequisite mathematics section but given how important differential equations are in physics, I decided to give it its own separate section. This is definitely not intended to be a comprehensive covering of this topic. As this is a topic so broad that entire textbooks are written about even just one method for solving differential equations. </p>
 <p>Differential equations are equations that involve the derivatives of a function and typically the aim in solving them is to determine the original function they pertain to. For instance, say you had the uncoupled, linear, homogeneous, first-order ordinary differential equation: <a id="firstde" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
 y' &= y. \tag{23}
