@@ -1361,7 +1361,24 @@ I &= \int_{-\infty}^{\infty} e^{-y^2} dy  \\
 I^2 &= \int_{-\infty}^{\infty} e^{-x^2} dx \int_{-\infty}^{\infty} e^{-y^2} dy  \\
 &= \int_{-\infty}^{\infty} \int_{-\infty}^{\infty} e^{-x^2} e^{-y^2} dx dy  \\
 &= \int_{-\infty}^{\infty} \int_{-\infty}^{\infty} e^{-(x^2+y^2)} dx dy. 
-\end{aligned}\]</div> Changing to polar coordinates, \(x^2+y^2=r^2\) and \(dxdy=rdrd\theta\) and our bounds go from \(-\infty < x < \infty\) to \(-\infty < y < \infty\) to \(0 \leq r < \infty\) and \(0 \leq \theta \leq 2\pi\).</p>
+\end{aligned}\]</div> Changing to polar coordinates, \(x^2+y^2=r^2\) and: <div class="nonumber">\[\begin{aligned}
+dxdy &= |\mathbf{J}| drd\theta 
+\end{aligned}\]</div> Where \(\mathbf{J}\) is the Jacobian for transforming from Cartesian coordinates to polar coordinates. So it is: <div class="nonumber">\[\begin{alignedat}{3}
+\begin{bmatrix}
+\dfrac{\partial x}{\partial r} & \dfrac{\partial x}{\partial \theta} \\
+\dfrac{\partial y}{\partial r} & \dfrac{\partial y}{\partial \theta}
+\end{bmatrix} &= \begin{bmatrix}
+\cos{\theta} & -r\sin{\theta} \\
+\sin{\theta} & r\cos{\theta}
+\end{bmatrix}. 
+\end{alignedat}\]</div> Hence its determinant is: <div class="nonumber">\[\begin{aligned}
+\det{\mathbf{J}} &= \cos{\theta}(r\cos{\theta}) - (-r\sin{\theta})\sin{\theta}  \\
+&= r\cos^2{\theta} + r\sin^2{\theta}  \\
+&= r(\cos^2{\theta} + \sin^2{\theta})  \\
+&= r. 
+\end{aligned}\]</div> Hence \(dxdy\) is: <div class="nonumber">\[\begin{aligned}
+dxdy &= rdrd\theta. 
+\end{aligned}\]</div>  Our bounds go from \(-\infty < x < \infty\) to \(-\infty < y < \infty\) to \(0 \leq r < \infty\) and \(0 \leq \theta \leq 2\pi\).</p>
 <p><div class="nonumber">\[\begin{aligned}
 I^2 &= \int_0^{2\pi} \int_0^\infty e^{-r^2} rdrd\theta 
 \end{aligned}\]</div> Let \(u=r^2\), then \(du=2rdr\). Hence \(re^{-r^2}dr=\dfrac{1}{2} e^{-u} du\). The bounds will be \(0 \leq u < \infty\): <div class="nonumber">\[\begin{aligned}
