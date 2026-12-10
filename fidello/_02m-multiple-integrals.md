@@ -26,7 +26,12 @@ I^2 &= \int_{-\infty}^{\infty} e^{-x^2} dx \int_{-\infty}^{\infty} e^{-y^2} dy \
 &= \int_{-\infty}^{\infty} \int_{-\infty}^{\infty} e^{-x^2} e^{-y^2} dx dy \\
 &= \int_{-\infty}^{\infty} \int_{-\infty}^{\infty} e^{-(x^2+y^2)} dx dy.
 \end{align*}
-Changing to polar coordinates, $x^2+y^2=r^2$ and $dxdy=rdrd\theta$ and our bounds go from $-\infty < x < \infty$ to $-\infty < y < \infty$ to $0 \leq r < \infty$ and $0 \leq \theta \leq 2\pi$.
+Changing to polar coordinates, $x^2+y^2=r^2$ and:
+\begin{align*}
+dxdy &= |\mathbf{J}| drd\theta
+&= rdrd\theta.
+\end{align*} 
+Where $\mathbf{J}$ is the Jacobian for transforming from Cartesian coordinates to polar coordinates. Our bounds go from $-\infty < x < \infty$ to $-\infty < y < \infty$ to $0 \leq r < \infty$ and $0 \leq \theta \leq 2\pi$.
 
 \begin{align*}
 I^2 &= \int_0^{2\pi} \int_0^\infty e^{-r^2} rdrd\theta
