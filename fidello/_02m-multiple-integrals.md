@@ -38,4 +38,4 @@ I^2 &= \int_0^{2\pi} \left[ -\frac{e^{-u}}{2} \right]_0^\infty d\theta \\
 &= \left[ \frac{\theta}{2} \right]_0^{2\pi} \\
 &= \pi.
 \end{align*}
-Since $I^2=\pi$, we have $I=\sqrt{\pi}$.
+Since $I^2=\pi$, we have $I=\sqrt{\pi}$. We disregarding the negative possibility since the function $e^{-x^2}$ is always positive.
