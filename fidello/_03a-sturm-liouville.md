@@ -15,4 +15,4 @@ An interesting quality of eigenfunctions is that they are orthogonal (similarly 
 \langle y_m | y_n \rangle &= \int_a^b y_m y_n r(x) dx \\
 &= c_m \delta_{mn}.
 \end{align*}
-Where $c_m$ is some constant and $\langle y_m | y_n \rangle$ is called the inner product between $y_m$ and $y_n$. If $c_m=1$ for all $m$, then the eigenfunctions are set to be orthonormal. Interestingly, the dot product between two vectors is also referred to as the inner product. Just like the function inner product, the dot product also yields zero if two vectors are orthogonal. There are a lot of parallels between Sturm-Liouville theory and the study of matrices and vectors. 
+Where $c_m$ is some constant and $\langle y_m | y_n \rangle$ is called the inner product between $y_m$ and $y_n$. If $c_m=1$ for all $m$, then the eigenfunctions are said to be orthonormal. Interestingly, the dot product between two vectors is also referred to as the inner product. Just like the function inner product, the dot product also yields zero if two vectors are orthogonal. There are a lot of parallels between Sturm-Liouville theory and the study of matrices and vectors. 
