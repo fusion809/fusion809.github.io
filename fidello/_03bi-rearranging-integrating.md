@@ -71,7 +71,7 @@ y &= \dfrac{e^{x+C_2}}{2} - \dfrac{e^{2C_2}}{2}e^{-x - C_2} \\
 &= \dfrac{e^{x+C_2}}{2} - \dfrac{e^{-x + C_2}}{2} \\
 &= e^{C_2} \sinh{x}.
 \end{align*}
-Next we shall enforce that $y'(0)=1$:
+As $\sinh{x}$, the hyperbolic sine function, is defined as equalling $\dfrac{e^x-e^{-x}}{2}$. Next we shall enforce that $y'(0)=1$:
 \begin{align*}
 \dfrac{dy}{dx} &= e^{C_2} \cosh{x} \\
 y'(0) &= 1 \\
