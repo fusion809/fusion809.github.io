@@ -1,2 +1,2 @@
 ## Analytical solution methods
-There are several analytic, in other words exact, methods for solving differential equations. They include, but are not limited to: rearranging the differential equation to be in a integrable form, Laplace transforms, power series solutions, separation of variables, and Fourier series solutions.
+There are several analytic, in other words exact, methods for solving differential equations. They include, but are not limited to: rearranging the differential equation to be in an integrable form, Laplace transforms, power series solutions, separation of variables, and Fourier series solutions.
