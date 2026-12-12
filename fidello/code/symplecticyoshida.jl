@@ -2,6 +2,7 @@
 #!/usr/bin/env julia
 
 using GLMakie
+using CairoMakie
 
 # ============================================================
 # Parameters
@@ -149,8 +150,6 @@ hlines!(ax3, [E[1]],
 
 axislegend(ax3)
 
-save("pendulum_symplectic_yoshida.png", fig)
+save("pendulum_symplectic_yoshida.svg", fig)
 
 display(fig)
-
-println("\nPlot saved to pendulum_symplectic_yoshida.png")

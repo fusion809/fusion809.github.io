@@ -40,4 +40,4 @@ To illustrate some of the power of symplectic solvers, Code Listing \coderef{sym
 
 \codelisting{symplecticyoshida}{Yoshida's method applied to simple pendulum problem.}{./code/symplecticyoshida}{fidello/code/symplecticyoshida.jl}
 
-\figure{symplecticyoshidaplot}{right}{100%}{/pendulum_symplectic_yoshida.png}{Simple pendulum plots for symplectic Yoshida's fourth-order method solution.}
+\figure{symplecticyoshidaplot}{right}{100%}{/pendulum_symplectic_yoshida.svg}{Simple pendulum plots for symplectic Yoshida's fourth-order method solution.}
