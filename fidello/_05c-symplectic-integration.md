@@ -10,4 +10,4 @@ You may be wondering what is different from the regular Euler's method? In regul
 
 \codelisting{symplecticeuler}{Symplectic Euler's method applied to Equation \eqref{simppen}.}{./code/symplecticeuler}{fidello/code/symplecticeuler.jl}
 
-\figure{symplecticeulerplot}{right}{100%}{/pendulum_symplectic_euler.png}{Plots of simple pendulum problem created using symplectic Euler's method.}
+\figure{symplecticeulerplot}{right}{100%}{/pendulum_symplectic_euler.png}{Simple pendulum-related plots; simulation performed using symplectic Euler's method.}
