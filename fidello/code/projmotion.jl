@@ -66,7 +66,7 @@ ymax = maximum(sol[2, :]) * 1.1
 # Animation
 anim = @animate for i in eachindex(sol.t)
 
-    plot(
+    Plots.plot(
         sol[1, 1:i],
         sol[2, 1:i],
         xlabel=L"x\;(\mathrm{metres})",
@@ -77,7 +77,7 @@ anim = @animate for i in eachindex(sol.t)
         ylims=(0, ymax)
     )
 
-    scatter!(
+    Plots.scatter!(
         [sol[1, i]],
         [sol[2, i]],
         label=false,
@@ -85,4 +85,4 @@ anim = @animate for i in eachindex(sol.t)
     )
 end
 
-gif(anim, "projectile_motion.gif", fps=fps)
+Plots.gif(anim, "projectile_motion.gif", fps=fps)

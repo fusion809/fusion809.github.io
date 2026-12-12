@@ -12,10 +12,10 @@ tspan = (0.0, 100.0)
 theta0 = pi/2-0.01
 ptheta0 = 0
 
-plot()
+Plots.plot()
 solut = solve(ODEProblem(pendulum!, [theta0, ptheta0], tspan))
-plot!(solut, idxs=(1, 2), label=false)
+Plots.plot!(solut, idxs=(1, 2), label=false)
 
-xlabel!(L"\theta (\mathrm{rad})")
-ylabel!(L"p_{\theta}(\mathrm{kg}\cdot\mathrm{m}^2\cdot\mathrm{rad}\cdot\mathrm{s}^{-1})")
-savefig("Phase_plot_dampened.svg")
+Plots.xlabel!(L"\theta (\mathrm{rad})")
+Plots.ylabel!(L"p_{\theta}(\mathrm{kg}\cdot\mathrm{m}^2\cdot\mathrm{rad}\cdot\mathrm{s}^{-1})")
+Plots.savefig("Phase_plot_dampened.svg")
