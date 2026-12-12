@@ -7,12 +7,12 @@ using GLMakie
 # Parameters
 # ============================================================
 
-const g = 9.81       # Gravitational acceleration (m/s²)
-const l = 1.0        # Pendulum length (m)
-const m = 1.0        # Bob mass (kg)
+g = 9.81       # Gravitational acceleration (m/s²)
+l = 1.0        # Pendulum length (m)
+m = 1.0        # Bob mass (kg)
 
-const dt = 0.001     # Time step (s)
-const t_end = 10.0   # Simulation duration (s)
+dt = 0.001     # Time step (s)
+t_end = 10.0   # Simulation duration (s)
 
 # Initial conditions
 θ₀ = 0.0
