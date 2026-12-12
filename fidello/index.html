@@ -5510,7 +5510,7 @@ dH &= \sum_{i=1}^n \dfrac{\partial H}{\partial q_i} dq_i + \dfrac{\partial H}{\p
 <span class="code-listing-marker" data-label="symplecticeuler">Symplectic Euler's method applied to Equation <a class="eqref" href="#simppen">(60)</a>.</span>
 <pre><code class="language-julia">#&#33;/usr/bin/env julia
 
-using GLMakie
+using Printf
 
 # &#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;
 # Parameters
@@ -5524,112 +5524,395 @@ dt &#61; 0.001     # Time step &#40;s&#41;
 t_end &#61; 10.0   # Simulation duration &#40;s&#41;
 
 # Initial conditions
-θ₀ &#61; 0.0
-ω₀ &#61; 0.0
+θ₀ &#61; 0.0       # Initial angular displacement &#40;rad&#41;
+ω₀ &#61; 0.0       # Initial angular velocity &#40;rad/s&#41;
 
 # &#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;
-# Symplectic Euler integration
+# Time integration: kick-drift symplectic Euler
 # &#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;
 
 nsteps &#61; round&#40;Int, t_end / dt&#41;
 
-t &#61; collect&#40;0:nsteps&#41; .* dt
-
-θ &#61; zeros&#40;nsteps &#43; 1&#41;
-ω &#61; zeros&#40;nsteps &#43; 1&#41;
-E &#61; zeros&#40;nsteps &#43; 1&#41;
+t &#61; collect&#40;range&#40;0.0, step&#61;dt, length&#61;nsteps &#43; 1&#41;&#41;
+θ &#61; zeros&#40;Float64, nsteps &#43; 1&#41;
+ω &#61; zeros&#40;Float64, nsteps &#43; 1&#41;
+E &#61; zeros&#40;Float64, nsteps &#43; 1&#41;
 
 θ&#91;1&#93; &#61; θ₀
 ω&#91;1&#93; &#61; ω₀
 
-# Hamiltonian &#40;total mechanical energy&#41;
-function energy&#40;θ, ω&#41;
-    return 0.5 * m * l^2 * ω^2 &#43;
-           m * g * l * sin&#40;θ&#41;
+# Hamiltonian:
+#
+# H &#61; 1/2 m l² ω² &#43; m g l sin&#40;θ&#41;
+#
+# The potential energy is defined to be zero at θ &#61; 0.
+
+function hamiltonian&#40;θ, ω&#41;
+    return 0.5 * m * l^2 * ω^2 &#43; m * g * l * sin&#40;θ&#41;
 end
 
-E&#91;1&#93; &#61; energy&#40;θ&#91;1&#93;, ω&#91;1&#93;&#41;
+E&#91;1&#93; &#61; hamiltonian&#40;θ&#91;1&#93;, ω&#91;1&#93;&#41;
 
-# Kick-drift symplectic Euler
 for n in 1:nsteps
+    # Kick: update angular velocity using the old angle.
+    ω&#91;n &#43; 1&#93; &#61; ω&#91;n&#93; - dt * &#40;g / l&#41; * cos&#40;θ&#91;n&#93;&#41;
 
-    # Kick: update angular velocity
-    ω&#91;n&#43;1&#93; &#61; ω&#91;n&#93; - dt * &#40;g/l&#41; * cos&#40;θ&#91;n&#93;&#41;
+    # Drift: update angle using the new angular velocity.
+    θ&#91;n &#43; 1&#93; &#61; θ&#91;n&#93; &#43; dt * ω&#91;n &#43; 1&#93;
 
-    # Drift: update angular displacement
-    θ&#91;n&#43;1&#93; &#61; θ&#91;n&#93; &#43; dt * ω&#91;n&#43;1&#93;
-
-    # Calculate total energy
-    E&#91;n&#43;1&#93; &#61; energy&#40;θ&#91;n&#43;1&#93;, ω&#91;n&#43;1&#93;&#41;
-
+    E&#91;n &#43; 1&#93; &#61; hamiltonian&#40;θ&#91;n &#43; 1&#93;, ω&#91;n &#43; 1&#93;&#41;
 end
 
 # &#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;
-# Numerical results
+# SVG plotting
 # &#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;
 
-println&#40;&quot;Symplectic Euler: Simple pendulum&quot;&#41;
-println&#40;&quot;----------------------------------&quot;&#41;
-println&#40;&quot;Pendulum length:       &#36;l m&quot;&#41;
-println&#40;&quot;Gravitational accel.:  &#36;g m/s²&quot;&#41;
-println&#40;&quot;Time step:             &#36;dt s&quot;&#41;
-println&#40;&quot;Simulation duration:  &#36;t_end s&quot;&#41;
+function save_pendulum_svg&#40;filename, t, θ, ω, E&#41;
+
+    # --------------------------------------------------------
+    # Canvas and layout
+    # --------------------------------------------------------
+
+    width &#61; 1250
+    height &#61; 850
+
+    left &#61; 105
+    right &#61; 1050
+
+    panel_height &#61; 190
+    panel_gap &#61; 65
+    top &#61; 100
+
+    xmin, xmax &#61; extrema&#40;t&#41;
+
+    # --------------------------------------------------------
+    # Coordinate transformations
+    # --------------------------------------------------------
+
+    function X&#40;x&#41;
+        return left &#43; &#40;x - xmin&#41; / &#40;xmax - xmin&#41; * &#40;right - left&#41;
+    end
+
+    function Y&#40;y, ymin, ymax, ytop&#41;
+        return ytop &#43; panel_height -
+               &#40;y - ymin&#41; / &#40;ymax - ymin&#41; * panel_height
+    end
+
+    # --------------------------------------------------------
+    # Axis limits
+    # --------------------------------------------------------
+
+    function limits&#40;data; include_zero&#61;false&#41;
+        lo, hi &#61; extrema&#40;data&#41;
+
+        if include_zero
+            lo &#61; min&#40;lo, 0.0&#41;
+            hi &#61; max&#40;hi, 0.0&#41;
+        end
+
+        span &#61; hi - lo
+
+        if span &#61;&#61; 0.0
+            span &#61; max&#40;abs&#40;lo&#41;, 1.0&#41;
+        end
+
+        padding &#61; 0.08 * span
+
+        return lo - padding, hi &#43; padding
+    end
+
+    fmt&#40;x&#41; &#61; @sprintf&#40;&quot;&#37;.4g&quot;, x&#41;
+
+    # --------------------------------------------------------
+    # Polyline coordinates
+    # --------------------------------------------------------
+
+    function points&#40;x, y, ymin, ymax, ytop&#41;
+        return join&#40;
+            &#40;
+                @sprintf&#40;
+                    &quot;&#37;.2f,&#37;.2f&quot;,
+                    X&#40;xi&#41;,
+                    Y&#40;yi, ymin, ymax, ytop&#41;
+                &#41;
+                for &#40;xi, yi&#41; in zip&#40;x, y&#41;
+            &#41;,
+            &quot; &quot;
+        &#41;
+    end
+
+    # --------------------------------------------------------
+    # Panel definitions
+    # --------------------------------------------------------
+
+    panels &#61; &#91;
+        &#40;
+            θ,
+            &quot;Angular displacement&quot;,
+            &quot;θ &#40;rad&#41;&quot;,
+            &quot;#1565c0&quot;
+        &#41;,
+        &#40;
+            ω,
+            &quot;Angular velocity&quot;,
+            &quot;dθ/dt &#40;rad/s&#41;&quot;,
+            &quot;#d32f2f&quot;
+        &#41;,
+        &#40;
+            E,
+            &quot;Total energy &#40;Hamiltonian&#41;&quot;,
+            &quot;H &#40;J&#41;&quot;,
+            &quot;#388e3c&quot;
+        &#41;
+    &#93;
+
+    # --------------------------------------------------------
+    # Write SVG
+    # --------------------------------------------------------
+
+    open&#40;filename, &quot;w&quot;&#41; do io
+
+        print&#40;io, &quot;&quot;&quot;
+        &lt;?xml version&#61;&quot;1.0&quot; encoding&#61;&quot;UTF-8&quot;?&gt;
+        &lt;svg xmlns&#61;&quot;http://www.w3.org/2000/svg&quot;
+             width&#61;&quot;&#36;width&quot;
+             height&#61;&quot;&#36;height&quot;
+             viewBox&#61;&quot;0 0 &#36;width &#36;height&quot;&gt;
+
+        &lt;style&gt;
+            text &#123;
+                font-family: sans-serif;
+                fill: #222;
+            &#125;
+
+            .title &#123;
+                font-size: 19px;
+                font-weight: bold;
+            &#125;
+
+            .axis-label &#123;
+                font-size: 15px;
+            &#125;
+
+            .tick-label &#123;
+                font-size: 12px;
+                fill: #444;
+            &#125;
+
+            .grid &#123;
+                stroke: #dddddd;
+                stroke-width: 1;
+            &#125;
+
+            .axis &#123;
+                stroke: #222;
+                stroke-width: 1.5;
+            &#125;
+
+            .data &#123;
+                fill: none;
+                stroke-width: 2;
+                stroke-linejoin: round;
+                stroke-linecap: round;
+            &#125;
+
+            .reference &#123;
+                fill: none;
+                stroke: #222;
+                stroke-width: 1.5;
+                stroke-dasharray: 7 5;
+            &#125;
+
+            .legend &#123;
+                font-size: 13px;
+            &#125;
+        &lt;/style&gt;
+
+        &lt;rect width&#61;&quot;100&#37;&quot; height&#61;&quot;100&#37;&quot; fill&#61;&quot;white&quot;/&gt;
+
+        &lt;text x&#61;&quot;&#36;&#40;width / 2&#41;&quot; y&#61;&quot;35&quot;
+              text-anchor&#61;&quot;middle&quot;
+              font-size&#61;&quot;23&quot;
+              font-weight&#61;&quot;bold&quot;&gt;
+            Simple pendulum — symplectic Euler
+        &lt;/text&gt;
+        &quot;&quot;&quot;&#41;
+
+        # ----------------------------------------------------
+        # Draw each panel
+        # ----------------------------------------------------
+
+        for &#40;i, &#40;data, title, ylabel, colour&#41;&#41; in enumerate&#40;panels&#41;
+
+            ytop &#61; top &#43; &#40;i - 1&#41; * &#40;panel_height &#43; panel_gap&#41;
+
+            ymin, ymax &#61; limits&#40;
+                data;
+                include_zero &#61; &#40;i &#61;&#61; 3&#41;
+            &#41;
+
+            # Centre each panel title over its plotting area.
+            panel_centre &#61; &#40;left &#43; right&#41; / 2
+
+            println&#40;io, &quot;&quot;&quot;
+            &lt;text class&#61;&quot;title&quot;
+                  x&#61;&quot;&#36;panel_centre&quot;
+                  y&#61;&quot;&#36;&#40;ytop - 18&#41;&quot;
+                  text-anchor&#61;&quot;middle&quot;&gt;
+                &#36;title
+            &lt;/text&gt;
+            &quot;&quot;&quot;&#41;
+
+            # Horizontal grid lines and y-axis tick labels
+            for j in 0:4
+                fraction &#61; j / 4
+                yvalue &#61; ymin &#43; fraction * &#40;ymax - ymin&#41;
+                ypos &#61; Y&#40;yvalue, ymin, ymax, ytop&#41;
+
+                println&#40;io, &quot;&quot;&quot;
+                &lt;line class&#61;&quot;grid&quot;
+                      x1&#61;&quot;&#36;left&quot; y1&#61;&quot;&#36;ypos&quot;
+                      x2&#61;&quot;&#36;right&quot; y2&#61;&quot;&#36;ypos&quot;/&gt;
+
+                &lt;text class&#61;&quot;tick-label&quot;
+                      x&#61;&quot;&#36;&#40;left - 12&#41;&quot;
+                      y&#61;&quot;&#36;&#40;ypos &#43; 4&#41;&quot;
+                      text-anchor&#61;&quot;end&quot;&gt;
+                    &#36;&#40;fmt&#40;yvalue&#41;&#41;
+                &lt;/text&gt;
+                &quot;&quot;&quot;&#41;
+            end
+
+            # Vertical grid lines and x-axis tick labels
+            for j in 0:5
+                fraction &#61; j / 5
+                xvalue &#61; xmin &#43; fraction * &#40;xmax - xmin&#41;
+                xpos &#61; X&#40;xvalue&#41;
+
+                println&#40;io, &quot;&quot;&quot;
+                &lt;line class&#61;&quot;grid&quot;
+                      x1&#61;&quot;&#36;xpos&quot; y1&#61;&quot;&#36;ytop&quot;
+                      x2&#61;&quot;&#36;xpos&quot; y2&#61;&quot;&#36;&#40;ytop &#43; panel_height&#41;&quot;/&gt;
+
+                &lt;text class&#61;&quot;tick-label&quot;
+                      x&#61;&quot;&#36;xpos&quot;
+                      y&#61;&quot;&#36;&#40;ytop &#43; panel_height &#43; 20&#41;&quot;
+                      text-anchor&#61;&quot;middle&quot;&gt;
+                    &#36;&#40;fmt&#40;xvalue&#41;&#41;
+                &lt;/text&gt;
+                &quot;&quot;&quot;&#41;
+            end
+
+            # Axes
+            println&#40;io, &quot;&quot;&quot;
+            &lt;line class&#61;&quot;axis&quot;
+                  x1&#61;&quot;&#36;left&quot; y1&#61;&quot;&#36;ytop&quot;
+                  x2&#61;&quot;&#36;left&quot; y2&#61;&quot;&#36;&#40;ytop &#43; panel_height&#41;&quot;/&gt;
+
+            &lt;line class&#61;&quot;axis&quot;
+                  x1&#61;&quot;&#36;left&quot; y1&#61;&quot;&#36;&#40;ytop &#43; panel_height&#41;&quot;
+                  x2&#61;&quot;&#36;right&quot; y2&#61;&quot;&#36;&#40;ytop &#43; panel_height&#41;&quot;/&gt;
+            &quot;&quot;&quot;&#41;
+
+            # Vertical axis label
+            label_x &#61; 28
+            label_y &#61; ytop &#43; panel_height / 2
+
+            println&#40;io, &quot;&quot;&quot;
+            &lt;text class&#61;&quot;axis-label&quot;
+                  x&#61;&quot;&#36;label_x&quot;
+                  y&#61;&quot;&#36;label_y&quot;
+                  text-anchor&#61;&quot;middle&quot;
+                  transform&#61;&quot;rotate&#40;-90 &#36;label_x &#36;label_y&#41;&quot;&gt;
+                &#36;ylabel
+            &lt;/text&gt;
+            &quot;&quot;&quot;&#41;
+
+            # ------------------------------------------------
+            # Hamiltonian reference line and legend
+            # ------------------------------------------------
+
+            if i &#61;&#61; 3
+
+                yzero &#61; Y&#40;0.0, ymin, ymax, ytop&#41;
+
+                println&#40;io, &quot;&quot;&quot;
+                &lt;line class&#61;&quot;reference&quot;
+                      x1&#61;&quot;&#36;left&quot; y1&#61;&quot;&#36;yzero&quot;
+                      x2&#61;&quot;&#36;right&quot; y2&#61;&quot;&#36;yzero&quot;/&gt;
+
+                &lt;line class&#61;&quot;reference&quot;
+                      x1&#61;&quot;&#36;&#40;right &#43; 10&#41;&quot; y1&#61;&quot;&#36;&#40;ytop &#43; 5&#41;&quot;
+                      x2&#61;&quot;&#36;&#40;right &#43; 45&#41;&quot; y2&#61;&quot;&#36;&#40;ytop &#43; 5&#41;&quot;/&gt;
+
+                &lt;text class&#61;&quot;legend&quot;
+                      x&#61;&quot;&#36;&#40;right &#43; 55&#41;&quot;
+                      y&#61;&quot;&#36;&#40;ytop &#43; 9&#41;&quot;&gt;
+                    Exact Hamiltonian &#61; 0 J
+                &lt;/text&gt;
+                &quot;&quot;&quot;&#41;
+            end
+
+            # ------------------------------------------------
+            # Data curve
+            # ------------------------------------------------
+
+            polyline &#61; points&#40;t, data, ymin, ymax, ytop&#41;
+
+            println&#40;io, &quot;&quot;&quot;
+            &lt;polyline class&#61;&quot;data&quot;
+                      stroke&#61;&quot;&#36;colour&quot;
+                      points&#61;&quot;&#36;polyline&quot;/&gt;
+            &quot;&quot;&quot;&#41;
+
+        end
+
+        # Shared horizontal axis label
+        println&#40;io, &quot;&quot;&quot;
+        &lt;text class&#61;&quot;axis-label&quot;
+              x&#61;&quot;&#36;&#40;left &#43; &#40;right - left&#41; / 2&#41;&quot;
+              y&#61;&quot;830&quot;
+              text-anchor&#61;&quot;middle&quot;&gt;
+            Time &#40;s&#41;
+        &lt;/text&gt;
+
+        &lt;/svg&gt;
+        &quot;&quot;&quot;&#41;
+
+    end
+
+    println&#40;&quot;Saved SVG plot to: &#36;filename&quot;&#41;
+end
+
+# &#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;
+# Export plot
+# &#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;
+
+save_pendulum_svg&#40;
+    &quot;pendulum_symplectic_euler.svg&quot;,
+    t,
+    θ,
+    ω,
+    E
+&#41;
+
+# &#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;
+# Numerical summary
+# &#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;
+
 println&#40;&#41;
-
-println&#40;&quot;Initial angular position: &quot;, θ&#91;1&#93;, &quot; rad&quot;&#41;
-println&#40;&quot;Initial angular velocity: &quot;, ω&#91;1&#93;, &quot; rad/s&quot;&#41;
-println&#40;&quot;Initial energy:           &quot;, E&#91;1&#93;, &quot; J&quot;&#41;
-println&#40;&#41;
-
-println&#40;&quot;Final angular position:   &quot;, θ&#91;end&#93;, &quot; rad&quot;&#41;
-println&#40;&quot;Final angular velocity:  &quot;, ω&#91;end&#93;, &quot; rad/s&quot;&#41;
-println&#40;&quot;Final energy:             &quot;, E&#91;end&#93;, &quot; J&quot;&#41;
-println&#40;&quot;Maximum energy deviation: &quot;,
-        maximum&#40;abs.&#40;E .- E&#91;1&#93;&#41;&#41;, &quot; J&quot;&#41;
-
-# &#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;
-# Visualisation
-# &#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;
-
-fig &#61; Figure&#40;size &#61; &#40;1100, 850&#41;&#41;
-
-ax1 &#61; Axis&#40;fig&#91;1, 1&#93;,
-    xlabel &#61; &quot;t &#40;s&#41;&quot;,
-    ylabel &#61; &quot;θ &#40;rad&#41;&quot;,
-    title &#61; &quot;Simple pendulum: angular displacement&quot;&#41;
-
-lines&#33;&#40;ax1, t, θ, linewidth &#61; 2,
-    label &#61; &quot;θ&#40;t&#41;&quot;&#41;
-axislegend&#40;ax1&#41;
-
-ax2 &#61; Axis&#40;fig&#91;2, 1&#93;,
-    xlabel &#61; &quot;t &#40;s&#41;&quot;,
-    ylabel &#61; &quot;dθ/dt &#40;rad/s&#41;&quot;,
-    title &#61; &quot;Angular velocity&quot;&#41;
-
-lines&#33;&#40;ax2, t, ω, linewidth &#61; 2&#41;
-
-ax3 &#61; Axis&#40;fig&#91;3, 1&#93;,
-    xlabel &#61; &quot;t &#40;s&#41;&quot;,
-    ylabel &#61; &quot;Hamiltonian &#40;J&#41;&quot;,
-    title &#61; &quot;Mechanical energy&quot;&#41;
-
-lines&#33;&#40;ax3, t, E,
-    linewidth &#61; 2,
-    label &#61; &quot;Hamiltonian&quot;&#41;
-
-hlines&#33;&#40;ax3, &#91;E&#91;1&#93;&#93;,
-    linestyle &#61; :dash,
-    label &#61; &quot;Initial energy&quot;&#41;
-
-axislegend&#40;ax3&#41;
-
-save&#40;&quot;pendulum_symplectic_euler.png&quot;, fig&#41;
-
-display&#40;fig&#41;
-
-println&#40;&quot;\nPlot saved to pendulum_symplectic_euler.png&quot;&#41;</code></pre>
-<p><figure id="symplecticeulerplot" style="float: right;"><img src="/pendulum_symplectic_euler.png" width="100%"/><figcaption> Simple pendulum-related plots; simulation performed using symplectic Euler's method.</figcaption></figure> <h2 id="examples__2"><a href="#examples__2" class="header-anchor">Examples</a></h2></p>
+println&#40;&quot;Simulation complete.&quot;&#41;
+@printf&#40;&quot;Time steps:                 &#37;d\n&quot;, nsteps&#41;
+@printf&#40;&quot;Time step:                  &#37;.6f s\n&quot;, dt&#41;
+@printf&#40;&quot;Initial angular position:   &#37;.6f rad\n&quot;, θ&#91;1&#93;&#41;
+@printf&#40;&quot;Final angular position:     &#37;.6f rad\n&quot;, θ&#91;end&#93;&#41;
+@printf&#40;&quot;Initial angular velocity:   &#37;.6f rad/s\n&quot;, ω&#91;1&#93;&#41;
+@printf&#40;&quot;Final angular velocity:     &#37;.6f rad/s\n&quot;, ω&#91;end&#93;&#41;
+@printf&#40;&quot;Initial Hamiltonian:        &#37;.12f J\n&quot;, E&#91;1&#93;&#41;
+@printf&#40;&quot;Final Hamiltonian:          &#37;.12f J\n&quot;, E&#91;end&#93;&#41;
+@printf&#40;&quot;Maximum energy deviation:   &#37;.12f J\n&quot;,
+        maximum&#40;abs.&#40;E .- E&#91;1&#93;&#41;&#41;&#41;</code></pre>
+<p><figure id="symplecticeulerplot" style="float: right;"><img src="/pendulum_symplectic_euler.svg" width="100%"/><figcaption> Simple pendulum-related plots; simulation performed using symplectic Euler's method.</figcaption></figure> <h2 id="examples__2"><a href="#examples__2" class="header-anchor">Examples</a></h2></p>
 <p>Next we will go over some examples to hopefully help to illustrate how the Hamiltonian approach to mechanics works and its implications.  <h3 id="simple_pendulum"><a href="#simple_pendulum" class="header-anchor">Simple pendulum</a></h3></p>
 <p>The Hamiltonian for the simple pendulum is: <a id="hsimp" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
 H &= T + V \tag{90} \\
@@ -5677,7 +5960,7 @@ Plots.savefig&#40;&quot;Phase_plot.svg&quot;&#41;</code></pre> Figure <a class="
 <span class="code-listing-marker" data-label="symplecticyoshida">Yoshida's method applied to simple pendulum problem.</span>
 <pre><code class="language-julia">#&#33;/usr/bin/env julia
 
-using GLMakie
+using Plots
 
 # &#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;
 # Parameters
@@ -5792,45 +6075,338 @@ println&#40;&quot;Maximum energy deviation: &quot;,
         maximum&#40;abs.&#40;E .- E&#91;1&#93;&#41;&#41;, &quot; J&quot;&#41;
 
 # &#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;
-# Visualisation
+# SVG plotting
 # &#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;
 
-fig &#61; Figure&#40;size &#61; &#40;1100, 850&#41;&#41;
+function save_pendulum_svg&#40;filename, t, θ, ω, E&#41;
 
-ax1 &#61; Axis&#40;fig&#91;1, 1&#93;,
-    xlabel &#61; &quot;t &#40;s&#41;&quot;,
-    ylabel &#61; &quot;θ &#40;rad&#41;&quot;,
-    title &#61; &quot;Simple pendulum: angular displacement&quot;&#41;
+    # --------------------------------------------------------
+    # Canvas and layout
+    # --------------------------------------------------------
 
-lines&#33;&#40;ax1, t, θ, linewidth &#61; 2, label &#61; &quot;θ&#40;t&#41;&quot;&#41;
-axislegend&#40;ax1&#41;
+    width &#61; 1250
+    height &#61; 850
 
-ax2 &#61; Axis&#40;fig&#91;2, 1&#93;,
-    xlabel &#61; &quot;t &#40;s&#41;&quot;,
-    ylabel &#61; &quot;dθ/dt &#40;rad/s&#41;&quot;,
-    title &#61; &quot;Angular velocity&quot;&#41;
+    left &#61; 105
+    right &#61; 1050
 
-lines&#33;&#40;ax2, t, ω, linewidth &#61; 2&#41;
+    panel_height &#61; 190
+    panel_gap &#61; 65
+    top &#61; 100
 
-ax3 &#61; Axis&#40;fig&#91;3, 1&#93;,
-    xlabel &#61; &quot;t &#40;s&#41;&quot;,
-    ylabel &#61; &quot;Hamiltonian &#40;J&#41;&quot;,
-    title &#61; &quot;Hamiltonian&quot;&#41;
+    xmin, xmax &#61; extrema&#40;t&#41;
 
-lines&#33;&#40;ax3, t, E, linewidth &#61; 2, label &#61; &quot;H&quot;&#41;
+    # --------------------------------------------------------
+    # Coordinate transformations
+    # --------------------------------------------------------
 
-hlines&#33;&#40;ax3, &#91;E&#91;1&#93;&#93;,
-    linestyle &#61; :dash,
-    label &#61; &quot;Initial energy&quot;&#41;
+    function X&#40;x&#41;
+        return left &#43; &#40;x - xmin&#41; / &#40;xmax - xmin&#41; * &#40;right - left&#41;
+    end
 
-axislegend&#40;ax3&#41;
+    function Y&#40;y, ymin, ymax, ytop&#41;
+        return ytop &#43; panel_height -
+               &#40;y - ymin&#41; / &#40;ymax - ymin&#41; * panel_height
+    end
 
-save&#40;&quot;pendulum_symplectic_yoshida.png&quot;, fig&#41;
+    # --------------------------------------------------------
+    # Axis limits
+    # --------------------------------------------------------
 
-display&#40;fig&#41;
+    function limits&#40;data; include_zero&#61;false&#41;
+        lo, hi &#61; extrema&#40;data&#41;
 
-println&#40;&quot;\nPlot saved to pendulum_symplectic_yoshida.png&quot;&#41;</code></pre>
-<p><figure id="symplecticyoshidaplot" style="float: right;"><img src="/pendulum_symplectic_yoshida.png" width="100%"/><figcaption> Simple pendulum plots for symplectic Yoshida's fourth-order method solution.</figcaption></figure> <h3 id="dampened_single_pendulum"><a href="#dampened_single_pendulum" class="header-anchor">Dampened single pendulum</a></h3></p>
+        if include_zero
+            lo &#61; min&#40;lo, 0.0&#41;
+            hi &#61; max&#40;hi, 0.0&#41;
+        end
+
+        span &#61; hi - lo
+
+        if span &#61;&#61; 0.0
+            span &#61; max&#40;abs&#40;lo&#41;, 1.0&#41;
+        end
+
+        padding &#61; 0.08 * span
+
+        return lo - padding, hi &#43; padding
+    end
+
+    fmt&#40;x&#41; &#61; @sprintf&#40;&quot;&#37;.4g&quot;, x&#41;
+
+    # --------------------------------------------------------
+    # Polyline coordinates
+    # --------------------------------------------------------
+
+    function points&#40;x, y, ymin, ymax, ytop&#41;
+        return join&#40;
+            &#40;
+                @sprintf&#40;
+                    &quot;&#37;.2f,&#37;.2f&quot;,
+                    X&#40;xi&#41;,
+                    Y&#40;yi, ymin, ymax, ytop&#41;
+                &#41;
+                for &#40;xi, yi&#41; in zip&#40;x, y&#41;
+            &#41;,
+            &quot; &quot;
+        &#41;
+    end
+
+    # --------------------------------------------------------
+    # Panel definitions
+    # --------------------------------------------------------
+
+    panels &#61; &#91;
+        &#40;
+            θ,
+            &quot;Angular displacement&quot;,
+            &quot;θ &#40;rad&#41;&quot;,
+            &quot;#1565c0&quot;
+        &#41;,
+        &#40;
+            ω,
+            &quot;Angular velocity&quot;,
+            &quot;dθ/dt &#40;rad/s&#41;&quot;,
+            &quot;#d32f2f&quot;
+        &#41;,
+        &#40;
+            E,
+            &quot;Total energy &#40;Hamiltonian&#41;&quot;,
+            &quot;H &#40;J&#41;&quot;,
+            &quot;#388e3c&quot;
+        &#41;
+    &#93;
+
+    # --------------------------------------------------------
+    # Write SVG
+    # --------------------------------------------------------
+
+    open&#40;filename, &quot;w&quot;&#41; do io
+
+        print&#40;io, &quot;&quot;&quot;
+        &lt;?xml version&#61;&quot;1.0&quot; encoding&#61;&quot;UTF-8&quot;?&gt;
+        &lt;svg xmlns&#61;&quot;http://www.w3.org/2000/svg&quot;
+             width&#61;&quot;&#36;width&quot;
+             height&#61;&quot;&#36;height&quot;
+             viewBox&#61;&quot;0 0 &#36;width &#36;height&quot;&gt;
+
+        &lt;style&gt;
+            text &#123;
+                font-family: sans-serif;
+                fill: #222;
+            &#125;
+
+            .title &#123;
+                font-size: 19px;
+                font-weight: bold;
+            &#125;
+
+            .axis-label &#123;
+                font-size: 15px;
+            &#125;
+
+            .tick-label &#123;
+                font-size: 12px;
+                fill: #444;
+            &#125;
+
+            .grid &#123;
+                stroke: #dddddd;
+                stroke-width: 1;
+            &#125;
+
+            .axis &#123;
+                stroke: #222;
+                stroke-width: 1.5;
+            &#125;
+
+            .data &#123;
+                fill: none;
+                stroke-width: 2;
+                stroke-linejoin: round;
+                stroke-linecap: round;
+            &#125;
+
+            .reference &#123;
+                fill: none;
+                stroke: #222;
+                stroke-width: 1.5;
+                stroke-dasharray: 7 5;
+            &#125;
+
+            .legend &#123;
+                font-size: 13px;
+            &#125;
+        &lt;/style&gt;
+
+        &lt;rect width&#61;&quot;100&#37;&quot; height&#61;&quot;100&#37;&quot; fill&#61;&quot;white&quot;/&gt;
+
+        &lt;text x&#61;&quot;&#36;&#40;width / 2&#41;&quot; y&#61;&quot;35&quot;
+              text-anchor&#61;&quot;middle&quot;
+              font-size&#61;&quot;23&quot;
+              font-weight&#61;&quot;bold&quot;&gt;
+            Simple pendulum — Yoshida 4th-order integrator
+        &lt;/text&gt;
+        &quot;&quot;&quot;&#41;
+
+        # ----------------------------------------------------
+        # Draw each panel
+        # ----------------------------------------------------
+
+        for &#40;i, &#40;data, title, ylabel, colour&#41;&#41; in enumerate&#40;panels&#41;
+
+            ytop &#61; top &#43; &#40;i - 1&#41; * &#40;panel_height &#43; panel_gap&#41;
+
+            ymin, ymax &#61; limits&#40;
+                data;
+                include_zero &#61; &#40;i &#61;&#61; 3&#41;
+            &#41;
+
+            # Centre each panel title over its plotting area.
+            panel_centre &#61; &#40;left &#43; right&#41; / 2
+
+            println&#40;io, &quot;&quot;&quot;
+            &lt;text class&#61;&quot;title&quot;
+                  x&#61;&quot;&#36;panel_centre&quot;
+                  y&#61;&quot;&#36;&#40;ytop - 18&#41;&quot;
+                  text-anchor&#61;&quot;middle&quot;&gt;
+                &#36;title
+            &lt;/text&gt;
+            &quot;&quot;&quot;&#41;
+
+            # Horizontal grid lines and y-axis tick labels
+            for j in 0:4
+                fraction &#61; j / 4
+                yvalue &#61; ymin &#43; fraction * &#40;ymax - ymin&#41;
+                ypos &#61; Y&#40;yvalue, ymin, ymax, ytop&#41;
+
+                println&#40;io, &quot;&quot;&quot;
+                &lt;line class&#61;&quot;grid&quot;
+                      x1&#61;&quot;&#36;left&quot; y1&#61;&quot;&#36;ypos&quot;
+                      x2&#61;&quot;&#36;right&quot; y2&#61;&quot;&#36;ypos&quot;/&gt;
+
+                &lt;text class&#61;&quot;tick-label&quot;
+                      x&#61;&quot;&#36;&#40;left - 12&#41;&quot;
+                      y&#61;&quot;&#36;&#40;ypos &#43; 4&#41;&quot;
+                      text-anchor&#61;&quot;end&quot;&gt;
+                    &#36;&#40;fmt&#40;yvalue&#41;&#41;
+                &lt;/text&gt;
+                &quot;&quot;&quot;&#41;
+            end
+
+            # Vertical grid lines and x-axis tick labels
+            for j in 0:5
+                fraction &#61; j / 5
+                xvalue &#61; xmin &#43; fraction * &#40;xmax - xmin&#41;
+                xpos &#61; X&#40;xvalue&#41;
+
+                println&#40;io, &quot;&quot;&quot;
+                &lt;line class&#61;&quot;grid&quot;
+                      x1&#61;&quot;&#36;xpos&quot; y1&#61;&quot;&#36;ytop&quot;
+                      x2&#61;&quot;&#36;xpos&quot; y2&#61;&quot;&#36;&#40;ytop &#43; panel_height&#41;&quot;/&gt;
+
+                &lt;text class&#61;&quot;tick-label&quot;
+                      x&#61;&quot;&#36;xpos&quot;
+                      y&#61;&quot;&#36;&#40;ytop &#43; panel_height &#43; 20&#41;&quot;
+                      text-anchor&#61;&quot;middle&quot;&gt;
+                    &#36;&#40;fmt&#40;xvalue&#41;&#41;
+                &lt;/text&gt;
+                &quot;&quot;&quot;&#41;
+            end
+
+            # Axes
+            println&#40;io, &quot;&quot;&quot;
+            &lt;line class&#61;&quot;axis&quot;
+                  x1&#61;&quot;&#36;left&quot; y1&#61;&quot;&#36;ytop&quot;
+                  x2&#61;&quot;&#36;left&quot; y2&#61;&quot;&#36;&#40;ytop &#43; panel_height&#41;&quot;/&gt;
+
+            &lt;line class&#61;&quot;axis&quot;
+                  x1&#61;&quot;&#36;left&quot; y1&#61;&quot;&#36;&#40;ytop &#43; panel_height&#41;&quot;
+                  x2&#61;&quot;&#36;right&quot; y2&#61;&quot;&#36;&#40;ytop &#43; panel_height&#41;&quot;/&gt;
+            &quot;&quot;&quot;&#41;
+
+            # Vertical axis label
+            label_x &#61; 28
+            label_y &#61; ytop &#43; panel_height / 2
+
+            println&#40;io, &quot;&quot;&quot;
+            &lt;text class&#61;&quot;axis-label&quot;
+                  x&#61;&quot;&#36;label_x&quot;
+                  y&#61;&quot;&#36;label_y&quot;
+                  text-anchor&#61;&quot;middle&quot;
+                  transform&#61;&quot;rotate&#40;-90 &#36;label_x &#36;label_y&#41;&quot;&gt;
+                &#36;ylabel
+            &lt;/text&gt;
+            &quot;&quot;&quot;&#41;
+
+            # ------------------------------------------------
+            # Hamiltonian reference line and legend
+            # ------------------------------------------------
+
+            if i &#61;&#61; 3
+
+                yzero &#61; Y&#40;0.0, ymin, ymax, ytop&#41;
+
+                println&#40;io, &quot;&quot;&quot;
+                &lt;line class&#61;&quot;reference&quot;
+                      x1&#61;&quot;&#36;left&quot; y1&#61;&quot;&#36;yzero&quot;
+                      x2&#61;&quot;&#36;right&quot; y2&#61;&quot;&#36;yzero&quot;/&gt;
+
+                &lt;line class&#61;&quot;reference&quot;
+                      x1&#61;&quot;&#36;&#40;right &#43; 10&#41;&quot; y1&#61;&quot;&#36;&#40;ytop &#43; 5&#41;&quot;
+                      x2&#61;&quot;&#36;&#40;right &#43; 45&#41;&quot; y2&#61;&quot;&#36;&#40;ytop &#43; 5&#41;&quot;/&gt;
+
+                &lt;text class&#61;&quot;legend&quot;
+                      x&#61;&quot;&#36;&#40;right &#43; 55&#41;&quot;
+                      y&#61;&quot;&#36;&#40;ytop &#43; 9&#41;&quot;&gt;
+                    Exact Hamiltonian &#61; 0 J
+                &lt;/text&gt;
+                &quot;&quot;&quot;&#41;
+            end
+
+            # ------------------------------------------------
+            # Data curve
+            # ------------------------------------------------
+
+            polyline &#61; points&#40;t, data, ymin, ymax, ytop&#41;
+
+            println&#40;io, &quot;&quot;&quot;
+            &lt;polyline class&#61;&quot;data&quot;
+                      stroke&#61;&quot;&#36;colour&quot;
+                      points&#61;&quot;&#36;polyline&quot;/&gt;
+            &quot;&quot;&quot;&#41;
+
+        end
+
+        # Shared horizontal axis label
+        println&#40;io, &quot;&quot;&quot;
+        &lt;text class&#61;&quot;axis-label&quot;
+              x&#61;&quot;&#36;&#40;left &#43; &#40;right - left&#41; / 2&#41;&quot;
+              y&#61;&quot;830&quot;
+              text-anchor&#61;&quot;middle&quot;&gt;
+            Time &#40;s&#41;
+        &lt;/text&gt;
+
+        &lt;/svg&gt;
+        &quot;&quot;&quot;&#41;
+
+    end
+
+    println&#40;&quot;Saved SVG plot to: &#36;filename&quot;&#41;
+end
+
+# &#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;
+# Export plot
+# &#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;
+
+save_pendulum_svg&#40;
+    &quot;pendulum_symplectic_yoshida.svg&quot;,
+    t,
+    θ,
+    ω,
+    E
+&#41;</code></pre>
+<p><figure id="symplecticyoshidaplot" style="float: right;"><img src="/pendulum_symplectic_yoshida.svg" width="100%"/><figcaption> Simple pendulum plots for symplectic Yoshida's fourth-order method solution.</figcaption></figure> <h3 id="dampened_single_pendulum"><a href="#dampened_single_pendulum" class="header-anchor">Dampened single pendulum</a></h3></p>
 <p>In Figure <a class="figref" href="#phaseplot"></a>, we see the orbits for a given set of initial conditions are closed systems. But this is for a conservative system; for non-conservative systems, where the Hamiltonian is not constant, the orbits are not closed systems and instead spiral towards the origin. Say we add Equation <span class="eqref">(<a href="#qtheta">63</a>)</span> to the right-hand side of Equation <span class="eqref">(<a href="#pdotthetasimp">95</a>)</span>. This yields: <a id="pdotthetadamp" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
 \dot{p}_{\theta} &= -\dfrac{\partial H}{\partial \theta} + Q_{\theta} \notag \\
 &= - mgl\cos{\theta} -\dfrac{\rho C_D Al^3|\dot{\theta}|\dot{\theta}}{2} \tag{97} \\
