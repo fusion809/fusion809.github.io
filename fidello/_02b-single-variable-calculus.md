@@ -47,28 +47,28 @@ f'(x_0) &= \lim_{x\rightarrow 0} \dfrac{f(x_0+h)-f(x_0)}{h}.
 \end{align*}
 
 We can differentiate a function using this limit definition, but there are also several rules for differentiation that make it faster to perform. Some examples are included below:
-\begin{align*}
-\dfrac{d}{dx} c &= 0 \\
-\dfrac{d}{dx} x^n &= nx^{n-1} \\
-\dfrac{d}{dx} (f(x)+g(x)) &= f'(x) + g'(x) \\
-\dfrac{d}{dx} (f(x)-g(x)) &= f'(x) - g'(x) \\
-\dfrac{d}{dx} e^{x} &= e^{x} \\
-\dfrac{d}{dx} \cos{x} &= -\sin{x} \\
-\dfrac{d}{dx} \sin{x} &= \cos{x} \\
-\dfrac{d}{dx} \tan{x} &= \sec^2{x} \\
-\dfrac{d}{dx} \ln{x} &= \dfrac{1}{x} \\
-\dfrac{d}{dx} (uv) &= u'v + uv' \\
-\dfrac{d}{dx} (\dfrac{u}{v}) &= \dfrac{u'v-uv'}{v^2} \\
-\dfrac{d}{dx} f(u) &= \dfrac{df}{du} \dfrac{du}{dx}.
-\end{align*}
-Where $c$ is a constant, $u$ and $v$ are functions of $x$ and $f(u)$ is a function of $u$. 
+\begin{align}
+\dfrac{d}{dx} c &= 0 \label{constdiff}\\
+\dfrac{d}{dx} x^n &= nx^{n-1} \label{powerrulediff}\\
+\dfrac{d}{dx} (f(x)+g(x)) &= f'(x) + g'(x) \label{addrulediff}\\
+\dfrac{d}{dx} (f(x)-g(x)) &= f'(x) - g'(x) \label{subrulediff}\\
+\dfrac{d}{dx} e^{x} &= e^{x} \label{expdiff}\\
+\dfrac{d}{dx} \cos{x} &= -\sin{x} \label{cosdiff}\\
+\dfrac{d}{dx} \sin{x} &= \cos{x} \label{sindiff}\\
+\dfrac{d}{dx} \tan{x} &= \sec^2{x} \label{tandiff}\\
+\dfrac{d}{dx} \ln{x} &= \dfrac{1}{x} \label{lndiff}\\
+\dfrac{d}{dx} (uv) &= u'v + uv' \label{proddiff}\\
+\dfrac{d}{dx} (\dfrac{u}{v}) &= \dfrac{u'v-uv'}{v^2} \label{quotdiff}\\
+\dfrac{d}{dx} f(u) &= \dfrac{df}{du} \dfrac{du}{dx}. \label{chaindiff}
+\end{align}
+Where $c$ is a constant, $u$ and $v$ are functions of $x$ and $f(u)$ is a function of $u$. Equation \eqref{powerrulediff} is known as the power rule of differentiation. Equation \eqref{proddiff} is known as the product rule of differentiation. Equation \eqref{quotdiff} is known as the quotient rule of differentiation. Equation \eqref{chaindiff} is known as the chain rule of differentiation. 
 
 ### Summation notation
 If we wish to compactly write a sum (or addition) of a list of numbers, we can use the $\sum$ notation. Specifically, if we wish to sum over $a_0$, $a_1$, $a_2$, $a_3$, ..., $a_n$, we would write this as:
 \begin{align*}
 \sum_{i=0}^n a_i.
 \end{align*}
-This means we sum over $a_i$ when $i=0$, $i=1$, $i=2$, ..., $i=n$. For instance, if you wanted to add up 1, 2, 3, 4, ..., 10, you could do this using the notation:
+This means we sum over $a_i$ when $i=0$, $i=1$, $i=2$, ..., $i=n$. For instance, if you wanted to add up 1, 2, 3, 4, ..., 10, you could denote this using the notation:
 \begin{align*}
 \sum_{i=1}^10 i.
 \end{align*}
@@ -103,3 +103,43 @@ Where $F(x)$ is the antiderivative of $f(x)$. As antidifferentiation is the oppo
 \int e^x dx &= e^x + C.
 \end{align*}
 Where $C$ is an arbitrary constant of integration. As we saw earlier, differentiation deletes constants, as the derivative of any constant is zero. That is why antidifferentiation *creates* constants, as it is the opposite of differentiation. 
+
+#### Integration by substitution
+The integral equivalent to Equation \eqref{chaindiff} is called integration by substitution. In it, we attempt to change our variable of integration. Say, for instance, that we have the integral:
+\begin{align*}
+\int e^{\cos{x}} \sin{x} dx.
+\end{align*}
+We would use $u=\cos{x}$ as our new variable. Then $du=\dfrac{du}{dx}dx$. $\dfrac{du}{dx}=-\sin{x}$. Hence $du=-\sin{x}dx$ and $\sin{x}dx=-du$. Hence our integral becomes:
+\begin{align*}
+\int e^{\cos{x}} \sin{x} dx &= \int e^u \cdot -du \\
+&= -\int e^u du \\
+&= -e^u + C \\
+&= -e^{\cos{x}} + C.
+\end{align*}
+
+#### Integration by parts
+Integration by parts is essentially the integral counterpart to the product rule of differentiation (Equation \eqref{proddiff}). In it, we apply the formula:
+\begin{align*}
+\int u v' dx &= uv - \int u'vdx.
+\end{align*}
+Which can be more succinctly written as:
+\begin{align*}
+\int udv &= uv - \int v du.
+\end{align*}
+For instance, if we are integrating:
+\begin{align*}
+\int x \ln{x} dx
+\end{align*}
+we can call $u=x$ and $v'=\ln{x}$. Hence $u'=1$ and $v=x\ln{x}-x$. Hence:
+\begin{align*}
+\int x\ln{x} dx &= uv - \int u' v dx \\
+&= x(x\ln{x}-x) - \int 1\cdot (x\ln{x}-x) dx\\
+&= x^2 \ln{x} - x^2 - \left(\int x\ln{x}dx - \int xdx\right)\\
+&= x^2 \ln{x} - x^2 - \int x\ln{x}dx + \frac{1}{2}x^2\\
+&= x^2 \ln{x} - \frac{1}{2}x^2 - \int x\ln{x}dx.
+\end{align*}
+Adding $\displaystyle \int x \ln{x} dx$ to both sides yields:
+\begin{align*}
+2\int x\ln{x} dx &= x^2 \ln{x} - \dfrac{x^2}{2} + C\\
+\int x\ln{x} dx &= \dfrac{x^2 \ln{x}}{2} - \dfrac{x^2}{4} + C.
+\end{align*}
