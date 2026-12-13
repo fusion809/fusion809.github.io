@@ -84,7 +84,7 @@ If we wanted to improve this approximation, we would use even more rectangles. S
 \begin{align*}
 \mathrm{Area} &= \sum_{i=1}^n f\left(a+\dfrac{(b-a)i}{n}\right) \dfrac{b-a}{n}.
 \end{align*}
-If we wanted a perfect approximation to the area we would have to take the limit as $n$ approaches infinity, as in this case we would be using an infinite number of infinitesimal rectangles. In this limit, or sum becomes an integral, denoted by an elongated S, $\int$. 
+If we wanted a perfect approximation to the area we would have to take the limit as $n$ approaches infinity, as in this case we would be using an infinite number of infinitesimal rectangles. In this limit, our sum becomes an integral, denoted by an elongated S, $\int$. 
 Specifically, we denote this limited sum as:
 \begin{align*}
 \mathrm{Area} &= \int_a^b f(x) dx
