@@ -70,7 +70,7 @@ If we wish to compactly write a sum (or addition) of a list of numbers, we can u
 \end{align*}
 This means we sum over $a_i$ when $i=0$, $i=1$, $i=2$, ..., $i=n$. For instance, if you wanted to add up 1, 2, 3, 4, ..., 10, you could denote this using the notation:
 \begin{align*}
-\sum_{i=1}^10 i.
+\sum_{i=1}^{10} i.
 \end{align*}
 
 ### Integration
