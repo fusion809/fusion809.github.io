@@ -2237,10 +2237,10 @@ version = "2.1.6"
 
 [[deps.OrdinaryDiffEqVerner]]
 deps = ["DiffEqBase", "FastBroadcast", "LinearAlgebra", "MuladdMacro", "OrdinaryDiffEqCore", "PrecompileTools", "Preferences", "RecursiveArrayTools", "Reexport", "SciMLBase", "TruncatedStacktraces"]
-git-tree-sha1 = "5a66a18325e678f260e849a62840cb4903ece511"
+git-tree-sha1 = "93342b5a5322c6a75fcd4b66096cac97d1536b11"
 registries = "General"
 uuid = "79d7bb75-1356-48c1-b8c0-6832512096c2"
-version = "2.4.2"
+version = "2.4.3"
 
 [[deps.PCRE2_jll]]
 deps = ["Artifacts", "Libdl"]
