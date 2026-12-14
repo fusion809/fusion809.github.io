@@ -10,7 +10,7 @@ $f(x)$ takes a number, $x$, and returns another number $x^2$. Say, for instance,
 
 \figure{parabola}{right}{600px}{/fidello/Parabola.svg}{Rough plot of a parabola.}
 
-An important quality of functions, however, is that they must only return one value for each value of their inputs. This is why the equation of a circle:
+An important quality of functions, however, is that they must only return one value for each value of their inputs. This is why the equation of a circle of radius $r$ centred on the origin:
 \begin{align*}
 x^2 + y^2 = r^2
 \end{align*}
@@ -69,6 +69,56 @@ We can differentiate a function using this limit definition, but there are also 
 \end{align}
 Where $c$ is a constant, $u$ and $v$ are functions of $x$ and $f(u)$ is a function of $u$. Equation \eqref{powerrulediff} is known as the power rule of differentiation. Equation \eqref{proddiff} is known as the product rule of differentiation. Equation \eqref{quotdiff} is known as the quotient rule of differentiation. Equation \eqref{chaindiff} is known as the chain rule of differentiation. 
 
+As the derivative is the rate of change of our function, the points where it equals zero correspond to the turning points of our original function. For instance, consider the parabola $y=x^2$. At $x=0$, the function has a turning point as it reaches its minimum. If we differentiate $x^2$, we get $2x$ and we see that $x=0$ makes this derivative equal zero. We can determine the nature of turning points &mdash; whether they are maximums or minimums &mdash; by differentiating again to get the second derivative. For our parabola function, we get $y''=2$. Since this is positive at $x=0$, we have a minimum. If the second derivative was negative at $x=0$, we would have a maximum at $x=0$. 
+
+#### Example: differentiate $x^3 + 3xe^x$
+So we will differentiate the $x^3$ and $3xe^x$ terms separately as Equation \eqref{addrulediff} indicates we can. Applying Equation \eqref{powerrulediff} to the first term yields $3x^2$. As for the second term, it is a product between two functions &mdash; $3x$ and $e^x$, respectively &mdash; so we will apply the product rule. Let $u=3x$ and $v=e^x$. Hence $u'=3$ and $v'=e^x$. So the derivative of $x^3+3xe^x$ is:
+\begin{align*}
+\dfrac{d}{dx} \left(x^3+3xe^x\right) &= 3x^2 + 3e^x + 3xe^x \\
+&= 3x^2 + 3e^x (1+x).
+\end{align*}
+
+#### Example: find the turning point(s) of $x^4-20x^2+64$ and classify them
+Differentiating $x^4-20x^2+64$ requires the application of the power rule and Equation \eqref{addrulediff}. Its derivative should be:
+\begin{align*}
+\dfrac{d}{dx} \left(x^4-20x^2+64\right) &= 4x^3 - 40x \\
+&= 4x(x^2-10).
+\end{align*}
+Setting this to zero to find stationary points:
+\begin{align*}
+4x(x^2-10) &= 0.
+\end{align*}
+Applying the null factor law (if two things multiply to zero, at least one of them must be zero), we get:
+\begin{align*}
+4x &= 0 \\
+x &= 0 \\
+x^2 - 10 &= 0
+x^2 &= 10 \\
+x &= \pm sqrt{10}.
+\end{align*}
+Hence we have three stationary points: $x=-\sqrt{10}$, $x=0$ and $x=\sqrt{10}$. Next, we will find the second derivative and substitute these $x$ values into it to determine the nature of our stationary points. The second derivative is:
+\begin{align*}
+\dfrac{d^2}{dx^2} (x^4-20x^2+64) &= 12x^2 - 40.
+\end{align*}
+Notice how $x$ only appears in this expression as a square. If you square a negative number, you get the same result as squaring the corresponding positive number. Hence $x=-\sqrt{10}$ and $x=\sqrt{10}$ will give us the same second derivative. Substituting in $x=\pm \sqrt{10}$ yields:
+\begin{align*}
+\dfrac{d^2}{dx^2} (x^4-20x^2+64) \Big|_{x=\pm\sqrt{10}} &= 12 (\pm\sqrt{10})^2 - 40 \\
+&= 12(10) - 40 \\
+&= 80.
+\end{align*}
+As this is positive, these are minimums for $x^4-20x^2+64$. As for $x=0$, we get:
+\begin{align*}
+\dfrac{d^2}{dx^2} (x^4-20x^2+64) \Big|_{x=0} &= 12(0)^2-40 \\
+&= - 40.
+\end{align*}
+Hence $x=0$ is a maximum of $x^4 - 20x^2 + 64$. Finally, we will determine the coordinates of these turning points. As our original function has only even powers of $x$ and even powers return the same result for both positive and negative inputs, $x=\sqrt{10}$ and $x=-\sqrt{10}$ will yield the same $y$ value. So let's substitute $x=\sqrt{10}$ into $x^4-20x^2+64$:
+\begin{align*}
+\left( \sqrt{10} \right)^4 - 20 \left( \sqrt{10} \right)^2 + 64 &= (10)^2 - 20(10) + 64 \\
+&= 100 - 200 + 64 \\
+&= -36.
+\end{align*}
+As for $x=0$, we get 64. Hence our three turning points are $(-\sqrt{10}, -36)$ (minimum), $(0, 64)$ (maximum) and $(\sqrt{10}, -36)$ (minimum). 
+
 ### Summation notation
 If we wish to compactly write a sum (or addition) of a list of numbers, we can use the $\sum$ notation. Specifically, if we wish to sum over $a_0$, $a_1$, $a_2$, $a_3$, ..., $a_n$, we would write this as:
 \begin{align*}
@@ -109,6 +159,15 @@ Where $F(x)$ is the antiderivative of $f(x)$. As antidifferentiation is the oppo
 \int e^x dx &= e^x + C.
 \end{align*}
 Where $C$ is an arbitrary constant of integration. As we saw earlier, differentiation deletes constants, as the derivative of any constant is zero. That is why antidifferentiation *creates* constants, as it is the opposite of differentiation. 
+
+#### Example: find the area between $x=0$ and $x=1$ under the curve $f(x)=x^2+4$. 
+\begin{align*}
+\mathrm{Area} &= \int_0^1 x^2 + 4 dx \\
+&= \left[\dfrac{x^3}{3} + 4x\right]_0^1 \\
+&= \dfrac{1^3}{3} + 4(1) - \left(\dfrac{0^3}{3} + 4(0)\right) \\
+&= \dfrac{1}{3} + 4 \\
+&= \dfrac{13}{3}.
+\end{align*}
 
 #### Integration by substitution
 The integral equivalent to Equation \eqref{chaindiff} is called integration by substitution. In it, we attempt to change our variable of integration. Say, for instance, that we have the integral:
