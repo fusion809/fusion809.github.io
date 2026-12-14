@@ -16,7 +16,7 @@ x^2 + y^2 = r^2
 \end{align*}
 is not a function. As every value of $x$ does not correspond to a single value of $y$; instead it corresponds to two values of $y$. Figure \figref{circle} is a plot of this function.
 
-\figure{circle}{right}{600px}{/fidello/Circle.svg}{Plot of the circle.}
+\figure{circle}{left}{600px}{/fidello/Circle.svg}{Plot of the circle.}
 
 As if we rearrange this to express $y$ as the subject of the equation, we get:
 \begin{align*}
