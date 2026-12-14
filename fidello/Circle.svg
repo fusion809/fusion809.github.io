@@ -26,7 +26,7 @@
      inkscape:document-units="mm"
      inkscape:zoom="1.2599206"
      inkscape:cx="463.91811"
-     inkscape:cy="62.702362"
+     inkscape:cy="253.19055"
      inkscape:window-width="1920"
      inkscape:window-height="1080"
      inkscape:window-x="0"
@@ -201,7 +201,7 @@
        cy="90.042191"
        r="0.027971795" />
     <circle
-       style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:0.264583;stroke-linecap:square;stroke-linejoin:round;stroke-opacity:1"
+       style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-linecap:square;stroke-linejoin:round;stroke-opacity:1;stroke-dasharray:none"
        id="path9"
        cx="79.831703"
        cy="102.65349"
@@ -220,35 +220,35 @@
     <text
        xml:space="preserve"
        style="font-size:10.5833px;font-family:Sans-Serif;-inkscape-font-specification:Sans-Serif;writing-mode:lr-tb;direction:ltr;fill:#000000;fill-opacity:1;stroke:#000000;stroke-width:0.264583;stroke-linecap:square;stroke-linejoin:round;stroke-opacity:1"
-       x="79.960541"
-       y="41.382584"
+       x="81.010544"
+       y="41.172585"
        id="text9-0"><tspan
          sodipodi:role="line"
          id="tspan9-6"
          style="fill:#000000;fill-opacity:1;stroke:#000000;stroke-width:0.264583;stroke-opacity:1"
-         x="79.960541"
-         y="41.382584">r</tspan></text>
+         x="81.010544"
+         y="41.172585">r</tspan></text>
     <text
        xml:space="preserve"
        style="font-size:10.5833px;font-family:Sans-Serif;-inkscape-font-specification:Sans-Serif;writing-mode:lr-tb;direction:ltr;fill:#000000;fill-opacity:1;stroke:#000000;stroke-width:0.264583;stroke-linecap:square;stroke-linejoin:round;stroke-opacity:1"
-       x="10.845547"
+       x="9.5855465"
        y="109.51092"
        id="text9-3"><tspan
          sodipodi:role="line"
          id="tspan9-5"
          style="fill:#000000;fill-opacity:1;stroke:#000000;stroke-width:0.264583;stroke-opacity:1"
-         x="10.845547"
+         x="9.5855465"
          y="109.51092">-r</tspan></text>
     <text
        xml:space="preserve"
        style="font-size:10.5833px;font-family:Sans-Serif;-inkscape-font-specification:Sans-Serif;writing-mode:lr-tb;direction:ltr;fill:#000000;fill-opacity:1;stroke:#000000;stroke-width:0.264583;stroke-linecap:square;stroke-linejoin:round;stroke-opacity:1"
-       x="81.417046"
-       y="169.22258"
+       x="81.207047"
+       y="169.85258"
        id="text9-3-2"><tspan
          sodipodi:role="line"
          id="tspan9-5-7"
          style="fill:#000000;fill-opacity:1;stroke:#000000;stroke-width:0.264583;stroke-opacity:1"
-         x="81.417046"
-         y="169.22258">-r</tspan></text>
+         x="81.207047"
+         y="169.85258">-r</tspan></text>
   </g>
 </svg>
