@@ -130,7 +130,7 @@ This means we sum over $a_i$ when $i=0$, $i=1$, $i=2$, ..., $i=n$. For instance,
 \end{align*}
 
 ### Integration
-Integration provides us a way of calculating the area under a curve that is defined by a function, $f(x)$, over a specified interval $x\in[a,b]$. 
+Integration provides us a way of calculating the area between the curve of a function $f(x)$ and the $x$-axis over a specified interval $x\in[a,b]$. 
 
 If we do not know how to calculate the area under a specific curve, $f(x)$, we could create several rectangles and put them under our curve and use these rectangles, whose area we can easily calculate as just width times height, to approximate the area under the curve. Say we wish to find the area under $f(x)$ for $x$ between $a$ and $b$, which we can write as $x\in [a,b]$. Say we want to use two rectangles to approximate this area. Then we would have a rectangle from $x=a$ to $x=\dfrac{a+b}{2}$ and another from $x=\dfrac{a+b}{2}$ to $x=b$. Say we select the height of the triangle to match our function exactly at its left side. Hence the first rectangle will have height $f(a)$ and the second will have height $f\left(\dfrac{a+b}{2}\right)$. As for the width of our rectangles, that would be $\dfrac{b-a}{2}$, which is half the width of the interval $[a,b]$. Hence our rectangle area would be:
 \begin{align*}
@@ -145,7 +145,7 @@ Specifically, we denote this limited sum as:
 \begin{align*}
 \mathrm{Area} &= \int_a^b f(x) dx
 \end{align*}
-How do we calculate this in practice? We use a process called antidifferentiation. See, derivatives and integrals are actually exact opposites to each other. So to integrate a function, we merely need to antidifferentiate it and evaluated the difference between its value at our bounds ($x=a$ and $x=b$ for the above integral). We denote this process as:
+I should say that if the area is above the $x$-axis, the integral will be positive; if it is below the $x$-axis, the integral will be negative. How do we calculate this integral in practice? We use a process called antidifferentiation. See, derivatives and integrals are actually exact opposites to each other. So to integrate a function, we merely need to antidifferentiate it and evaluated the difference between its value at our bounds ($x=a$ and $x=b$ for the above integral). We denote this process as:
 \begin{align*}
 \int_a^b f(x) dx &= \left[F(x)\right]_a^b \\
 &= F(b)-F(a).
