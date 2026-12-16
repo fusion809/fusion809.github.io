@@ -34,7 +34,7 @@ i\hbar \dot{T}(t) &= ET(t) \\
 -\dfrac{\hbar^2}{2m} X''(x) + \left(\dfrac{kx^2}{2}-E\right)X(x) &= 0 \\
 X''(x) -\dfrac{2m}{\hbar^2} \left(\dfrac{kx^2}{2}-E\right)X(x) &= 0.
 \end{align*}
-Technically, speaking there should be an arbitrary constant multiplying $T(t)$, but in quantum mechanics we choose $T(t)$ to have unit amplitude, that is $|T(t)|^2=1$. If we let $\omega = \sqrt{\frac{k}{m}}$, then our $X(x)$ equation becomes:
+Technically, speaking there should be an arbitrary constant multiplying $T(t)$, but in quantum mechanics we choose $T(t)$ to have unit amplitude, that is $|T(t)|^2=1$. Hence why we disregarded this constant. If we let $\omega = \sqrt{\frac{k}{m}}$, then our $X(x)$ equation becomes:
 \begin{align*}
 X''(x) -\dfrac{2m}{\hbar^2} \left(\dfrac{m \omega^2 x^2}{2}-E\right)X(x) &= 0.
 \end{align*}
@@ -104,4 +104,95 @@ Hence:
 \psi_n(x,t) &= X_n(t) T_n(t) \\
 &= \sqrt[4]{\dfrac{m\omega}{\hbar \pi}} \dfrac{1}{2^{\frac{n}{2}} \sqrt{n!}} H_n\left(\sqrt{\dfrac{m\omega}{\hbar}} x\right) e^{-\frac{m\omega x^2}{2\hbar}} e^{-i\frac{\hbar \omega \left(n+\frac{1}{2}\right) t}{\hbar}} \\
 &= \sqrt[4]{\dfrac{m\omega}{\hbar \pi}} \dfrac{1}{2^{\frac{n}{2}} \sqrt{n!}} H_n\left(\sqrt{\dfrac{m\omega}{\hbar}} x\right) e^{-\frac{m\omega x^2}{2\hbar}} e^{-i\omega \left(n+\frac{1}{2}\right) t}.
+\end{align*}
+
+#### Example: linear potential on semi-infinite domain
+If $V(x) = kx$ and $x\in [0,\infty)$, then \schrod's Equation becomes:
+\begin{align*}
+i\hbar \dfrac{\partial \psi}{\partial t} &= -\dfrac{\hbar^2}{2m} \dfrac{\partial^2 \psi}{\partial x^2} + kx\psi.
+\end{align*}
+Let $\psi=X(x)T(t)$ then:
+\begin{align*}
+i\hbar X(x)\dot{T}(t) &= -\dfrac{\hbar^2}{2m} X''(x)T(t) + kx X(x)T(t).
+\end{align*}
+Dividing by $\psi$ yields:
+\begin{align*}
+i\hbar \dfrac{\dot{T}(t)}{T(t)} &= -\dfrac{\hbar^2}{2m} \dfrac{X''(x)}{X(x)} + kx.
+\end{align*}
+Left-hand side (LHS) depends on $t$ and right-hand side (RHS) depends on $x$, hence both sides equal a constant, $E$. Hence:
+\begin{align*}
+i\hbar \dot{T}(t) &= ET(t) \\
+\implies T(t) &= e^{\frac{Et}{i\hbar}} \\
+-\dfrac{\hbar^2}{2m} X''(x) + kxX(x) &= EX(x) \\
+-\dfrac{\hbar^2}{2m} X''(x) + (kx-E)X(x) &= 0.
+\end{align*}
+Let $\xi = \alpha x+\beta$, $x=\dfrac{\xi-\beta}{\alpha}$, then $\dfrac{d^2}{dx^2} = \alpha^2 \dfrac{d^2}{d\xi^2}$ and $kx=\dfrac{k\xi-k\beta}{\alpha}$. Hence
+\begin{align}
+-\dfrac{\hbar^2}{2m} \alpha^2 \dfrac{d^2 X}{d\xi^2} + \left(\dfrac{k\xi-k\beta}{\alpha}-E\right)X &= 0 \nonumber\\
+-\dfrac{\hbar^2}{2m} \alpha^2 \dfrac{d^2 X}{d\xi^2} + \left(\dfrac{k}{\alpha}\xi-\dfrac{k\beta}{\alpha} - E\right)X &= 0 \nonumber\\
+\dfrac{d^2 X}{d\xi^2} - \dfrac{2m}{\alpha^2 \hbar^2}\left(\dfrac{k}{\alpha}\xi-\dfrac{k\beta}{\alpha} - E\right)X &= 0 \nonumber\\
+\dfrac{d^2 X}{d\xi^2} - \dfrac{2mk\xi X}{\alpha^3 \hbar^2} + \left(\dfrac{2mk\beta}{\alpha^3\hbar^2} + \dfrac{2mE}{\alpha^2 \hbar^2}\right)X &= 0 \label{airyschrod}
+\end{align}
+Our aim is to be able to rewrite our equation as the Airy equation for $\xi$:
+\begin{align*}
+\dfrac{d^2 X}{d\xi^2} - \xi X &= 0.
+\end{align*}
+To achieve this, we need the third term in Equation \eqref{airyschrod} to disappear and the second term's coefficient to be one. Hence:
+\begin{align*}
+\dfrac{2mk}{\alpha^3 \hbar^2} &= 1 \\
+\dfrac{2mk}{\hbar^2} &= \alpha^3 \\
+\alpha &= \sqrt[3]{\dfrac{2mk}{\hbar^2}} \\
+\dfrac{2mk\beta}{\alpha^3\hbar^2} + \dfrac{2mE}{\alpha^2 \hbar^2} &= 0
+\end{align*}
+Multiplying both sides by $\dfrac{\alpha^3\hbar^2}{2m}$ yields:
+\begin{align*}
+k\beta + E\alpha &= 0 \\
+\beta &= -\dfrac{E\alpha}{k} \\
+&= -\dfrac{E\sqrt[3]{\dfrac{2mk}{\hbar^2}}}{k} \\
+&= E\sqrt[3]{\dfrac{2m}{\hbar^2 k^2}}.
+\end{align*}
+Hence:
+\begin{align*}
+X(\xi) &= C_{1}\mathrm{Ai}(\xi) + C_2 \mathrm{Bi}(\xi) \\
+&= C_1 \mathrm{Ai}(\alpha x + \beta) + C_2 \mathrm{Bi}(\alpha x + \beta) \\
+&= C_1 \mathrm{Ai}\left(\sqrt[3]{\dfrac{2mk}{\hbar^2}} x - E\sqrt[3]{\dfrac{2m}{\hbar^2k^2}}\right) + C_2 \mathrm{Bi}\left(\sqrt[3]{\dfrac{2mk}{\hbar^2}} x - E\sqrt[3]{\dfrac{2m}{\hbar^2k^2}}\right).
+\end{align*}
+If $\psi(0,t)=\psi(\infty,t)=0$ then only the $\mathrm{Ai}$ term will have a non-zero coefficient. Also:
+\begin{align*}
+\mathrm{Ai}\left( - E\sqrt[3]{\dfrac{2m}{\hbar^2k^2}}\right) &= 0.
+\end{align*}
+If we denote the $n$th zero of the Airy function as $a_n$, then:
+\begin{align*}
+- E\sqrt[3]{\dfrac{2m}{\hbar^2k^2}} &= a_n \\
+E_n &= -a_n \sqrt[3]{\dfrac{\hbar^2 k^2}{2m}}.
+\end{align*}
+Hence:
+\begin{align*}
+X_n(\xi) &= C_{1,n}\mathrm{Ai}\left(\sqrt[3]{\dfrac{2mk}{\hbar^2}} x + a_n\right).
+\end{align*}
+We will choose $C_{1,n}$ to normalize $X_n$. 
+
+\begin{align*}
+\langle X_n | X_n \rangle &= \int_0^{\infty} C_{1,n}^2\mathrm{Ai}\left(\sqrt[3]{\dfrac{2mk}{\hbar^2}} x + a_n\right)^2 dx \\
+&= C_{1,n}^2 \int_0^{\infty} \mathrm{Ai}(\xi)^2 \sqrt[3]{\dfrac{\hbar^2}{2mk}} d\xi \\
+&= C_{1,n}^2 \sqrt[3]{\dfrac{\hbar^2}{2mk}} \int_{a_n}^{\infty} \mathrm{Ai}(\xi)^2 d\xi \\
+&= C_{1,n}^2 \sqrt[3]{\dfrac{\hbar^2}{2mk}} \left[x\mathrm{Ai}(\xi)^2 - \mathrm{Ai}'(\xi)^2\right]_{a_n}^{\infty} \\
+&= -C_{1,n}^2 \sqrt[3]{\dfrac{\hbar^2}{2mk}} \left(a_n \mathrm{Ai}(a_n)^2 - \mathrm{Ai}'(a_n)^2\right).
+\end{align*}
+The antiderivative disappears at $x=\infty$ as $\mathrm{Ai}(\xi)$ goes to 0 very rapidly (faster than $\xi$ goes to infinity) as $\xi\rightarrow \infty$. $\mathrm{Ai}'(\xi)$ also goes to zero rather quickly as $\xi\rightarrow \infty$. $\mathrm{Ai}(a_n)=0$ hence:
+\begin{align*}
+\langle X_n | X_n \rangle &= C_{1,n}^2 \sqrt[3]{\dfrac{\hbar^2}{2mk}} \mathrm{Ai}'(a_n)^2.
+\end{align*}
+Setting to one yields:
+\begin{align*}
+C_{1,n}^2 \sqrt[3]{\dfrac{\hbar^2}{2mk}} \mathrm{Ai}'(a_n)^2 &= 1 \\
+C_{1,n}^2 &= \sqrt[3]{\dfrac{2mk}{\hbar^2}} \dfrac{1}{\mathrm{Ai}'(a_n)^2} \\
+C_{1,n} &= \sqrt[6]{\dfrac{2mk}{\hbar^2}} \dfrac{1}{\sqrt{|\mathrm{Ai}'(a_n)|}}.
+\end{align*}
+Hence:
+\begin{align*}
+\psi_n(x,t) &= T_n(t) X_n(x) \\
+&= \sqrt[6]{\dfrac{2mk}{\hbar^2}} \dfrac{1}{\sqrt{|\mathrm{Ai}'(a_n)|}} \mathrm{Ai}\left(\sqrt[3]{\dfrac{2mk}{\hbar^2}} x + a_n\right) e^{\frac{E_n t}{i\hbar}}\\
+&= \sqrt[6]{\dfrac{2mk}{\hbar^2}} \dfrac{1}{\sqrt{|\mathrm{Ai}'(a_n)|}} \mathrm{Ai}\left(\sqrt[3]{\dfrac{2mk}{\hbar^2}} x + a_n\right) e^{\frac{-a_n \sqrt[3]{\frac{\hbar^2 k^2}{2m}} t}{i\hbar}}\\
+&= \sqrt[6]{\dfrac{2mk}{\hbar^2}} \dfrac{1}{\sqrt{|\mathrm{Ai}'(a_n)|}} \mathrm{Ai}\left(\sqrt[3]{\dfrac{2mk}{\hbar^2}} x + a_n\right) e^{ia_n \sqrt[3]{\frac{k^2}{2m\hbar}} t}.
 \end{align*}
