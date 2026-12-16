@@ -1,0 +1,2 @@
+## Tensors
+As previously said, tensors generalize matrices to higher dimensions. Scalars are rank-zero tensors; vectors are rank-one tensors; and matrices are rank-two tensors. That being said, rank-three and above tensors do also exist. Typically, tensors are represented by Latin letters with subscripts and/or superscripts. The total number of subscripts/superscripts is equal to the rank of the tensor.

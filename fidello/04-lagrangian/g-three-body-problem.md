@@ -1,5 +1,5 @@
 ### Gravitational three-body problem
-\figure{threebody}{right}{500px}{/fidello/Gravitational_three_body_problem.svg}{Gravitational three-body problem.}
+\figure{threebody}{right}{500px}{/fidello/svg/Gravitational_three_body_problem.svg}{Gravitational three-body problem.}
 
 I thought a good example for you would be the gravitational three-body problem. As like the double pendulum problem, it exhibits chaos. Further, it is the premise of a popular scifi Netflix series *3 Body Problem*, which is based on a novel called *Remembrance of Earth's Past*. As you can see in Figure \figref{threebody}, our axes are selected such that the mass $M$ is centred at the origin. Consequently, the central mass does not move on our axes. So only the two other masses contribute to our system's kinetic energy:
 \begin{align*}
