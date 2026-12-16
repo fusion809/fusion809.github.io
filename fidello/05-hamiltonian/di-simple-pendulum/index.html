@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+   <link rel="stylesheet" href="/libs/katex/katex.min.css">
+ 
+  
+  <link rel="stylesheet" href="/css/franklin.css">
+<link rel="stylesheet" href="/css/pure.css">
+<!--<link rel="stylesheet" href="/css/side-menu.css">-->
+<!-- style adjustments -->
+<!--The width specified in frankin content under @media determines how wide the website is-->
+<style>
+.franklin-content{padding:0px;}
+@media (min-width: 940px) {
+  .franklin-content {width: 100%; margin: 0px; padding-left:  1px}
+}
+</style>
+<link rel="icon" href="/assets/favicon.png">
+
+  <script src="/libs/common/navPanel.js"></script>
+  
+   <title>Tag</title> 
+  
+  
+  
+</head>
+
+    <div id="layout">
+  <!-- Menu toggle / hamburger icon -->
+  <div id="main"> <!-- Closed in foot -->
+    <div class="header">
+      <h1>Tag</h1>
+    </div>
+
+    <!-- TOC Sidebar -->
+    <div id="toc-toggle">
+      <button onclick="toggleTOC()">Navigation</button>
+    </div>
+
+    <nav id="toc-panel">
+    </nav>
+
+    <!-- Content appended here --><div class="franklin-content"><h3 id="simple_pendulum"><a href="#simple_pendulum" class="header-anchor">Simple pendulum</a></h3>
+<p>The Hamiltonian for the simple pendulum is:</p>
+<a id="hsimp" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
+H &= T + V \tag{1} \\
+&= \dfrac{ml^2 \dot{\theta}^2}{2} + mgl\sin{\theta}. \tag{2}
+\end{align}\]</div>
+<p>We can use Equation <span class="eqref">(<b>??</b>)</span> to determine our Hamiltonian here because our potential energy, \(V\), is independent of the generalized velocities. Problem is, however, that this is written in terms of \(q_i\) and \(\dot{q}_i\) not \(q_i\) and \(p_i\). First we need to determine what our canonical momentum is. Equations <span class="eqref">(<b>??</b>)</span> yields:</p>
+<a id="pthetasimp" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
+p_{\theta} &= \dfrac{\partial L}{\partial \dot{\theta}} \notag \\
+p_{\theta} &= ml^2\dot{\theta}. \tag{3}
+\end{align}\]</div>
+<p>Rewriting Equation <span class="eqref">(<a href="#pthetasimp">3</a>)</span> with \(\dot{\theta}\) as its subject:</p>
+<a id="thetadotsimp" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
+\dot{\theta} &= \dfrac{p_{\theta}}{ml^2}. \tag{4}
+\end{align}\]</div>
+<p>Substituting Equation <span class="eqref">(<a href="#thetadotsimp">7</a>)</span> into Equation <span class="eqref">(<a href="#hsimp">2</a>)</span> yields:</p>
+<div class="nonumber">\[\begin{aligned}
+H &= \dfrac{ml^2}{2} \left( \dfrac{p_{\theta}}{ml^2} \right)^2 + mgl\sin{\theta}  \\
+&= \dfrac{ml^2}{2} \dfrac{p_{\theta}^2}{m^2l^4} + mgl\sin{\theta}. 
+\end{aligned}\]</div>
+<p>Cancelling out common factors in the numerator and denominator of the kinetic energy term yields:</p>
+<a id="hsimpf" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
+H &= \dfrac{p_{\theta}^2}{2ml^2} + mgl\sin{\theta}. \tag{5}
+\end{align}\]</div>
+<p>Hence the equations of motion are:</p>
+<a id="pdotthetasimp" class="anchor"></a><a id="thetadotsimp" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
+\dot{p}_{\theta} &= -\dfrac{\partial H}{\partial \theta} \notag \\
+&= - mgl\cos{\theta} \tag{6} \\
+\dot{\theta} &= \dfrac{\partial H}{\partial p_{\theta}} \notag \\
+&= \dfrac{p_{\theta}}{ml^2}. \tag{7}
+\end{align}\]</div>
+<p>As we can see, Hamiltonian mechanics yields a series of first-order ODEs instead of second-order ODEs. Which is important because Lagrangian mechanics and Newtonian mechanics both yield second-order ODE systems. That being said, if you rewrite Equation <span class="eqref">(<a href="#thetadotsimp">7</a>)</span> to make \(p_{\theta}\) its subject and substitute it into Equation <span class="eqref">(<a href="#pdotthetasimp">6</a>)</span> and rearrange it to make \(\ddot{\theta}\) the subject, you will obtain Equation <span class="eqref">(<b>??</b>)</span>.</p>
+<p>Code Listing <span class="code-listing-ref" data-label="phaseplot"><a class="code-listing-number" href="#"></a></span> is Julia code for solving Equations <span class="eqref">(<a href="#pdotthetasimp">6</a>)</span> and <span class="eqref">(<a href="#thetadotsimp">7</a>)</span> with \(-\dfrac{\pi}{2} + 0.1 \leq \theta_0 \leq \dfrac{\pi}{2}-0.1\) and \(-0.1 \leq p_{\theta_0} \leq 0.1\) and producing a phase plot for the solutions. For all the solutions the gravitational acceleration &#40;\(g\)&#41; was assumed to be 9.81\(\mathrm{m}\cdot \mathrm{s}^{-2}\), \(l\) was assumed to be \(1\)m and \(m\) was assumed to be \(1\)kg. <span class="code-listing-marker" data-label="phaseplot">Phase plot for the simple pendulum.</span>
+<pre><code class="language-julia">using DifferentialEquations, Plots, LaTeXStrings
+ENV&#91;&quot;GKSwstype&quot;&#93; &#61; &quot;100&quot;
+g, m, l &#61; 9.81, 1.0, 1.0
+
+function pendulum&#33;&#40;du, u, p, t&#41;
+    du&#91;1&#93; &#61; u&#91;2&#93;/&#40;m*l^2&#41;
+    du&#91;2&#93; &#61; -m*g*l*cos&#40;u&#91;1&#93;&#41;
+end
+
+tspan &#61; &#40;0.0, 10.0&#41;
+ics &#61; &#91;&#40;θ₀, pθ₀&#41; for θ₀ in range&#40;-π/2&#43;0.1, π/2-0.1, length&#61;9&#41;, pθ₀ in range&#40;-0.1, 0.1, length&#61;3&#41;&#93;
+
+Plots.plot&#40;&#41;
+for u₀ in ics
+    local sol &#61; solve&#40;ODEProblem&#40;pendulum&#33;, collect&#40;u₀&#41;, tspan&#41;&#41;
+    Plots.plot&#33;&#40;sol, idxs&#61;&#40;1, 2&#41;, label&#61;false&#41;
+end
+
+Plots.xlabel&#33;&#40;L&quot;\theta &#40;\mathrm&#123;rad&#125;&#41;&quot;&#41;
+Plots.ylabel&#33;&#40;L&quot;p_&#123;\theta&#125;&#40;\mathrm&#123;kg&#125;\cdot\mathrm&#123;m&#125;^2\cdot\mathrm&#123;rad&#125;\cdot\mathrm&#123;s&#125;^&#123;-1&#125;&#41;&quot;&#41;
+Plots.savefig&#40;&quot;Phase_plot.svg&quot;&#41;</code></pre> Figure <a class="figref" href="#phaseplot"></a> shows the phase plot generated by the above Julia code. Each differently-coloured line represents a different value of \(\theta_0\) and \(p_{\theta_0}\). These elliptical lines are called &quot;orbits&quot; in the phase plot. \(H\) is constant for a given orbit and the different orbits correspond to different \(H\) values. <figure id="phaseplot" style="float: right;"><img src="/Phase_plot.svg" width="100%"/><figcaption>Phase plot for the simple pendulum.</figcaption></figure></p>
+<p>To illustrate some of the power of symplectic solvers, Code Listing <span class="code-listing-ref" data-label="symplecticyoshida"><a class="code-listing-number" href="#"></a></span> is Julia code for solving the Hamiltonian system using a fourth-order symplectic method called Yoshida&#39;s method (<a class="citation" data-bib-key="eW9zaGlkYV9jb25zdHJ1Y3Rpb25fMTk5MA==" data-bib-entry="WW9zaGlkYSwgSC4gKDE5OTApLiA8YSBocmVmPSJodHRwczovL3d3dy5zY2llbmNlZGlyZWN0LmNvbS9zY2llbmNlL2FydGljbGUvcGlpLzAzNzU5NjAxOTA5MDA5MjMiPkNvbnN0cnVjdGlvbiBvZiBoaWdoZXIgb3JkZXIgc3ltcGxlY3RpYyBpbnRlZ3JhdG9yczwvYT4uIDxlbT5QaHlzaWNzIExldHRlcnMgQTwvZW0+LCA8ZW0+MTUwPC9lbT4oNSksIDI2Mi0yNjguIDxhIGhyZWY9Imh0dHBzOi8vZG9pLm9yZy8xMC4xMDE2LzAzNzUtOTYwMSg5MCk5MDA5Mi0zIj5odHRwczovL2RvaS5vcmcvMTAuMTAxNi8wMzc1LTk2MDEoOTApOTAwOTItMzwvYT4=" href="#reference-796f73686964615f636f6e737472756374696f6e5f31393930">Yoshida, 1990</a>)
+. </p>
+<span class="code-listing-marker" data-label="symplecticyoshida">Yoshida's method applied to simple pendulum problem.</span>
+<pre><code class="language-julia">#&#33;/usr/bin/env julia
+
+using Plots
+
+# &#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;
+# Parameters
+# &#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;
+
+g &#61; 9.81       # Gravitational acceleration &#40;m/s²&#41;
+l &#61; 1.0        # Pendulum length &#40;m&#41;
+m &#61; 1.0        # Bob mass &#40;kg&#41;
+
+dt &#61; 0.001     # Time step &#40;s&#41;
+t_end &#61; 10.0   # Simulation duration &#40;s&#41;
+
+# Initial conditions
+θ₀ &#61; 0.0
+ω₀ &#61; 0.0
+
+# &#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;
+# Hamiltonian
+# &#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;
+
+function energy&#40;θ, p&#41;
+    return p^2 / &#40;2m*l^2&#41; &#43; m*g*l*sin&#40;θ&#41;
+end
+
+# &#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;
+# Fourth-order Yoshida symplectic integrator
+# &#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;
+
+# Composition coefficients
+cbrt2 &#61; 2.0^&#40;1.0/3.0&#41;
+
+w1 &#61; 1.0 / &#40;2.0 - cbrt2&#41;
+w0 &#61; -cbrt2 / &#40;2.0 - cbrt2&#41;
+
+# One second-order symplectic kick-drift-kick step
+function verlet_step&#40;θ, p, h&#41;
+
+    # Half kick
+    p -&#61; 0.5h * m*g*l*cos&#40;θ&#41;
+
+    # Full drift
+    θ &#43;&#61; h * p / &#40;m*l^2&#41;
+
+    # Half kick
+    p -&#61; 0.5h * m*g*l*cos&#40;θ&#41;
+
+    return θ, p
+end
+
+# Fourth-order composition
+function yoshida_step&#40;θ, p, h&#41;
+
+    θ, p &#61; verlet_step&#40;θ, p, w1*h&#41;
+    θ, p &#61; verlet_step&#40;θ, p, w0*h&#41;
+    θ, p &#61; verlet_step&#40;θ, p, w1*h&#41;
+
+    return θ, p
+end
+
+# &#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;
+# Integration
+# &#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;
+
+nsteps &#61; round&#40;Int, t_end / dt&#41;
+
+t &#61; collect&#40;0:nsteps&#41; .* dt
+
+θ &#61; zeros&#40;nsteps &#43; 1&#41;
+ω &#61; zeros&#40;nsteps &#43; 1&#41;
+p &#61; zeros&#40;nsteps &#43; 1&#41;
+E &#61; zeros&#40;nsteps &#43; 1&#41;
+
+θ&#91;1&#93; &#61; θ₀
+ω&#91;1&#93; &#61; ω₀
+p&#91;1&#93; &#61; m*l^2*ω₀
+
+E&#91;1&#93; &#61; energy&#40;θ&#91;1&#93;, p&#91;1&#93;&#41;
+
+for n in 1:nsteps
+
+    θ&#91;n&#43;1&#93;, p&#91;n&#43;1&#93; &#61; yoshida_step&#40;
+        θ&#91;n&#93;, p&#91;n&#93;, dt
+    &#41;
+
+    ω&#91;n&#43;1&#93; &#61; p&#91;n&#43;1&#93; / &#40;m*l^2&#41;
+
+    E&#91;n&#43;1&#93; &#61; energy&#40;θ&#91;n&#43;1&#93;, p&#91;n&#43;1&#93;&#41;
+
+end
+
+# &#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;
+# Numerical results
+# &#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;
+
+println&#40;&quot;Fourth-order Yoshida symplectic integrator&quot;&#41;
+println&#40;&quot;-------------------------------------------&quot;&#41;
+println&#40;&quot;Pendulum length:       &#36;l m&quot;&#41;
+println&#40;&quot;Gravitational accel.:  &#36;g m/s²&quot;&#41;
+println&#40;&quot;Time step:             &#36;dt s&quot;&#41;
+println&#40;&quot;Simulation duration:  &#36;t_end s&quot;&#41;
+println&#40;&#41;
+
+println&#40;&quot;Initial angular position: &quot;, θ&#91;1&#93;, &quot; rad&quot;&#41;
+println&#40;&quot;Initial angular velocity: &quot;, ω&#91;1&#93;, &quot; rad/s&quot;&#41;
+println&#40;&quot;Initial energy:           &quot;, E&#91;1&#93;, &quot; J&quot;&#41;
+println&#40;&#41;
+
+println&#40;&quot;Final angular position:   &quot;, θ&#91;end&#93;, &quot; rad&quot;&#41;
+println&#40;&quot;Final angular velocity:  &quot;, ω&#91;end&#93;, &quot; rad/s&quot;&#41;
+println&#40;&quot;Final energy:             &quot;, E&#91;end&#93;, &quot; J&quot;&#41;
+println&#40;&quot;Maximum energy deviation: &quot;,
+        maximum&#40;abs.&#40;E .- E&#91;1&#93;&#41;&#41;, &quot; J&quot;&#41;
+
+# &#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;
+# SVG plotting
+# &#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;
+
+function save_pendulum_svg&#40;filename, t, θ, ω, E&#41;
+
+    # --------------------------------------------------------
+    # Canvas and layout
+    # --------------------------------------------------------
+
+    width &#61; 1250
+    height &#61; 850
+
+    left &#61; 105
+    right &#61; 1050
+
+    panel_height &#61; 190
+    panel_gap &#61; 65
+    top &#61; 100
+
+    xmin, xmax &#61; extrema&#40;t&#41;
+
+    # --------------------------------------------------------
+    # Coordinate transformations
+    # --------------------------------------------------------
+
+    function X&#40;x&#41;
+        return left &#43; &#40;x - xmin&#41; / &#40;xmax - xmin&#41; * &#40;right - left&#41;
+    end
+
+    function Y&#40;y, ymin, ymax, ytop&#41;
+        return ytop &#43; panel_height -
+               &#40;y - ymin&#41; / &#40;ymax - ymin&#41; * panel_height
+    end
+
+    # --------------------------------------------------------
+    # Axis limits
+    # --------------------------------------------------------
+
+    function limits&#40;data; include_zero&#61;false&#41;
+        lo, hi &#61; extrema&#40;data&#41;
+
+        if include_zero
+            lo &#61; min&#40;lo, 0.0&#41;
+            hi &#61; max&#40;hi, 0.0&#41;
+        end
+
+        span &#61; hi - lo
+
+        if span &#61;&#61; 0.0
+            span &#61; max&#40;abs&#40;lo&#41;, 1.0&#41;
+        end
+
+        padding &#61; 0.08 * span
+
+        return lo - padding, hi &#43; padding
+    end
+
+    fmt&#40;x&#41; &#61; @sprintf&#40;&quot;&#37;.4g&quot;, x&#41;
+
+    # --------------------------------------------------------
+    # Polyline coordinates
+    # --------------------------------------------------------
+
+    function points&#40;x, y, ymin, ymax, ytop&#41;
+        return join&#40;
+            &#40;
+                @sprintf&#40;
+                    &quot;&#37;.2f,&#37;.2f&quot;,
+                    X&#40;xi&#41;,
+                    Y&#40;yi, ymin, ymax, ytop&#41;
+                &#41;
+                for &#40;xi, yi&#41; in zip&#40;x, y&#41;
+            &#41;,
+            &quot; &quot;
+        &#41;
+    end
+
+    # --------------------------------------------------------
+    # Panel definitions
+    # --------------------------------------------------------
+
+    panels &#61; &#91;
+        &#40;
+            θ,
+            &quot;Angular displacement&quot;,
+            &quot;θ &#40;rad&#41;&quot;,
+            &quot;#1565c0&quot;
+        &#41;,
+        &#40;
+            ω,
+            &quot;Angular velocity&quot;,
+            &quot;dθ/dt &#40;rad/s&#41;&quot;,
+            &quot;#d32f2f&quot;
+        &#41;,
+        &#40;
+            E,
+            &quot;Total energy &#40;Hamiltonian&#41;&quot;,
+            &quot;H &#40;J&#41;&quot;,
+            &quot;#388e3c&quot;
+        &#41;
+    &#93;
+
+    # --------------------------------------------------------
+    # Write SVG
+    # --------------------------------------------------------
+
+    open&#40;filename, &quot;w&quot;&#41; do io
+
+        print&#40;io, &quot;&quot;&quot;
+        &lt;?xml version&#61;&quot;1.0&quot; encoding&#61;&quot;UTF-8&quot;?&gt;
+        &lt;svg xmlns&#61;&quot;http://www.w3.org/2000/svg&quot;
+             width&#61;&quot;&#36;width&quot;
+             height&#61;&quot;&#36;height&quot;
+             viewBox&#61;&quot;0 0 &#36;width &#36;height&quot;&gt;
+
+        &lt;style&gt;
+            text &#123;
+                font-family: sans-serif;
+                fill: #222;
+            &#125;
+
+            .title &#123;
+                font-size: 19px;
+                font-weight: bold;
+            &#125;
+
+            .axis-label &#123;
+                font-size: 15px;
+            &#125;
+
+            .tick-label &#123;
+                font-size: 12px;
+                fill: #444;
+            &#125;
+
+            .grid &#123;
+                stroke: #dddddd;
+                stroke-width: 1;
+            &#125;
+
+            .axis &#123;
+                stroke: #222;
+                stroke-width: 1.5;
+            &#125;
+
+            .data &#123;
+                fill: none;
+                stroke-width: 2;
+                stroke-linejoin: round;
+                stroke-linecap: round;
+            &#125;
+
+            .reference &#123;
+                fill: none;
+                stroke: #222;
+                stroke-width: 1.5;
+                stroke-dasharray: 7 5;
+            &#125;
+
+            .legend &#123;
+                font-size: 13px;
+            &#125;
+        &lt;/style&gt;
+
+        &lt;rect width&#61;&quot;100&#37;&quot; height&#61;&quot;100&#37;&quot; fill&#61;&quot;white&quot;/&gt;
+
+        &lt;text x&#61;&quot;&#36;&#40;width / 2&#41;&quot; y&#61;&quot;35&quot;
+              text-anchor&#61;&quot;middle&quot;
+              font-size&#61;&quot;23&quot;
+              font-weight&#61;&quot;bold&quot;&gt;
+            Simple pendulum — Yoshida 4th-order integrator
+        &lt;/text&gt;
+        &quot;&quot;&quot;&#41;
+
+        # ----------------------------------------------------
+        # Draw each panel
+        # ----------------------------------------------------
+
+        for &#40;i, &#40;data, title, ylabel, colour&#41;&#41; in enumerate&#40;panels&#41;
+
+            ytop &#61; top &#43; &#40;i - 1&#41; * &#40;panel_height &#43; panel_gap&#41;
+
+            ymin, ymax &#61; limits&#40;
+                data;
+                include_zero &#61; &#40;i &#61;&#61; 3&#41;
+            &#41;
+
+            # Centre each panel title over its plotting area.
+            panel_centre &#61; &#40;left &#43; right&#41; / 2
+
+            println&#40;io, &quot;&quot;&quot;
+            &lt;text class&#61;&quot;title&quot;
+                  x&#61;&quot;&#36;panel_centre&quot;
+                  y&#61;&quot;&#36;&#40;ytop - 18&#41;&quot;
+                  text-anchor&#61;&quot;middle&quot;&gt;
+                &#36;title
+            &lt;/text&gt;
+            &quot;&quot;&quot;&#41;
+
+            # Horizontal grid lines and y-axis tick labels
+            for j in 0:4
+                fraction &#61; j / 4
+                yvalue &#61; ymin &#43; fraction * &#40;ymax - ymin&#41;
+                ypos &#61; Y&#40;yvalue, ymin, ymax, ytop&#41;
+
+                println&#40;io, &quot;&quot;&quot;
+                &lt;line class&#61;&quot;grid&quot;
+                      x1&#61;&quot;&#36;left&quot; y1&#61;&quot;&#36;ypos&quot;
+                      x2&#61;&quot;&#36;right&quot; y2&#61;&quot;&#36;ypos&quot;/&gt;
+
+                &lt;text class&#61;&quot;tick-label&quot;
+                      x&#61;&quot;&#36;&#40;left - 12&#41;&quot;
+                      y&#61;&quot;&#36;&#40;ypos &#43; 4&#41;&quot;
+                      text-anchor&#61;&quot;end&quot;&gt;
+                    &#36;&#40;fmt&#40;yvalue&#41;&#41;
+                &lt;/text&gt;
+                &quot;&quot;&quot;&#41;
+            end
+
+            # Vertical grid lines and x-axis tick labels
+            for j in 0:5
+                fraction &#61; j / 5
+                xvalue &#61; xmin &#43; fraction * &#40;xmax - xmin&#41;
+                xpos &#61; X&#40;xvalue&#41;
+
+                println&#40;io, &quot;&quot;&quot;
+                &lt;line class&#61;&quot;grid&quot;
+                      x1&#61;&quot;&#36;xpos&quot; y1&#61;&quot;&#36;ytop&quot;
+                      x2&#61;&quot;&#36;xpos&quot; y2&#61;&quot;&#36;&#40;ytop &#43; panel_height&#41;&quot;/&gt;
+
+                &lt;text class&#61;&quot;tick-label&quot;
+                      x&#61;&quot;&#36;xpos&quot;
+                      y&#61;&quot;&#36;&#40;ytop &#43; panel_height &#43; 20&#41;&quot;
+                      text-anchor&#61;&quot;middle&quot;&gt;
+                    &#36;&#40;fmt&#40;xvalue&#41;&#41;
+                &lt;/text&gt;
+                &quot;&quot;&quot;&#41;
+            end
+
+            # Axes
+            println&#40;io, &quot;&quot;&quot;
+            &lt;line class&#61;&quot;axis&quot;
+                  x1&#61;&quot;&#36;left&quot; y1&#61;&quot;&#36;ytop&quot;
+                  x2&#61;&quot;&#36;left&quot; y2&#61;&quot;&#36;&#40;ytop &#43; panel_height&#41;&quot;/&gt;
+
+            &lt;line class&#61;&quot;axis&quot;
+                  x1&#61;&quot;&#36;left&quot; y1&#61;&quot;&#36;&#40;ytop &#43; panel_height&#41;&quot;
+                  x2&#61;&quot;&#36;right&quot; y2&#61;&quot;&#36;&#40;ytop &#43; panel_height&#41;&quot;/&gt;
+            &quot;&quot;&quot;&#41;
+
+            # Vertical axis label
+            label_x &#61; 28
+            label_y &#61; ytop &#43; panel_height / 2
+
+            println&#40;io, &quot;&quot;&quot;
+            &lt;text class&#61;&quot;axis-label&quot;
+                  x&#61;&quot;&#36;label_x&quot;
+                  y&#61;&quot;&#36;label_y&quot;
+                  text-anchor&#61;&quot;middle&quot;
+                  transform&#61;&quot;rotate&#40;-90 &#36;label_x &#36;label_y&#41;&quot;&gt;
+                &#36;ylabel
+            &lt;/text&gt;
+            &quot;&quot;&quot;&#41;
+
+            # ------------------------------------------------
+            # Hamiltonian reference line and legend
+            # ------------------------------------------------
+
+            if i &#61;&#61; 3
+
+                yzero &#61; Y&#40;0.0, ymin, ymax, ytop&#41;
+
+                println&#40;io, &quot;&quot;&quot;
+                &lt;line class&#61;&quot;reference&quot;
+                      x1&#61;&quot;&#36;left&quot; y1&#61;&quot;&#36;yzero&quot;
+                      x2&#61;&quot;&#36;right&quot; y2&#61;&quot;&#36;yzero&quot;/&gt;
+
+                &lt;line class&#61;&quot;reference&quot;
+                      x1&#61;&quot;&#36;&#40;right &#43; 10&#41;&quot; y1&#61;&quot;&#36;&#40;ytop &#43; 5&#41;&quot;
+                      x2&#61;&quot;&#36;&#40;right &#43; 45&#41;&quot; y2&#61;&quot;&#36;&#40;ytop &#43; 5&#41;&quot;/&gt;
+
+                &lt;text class&#61;&quot;legend&quot;
+                      x&#61;&quot;&#36;&#40;right &#43; 55&#41;&quot;
+                      y&#61;&quot;&#36;&#40;ytop &#43; 9&#41;&quot;&gt;
+                    Exact Hamiltonian &#61; 0 J
+                &lt;/text&gt;
+                &quot;&quot;&quot;&#41;
+            end
+
+            # ------------------------------------------------
+            # Data curve
+            # ------------------------------------------------
+
+            polyline &#61; points&#40;t, data, ymin, ymax, ytop&#41;
+
+            println&#40;io, &quot;&quot;&quot;
+            &lt;polyline class&#61;&quot;data&quot;
+                      stroke&#61;&quot;&#36;colour&quot;
+                      points&#61;&quot;&#36;polyline&quot;/&gt;
+            &quot;&quot;&quot;&#41;
+
+        end
+
+        # Shared horizontal axis label
+        println&#40;io, &quot;&quot;&quot;
+        &lt;text class&#61;&quot;axis-label&quot;
+              x&#61;&quot;&#36;&#40;left &#43; &#40;right - left&#41; / 2&#41;&quot;
+              y&#61;&quot;830&quot;
+              text-anchor&#61;&quot;middle&quot;&gt;
+            Time &#40;s&#41;
+        &lt;/text&gt;
+
+        &lt;/svg&gt;
+        &quot;&quot;&quot;&#41;
+
+    end
+
+    println&#40;&quot;Saved SVG plot to: &#36;filename&quot;&#41;
+end
+
+# &#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;
+# Export plot
+# &#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;
+
+save_pendulum_svg&#40;
+    &quot;pendulum_symplectic_yoshida.svg&quot;,
+    t,
+    θ,
+    ω,
+    E
+&#41;</code></pre>
+<figure id="symplecticyoshidaplot" style="float: right;"><img src="/pendulum_symplectic_yoshida.svg" width="100%"/><figcaption>Simple pendulum plots for symplectic Yoshida&#39;s fourth-order method solution.</figcaption></figure>
+<section class="reference-list" aria-labelledby="reference-list-title"><h1 id="reference-list-title">Reference list</h1><ul style="list-style:none;margin:0;padding-left:0;"><li id="reference-796f73686964615f636f6e737472756374696f6e5f31393930" style="padding-left:2em;text-indent:-2em;">Yoshida, H. (1990). <a href="https://www.sciencedirect.com/science/article/pii/0375960190900923">Construction of higher order symplectic integrators</a>. <em>Physics Letters A</em>, <em>150</em>(5), 262-268. <a href="https://doi.org/10.1016/0375-9601(90)90092-3">https://doi.org/10.1016/0375-9601(90)90092-3</a></li></ul></section><div class="page-foot">
+  <div class="copyright">
+    &copy; Brenton Horne. I do not claim to be infallible, so feel free to open <a href="https://github.com/fusion809/fusion809.github.io/issues/new">issues</a> or <a href="https://github.com/fusion809/fusion809.github.io/pulls">pull requests</a> on GitHub if you notice flaws or things that can be improved. 
+<br/>I favour Oxford spelling, so if you notice I generally use different spelling to Australian spelling, that is probably why.
+<br/><a href="/">Homepage</a>. Source code: <a href="https://github.com/fusion809/fusion809.github.io">https://github.com/fusion809/fusion809.github.io</a>.
+<br/>Website built with <a href="https://github.com/tlienart/Franklin.jl">Franklin.jl</a>.
+<br/>
+  <button type='button' class='collapsible'>Show content pages list</button>
+<div class='content'><p>
+<h3 style="text-indent: 0%">Mathematical solver and related pages</h3>
+<h4 style="text-indent: 0%; margin-inline-start: 0px;">Partial differential equation solver (non-interactive)</h4>
+<a href="/heatEqAttempt/" style="font-weight: bold;">Heat equation solver</a>
+<h4 style="text-indent: 0%; margin-inline-start: 0px;">Ordinary differential equation solvers (interactive)</h4>
+<ul class="flexcols">
+    <li><a href="/Chen/">Chen system solver</a></li>
+    <li><a href="/coupledDuffing/">Coupled Duffing equations solver</a></li>
+    <li><a href="/doubleElasticPendulum/">Double elastic pendulum solver</a></li>
+    <li><a href="/doublePendulum/">Double pendulum solver</a></li>
+    <li><a href="/Duffing/">Duffing equations solver</a></li>
+    <li><a href="/elasticPendulum/">Elastic pendulum solver</a></li>
+    <li><a href="/Lorenz/">Lorenz equations solver</a></li>
+    <li><a href="/LotkaVolterra/">Lotka-Volterra equations solver</a></li>
+    <li><a href="/projectile/">Projectile motion solver</a></li>
+    <li><a href="/Rabinovich-Fabrikant/">Rabinovich-Fabrikant equations solver</a></li>
+    <li><a href="/Rossler/">R&ouml;ssler system solver</a></li>
+    <li><a href="/SEIRS/">SEIRS system solver</a></li>
+    <li><a href="/simplePendulum/wErrorAnalysis">Simple pendulum simulator with error analysis</a></li>
+    <li><a href="/simplePendulum/woErrorAnalysis">Simple pendulum simulator without error analysis</a></li>
+    <li><a href="/singlePendulum/">Single pendulum: solver/equations derivation</a></li>
+    <li><a href="/SIR/">SIR system solver</a></li>
+    <li><a href="/triplePendulum/">Triple pendulum solver</a></li>
+</ul>
+<div style="text-indent: 0%;"><a href="/simplex/" style="font-weight: bold;">Simplex linear programme solver</a>
+    (interactive)</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Complex analysis pages</h3>
+    <ul class="flexcols">
+        <li><a href="/complexAnalysis/circleR2RedditInt/">Contour integration with a pole on the contour itself</a></li>
+        <li><a href="/complexAnalysis/x2cosmxoverx4pa4sq/">Evaluating \(\displaystyle \int_{-\infty}^{\infty} \dfrac{x^2\cos{mx}}{(x^4+a^4)^2} dx\) using contour integration</a></li>
+        <li><a href="/complexAnalysis/sinxoverxtimesx8plusa8/">Evaluating \(\displaystyle \int_{-\infty}^{\infty} \dfrac{\sin{mx}}{x(x^8+a^8)} dx\) using contour integration</a></li>
+    </ul>
+</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Numerical mathematics</h3>
+    <ul class="flexcols">
+        <li><a href="/sqrt/">Root finding without a calculator</a></li>
+        <li><a href="/RKF45/">Runge-Kutta-Fehlberg 4/5th-order method</a></li>
+    </ul>
+</div>
+<div class="clearfix">
+    <h3 style="text-indent: 0%">Lagrangian mechanics pages</h3>
+    <ul class="flexcols">
+        <li><a href="/doubleElasticPendulum/derivation/">Double elastic pendulum with dissipation.</a></li>
+        <li><a href="/doublePendulum/derivation/">Double pendulum with dissipation and massive rods.</a></li>
+        <li><a href="/fidello/">An introduction to university physics for Fidello.</a></li>
+        <li><a href="/downhill-descent/">Modelling downhill descent with particular reference to Castle Hill.</a></li>
+        <li><a href="/triplePendulum/derivation/">Derivation of the equations of motion of the triple pendulum.</a></li>
+    </ul>
+</div>
+<div class="clearfix" style="width: 100%;"><h3 style="text-indent: 0%">Other mathematics</h3>
+    <ul class="flexcols">
+        <li><a href="/FunctionIntegrator/">FunctionIntegrator.jl package description page</a></li>
+        <li><a href="/STV+/">Proposed electoral system: single transferable vote plus</a></li>
+    </ul>
+</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Education, my personal opinion largely</h3>
+<ul class="flexcols">
+    <li><a href="/advice_for_wannabe_PhD_students/">Advice for undergraduate students wishing to study a PhD.</a></li>
+    <li><a href="/PhD_entry_article/">Meeting the entry requirements of Australian PhD programmes</a></li>
+    <li><a href="/Australian_education_system/">The Australian education system with a particular focus on the Queensland education system</a></li>
+</ul>
+</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Linux</h3>
+    <ul>
+        <li><a href="/Linux/Linux-distros-comparison/">Linux distributions: identifying the ideal use cases.</a></li>
+        <li><a href="/LFS/">Linux From Scratch (LFS) virtual machine (VM)</a></li>
+    </ul>
+</div>
+</p></div>
+
+
+<!-- JS at the bottom -->
+<script>
+  var coll = document.getElementsByClassName("collapsible");
+  var i;
+
+  for (i = 0; i < coll.length; i++) {
+    coll[i].addEventListener("click", function () {
+      this.classList.toggle("active");
+      var content = this.nextElementSibling;
+      if (content.style.display === "block") {
+        content.style.display = "none";
+      } else {
+        content.style.display = "block";
+      }
+    });
+  }
+</script>
+    <br/>Last modified: 16 December 2026.
+  </div>
+</div>
+</div><!-- CONTENT ENDS HERE -->
+      </div> <!-- end of id=main -->
+  </div> <!-- end of id=layout -->
+  <script src="/libs/pure/ui.min.js"></script>
+  
+      <script src="/libs/katex/katex.min.js"></script>
+<script src="/libs/katex/auto-render.min.js"></script>
+<script>renderMathInElement(document.body, { throwOnError: false })</script>
+
+  
+  
+  <script src="/libs/common/codeListings.js"></script>
+</body>
+</html>

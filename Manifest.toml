@@ -407,10 +407,10 @@ version = "2.8.0"
 
 [[deps.Conda]]
 deps = ["Downloads", "JSON", "VersionParsing"]
-git-tree-sha1 = "8f06b0cfa4c514c7b9546756dbae91fcfbc92dc9"
+git-tree-sha1 = "500aa1e60c685582a4dd54376fb5ca7ac0397df3"
 registries = "General"
 uuid = "8f4d0f93-b110-5947-807f-2305c1781a2d"
-version = "1.10.3"
+version = "1.10.4"
 
 [[deps.CondaPkg]]
 deps = ["JSON3", "Markdown", "MicroMamba", "Pidfile", "Pkg", "Preferences", "Scratch", "TOML", "pixi_jll"]

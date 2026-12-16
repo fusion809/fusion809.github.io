@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+   <link rel="stylesheet" href="/libs/katex/katex.min.css">
+ 
+  
+  <link rel="stylesheet" href="/css/franklin.css">
+<link rel="stylesheet" href="/css/pure.css">
+<!--<link rel="stylesheet" href="/css/side-menu.css">-->
+<!-- style adjustments -->
+<!--The width specified in frankin content under @media determines how wide the website is-->
+<style>
+.franklin-content{padding:0px;}
+@media (min-width: 940px) {
+  .franklin-content {width: 100%; margin: 0px; padding-left:  1px}
+}
+</style>
+<link rel="icon" href="/assets/favicon.png">
+
+  <script src="/libs/common/navPanel.js"></script>
+  
+   <title>Tag</title> 
+  
+  
+  
+</head>
+
+    <div id="layout">
+  <!-- Menu toggle / hamburger icon -->
+  <div id="main"> <!-- Closed in foot -->
+    <div class="header">
+      <h1>Tag</h1>
+    </div>
+
+    <!-- TOC Sidebar -->
+    <div id="toc-toggle">
+      <button onclick="toggleTOC()">Navigation</button>
+    </div>
+
+    <nav id="toc-panel">
+    </nav>
+
+    <!-- Content appended here --><div class="franklin-content"><h2 id="derivation"><a href="#derivation" class="header-anchor">Derivation</a></h2>
+<figure id="stationary-action" style="float: right;"><img src="/fidello/svg/Stationary%20action.svg" width="400px"/><figcaption>Some of the paths a system could take.</figcaption></figure>
+<p>The derivation of Equations <span class="eqref">(<b>??</b>)</span> requires knowledge of a field of mathematics known as the calculus of variations as well as a physics principle known as the stationary action principle. I will provide my own derivation here; although, I would suggest checking out <a href="https://www.youtube.com/watch?v&#61;Q10_srZ-pbs">Veritasium&#39;s video on this topic</a> as it provides a more accessible introduction to this topic.</p>
+<p>There is a quantity known as the action &mdash; which is denoted as \(S\) &mdash; that is defined as:</p>
+<a id="act" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
+S &\stackrel{\text{def}}{=} \int_{t_0}^{t_f} L(q_i, \dot{q}_i, t) dt. \tag{1}
+\end{align}\]</div>
+<p>One interesting property of the action is that nature consistently sets it to its stationary point, and this is regardless of context. Regardless of whether we are examining the motion of planets with Newton&#39;s second law, or studying the behaviour of black holes with general relativity, or checking out the behaviour of subatomic particles, there is always an action that is at its stationary point. If you would like an explanation for how this arises in classical mechanics, I suggest checking out <a href="https://www.youtube.com/watch?v&#61;QbnkIdw0HJQ">this excellent video</a> by Dr Jorge S Diaz. Traditionally, this stationary point is typically thought of as a minimum &#40;hence why this is also known as the principle of <strong>least</strong> action&#41;, but strictly speaking it is not always a minimum. </p>
+<p>Of all the paths that an object could explore, the one that it actually explores is the one that sets the action to its stationary point. Figure <a class="figref" href="#stationary-action"></a> provides some example paths that we examine when applying the principle of stationary action. In the terminology of the calculus of variations, we can express the fact the action is at its stationary point as:</p>
+<a id="deltas" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
+\delta S &= 0. \tag{2}
+\end{align}\]</div>
+<p>This is analogous to saying, in regular calculus, that our function&#39;s first derivative is zero. Which, as you may remember from your maths classes, is an equation we can solve to find the stationary point&#40;s&#41; of our function. The difference is that \(S\) is not a function that takes some value of an independent variable &#40;e.g. \(x\)&#41; and returns a value, instead \(S\) is a <em>functional</em>. Which means that it takes a function as its input and returns a value. In this case, the function it takes as its input are the \(q_i(t)\) that specify our path. This is what distinguishes calculus of variations from regular calculus. In calculus of variations, we are working with functionals, whereas in regular calculus we are working with functions. </p>
+<p>Say we add functions \(\delta q_i\) to \(q_i\), thereby adjusting the path our object takes. Crucially, however, the end times and end points of our path will be unchanged. The new, adjusted action we will denote by \(S'\) and it is:</p>
+<div class="nonumber">\[\begin{aligned}
+S' &= \int_{t_0}^{t_f} L(q_i+\delta q_i, \dot{q}_i+\delta \dot{q}_i, t) dt 
+\end{aligned}\]</div>
+<p>We will expand \(L\) using the first couple of terms of its Taylor series around \(a=q_i\) and \(a=\dot{q}_i\) &#40;we have multiple \(a\)s as our function depends on multiple variables&#41;:</p>
+<div class="nonumber">\[\begin{aligned}
+S' &\approx \int_{t_0}^{t_f} L(q_i, \dot{q}_i, t) + \sum_{i=1}^n\dfrac{\partial L}{\partial q_i} \delta q_i + \dfrac{\partial L}{\partial \dot{q}_i}\delta \dot{q}_i dt. 
+\end{aligned}\]</div>
+<p>Next, we will apply integration by parts to the \(\dfrac{\partial L}{\partial \dot{q}_i}\delta \dot{q}_i\) term:</p>
+<div class="nonumber">\[\begin{aligned}
+S' &\approx \int_{t_0}^{t_f} L(q_i, \dot{q}_i, t) + \sum_{i=1}^n\dfrac{\partial L}{\partial q_i} \delta q_i dt + \left[\sum_{i=1}^n\dfrac{\partial L}{\partial \dot{q}_i}\delta q_i\right]_{t_0}^{t_f} - \int_{t_0}^{t_f} \sum_{i=1}^n\dfrac{d}{dt} \dfrac{\partial L}{\partial \dot{q}_i}\delta q_i dt. 
+\end{aligned}\]</div>
+<p>At the end times of our path, \(\delta q_i\) should be zero, as the endpoints are fixed. Hence the term \(\left[\dfrac{\partial L}{\partial \dot{q}_i}\delta q_i\right]_{t_0}^{t_f}\) should evaluate to zero. Our expression then simplifies to:</p>
+<div class="nonumber">\[\begin{aligned}
+S' &\approx \int_{t_0}^{t_f} L(q_i, \dot{q}_i, t) + \sum_{i=1}^n\dfrac{\partial L}{\partial q_i} \delta q_i dt - \int_{t_0}^{t_f} \sum_{i=1}^n\dfrac{d}{dt} \dfrac{\partial L}{\partial \dot{q}_i}\delta q_i dt  \\
+&\approx \int_{t_0}^{t_f} L(q_i, \dot{q}_i, t) + \sum_{i=1}^n\delta q_i \left(\dfrac{\partial L}{\partial q_i} - \dfrac{d}{dt} \dfrac{\partial L}{\partial \dot{q}_i}\right) dt. 
+\end{aligned}\]</div>
+<p>The first of these terms is present in \(S\), too. Hence:</p>
+<div class="nonumber">\[\begin{aligned}
+S' - S &\approx \int_{t_0}^{t_f}\sum_{i=1}^n\delta q_i \left(\dfrac{\partial L}{\partial q_i} - \dfrac{d}{dt} \dfrac{\partial L}{\partial \dot{q}_i}\right) dt. 
+\end{aligned}\]</div>
+<p>We can denote this first-order approximation to how much \(S\) changes as \(\delta S\). It is a first-order approximation as this is the highest power of \(\delta q_i\) and \(\delta \dot{q}_i\) it depends on. First order also describes the highest order derivatives of \(L\) with respect to \(q_i\) and \(\dot{q}_i\) that our approximation depends upon. Hence:</p>
+<a id="deltasele" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
+\delta S &= \int_{t_0}^{t_f} \sum_{i=1}^n\delta q_i \left(\dfrac{\partial L}{\partial q_i} - \dfrac{d}{dt} \dfrac{\partial L}{\partial \dot{q}_i}\right) dt. \tag{3}
+\end{align}\]</div>
+<p>Hence \(\delta S\) will equal zero irrespective of \(\delta q_i\) if and only if Equations <span class="eqref">(<b>??</b>)</span> hold. Hence from setting \(\delta S=0\) we get the Euler-Lagrange equations. </p>
+<div class="page-foot">
+  <div class="copyright">
+    &copy; Brenton Horne. I do not claim to be infallible, so feel free to open <a href="https://github.com/fusion809/fusion809.github.io/issues/new">issues</a> or <a href="https://github.com/fusion809/fusion809.github.io/pulls">pull requests</a> on GitHub if you notice flaws or things that can be improved. 
+<br/>I favour Oxford spelling, so if you notice I generally use different spelling to Australian spelling, that is probably why.
+<br/><a href="/">Homepage</a>. Source code: <a href="https://github.com/fusion809/fusion809.github.io">https://github.com/fusion809/fusion809.github.io</a>.
+<br/>Website built with <a href="https://github.com/tlienart/Franklin.jl">Franklin.jl</a>.
+<br/>
+  <button type='button' class='collapsible'>Show content pages list</button>
+<div class='content'><p>
+<h3 style="text-indent: 0%">Mathematical solver and related pages</h3>
+<h4 style="text-indent: 0%; margin-inline-start: 0px;">Partial differential equation solver (non-interactive)</h4>
+<a href="/heatEqAttempt/" style="font-weight: bold;">Heat equation solver</a>
+<h4 style="text-indent: 0%; margin-inline-start: 0px;">Ordinary differential equation solvers (interactive)</h4>
+<ul class="flexcols">
+    <li><a href="/Chen/">Chen system solver</a></li>
+    <li><a href="/coupledDuffing/">Coupled Duffing equations solver</a></li>
+    <li><a href="/doubleElasticPendulum/">Double elastic pendulum solver</a></li>
+    <li><a href="/doublePendulum/">Double pendulum solver</a></li>
+    <li><a href="/Duffing/">Duffing equations solver</a></li>
+    <li><a href="/elasticPendulum/">Elastic pendulum solver</a></li>
+    <li><a href="/Lorenz/">Lorenz equations solver</a></li>
+    <li><a href="/LotkaVolterra/">Lotka-Volterra equations solver</a></li>
+    <li><a href="/projectile/">Projectile motion solver</a></li>
+    <li><a href="/Rabinovich-Fabrikant/">Rabinovich-Fabrikant equations solver</a></li>
+    <li><a href="/Rossler/">R&ouml;ssler system solver</a></li>
+    <li><a href="/SEIRS/">SEIRS system solver</a></li>
+    <li><a href="/simplePendulum/wErrorAnalysis">Simple pendulum simulator with error analysis</a></li>
+    <li><a href="/simplePendulum/woErrorAnalysis">Simple pendulum simulator without error analysis</a></li>
+    <li><a href="/singlePendulum/">Single pendulum: solver/equations derivation</a></li>
+    <li><a href="/SIR/">SIR system solver</a></li>
+    <li><a href="/triplePendulum/">Triple pendulum solver</a></li>
+</ul>
+<div style="text-indent: 0%;"><a href="/simplex/" style="font-weight: bold;">Simplex linear programme solver</a>
+    (interactive)</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Complex analysis pages</h3>
+    <ul class="flexcols">
+        <li><a href="/complexAnalysis/circleR2RedditInt/">Contour integration with a pole on the contour itself</a></li>
+        <li><a href="/complexAnalysis/x2cosmxoverx4pa4sq/">Evaluating \(\displaystyle \int_{-\infty}^{\infty} \dfrac{x^2\cos{mx}}{(x^4+a^4)^2} dx\) using contour integration</a></li>
+        <li><a href="/complexAnalysis/sinxoverxtimesx8plusa8/">Evaluating \(\displaystyle \int_{-\infty}^{\infty} \dfrac{\sin{mx}}{x(x^8+a^8)} dx\) using contour integration</a></li>
+    </ul>
+</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Numerical mathematics</h3>
+    <ul class="flexcols">
+        <li><a href="/sqrt/">Root finding without a calculator</a></li>
+        <li><a href="/RKF45/">Runge-Kutta-Fehlberg 4/5th-order method</a></li>
+    </ul>
+</div>
+<div class="clearfix">
+    <h3 style="text-indent: 0%">Lagrangian mechanics pages</h3>
+    <ul class="flexcols">
+        <li><a href="/doubleElasticPendulum/derivation/">Double elastic pendulum with dissipation.</a></li>
+        <li><a href="/doublePendulum/derivation/">Double pendulum with dissipation and massive rods.</a></li>
+        <li><a href="/fidello/">An introduction to university physics for Fidello.</a></li>
+        <li><a href="/downhill-descent/">Modelling downhill descent with particular reference to Castle Hill.</a></li>
+        <li><a href="/triplePendulum/derivation/">Derivation of the equations of motion of the triple pendulum.</a></li>
+    </ul>
+</div>
+<div class="clearfix" style="width: 100%;"><h3 style="text-indent: 0%">Other mathematics</h3>
+    <ul class="flexcols">
+        <li><a href="/FunctionIntegrator/">FunctionIntegrator.jl package description page</a></li>
+        <li><a href="/STV+/">Proposed electoral system: single transferable vote plus</a></li>
+    </ul>
+</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Education, my personal opinion largely</h3>
+<ul class="flexcols">
+    <li><a href="/advice_for_wannabe_PhD_students/">Advice for undergraduate students wishing to study a PhD.</a></li>
+    <li><a href="/PhD_entry_article/">Meeting the entry requirements of Australian PhD programmes</a></li>
+    <li><a href="/Australian_education_system/">The Australian education system with a particular focus on the Queensland education system</a></li>
+</ul>
+</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Linux</h3>
+    <ul>
+        <li><a href="/Linux/Linux-distros-comparison/">Linux distributions: identifying the ideal use cases.</a></li>
+        <li><a href="/LFS/">Linux From Scratch (LFS) virtual machine (VM)</a></li>
+    </ul>
+</div>
+</p></div>
+
+
+<!-- JS at the bottom -->
+<script>
+  var coll = document.getElementsByClassName("collapsible");
+  var i;
+
+  for (i = 0; i < coll.length; i++) {
+    coll[i].addEventListener("click", function () {
+      this.classList.toggle("active");
+      var content = this.nextElementSibling;
+      if (content.style.display === "block") {
+        content.style.display = "none";
+      } else {
+        content.style.display = "block";
+      }
+    });
+  }
+</script>
+    <br/>Last modified: 16 December 2026.
+  </div>
+</div>
+</div><!-- CONTENT ENDS HERE -->
+      </div> <!-- end of id=main -->
+  </div> <!-- end of id=layout -->
+  <script src="/libs/pure/ui.min.js"></script>
+  
+      <script src="/libs/katex/katex.min.js"></script>
+<script src="/libs/katex/auto-render.min.js"></script>
+<script>renderMathInElement(document.body, { throwOnError: false })</script>
+
+  
+  
+  <script src="/libs/common/codeListings.js"></script>
+</body>
+</html>

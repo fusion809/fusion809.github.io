@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+   <link rel="stylesheet" href="/libs/katex/katex.min.css">
+ 
+  
+  <link rel="stylesheet" href="/css/franklin.css">
+<link rel="stylesheet" href="/css/pure.css">
+<!--<link rel="stylesheet" href="/css/side-menu.css">-->
+<!-- style adjustments -->
+<!--The width specified in frankin content under @media determines how wide the website is-->
+<style>
+.franklin-content{padding:0px;}
+@media (min-width: 940px) {
+  .franklin-content {width: 100%; margin: 0px; padding-left:  1px}
+}
+</style>
+<link rel="icon" href="/assets/favicon.png">
+
+  <script src="/libs/common/navPanel.js"></script>
+  
+   <title>Tag</title> 
+  
+  
+  
+</head>
+
+    <div id="layout">
+  <!-- Menu toggle / hamburger icon -->
+  <div id="main"> <!-- Closed in foot -->
+    <div class="header">
+      <h1>Tag</h1>
+    </div>
+
+    <!-- TOC Sidebar -->
+    <div id="toc-toggle">
+      <button onclick="toggleTOC()">Navigation</button>
+    </div>
+
+    <nav id="toc-panel">
+    </nav>
+
+    <!-- Content appended here --><div class="franklin-content"><h1 id="differential_equations"><a href="#differential_equations" class="header-anchor">Differential equations</a></h1>
+<p>As this article involves a lot of differential equations, I thought I should cover how we categorize and solve differential equations. Originally, this was in the prerequisite mathematics section but given how important differential equations are in physics, I decided to give it its own separate section. This is definitely not intended to be a comprehensive covering of this topic. As this is a topic so broad that entire textbooks are written about even just one method for solving differential equations. </p>
+<p>Differential equations are equations that involve the derivatives of a function and typically the aim in solving them is to determine the original function they pertain to. For instance, say you had the uncoupled, linear, homogeneous, first-order ordinary differential equation:</p>
+<a id="firstde" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
+y' &= y. \tag{1}
+\end{align}\]</div>
+<p>Our aim would be to determine what \(y\) is. </p>
+<p>I also showed you this equation to clarify some of the terminology we use with regards to differential equations. So why is this equation <em>uncoupled</em>? Because it is a single equation and not a series of differential equations we need to solve simultaneously. Why is this equation <em>linear</em>? Well, it is because there is no term that is nonlinear in \(y\) or its derivative&#40;s&#41;. For instance, if the equation was \(y'=y^2\), that would make it nonlinear because the right-hand side is nonlinear in \(y\). Likewise \(\cos{y'}=y\) is also nonlinear as it is nonlinear in \(y'\). </p>
+<p>Why is it an <em>ordinary</em> differential equation &#40;ODE&#41;? Because there are only ordinary derivatives, not partial derivatives. Why is it <em>homogeneous</em>? Because there are no terms that do not involve \(y\) or its derivative&#40;s&#41;. Why is it <em>first order</em>? Because the highest order derivative in the equation is the first derivative. </p>
+<p>I should also tell you that because differentiating deletes constants from our function, in order to obtain a unique solution to a given differential equation of order \(n\), we need \(n\) additional conditions beyond the differential equation itself. Often these conditions are initial conditions, that is they specify the initial state of our system. In this event, our differential equation is called an initial value problem. For instance, if we wanted to study \(\ddot{x}=-g\) over \(t \in [0, 10]\) then the appropropriate initial conditions could be \(x(0)=50\) and \(\dot{x}(0)=0\), as these specify the initial state of our system. </p>
+<p>Other conditions are possible, too. For instance, boundary conditions could also be used for our ODE \(\ddot{x}=-g\). As the term suggests, boundary conditions involve the values of our function and/or its derivatives at the endpoints &#40;or boundary&#41; of our domain. For this problem, the appropriate boundary conditions could be the values of \(x(0)\) and \(x(10)\). In this case, we would call the problem a boundary value problem. We could also have the conditions \(\dot{x}(2)=50\) and \(x(5)=10\), which together do not really fit neatly into the definitions of either initial or boundary conditions. </p>
+<div class="page-foot">
+  <div class="copyright">
+    &copy; Brenton Horne. I do not claim to be infallible, so feel free to open <a href="https://github.com/fusion809/fusion809.github.io/issues/new">issues</a> or <a href="https://github.com/fusion809/fusion809.github.io/pulls">pull requests</a> on GitHub if you notice flaws or things that can be improved. 
+<br/>I favour Oxford spelling, so if you notice I generally use different spelling to Australian spelling, that is probably why.
+<br/><a href="/">Homepage</a>. Source code: <a href="https://github.com/fusion809/fusion809.github.io">https://github.com/fusion809/fusion809.github.io</a>.
+<br/>Website built with <a href="https://github.com/tlienart/Franklin.jl">Franklin.jl</a>.
+<br/>
+  <button type='button' class='collapsible'>Show content pages list</button>
+<div class='content'><p>
+<h3 style="text-indent: 0%">Mathematical solver and related pages</h3>
+<h4 style="text-indent: 0%; margin-inline-start: 0px;">Partial differential equation solver (non-interactive)</h4>
+<a href="/heatEqAttempt/" style="font-weight: bold;">Heat equation solver</a>
+<h4 style="text-indent: 0%; margin-inline-start: 0px;">Ordinary differential equation solvers (interactive)</h4>
+<ul class="flexcols">
+    <li><a href="/Chen/">Chen system solver</a></li>
+    <li><a href="/coupledDuffing/">Coupled Duffing equations solver</a></li>
+    <li><a href="/doubleElasticPendulum/">Double elastic pendulum solver</a></li>
+    <li><a href="/doublePendulum/">Double pendulum solver</a></li>
+    <li><a href="/Duffing/">Duffing equations solver</a></li>
+    <li><a href="/elasticPendulum/">Elastic pendulum solver</a></li>
+    <li><a href="/Lorenz/">Lorenz equations solver</a></li>
+    <li><a href="/LotkaVolterra/">Lotka-Volterra equations solver</a></li>
+    <li><a href="/projectile/">Projectile motion solver</a></li>
+    <li><a href="/Rabinovich-Fabrikant/">Rabinovich-Fabrikant equations solver</a></li>
+    <li><a href="/Rossler/">R&ouml;ssler system solver</a></li>
+    <li><a href="/SEIRS/">SEIRS system solver</a></li>
+    <li><a href="/simplePendulum/wErrorAnalysis">Simple pendulum simulator with error analysis</a></li>
+    <li><a href="/simplePendulum/woErrorAnalysis">Simple pendulum simulator without error analysis</a></li>
+    <li><a href="/singlePendulum/">Single pendulum: solver/equations derivation</a></li>
+    <li><a href="/SIR/">SIR system solver</a></li>
+    <li><a href="/triplePendulum/">Triple pendulum solver</a></li>
+</ul>
+<div style="text-indent: 0%;"><a href="/simplex/" style="font-weight: bold;">Simplex linear programme solver</a>
+    (interactive)</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Complex analysis pages</h3>
+    <ul class="flexcols">
+        <li><a href="/complexAnalysis/circleR2RedditInt/">Contour integration with a pole on the contour itself</a></li>
+        <li><a href="/complexAnalysis/x2cosmxoverx4pa4sq/">Evaluating \(\displaystyle \int_{-\infty}^{\infty} \dfrac{x^2\cos{mx}}{(x^4+a^4)^2} dx\) using contour integration</a></li>
+        <li><a href="/complexAnalysis/sinxoverxtimesx8plusa8/">Evaluating \(\displaystyle \int_{-\infty}^{\infty} \dfrac{\sin{mx}}{x(x^8+a^8)} dx\) using contour integration</a></li>
+    </ul>
+</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Numerical mathematics</h3>
+    <ul class="flexcols">
+        <li><a href="/sqrt/">Root finding without a calculator</a></li>
+        <li><a href="/RKF45/">Runge-Kutta-Fehlberg 4/5th-order method</a></li>
+    </ul>
+</div>
+<div class="clearfix">
+    <h3 style="text-indent: 0%">Lagrangian mechanics pages</h3>
+    <ul class="flexcols">
+        <li><a href="/doubleElasticPendulum/derivation/">Double elastic pendulum with dissipation.</a></li>
+        <li><a href="/doublePendulum/derivation/">Double pendulum with dissipation and massive rods.</a></li>
+        <li><a href="/fidello/">An introduction to university physics for Fidello.</a></li>
+        <li><a href="/downhill-descent/">Modelling downhill descent with particular reference to Castle Hill.</a></li>
+        <li><a href="/triplePendulum/derivation/">Derivation of the equations of motion of the triple pendulum.</a></li>
+    </ul>
+</div>
+<div class="clearfix" style="width: 100%;"><h3 style="text-indent: 0%">Other mathematics</h3>
+    <ul class="flexcols">
+        <li><a href="/FunctionIntegrator/">FunctionIntegrator.jl package description page</a></li>
+        <li><a href="/STV+/">Proposed electoral system: single transferable vote plus</a></li>
+    </ul>
+</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Education, my personal opinion largely</h3>
+<ul class="flexcols">
+    <li><a href="/advice_for_wannabe_PhD_students/">Advice for undergraduate students wishing to study a PhD.</a></li>
+    <li><a href="/PhD_entry_article/">Meeting the entry requirements of Australian PhD programmes</a></li>
+    <li><a href="/Australian_education_system/">The Australian education system with a particular focus on the Queensland education system</a></li>
+</ul>
+</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Linux</h3>
+    <ul>
+        <li><a href="/Linux/Linux-distros-comparison/">Linux distributions: identifying the ideal use cases.</a></li>
+        <li><a href="/LFS/">Linux From Scratch (LFS) virtual machine (VM)</a></li>
+    </ul>
+</div>
+</p></div>
+
+
+<!-- JS at the bottom -->
+<script>
+  var coll = document.getElementsByClassName("collapsible");
+  var i;
+
+  for (i = 0; i < coll.length; i++) {
+    coll[i].addEventListener("click", function () {
+      this.classList.toggle("active");
+      var content = this.nextElementSibling;
+      if (content.style.display === "block") {
+        content.style.display = "none";
+      } else {
+        content.style.display = "block";
+      }
+    });
+  }
+</script>
+    <br/>Last modified: 16 December 2026.
+  </div>
+</div>
+</div><!-- CONTENT ENDS HERE -->
+      </div> <!-- end of id=main -->
+  </div> <!-- end of id=layout -->
+  <script src="/libs/pure/ui.min.js"></script>
+  
+      <script src="/libs/katex/katex.min.js"></script>
+<script src="/libs/katex/auto-render.min.js"></script>
+<script>renderMathInElement(document.body, { throwOnError: false })</script>
+
+  
+  
+  <script src="/libs/common/codeListings.js"></script>
+</body>
+</html>

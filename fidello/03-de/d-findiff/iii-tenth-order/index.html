@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+   <link rel="stylesheet" href="/libs/katex/katex.min.css">
+ 
+  
+  <link rel="stylesheet" href="/css/franklin.css">
+<link rel="stylesheet" href="/css/pure.css">
+<!--<link rel="stylesheet" href="/css/side-menu.css">-->
+<!-- style adjustments -->
+<!--The width specified in frankin content under @media determines how wide the website is-->
+<style>
+.franklin-content{padding:0px;}
+@media (min-width: 940px) {
+  .franklin-content {width: 100%; margin: 0px; padding-left:  1px}
+}
+</style>
+<link rel="icon" href="/assets/favicon.png">
+
+  <script src="/libs/common/navPanel.js"></script>
+  
+   <title>Tag</title> 
+  
+  
+  
+</head>
+
+    <div id="layout">
+  <!-- Menu toggle / hamburger icon -->
+  <div id="main"> <!-- Closed in foot -->
+    <div class="header">
+      <h1>Tag</h1>
+    </div>
+
+    <!-- TOC Sidebar -->
+    <div id="toc-toggle">
+      <button onclick="toggleTOC()">Navigation</button>
+    </div>
+
+    <nav id="toc-panel">
+    </nav>
+
+    <!-- Content appended here --><div class="franklin-content"><h3 id="tenth-order_example"><a href="#tenth-order_example" class="header-anchor">Tenth-order example</a></h3>
+<p>In Code Listing <span class="code-listing-ref" data-label="findiff10th"><a class="code-listing-number" href="#"></a></span>, we implemented a general method for determining the coefficients in a specified order finite difference estimate of a given order derivative (<a class="citation" data-bib-key="bGV2ZXF1ZV9maW5pdGVfMjAwNw==" data-bib-entry="TGVWZXF1ZSwgUi4gSi4gKDIwMDcpLiA8YSBocmVmPSJodHRwczovL2VwdWJzLnNpYW0ub3JnL2RvaS9ib29rLzEwLjExMzcvMS45NzgwODk4NzE3ODM5Ij48ZW0+RmluaXRlIERpZmZlcmVuY2UgTWV0aG9kcyBmb3IgT3JkaW5hcnkgYW5kIFBhcnRpYWwgRGlmZmVyZW50aWFsIEVxdWF0aW9uczwvZW0+PC9hPi4gU29jaWV0eSBmb3IgSW5kdXN0cmlhbCBhbmQgQXBwbGllZCBNYXRoZW1hdGljcy4=" href="#reference-6c6576657175655f66696e6974655f32303037">LeVeque, 2007, p. 11</a>). </p>
+<p><span class="code-listing-marker" data-label="findiff10th">Implementation of the tenth-order finite difference method for $y''=-y$, $y(0)=y(2\pi)=1$.</span>
+<pre><code class="language-julia">using LinearAlgebra
+using SparseArrays
+using DataFrames
+
+# Generate finite-difference weights using polynomial moments.
+function fdweights&#40;offsets, m&#41;
+    s &#61; length&#40;offsets&#41;
+
+    V &#61; BigFloat&#91;
+        BigFloat&#40;offsets&#91;j&#93;&#41;^&#40;k-1&#41;/factorial&#40;k-1&#41;
+        for k in 1:s, j in 1:s
+    &#93;
+
+    rhs &#61; zeros&#40;BigFloat, s&#41;
+    rhs&#91;m&#43;1&#93; &#61; 1
+    return Float64.&#40;V \ rhs&#41;
+end
+
+function solve_problem&#40;N&#41;
+    h &#61; 2π / N
+
+    A &#61; spzeros&#40;N&#43;1, N&#43;1&#41;
+    b &#61; zeros&#40;N&#43;1&#41;
+
+    # Dirichlet boundary conditions
+    A&#91;1, 1&#93; &#61; 1
+    A&#91;end, end&#93; &#61; 1
+
+    b&#91;1&#93; &#61; 1
+    b&#91;end&#93; &#61; 1
+
+    # Interior finite-difference equations:
+    # y&#39;&#39; &#43; y &#61; 0
+    for i in 1:N-1
+
+        # Select 12 grid points.
+        # The stencil is shifted near the boundaries.
+        start &#61; clamp&#40;i-5, 0, N-11&#41;
+
+        indices &#61; collect&#40;start:start&#43;11&#41;
+        offsets &#61; indices .- i
+
+        weights &#61; fdweights&#40;offsets, 2&#41;
+
+        # Approximate h² y&#39;&#39; &#43; h² y &#61; 0
+        A&#91;i&#43;1, start&#43;1:start&#43;12&#93; .&#61; weights
+        A&#91;i&#43;1, i&#43;1&#93; &#43;&#61; h^2
+    end
+
+    x &#61; collect&#40;LinRange&#40;0, 2π, N&#43;1&#41;&#41;
+
+    # Solve the discretised system
+    y &#61; A \ b
+
+    return x, y, A
+end
+
+# Calculate a numerical solution
+N &#61; 20
+x, y, A &#61; solve_problem&#40;N&#41;
+
+# Compare with cos&#40;x&#41;, one possible exact solution
+y_exact &#61; cos.&#40;x&#41;
+
+df &#61; DataFrame&#40;
+    x &#61; x,
+    Approximation &#61; y,
+    Exact &#61; y_exact,
+    Error &#61; abs.&#40;y .- y_exact&#41;
+&#41;
+
+show&#40;stdout, MIME&#40;&quot;text/plain&quot;&#41;, df&#41;
+
+println&#40;&quot;\nMaximum difference from cos&#40;x&#41;: &quot;,
+        maximum&#40;abs.&#40;y .- y_exact&#41;&#41;&#41;</code></pre> Which produces the output: <p><pre><code class="plaintext code-output">21×4 DataFrame
+ Row │ x         Approximation  Exact         Error
+     │ Float64   Float64        Float64       Float64
+─────┼───────────────────────────────────────────────────
+   1 │ 0.0          1.0          1.0          0.0
+   2 │ 0.314159     0.951057     0.951057     1.9089e-8
+   3 │ 0.628319     0.809017     0.809017     3.89237e-8
+   4 │ 0.942478     0.587785     0.587785     5.48036e-8
+   5 │ 1.25664      0.309017     0.309017     6.53453e-8
+   6 │ 1.5708       6.94843e-8   6.12323e-17  6.94843e-8
+   7 │ 1.88496     -0.309017    -0.309017     6.68206e-8
+   8 │ 2.19911     -0.587785    -0.587785     5.76322e-8
+   9 │ 2.51327     -0.809017    -0.809017     4.28337e-8
+  10 │ 2.82743     -0.951056    -0.951057     2.38851e-8
+  11 │ 3.14159     -1.0         -1.0          2.64906e-9
+  12 │ 3.45575     -0.951057    -0.951057     1.87933e-8
+  13 │ 3.76991     -0.809017    -0.809017     3.83455e-8
+  14 │ 4.08407     -0.587785    -0.587785     5.41014e-8
+  15 │ 4.39823     -0.309017    -0.309017     6.45301e-8
+  16 │ 4.71239     -6.8626e-8   -1.83697e-16  6.8626e-8
+  17 │ 5.02655      0.309017     0.309017     6.60054e-8
+  18 │ 5.34071      0.587785     0.587785     5.69299e-8
+  19 │ 5.65487      0.809017     0.809017     4.22555e-8
+  20 │ 5.96903      0.951056     0.951057     2.35894e-8
+  21 │ 6.28319      1.0          1.0          0.0
+Maximum difference from cos(x): 6.948426630323398e-8
+</code></pre></p></p>
+<p>As you can see from Code Listing <span class="code-listing-ref" data-label="findiff10th"><a class="code-listing-number" href="#"></a></span>, I tried implementing higher-order finite difference estimates of the solution and an interesting trend emerged. My matrices became increasingly poorly conditioned. For the tenth-order scheme, for instance, we obtained a condition number of \(6.11\times 10^{10}\). To put this into perspective, the fourth-order method&#39;s condition number was \(1.51\times 10^6\). The second-order method&#39;s condition number was a mere 4,838.</p>
+<p>It is important to note, however, that so far we have only applied the finite difference method to linear differential equations and this is for good reason. When we try to apply it to nonlinear differential equations, we get a nonlinear system of algebraic equations which are much more challenging to solve. There are ways around this, for instance we can use Newton&#39;s method to solve the algebraic equation system that arises, and we can also try linearizing our differential equation using a technique known as the Newton-Kantorovich method (<a class="citation" data-bib-key="Ym95ZF9jaGVieXNoZXZfMjAwMA==" data-bib-entry="Qm95ZCwgSi4gUC4gKDIwMDApLiA8YSBocmVmPSJodHRwczovL2RlcHRzLndhc2hpbmd0b24uZWR1L3BoNTA2L0JveWQucGRmIj48ZW0+Q2hlYnlzaGV2IGFuZCBGb3VyaWVyIFNwZWN0cmFsIE1ldGhvZHM8L2VtPjwvYT4uIERPVkVSIFB1YmxpY2F0aW9ucywgSW5jLg==" href="#reference-626f79645f6368656279736865765f32303030">Boyd, 2000, p. 526-535</a>). Each of these presents its own challenges though. </p>
+<section class="reference-list" aria-labelledby="reference-list-title"><h1 id="reference-list-title">Reference list</h1><ul style="list-style:none;margin:0;padding-left:0;"><li id="reference-626f79645f6368656279736865765f32303030" style="padding-left:2em;text-indent:-2em;">Boyd, J. P. (2000). <a href="https://depts.washington.edu/ph506/Boyd.pdf"><em>Chebyshev and Fourier Spectral Methods</em></a>. DOVER Publications, Inc.</li><li id="reference-6c6576657175655f66696e6974655f32303037" style="padding-left:2em;text-indent:-2em;">LeVeque, R. J. (2007). <a href="https://epubs.siam.org/doi/book/10.1137/1.9780898717839"><em>Finite Difference Methods for Ordinary and Partial Differential Equations</em></a>. Society for Industrial and Applied Mathematics.</li></ul></section><div class="page-foot">
+  <div class="copyright">
+    &copy; Brenton Horne. I do not claim to be infallible, so feel free to open <a href="https://github.com/fusion809/fusion809.github.io/issues/new">issues</a> or <a href="https://github.com/fusion809/fusion809.github.io/pulls">pull requests</a> on GitHub if you notice flaws or things that can be improved. 
+<br/>I favour Oxford spelling, so if you notice I generally use different spelling to Australian spelling, that is probably why.
+<br/><a href="/">Homepage</a>. Source code: <a href="https://github.com/fusion809/fusion809.github.io">https://github.com/fusion809/fusion809.github.io</a>.
+<br/>Website built with <a href="https://github.com/tlienart/Franklin.jl">Franklin.jl</a>.
+<br/>
+  <button type='button' class='collapsible'>Show content pages list</button>
+<div class='content'><p>
+<h3 style="text-indent: 0%">Mathematical solver and related pages</h3>
+<h4 style="text-indent: 0%; margin-inline-start: 0px;">Partial differential equation solver (non-interactive)</h4>
+<a href="/heatEqAttempt/" style="font-weight: bold;">Heat equation solver</a>
+<h4 style="text-indent: 0%; margin-inline-start: 0px;">Ordinary differential equation solvers (interactive)</h4>
+<ul class="flexcols">
+    <li><a href="/Chen/">Chen system solver</a></li>
+    <li><a href="/coupledDuffing/">Coupled Duffing equations solver</a></li>
+    <li><a href="/doubleElasticPendulum/">Double elastic pendulum solver</a></li>
+    <li><a href="/doublePendulum/">Double pendulum solver</a></li>
+    <li><a href="/Duffing/">Duffing equations solver</a></li>
+    <li><a href="/elasticPendulum/">Elastic pendulum solver</a></li>
+    <li><a href="/Lorenz/">Lorenz equations solver</a></li>
+    <li><a href="/LotkaVolterra/">Lotka-Volterra equations solver</a></li>
+    <li><a href="/projectile/">Projectile motion solver</a></li>
+    <li><a href="/Rabinovich-Fabrikant/">Rabinovich-Fabrikant equations solver</a></li>
+    <li><a href="/Rossler/">R&ouml;ssler system solver</a></li>
+    <li><a href="/SEIRS/">SEIRS system solver</a></li>
+    <li><a href="/simplePendulum/wErrorAnalysis">Simple pendulum simulator with error analysis</a></li>
+    <li><a href="/simplePendulum/woErrorAnalysis">Simple pendulum simulator without error analysis</a></li>
+    <li><a href="/singlePendulum/">Single pendulum: solver/equations derivation</a></li>
+    <li><a href="/SIR/">SIR system solver</a></li>
+    <li><a href="/triplePendulum/">Triple pendulum solver</a></li>
+</ul>
+<div style="text-indent: 0%;"><a href="/simplex/" style="font-weight: bold;">Simplex linear programme solver</a>
+    (interactive)</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Complex analysis pages</h3>
+    <ul class="flexcols">
+        <li><a href="/complexAnalysis/circleR2RedditInt/">Contour integration with a pole on the contour itself</a></li>
+        <li><a href="/complexAnalysis/x2cosmxoverx4pa4sq/">Evaluating \(\displaystyle \int_{-\infty}^{\infty} \dfrac{x^2\cos{mx}}{(x^4+a^4)^2} dx\) using contour integration</a></li>
+        <li><a href="/complexAnalysis/sinxoverxtimesx8plusa8/">Evaluating \(\displaystyle \int_{-\infty}^{\infty} \dfrac{\sin{mx}}{x(x^8+a^8)} dx\) using contour integration</a></li>
+    </ul>
+</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Numerical mathematics</h3>
+    <ul class="flexcols">
+        <li><a href="/sqrt/">Root finding without a calculator</a></li>
+        <li><a href="/RKF45/">Runge-Kutta-Fehlberg 4/5th-order method</a></li>
+    </ul>
+</div>
+<div class="clearfix">
+    <h3 style="text-indent: 0%">Lagrangian mechanics pages</h3>
+    <ul class="flexcols">
+        <li><a href="/doubleElasticPendulum/derivation/">Double elastic pendulum with dissipation.</a></li>
+        <li><a href="/doublePendulum/derivation/">Double pendulum with dissipation and massive rods.</a></li>
+        <li><a href="/fidello/">An introduction to university physics for Fidello.</a></li>
+        <li><a href="/downhill-descent/">Modelling downhill descent with particular reference to Castle Hill.</a></li>
+        <li><a href="/triplePendulum/derivation/">Derivation of the equations of motion of the triple pendulum.</a></li>
+    </ul>
+</div>
+<div class="clearfix" style="width: 100%;"><h3 style="text-indent: 0%">Other mathematics</h3>
+    <ul class="flexcols">
+        <li><a href="/FunctionIntegrator/">FunctionIntegrator.jl package description page</a></li>
+        <li><a href="/STV+/">Proposed electoral system: single transferable vote plus</a></li>
+    </ul>
+</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Education, my personal opinion largely</h3>
+<ul class="flexcols">
+    <li><a href="/advice_for_wannabe_PhD_students/">Advice for undergraduate students wishing to study a PhD.</a></li>
+    <li><a href="/PhD_entry_article/">Meeting the entry requirements of Australian PhD programmes</a></li>
+    <li><a href="/Australian_education_system/">The Australian education system with a particular focus on the Queensland education system</a></li>
+</ul>
+</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Linux</h3>
+    <ul>
+        <li><a href="/Linux/Linux-distros-comparison/">Linux distributions: identifying the ideal use cases.</a></li>
+        <li><a href="/LFS/">Linux From Scratch (LFS) virtual machine (VM)</a></li>
+    </ul>
+</div>
+</p></div>
+
+
+<!-- JS at the bottom -->
+<script>
+  var coll = document.getElementsByClassName("collapsible");
+  var i;
+
+  for (i = 0; i < coll.length; i++) {
+    coll[i].addEventListener("click", function () {
+      this.classList.toggle("active");
+      var content = this.nextElementSibling;
+      if (content.style.display === "block") {
+        content.style.display = "none";
+      } else {
+        content.style.display = "block";
+      }
+    });
+  }
+</script>
+    <br/>Last modified: 16 December 2026.
+  </div>
+</div>
+</div><!-- CONTENT ENDS HERE -->
+      </div> <!-- end of id=main -->
+  </div> <!-- end of id=layout -->
+  <script src="/libs/pure/ui.min.js"></script>
+  
+      <script src="/libs/katex/katex.min.js"></script>
+<script src="/libs/katex/auto-render.min.js"></script>
+<script>renderMathInElement(document.body, { throwOnError: false })</script>
+
+  
+  
+  <script src="/libs/common/codeListings.js"></script>
+</body>
+</html>

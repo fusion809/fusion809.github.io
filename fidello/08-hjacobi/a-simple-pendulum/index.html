@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+   <link rel="stylesheet" href="/libs/katex/katex.min.css">
+ 
+  
+  <link rel="stylesheet" href="/css/franklin.css">
+<link rel="stylesheet" href="/css/pure.css">
+<!--<link rel="stylesheet" href="/css/side-menu.css">-->
+<!-- style adjustments -->
+<!--The width specified in frankin content under @media determines how wide the website is-->
+<style>
+.franklin-content{padding:0px;}
+@media (min-width: 940px) {
+  .franklin-content {width: 100%; margin: 0px; padding-left:  1px}
+}
+</style>
+<link rel="icon" href="/assets/favicon.png">
+
+  <script src="/libs/common/navPanel.js"></script>
+  
+   <title>Tag</title> 
+  
+  
+  
+</head>
+
+    <div id="layout">
+  <!-- Menu toggle / hamburger icon -->
+  <div id="main"> <!-- Closed in foot -->
+    <div class="header">
+      <h1>Tag</h1>
+    </div>
+
+    <!-- TOC Sidebar -->
+    <div id="toc-toggle">
+      <button onclick="toggleTOC()">Navigation</button>
+    </div>
+
+    <nav id="toc-panel">
+    </nav>
+
+    <!-- Content appended here --><div class="franklin-content"><h2 id="example_simple_pendulum"><a href="#example_simple_pendulum" class="header-anchor">Example: simple pendulum</a></h2>
+<p>To see the Hamilton-Jacobi equation in action, let us apply it to the simple pendulum. Replacing \(p_{\theta}\) with \(\dfrac{\partial S}{\partial \theta}\):</p>
+<div class="nonumber">\[\begin{aligned}
+H &= \dfrac{\left(\dfrac{\partial S}{\partial \theta}\right)^2}{2ml^2}+mgl\sin{\theta}. 
+\end{aligned}\]</div>
+<p>Substituting into Equation <span class="eqref">(<b>??</b>)</span> yields:</p>
+<div class="nonumber">\[\begin{aligned}
+\dfrac{\left(\dfrac{\partial S}{\partial \theta}\right)^2}{2ml^2}+mgl\sin{\theta} + \dfrac{\partial S}{\partial t} &= 0. 
+\end{aligned}\]</div>
+<p>Substituting Equation <span class="eqref">(<b>??</b>)</span> yields:</p>
+<div class="nonumber">\[\begin{aligned}
+\dfrac{\left(\dfrac{dW}{d\theta}\right)^2}{2ml^2}+mgl\sin{\theta} -E &= 0. 
+\end{aligned}\]</div>
+<p>Multiplying both sides by \(2ml^2\):</p>
+<div class="nonumber">\[\begin{aligned}
+\left(\dfrac{dW}{d\theta}\right)^2 + 2m^2gl^3\sin{\theta}-2ml^2E &=0. 
+\end{aligned}\]</div>
+<p>Rearranging yields:</p>
+<div class="nonumber">\[\begin{aligned}
+\left(\dfrac{dW}{d\theta}\right)^2 &= 2ml^2E - 2m^2gl^3\sin{\theta}. 
+\end{aligned}\]</div>
+<p>Square-rooting both sides yields:</p>
+<div class="nonumber">\[\begin{aligned}
+\dfrac{dW}{d\theta} &= \pm\sqrt{2ml^2E-2m^2gl^3\sin{\theta}}  \\
+&= \pm \sqrt{2ml^2(E-mgl\sin{\theta})}. 
+\end{aligned}\]</div>
+<p>Integrating yields:</p>
+<div class="nonumber">\[\begin{aligned}
+W(\theta) &= \pm\sqrt{2m}l \int \sqrt{E-mgl\sin{\theta}} d\theta. 
+\end{aligned}\]</div>
+<p>Next, we assume \(\dfrac{\partial S}{\partial E}\) will equal a constant, say \(\beta\). Then we differentiate Equation <span class="eqref">(<b>??</b>)</span>:</p>
+<div class="nonumber">\[\begin{aligned}
+\dfrac{\partial W}{\partial E} - t &= \beta. 
+\end{aligned}\]</div>
+<p>Rearranging yields:</p>
+<div class="nonumber">\[\begin{aligned}
+t+\beta &= \dfrac{\partial W}{\partial E}. 
+\end{aligned}\]</div>
+<p>Hence:</p>
+<a id="tsimppen" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
+t+\beta &= \pm \sqrt{2m}l\int \dfrac{1}{2\sqrt{E-mgl\sin{\theta}}} d\theta \notag \\
+&= \pm \int \sqrt{\dfrac{ml^2}{2(E-mgl\sin{\theta})}} d\theta. \tag{1}
+\end{align}\]</div>
+<p>The integrand &mdash; given it is integrated with respect to \(\theta\) to obtain \(t\) &#40;plus some constant&#41; &mdash; must be \(\dfrac{dt}{d\theta}\) which is one over \(\dfrac{d\theta}{dt}\) or \(\dot{\theta}\). Therefore:</p>
+<div class="nonumber">\[\begin{aligned}
+\dfrac{dt}{d\theta} &= \pm \sqrt{\dfrac{ml^2}{2(E-mgl\sin{\theta})}}. 
+\end{aligned}\]</div>
+<p>Hence \(\dot{\theta}\) is:</p>
+<a id="dtheta" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
+\dot{\theta} &= \pm \sqrt{\dfrac{2(E-mgl\sin{\theta})}{ml^2}}. \tag{2}
+\end{align}\]</div>
+<p>Squaring Equation <span class="eqref">(<a href="#dtheta">2</a>)</span> yields:</p>
+<a id="dtheta2" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
+\dot{\theta}^2 &= \dfrac{2(E-mgl\sin{\theta})}{ml^2}. \tag{3}
+\end{align}\]</div>
+<p>Differentiating the left-hand side of Equation <span class="eqref">(<a href="#dtheta2">3</a>)</span> with respect to \(\theta\):</p>
+<a id="2ddottheta" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
+\dfrac{d\dot{\theta}^2}{d\theta} &= 2\dot{\theta}\dfrac{d\dot{\theta}}{d\theta} \notag \\
+&= 2\dfrac{d\dot{\theta}}{d\theta}\dfrac{d\theta}{dt} \notag \\
+&= 2\dfrac{d\dot{\theta}}{dt} \notag \\
+&= 2\ddot{\theta}. \tag{4}
+\end{align}\]</div>
+<p>Differentiating the right-hand side of Equation <span class="eqref">(<a href="#dtheta2">3</a>)</span> and equating to the right-hand side of Equation <span class="eqref">(<a href="#2ddottheta">4</a>)</span> yields:</p>
+<div class="nonumber numbered-align">\[\begin{align}
+2\ddot{\theta} &= -\dfrac{-2mgl\cos{\theta}}{ml^2} \notag \\
+&= \dfrac{-2g\cos{\theta}}{l}. \notag
+\end{align}\]</div>
+<p>Dividing both sides by \(2\) yields:</p>
+<div class="nonumber numbered-align">\[\begin{align}
+\ddot{\theta} &= -\dfrac{g}{l}\cos{\theta}. \notag
+\end{align}\]</div>
+<p>Which we can see matches Equation <span class="eqref">(<b>??</b>)</span>.</p>
+<div class="page-foot">
+  <div class="copyright">
+    &copy; Brenton Horne. I do not claim to be infallible, so feel free to open <a href="https://github.com/fusion809/fusion809.github.io/issues/new">issues</a> or <a href="https://github.com/fusion809/fusion809.github.io/pulls">pull requests</a> on GitHub if you notice flaws or things that can be improved. 
+<br/>I favour Oxford spelling, so if you notice I generally use different spelling to Australian spelling, that is probably why.
+<br/><a href="/">Homepage</a>. Source code: <a href="https://github.com/fusion809/fusion809.github.io">https://github.com/fusion809/fusion809.github.io</a>.
+<br/>Website built with <a href="https://github.com/tlienart/Franklin.jl">Franklin.jl</a>.
+<br/>
+  <button type='button' class='collapsible'>Show content pages list</button>
+<div class='content'><p>
+<h3 style="text-indent: 0%">Mathematical solver and related pages</h3>
+<h4 style="text-indent: 0%; margin-inline-start: 0px;">Partial differential equation solver (non-interactive)</h4>
+<a href="/heatEqAttempt/" style="font-weight: bold;">Heat equation solver</a>
+<h4 style="text-indent: 0%; margin-inline-start: 0px;">Ordinary differential equation solvers (interactive)</h4>
+<ul class="flexcols">
+    <li><a href="/Chen/">Chen system solver</a></li>
+    <li><a href="/coupledDuffing/">Coupled Duffing equations solver</a></li>
+    <li><a href="/doubleElasticPendulum/">Double elastic pendulum solver</a></li>
+    <li><a href="/doublePendulum/">Double pendulum solver</a></li>
+    <li><a href="/Duffing/">Duffing equations solver</a></li>
+    <li><a href="/elasticPendulum/">Elastic pendulum solver</a></li>
+    <li><a href="/Lorenz/">Lorenz equations solver</a></li>
+    <li><a href="/LotkaVolterra/">Lotka-Volterra equations solver</a></li>
+    <li><a href="/projectile/">Projectile motion solver</a></li>
+    <li><a href="/Rabinovich-Fabrikant/">Rabinovich-Fabrikant equations solver</a></li>
+    <li><a href="/Rossler/">R&ouml;ssler system solver</a></li>
+    <li><a href="/SEIRS/">SEIRS system solver</a></li>
+    <li><a href="/simplePendulum/wErrorAnalysis">Simple pendulum simulator with error analysis</a></li>
+    <li><a href="/simplePendulum/woErrorAnalysis">Simple pendulum simulator without error analysis</a></li>
+    <li><a href="/singlePendulum/">Single pendulum: solver/equations derivation</a></li>
+    <li><a href="/SIR/">SIR system solver</a></li>
+    <li><a href="/triplePendulum/">Triple pendulum solver</a></li>
+</ul>
+<div style="text-indent: 0%;"><a href="/simplex/" style="font-weight: bold;">Simplex linear programme solver</a>
+    (interactive)</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Complex analysis pages</h3>
+    <ul class="flexcols">
+        <li><a href="/complexAnalysis/circleR2RedditInt/">Contour integration with a pole on the contour itself</a></li>
+        <li><a href="/complexAnalysis/x2cosmxoverx4pa4sq/">Evaluating \(\displaystyle \int_{-\infty}^{\infty} \dfrac{x^2\cos{mx}}{(x^4+a^4)^2} dx\) using contour integration</a></li>
+        <li><a href="/complexAnalysis/sinxoverxtimesx8plusa8/">Evaluating \(\displaystyle \int_{-\infty}^{\infty} \dfrac{\sin{mx}}{x(x^8+a^8)} dx\) using contour integration</a></li>
+    </ul>
+</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Numerical mathematics</h3>
+    <ul class="flexcols">
+        <li><a href="/sqrt/">Root finding without a calculator</a></li>
+        <li><a href="/RKF45/">Runge-Kutta-Fehlberg 4/5th-order method</a></li>
+    </ul>
+</div>
+<div class="clearfix">
+    <h3 style="text-indent: 0%">Lagrangian mechanics pages</h3>
+    <ul class="flexcols">
+        <li><a href="/doubleElasticPendulum/derivation/">Double elastic pendulum with dissipation.</a></li>
+        <li><a href="/doublePendulum/derivation/">Double pendulum with dissipation and massive rods.</a></li>
+        <li><a href="/fidello/">An introduction to university physics for Fidello.</a></li>
+        <li><a href="/downhill-descent/">Modelling downhill descent with particular reference to Castle Hill.</a></li>
+        <li><a href="/triplePendulum/derivation/">Derivation of the equations of motion of the triple pendulum.</a></li>
+    </ul>
+</div>
+<div class="clearfix" style="width: 100%;"><h3 style="text-indent: 0%">Other mathematics</h3>
+    <ul class="flexcols">
+        <li><a href="/FunctionIntegrator/">FunctionIntegrator.jl package description page</a></li>
+        <li><a href="/STV+/">Proposed electoral system: single transferable vote plus</a></li>
+    </ul>
+</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Education, my personal opinion largely</h3>
+<ul class="flexcols">
+    <li><a href="/advice_for_wannabe_PhD_students/">Advice for undergraduate students wishing to study a PhD.</a></li>
+    <li><a href="/PhD_entry_article/">Meeting the entry requirements of Australian PhD programmes</a></li>
+    <li><a href="/Australian_education_system/">The Australian education system with a particular focus on the Queensland education system</a></li>
+</ul>
+</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Linux</h3>
+    <ul>
+        <li><a href="/Linux/Linux-distros-comparison/">Linux distributions: identifying the ideal use cases.</a></li>
+        <li><a href="/LFS/">Linux From Scratch (LFS) virtual machine (VM)</a></li>
+    </ul>
+</div>
+</p></div>
+
+
+<!-- JS at the bottom -->
+<script>
+  var coll = document.getElementsByClassName("collapsible");
+  var i;
+
+  for (i = 0; i < coll.length; i++) {
+    coll[i].addEventListener("click", function () {
+      this.classList.toggle("active");
+      var content = this.nextElementSibling;
+      if (content.style.display === "block") {
+        content.style.display = "none";
+      } else {
+        content.style.display = "block";
+      }
+    });
+  }
+</script>
+    <br/>Last modified: 16 December 2026.
+  </div>
+</div>
+</div><!-- CONTENT ENDS HERE -->
+      </div> <!-- end of id=main -->
+  </div> <!-- end of id=layout -->
+  <script src="/libs/pure/ui.min.js"></script>
+  
+      <script src="/libs/katex/katex.min.js"></script>
+<script src="/libs/katex/auto-render.min.js"></script>
+<script>renderMathInElement(document.body, { throwOnError: false })</script>
+
+  
+  
+  <script src="/libs/common/codeListings.js"></script>
+</body>
+</html>

@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+   <link rel="stylesheet" href="/libs/katex/katex.min.css">
+ 
+  
+  <link rel="stylesheet" href="/css/franklin.css">
+<link rel="stylesheet" href="/css/pure.css">
+<!--<link rel="stylesheet" href="/css/side-menu.css">-->
+<!-- style adjustments -->
+<!--The width specified in frankin content under @media determines how wide the website is-->
+<style>
+.franklin-content{padding:0px;}
+@media (min-width: 940px) {
+  .franklin-content {width: 100%; margin: 0px; padding-left:  1px}
+}
+</style>
+<link rel="icon" href="/assets/favicon.png">
+
+  <script src="/libs/common/navPanel.js"></script>
+  
+   <title>Tag</title> 
+  
+  
+  
+</head>
+
+    <div id="layout">
+  <!-- Menu toggle / hamburger icon -->
+  <div id="main"> <!-- Closed in foot -->
+    <div class="header">
+      <h1>Tag</h1>
+    </div>
+
+    <!-- TOC Sidebar -->
+    <div id="toc-toggle">
+      <button onclick="toggleTOC()">Navigation</button>
+    </div>
+
+    <nav id="toc-panel">
+    </nav>
+
+    <!-- Content appended here --><div class="franklin-content"><h2 id="newton-kantorovich_method"><a href="#newton-kantorovich_method" class="header-anchor">Newton-Kantorovich method</a></h2>
+<p>When we have a nonlinear differential equation and we apply the finite difference method, finite element method, spectral element method or spectral method to fully discretize it, we obtain a nonlinear system of algebraic equations. Sometimes these systems might be integratable using a leap-frog mechanism such as we saw for the heat equation when we applied the second-orer finite difference method. Likewise, sometimes we can avoid this issue by only discretizing our problem in space. Which may leave us with an ODE system in time that we can integrate using initial value problem integration schemes like RKF45. </p>
+<p>If, however, we are stuck with a nonlinear system of algebraic equations to solve, we could solve this using Newton&#39;s method, or alternatively we could first linearize our differential equation to avoid the need to use Newton&#39;s method. This linearization approach is called the Newton-Kantorovich method. </p>
+<p>Linearizing differential equations can be achieved by essentially using the first two terms &#40;the constant term and linear term&#41; of the differential equation&#39;s Taylor series. Specifically, we expand around our \(n\)th approximation to the solution to our differential equation. As an example, consider Equation <span class="eqref">(<b>??</b>)</span>. We will later encounter this differential equation when we study the problem of the simple pendulum. We would define:</p>
+<div class="nonumber">\[\begin{aligned}
+\theta_{n+1} &\stackrel{\text{def}}{=} \theta_{n} + \Delta. 
+\end{aligned}\]</div>
+<p>Where \(\Delta\) will be the subject of our linearized differential equation and \(\theta_n\) is our \(n\)th approximation of \(\theta\). Substituting this into Equation <span class="eqref">(<b>??</b>)</span> and expanding the nonlinear term in terms of the first two terms of its Taylor series about \(a=\theta_n\) yields:</p>
+<div class="nonumber">\[\begin{aligned}
+\ddot{\theta}_n + \ddot{\Delta} &= -\dfrac{g}{l}\left[\cos{\theta_{n}} + \dfrac{d}{d\theta} \cos{\theta} \Big|_{\theta=\theta_n} \Delta\right]  \\
+&= -\dfrac{g}{l}\left[\cos{\theta_{n}} - \sin{\theta_n} \Delta\right]. 
+\end{aligned}\]</div>
+<p>Expanding the brackets yields:</p>
+<div class="nonumber">\[\begin{aligned}
+\ddot{\theta}_n + \ddot{\Delta} &= -\dfrac{g}{l}\cos{\theta_{n}} + \dfrac{g}{l}\sin{\theta_{n}}\Delta. 
+\end{aligned}\]</div>
+<p>Rearranging to make \(\Delta\) and its derivatives appear exclusively on the left yields:</p>
+<div class="nonumber">\[\begin{aligned}
+\ddot{\Delta} - \dfrac{g}{l}\sin{\theta_{n}}\Delta &= -\ddot{\theta}_n - \dfrac{g}{l}\cos{\theta_{n}} 
+\end{aligned}\]</div>
+<p>We will use the Chebyshev collocation method to solve this for \(\Delta\). We will use a linear transformation of \(x\in[-1,1]\) to \(t\in [0,T]\) &#40;where \(T\) is the period of our problem&#41;. Specifically:</p>
+<div class="nonumber">\[\begin{aligned}
+t &= \dfrac{T}{2}(x+1). 
+\end{aligned}\]</div>
+<p>Hence:</p>
+<div class="nonumber">\[\begin{aligned}
+dt &= \dfrac{dt}{dx} dx  \\
+&= \dfrac{T}{2} dx.  \\
+\dfrac{d}{dt} &= \dfrac{1}{\dfrac{T}{2}}\dfrac{d}{dx}  \\
+&= \dfrac{2}{T}\dfrac{d}{dx}  \\
+\dfrac{d^2}{dt^2} &= \dfrac{2}{T}\dfrac{d}{dx}\left(\dfrac{2}{T}\dfrac{d}{dx}\right)  \\
+&= \dfrac{4}{T^2}\dfrac{d^2}{dx^2}. 
+\end{aligned}\]</div>
+<p>Hence \(\mathbf{D}^2_t = \dfrac{4}{T^2}\mathbf{D}^2_x\). The matrix form of our differential equation for \(\Delta\) is:</p>
+<div class="nonumber">\[\begin{aligned}
+\left[\mathbf{D}^2_t - \mathbf{Diag}\left(\dfrac{g}{l}\sin{\boldsymbol{\theta}_n}\right)\right]\boldsymbol{\Delta} &= -\mathbf{D}^2_t \boldsymbol{\theta}_n - \dfrac{g}{l}\cos{\boldsymbol{\theta}_n}. 
+\end{aligned}\]</div>
+<p>Say we had the initial conditions \(\theta(0)=\dot{\theta}(0)=0\). Then our initial conditions for \(\Delta\) would be:</p>
+<div class="nonumber">\[\begin{aligned}
+\Delta(0) &= -\theta_n(0)  \\
+\dot{\Delta}(0) &= -\dot{\theta}_n(0). 
+\end{aligned}\]</div>
+<p>Why? Because then \(\theta_{n+1}\) should automatically satisfy the initial conditions. An important question to answer is what should be our first guess as to the solution? In the Newton-Kantorovich method, the first guess matters a lot. A poor first guess can lead to the method failing to converge, which means we will not actually get a solution. We know, from our solution in the <a href="#without_air_resistance">Without air resistance</a> section, that the simple pendulum under these initial conditions goes to a minimum angle of \(-\pi\) and maximum angle of \(0\). The curve looks roughly like a cosine wave, too. A decent first guess might be:</p>
+<div class="nonumber">\[\begin{aligned}
+\theta(t) &= -\dfrac{\pi}{2}\left[1-\cos{\left(\dfrac{2\pi t}{T}\right)}\right]. 
+\end{aligned}\]</div>
+<p>How would we determine \(T\)? We can use Equation <span class="eqref">(<b>??</b>)</span>. Ignoring \(\beta\) &#40;which is a product of the indefinite nature of the integral&#41;, making our integral definite from \(-\pi\) to \(0\) and assuming \(t\) must be positive gives:</p>
+<div class="nonumber">\[\begin{aligned}
+t &= \int_{-\pi}^0 \sqrt{\dfrac{ml^2}{2(E-mgl\sin{\theta})}} d\theta 
+\end{aligned}\]</div>
+<p>This should be half our period, as a full period should take us back to \(0\), but we cannot integrate from \(0\) to \(0\) as when the upper and lower bounds are the same, integrals return \(0\). \(\theta(0)=0\) and hence \(V=mgl\sin{\theta}\) should also be zero at \(t=0\). \(\dot{\theta}(0)=0\) would also imply that \(T=\dfrac{ml^2\dot{\theta}^2}{2}\) is zero. Hence the total energy of the system, \(E\), is \(0\). Hence:</p>
+<div class="nonumber">\[\begin{aligned}
+t &= \int_{-\pi}^0 \sqrt{\dfrac{ml^2}{2(-mgl\sin{\theta})}} d\theta  \\
+&= \int_{-\pi}^0 \sqrt{\dfrac{l}{2(-g\sin{\theta})}} d\theta  \\
+&= \sqrt{\dfrac{l}{2g}} \int_{-\pi}^0 \dfrac{1}{\sqrt{-\sin{\theta}}} d\theta. 
+\end{aligned}\]</div>
+<p>Hence the period should be:</p>
+<div class="nonumber">\[\begin{aligned}
+T &= 2 \sqrt{\dfrac{l}{2g}} \int_{-\pi}^0 \dfrac{1}{\sqrt{-\sin{\theta}}} d\theta  \\
+&= \sqrt{\dfrac{2l}{g}}\int_{-\pi}^0 \dfrac{1}{\sqrt{-\sin{\theta}}} d\theta. 
+\end{aligned}\]</div>
+<p>Let us replace \(\theta\) with \(-\theta\) &#40;hence \(d\theta\) becomes \(-d\theta\)&#41; and change the limits of integration accordingly:</p>
+<div class="nonumber">\[\begin{aligned}
+T &= \sqrt{\dfrac{2l}{g}}\int_{\pi}^{0} \dfrac{1}{\sqrt{\sin{\theta}}} \cdot -d\theta  \\
+&= -\sqrt{\dfrac{2l}{g}}\int_{\pi}^{0} \dfrac{1}{\sqrt{\sin{\theta}}} d\theta  \\
+&= \sqrt{\dfrac{2l}{g}}\int_0^{\pi} \dfrac{1}{\sqrt{\sin{\theta}}} d\theta. 
+\end{aligned}\]</div>
+<p>If we substitute in \(\theta=\cos^{-1}{x}\), we get:</p>
+<div class="nonumber">\[\begin{aligned}
+\sin{\theta} &= \sqrt{1-x^2}  \\
+\therefore \sqrt{\sin{\theta}} &= (1-x^2)^{1/4}  \\
+\dfrac{1}{\sqrt{\sin{\theta}}} &= (1-x^2)^{-1/4}  \\
+d\theta &= -\dfrac{dx}{\sqrt{1-x^2}}. 
+\end{aligned}\]</div>
+<p>As for our bounds becomes \(x=1\) to \(x=-1\) &#40;as \(\cos{0}=1\) and \(\cos{\pi}=-1\)&#41;. Hence \(T\) becomes:</p>
+<div class="nonumber">\[\begin{aligned}
+T &= \sqrt{\dfrac{2l}{g}}\int_1^{-1} -(1-x^2)^{-1/4}\dfrac{dx}{\sqrt{1-x^2}}  \\
+&= -\sqrt{\dfrac{2l}{g}}\int_1^{-1} (1-x^2)^{-3/4} dx  \\
+&= \sqrt{\dfrac{2l}{g}} \int_{-1}^1 (1-x^2)^{-3/4} dx. 
+\end{aligned}\]</div>
+<p>Our integrand is symmetric about \(x=0\), so:</p>
+<div class="nonumber">\[\begin{aligned}
+T &= 2\sqrt{\dfrac{2l}{g}} \int_{0}^1 (1-x^2)^{-3/4} dx. 
+\end{aligned}\]</div>
+<p>Let \(\xi=x^2\) then \(d\xi = 2xdx\). Which means \(0 \leq \xi \leq 1\). Hence:</p>
+<div class="nonumber">\[\begin{aligned}
+dx &=\dfrac{1}{2x}d\xi  \\
+&= \dfrac{1}{2\sqrt{\xi}} d\xi  \\
+&= \dfrac{1}{2} \xi^{-1/2} d\xi  \\
+(1-x^2)^{-3/4} &= (1-\xi)^{-3/4}. 
+\end{aligned}\]</div>
+<p>Hence \(T\) becomes:</p>
+<div class="nonumber">\[\begin{aligned}
+T &= 2\sqrt{\dfrac{2l}{g}} \int_{0}^1 \dfrac{1}{2} \xi^{-1/2} (1-\xi)^{-3/4} d\xi. 
+\end{aligned}\]</div>
+<p>The beta function is defined as:</p>
+<div class="nonumber">\[\begin{aligned}
+B(\alpha, \beta) &= \int_0^1 \xi^{\alpha-1} (1-\xi)^{\beta-1} d\xi. 
+\end{aligned}\]</div>
+<p>It is also related to the gamma function &#40;which extends the factorial function to all positive real numbers&#41;:</p>
+<div class="nonumber">\[\begin{aligned}
+B(\alpha, \beta) &= \dfrac{\Gamma(\alpha)\Gamma(\beta)}{\Gamma(\alpha+\beta)}. 
+\end{aligned}\]</div>
+<p>Hence \(T\) becomes:</p>
+<div class="nonumber">\[\begin{aligned}
+T &= \sqrt{\dfrac{2l}{g}} B\left(\dfrac{1}{2}, \dfrac{1}{4}\right)  \\
+&= \sqrt{\dfrac{2l}{g}} \dfrac{\Gamma(\frac{1}{2})\Gamma(\frac{1}{4})}{\Gamma(\frac{3}{4})}. 
+\end{aligned}\]</div>
+<p>\(\Gamma(\frac{1}{2})=\sqrt{\pi}\). \(\Gamma(\frac{1}{4})\) cannot be expressed so succintly but \(\Gamma(\frac{3}{4})=\dfrac{\sqrt{2}\pi}{\Gamma\left(\frac{1}{4}\right)}\). Hence:</p>
+<div class="nonumber">\[\begin{aligned}
+T &= \sqrt{\dfrac{2l}{g}}\dfrac{\sqrt{\pi}\Gamma(\frac{1}{4})}{\dfrac{\sqrt{2}\pi}{\Gamma\left(\frac{1}{4}\right)}}  \\
+&= \sqrt{\dfrac{l}{g\pi}} \Gamma\left(\dfrac{1}{4}\right)^2. 
+\end{aligned}\]</div>
+<p>Code Listing <span class="code-listing-ref" data-label="newtonkantorovich"><a class="code-listing-number" href="#"></a></span> displays the code we used to implement this solution on \(t\in[0, T]\). <span class="code-listing-marker" data-label="newtonkantorovich">Script for solving simple pendulum problem with the Newton-Kantorovich method.</span>
+<pre><code class="language-julia">using LinearAlgebra, SpecialFunctions
+using DataFrames
+using Plots, QuadGK, LaTeXStrings
+
+# Parameters
+N &#61; 40
+gravity &#61; 9.81
+l &#61; 1.0
+
+α &#61; gravity / l
+
+# Period
+T &#61; sqrt&#40;l / &#40;π*gravity&#41;&#41; * gamma&#40;1/4&#41;^2
+tf &#61; T;
+
+# Newton iteration parameters
+tol &#61; 1e-12
+maxiter &#61; 50
+
+# Chebyshev-Lobatto extrema grid &#40;ascending order&#41;
+x &#61; -cos.&#40;π .* &#40;0:N&#41; ./ N&#41;
+
+# Map to the time interval &#91;0, T&#93;
+t &#61; &#40;tf / 2&#41; .* &#40;1 .&#43; x&#41;
+
+# Chebyshev differentiation matrix
+c &#61; &#91;2.0; ones&#40;N-1&#41;; 2.0&#93; .* &#40;-1.0&#41;.^&#40;0:N&#41;
+
+X &#61; repeat&#40;x, 1, N&#43;1&#41;
+dX &#61; X - X&#39;
+
+D &#61; &#40;c * &#40;1 ./ c&#41;&#39;&#41; ./ &#40;dX &#43; LinearAlgebra.I&#41;
+D -&#61; Diagonal&#40;vec&#40;sum&#40;D, dims&#61;2&#41;&#41;&#41;
+
+# Differentiation matrices with respect to time
+Dt &#61; &#40;2 / tf&#41; .* D
+D2t &#61; Dt * Dt
+
+# Initial approximation
+θ &#61; -&#40;π / 2&#41; .* &#40;1 .- cos.&#40;2π .* t ./ T&#41; &#41;
+
+# Newton-Kantorovich iteration
+let converged &#61; false
+    for n in 1:maxiter
+
+        # Residual of the nonlinear differential equation
+        F &#61; D2t * θ &#43; α .* cos.&#40;θ&#41;
+
+        # Jacobian of the nonlinear system
+        J &#61; D2t - Diagonal&#40;α .* sin.&#40;θ&#41;&#41;
+
+        # Right-hand side of Newton correction equation
+        rhs &#61; -F
+
+        # Initial condition: Δ&#40;0&#41; &#61; -θ_n&#40;0&#41;
+        J&#91;1, :&#93; .&#61; 0.0
+        J&#91;1, 1&#93; &#61; 1.0
+        rhs&#91;1&#93; &#61; -θ&#91;1&#93;
+
+        # Initial condition: Δ&#39;&#40;0&#41; &#61; -θ_n&#39;&#40;0&#41;
+        J&#91;2, :&#93; &#61; Dt&#91;1, :&#93;
+        rhs&#91;2&#93; &#61; -&#40;Dt * θ&#41;&#91;1&#93;
+
+        # Solve for the correction
+        Δ &#61; J \ rhs
+
+        # Update approximation
+        θ .&#43;&#61; Δ
+
+        # Check convergence
+        iteration_error &#61; norm&#40;Δ, Inf&#41;
+
+        println&#40;&quot;Iteration &#36;n: correction magnitude &#61; &#36;iteration_error&quot;&#41;
+
+        if iteration_error &lt; tol
+            converged &#61; true
+            println&#40;&quot;Newton-Kantorovich iteration converged.&quot;&#41;
+            break
+        end
+    end
+
+    if &#33;converged
+        @warn &quot;Newton-Kantorovich iteration did not converge.&quot;
+    end
+end
+
+# Interpolate solution to grid with more points to make smoothen plot
+NN &#61; 1000;
+xx &#61; LinRange&#40;-1, 1, NN&#43;1&#41;;
+tt &#61; T/2*&#40;xx.&#43;1&#41;;
+n &#61; 0:N
+T &#61; cos.&#40;acos.&#40;x&#41; .* n&#39;&#41;;
+TT &#61; cos.&#40;acos.&#40;xx&#41; .* n&#39;&#41;;
+a &#61; T\θ;
+θθ &#61; TT*a;
+
+# Plot angular displacement
+p1 &#61; plot&#40;
+    tt, θθ,
+    xlabel &#61; L&quot;t\ &#40;\mathrm&#123;seconds&#125;&#41;&quot;,
+    ylabel &#61; L&quot;\theta&quot;,
+    legend&#61;false,
+    linewidth &#61; 2
+&#41;
+
+savefig&#40;p1, &quot;pendulum_theta.svg&quot;&#41;</code></pre> <p><pre><code class="plaintext code-output">Iteration 1: correction magnitude = 0.037082338828875024
+Iteration 2: correction magnitude = 0.0009045033139748112
+Iteration 3: correction magnitude = 1.773233192415757e-7
+Iteration 4: correction magnitude = 4.989112079927708e-13
+Newton-Kantorovich iteration converged.
+</code></pre></p> <figure id="newtonkantorovichplot" style="float: right;"><img src="/pendulum_theta.svg" width="600px"/><figcaption>Newton-Kantorovich solution to the simple pendulum equation.</figcaption></figure></p>
+<p>In this example, we used our knowledge of the problem to determine a viable initial guess. We often do not have this luxury and in this event, we will need to rely on another method. When we have an initial value problem like we did in this case, we can use a method such as Runge-Kutta fourth-order method to provide this initial guess. Alternatively, if we do not have initial conditions but instead have boundary or other conditions, we can try to approximate the corresponding initial conditions and then apply these initial value problem solving methods to get our initial guess. Sometimes we can get away with using a solution to our differential equation that is based on its Taylor series &#40;e.g. Equation <span class="eqref">(<b>??</b>)</span> for the simple pendulum&#41; as our initial guess. </p>
+<div class="page-foot">
+  <div class="copyright">
+    &copy; Brenton Horne. I do not claim to be infallible, so feel free to open <a href="https://github.com/fusion809/fusion809.github.io/issues/new">issues</a> or <a href="https://github.com/fusion809/fusion809.github.io/pulls">pull requests</a> on GitHub if you notice flaws or things that can be improved. 
+<br/>I favour Oxford spelling, so if you notice I generally use different spelling to Australian spelling, that is probably why.
+<br/><a href="/">Homepage</a>. Source code: <a href="https://github.com/fusion809/fusion809.github.io">https://github.com/fusion809/fusion809.github.io</a>.
+<br/>Website built with <a href="https://github.com/tlienart/Franklin.jl">Franklin.jl</a>.
+<br/>
+  <button type='button' class='collapsible'>Show content pages list</button>
+<div class='content'><p>
+<h3 style="text-indent: 0%">Mathematical solver and related pages</h3>
+<h4 style="text-indent: 0%; margin-inline-start: 0px;">Partial differential equation solver (non-interactive)</h4>
+<a href="/heatEqAttempt/" style="font-weight: bold;">Heat equation solver</a>
+<h4 style="text-indent: 0%; margin-inline-start: 0px;">Ordinary differential equation solvers (interactive)</h4>
+<ul class="flexcols">
+    <li><a href="/Chen/">Chen system solver</a></li>
+    <li><a href="/coupledDuffing/">Coupled Duffing equations solver</a></li>
+    <li><a href="/doubleElasticPendulum/">Double elastic pendulum solver</a></li>
+    <li><a href="/doublePendulum/">Double pendulum solver</a></li>
+    <li><a href="/Duffing/">Duffing equations solver</a></li>
+    <li><a href="/elasticPendulum/">Elastic pendulum solver</a></li>
+    <li><a href="/Lorenz/">Lorenz equations solver</a></li>
+    <li><a href="/LotkaVolterra/">Lotka-Volterra equations solver</a></li>
+    <li><a href="/projectile/">Projectile motion solver</a></li>
+    <li><a href="/Rabinovich-Fabrikant/">Rabinovich-Fabrikant equations solver</a></li>
+    <li><a href="/Rossler/">R&ouml;ssler system solver</a></li>
+    <li><a href="/SEIRS/">SEIRS system solver</a></li>
+    <li><a href="/simplePendulum/wErrorAnalysis">Simple pendulum simulator with error analysis</a></li>
+    <li><a href="/simplePendulum/woErrorAnalysis">Simple pendulum simulator without error analysis</a></li>
+    <li><a href="/singlePendulum/">Single pendulum: solver/equations derivation</a></li>
+    <li><a href="/SIR/">SIR system solver</a></li>
+    <li><a href="/triplePendulum/">Triple pendulum solver</a></li>
+</ul>
+<div style="text-indent: 0%;"><a href="/simplex/" style="font-weight: bold;">Simplex linear programme solver</a>
+    (interactive)</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Complex analysis pages</h3>
+    <ul class="flexcols">
+        <li><a href="/complexAnalysis/circleR2RedditInt/">Contour integration with a pole on the contour itself</a></li>
+        <li><a href="/complexAnalysis/x2cosmxoverx4pa4sq/">Evaluating \(\displaystyle \int_{-\infty}^{\infty} \dfrac{x^2\cos{mx}}{(x^4+a^4)^2} dx\) using contour integration</a></li>
+        <li><a href="/complexAnalysis/sinxoverxtimesx8plusa8/">Evaluating \(\displaystyle \int_{-\infty}^{\infty} \dfrac{\sin{mx}}{x(x^8+a^8)} dx\) using contour integration</a></li>
+    </ul>
+</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Numerical mathematics</h3>
+    <ul class="flexcols">
+        <li><a href="/sqrt/">Root finding without a calculator</a></li>
+        <li><a href="/RKF45/">Runge-Kutta-Fehlberg 4/5th-order method</a></li>
+    </ul>
+</div>
+<div class="clearfix">
+    <h3 style="text-indent: 0%">Lagrangian mechanics pages</h3>
+    <ul class="flexcols">
+        <li><a href="/doubleElasticPendulum/derivation/">Double elastic pendulum with dissipation.</a></li>
+        <li><a href="/doublePendulum/derivation/">Double pendulum with dissipation and massive rods.</a></li>
+        <li><a href="/fidello/">An introduction to university physics for Fidello.</a></li>
+        <li><a href="/downhill-descent/">Modelling downhill descent with particular reference to Castle Hill.</a></li>
+        <li><a href="/triplePendulum/derivation/">Derivation of the equations of motion of the triple pendulum.</a></li>
+    </ul>
+</div>
+<div class="clearfix" style="width: 100%;"><h3 style="text-indent: 0%">Other mathematics</h3>
+    <ul class="flexcols">
+        <li><a href="/FunctionIntegrator/">FunctionIntegrator.jl package description page</a></li>
+        <li><a href="/STV+/">Proposed electoral system: single transferable vote plus</a></li>
+    </ul>
+</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Education, my personal opinion largely</h3>
+<ul class="flexcols">
+    <li><a href="/advice_for_wannabe_PhD_students/">Advice for undergraduate students wishing to study a PhD.</a></li>
+    <li><a href="/PhD_entry_article/">Meeting the entry requirements of Australian PhD programmes</a></li>
+    <li><a href="/Australian_education_system/">The Australian education system with a particular focus on the Queensland education system</a></li>
+</ul>
+</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Linux</h3>
+    <ul>
+        <li><a href="/Linux/Linux-distros-comparison/">Linux distributions: identifying the ideal use cases.</a></li>
+        <li><a href="/LFS/">Linux From Scratch (LFS) virtual machine (VM)</a></li>
+    </ul>
+</div>
+</p></div>
+
+
+<!-- JS at the bottom -->
+<script>
+  var coll = document.getElementsByClassName("collapsible");
+  var i;
+
+  for (i = 0; i < coll.length; i++) {
+    coll[i].addEventListener("click", function () {
+      this.classList.toggle("active");
+      var content = this.nextElementSibling;
+      if (content.style.display === "block") {
+        content.style.display = "none";
+      } else {
+        content.style.display = "block";
+      }
+    });
+  }
+</script>
+    <br/>Last modified: 16 December 2026.
+  </div>
+</div>
+</div><!-- CONTENT ENDS HERE -->
+      </div> <!-- end of id=main -->
+  </div> <!-- end of id=layout -->
+  <script src="/libs/pure/ui.min.js"></script>
+  
+      <script src="/libs/katex/katex.min.js"></script>
+<script src="/libs/katex/auto-render.min.js"></script>
+<script>renderMathInElement(document.body, { throwOnError: false })</script>
+
+  
+  
+  <script src="/libs/common/codeListings.js"></script>
+</body>
+</html>

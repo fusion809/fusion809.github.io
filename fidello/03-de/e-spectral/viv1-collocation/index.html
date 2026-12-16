@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+   <link rel="stylesheet" href="/libs/katex/katex.min.css">
+ 
+  
+  <link rel="stylesheet" href="/css/franklin.css">
+<link rel="stylesheet" href="/css/pure.css">
+<!--<link rel="stylesheet" href="/css/side-menu.css">-->
+<!-- style adjustments -->
+<!--The width specified in frankin content under @media determines how wide the website is-->
+<style>
+.franklin-content{padding:0px;}
+@media (min-width: 940px) {
+  .franklin-content {width: 100%; margin: 0px; padding-left:  1px}
+}
+</style>
+<link rel="icon" href="/assets/favicon.png">
+
+  <script src="/libs/common/navPanel.js"></script>
+  
+   <title>Tag</title> 
+  
+  
+  
+</head>
+
+    <div id="layout">
+  <!-- Menu toggle / hamburger icon -->
+  <div id="main"> <!-- Closed in foot -->
+    <div class="header">
+      <h1>Tag</h1>
+    </div>
+
+    <!-- TOC Sidebar -->
+    <div id="toc-toggle">
+      <button onclick="toggleTOC()">Navigation</button>
+    </div>
+
+    <nav id="toc-panel">
+    </nav>
+
+    <!-- Content appended here --><div class="franklin-content"><h4 id="collocation_method"><a href="#collocation_method" class="header-anchor">Collocation method</a></h4>
+<p>Which allows us to calculate our differentiation matrix for \(x\). It will simply be:</p>
+<div class="nonumber">\[\begin{aligned}
+\mathbf{D}_x &= \mathbf{Diag}\left(\dfrac{(1-y_i)^2}{2L}\right)\mathbf{D}_y. 
+\end{aligned}\]</div>
+<p>\(\mathbf{D}_x\) is the differentiation matrix with respect to \(x\) and \(\mathbf{D}_y\) is the differentiation matrix with respect to \(y\). \(\mathbf{Diag}\left(\dfrac{(1-y_i)^2}{2L}\right)\) represents a matrix with \(\dfrac{(1-y_i)^2}{2L}\) on its diagonal and \(0\) in all other entries. To clarify what I mean, I will show you what this matrix looks like:</p>
+<div class="nonumber">\[\begin{alignedat}{14}
+\mathbf{Diag}\left(\dfrac{(1-y_i)^2}{2L}\right) &= \begin{bmatrix}
+\dfrac{(1-y_0)^2}{2L} & 0 & 0 & 0 & ... & 0 \\
+0 & \dfrac{(1-y_1)^2}{2L} & 0 & 0 & ... & 0 \\
+0 & 0 & \dfrac{(1-y_2)^2}{2L} & 0 & ... & 0 \\
+... & ... & ... & ... & ... & ... \\
+0 & 0 & 0 & 0 & ... & \dfrac{(1-y_n)^2}{2L}
+\end{bmatrix}. 
+\end{alignedat}\]</div>
+<p>Why do we left-multiply \(\mathbf{D}_y\) by this matrix? Well, if you manually calculate the matrix product between these matrices you will find that each row of \(\mathbf{D}_y\) &#40;which corresponds to a different value of \(y_i\)&#41; is multiplied by the corresponding value of \(\dfrac{(1-y_i)^2}{2L}\). This is the matrix analogue to our expression for \(\dfrac{d}{dx}\) in terms of \(y\).</p>
+<p>Hence we will be solving the matrix equation:</p>
+<div class="nonumber">\[\begin{aligned}
+\left(\mathbf{D}_x^2 - \mathbf{Diag}{(x_i)}\right)\mathbf{u} &= \mathbf{0}. 
+\end{aligned}\]</div>
+<p>Where \(\mathbf{0}\) denotes a column vector of just zeros. Although, we will need to remove two rows from this matrix equation and replace them with rows to impose our boundary conditions. Say these rows are rows 1 and \(n+1\), which correspond to \(x_0\) and \(x_n\). Say we call \(\mathbf{A}=\mathbf{D}_x^2 - \mathbf{Diag}{(x_j)}\). Then the edits we make to impose our boundary conditions will be setting \(A_{1,1} = 1\) and all remaining entries in the first row of \(\mathbf{A}\) will be \(0\). As for \(A_{n+1,n+1}=1\) and all other entries in the \(n+1\)th row of \(\mathbf{A}\) will be zero. </p>
+<p>Code Listing <span class="code-listing-ref" data-label="chebyshev"><a class="code-listing-number" href="#"></a></span> was used to solve our Airy equation ODE.</p>
+<p><span class="code-listing-marker" data-label="chebyshev">Solution to the Airy equation via Chebyshev spectral method.</span>
+<pre><code class="language-julia">using LinearAlgebra, SpecialFunctions, DataFrames
+
+# Parameters
+n &#61; 40
+L &#61; 10.0
+
+# Chebyshev extrema
+y &#61; -cos.&#40;π .* &#40;0:n&#41; ./ n&#41;
+
+# Chebyshev differentiation matrix
+c &#61; &#91;2.0; ones&#40;n-1&#41;; 2.0&#93; .* &#40;-1.0&#41;.^&#40;0:n&#41;
+
+X &#61; repeat&#40;y, 1, n&#43;1&#41;
+dX &#61; X - X&#39;
+
+# This is the i&#33;&#61;j part of the differentiation matrix. 
+D &#61; &#40;c * &#40;1 ./ c&#41;&#39;&#41; ./ &#40;dX &#43; I&#41;
+# This imposes that the sum of each row of D &#61; 0, that way D*constant&#61;0
+D -&#61; Diagonal&#40;vec&#40;sum&#40;D, dims&#61;2&#41;&#41;&#41;
+
+# Transformation to the semi-infinite domain
+x &#61; L*&#40;y.&#43;1&#41;./&#40;-y.&#43;1&#41;
+
+# Derivative transformation
+q &#61; &#40;1 .- y&#41;.^2 ./ &#40;2L&#41;
+
+# Second derivative matrix
+D2 &#61; Diagonal&#40;q&#41; * D * Diagonal&#40;q&#41; * D
+
+# Collocation matrix: y&#39;&#39; - xy &#61; 0
+A &#61; copy&#40;D2&#41;-diagm&#40;x&#41;;
+
+# Boundary conditions
+A&#91;1,:&#93; .&#61; 0
+A&#91;1,1&#93; &#61; 1
+
+A&#91;end,:&#93; .&#61; 0
+A&#91;end,end&#93; &#61; 1
+
+# Right-hand side: y&#40;0&#41; &#61; Ai&#40;0&#41;, y&#40;∞&#41; &#61; 0
+b &#61; zeros&#40;n&#43;1&#41;
+b&#91;1&#93; &#61; airyai&#40;0&#41;
+
+# Solve
+u &#61; A \ b
+
+# Chebyshev coefficients
+V &#61; &#91;cos&#40;&#40;j-1&#41;*acos&#40;y&#91;i&#93;&#41;&#41; for i in 1:n&#43;1, j in 1:n&#43;1&#93;
+a &#61; V \ u
+
+# Exact solution
+uexact &#61; &#91;i &#61;&#61; n&#43;1 || x&#91;i&#93; &gt; 100 ? 0.0 :
+          airyai&#40;x&#91;i&#93;&#41;
+          for i in 1:n&#43;1&#93;
+
+# Results
+df &#61; DataFrame&#40;
+    y &#61; y,
+    x &#61; x,
+    Approximation &#61; u,
+    Exact &#61; uexact,
+    Error &#61; abs.&#40;u .- uexact&#41;
+&#41;
+
+show&#40;stdout, MIME&#40;&quot;text/plain&quot;&#41;, df&#41;
+println&#40;&#41;
+
+println&#40;&quot;\nMaximum absolute error: &quot;, maximum&#40;abs.&#40;u .- uexact&#41;&#41;&#41;</code></pre> <p><pre><code class="plaintext code-output">41×5 DataFrame
+ Row │ y             x             Approximation  Exact         Error
+     │ Float64       Float64       Float64        Float64       Float64
+─────┼──────────────────────────────────────────────────────────────────────
+   1 │ -1.0             0.0          0.355028     0.355028      1.66533e-16
+   2 │ -0.996917        0.0154371    0.351033     0.351033      3.35676e-13
+   3 │ -0.987688        0.0619396    0.339011     0.339011      5.2458e-14
+   4 │ -0.97237         0.140086     0.318926     0.318926      4.11449e-13
+   5 │ -0.951057        0.250856     0.290951     0.290951      2.11553e-13
+   6 │ -0.92388         0.395661     0.255767     0.255767      5.67879e-13
+   7 │ -0.891007        0.576378     0.214862     0.214862      4.80088e-13
+   8 │ -0.85264         0.795405     0.170704     0.170704      8.12378e-13
+   9 │ -0.809017        1.05573      0.126633     0.126633      8.54899e-13
+  10 │ -0.760406        1.36102      0.0863562    0.0863562     1.15404e-12
+  11 │ -0.707107        1.71573      0.0531192    0.0531192     1.31132e-12
+  12 │ -0.649448        2.12527      0.0287986    0.0287986     1.57738e-12
+  13 │ -0.587785        2.59616      0.0133761    0.0133761     1.78133e-12
+  14 │ -0.522499        3.1363       0.00513926   0.00513926    1.98336e-12
+  15 │ -0.45399         3.75525      0.00156358   0.00156358    2.11517e-12
+  16 │ -0.382683        4.46463      0.000356595  0.000356595   2.1652e-12
+  17 │ -0.309017        5.27864      5.68688e-5   5.68688e-5    2.12113e-12
+  18 │ -0.233445        6.21474      5.80193e-6   5.80194e-6    2.00269e-12
+  19 │ -0.156434        7.29454      3.37519e-7   3.37517e-7    1.8428e-12
+  20 │ -0.0784591       8.54498      9.62975e-9   9.63142e-9    1.66497e-12
+  21 │ -6.12323e-17    10.0          1.11947e-10  1.10475e-10   1.47177e-12
+  22 │  0.0784591      11.7028      -8.67769e-13  3.89996e-13   1.25777e-12
+  23 │  0.156434       13.7089       1.02772e-12  2.94687e-16   1.02743e-12
+  24 │  0.233445       16.0908      -7.98256e-13  2.88572e-20   7.98256e-13
+  25 │  0.309017       18.9443       5.9047e-13   1.80851e-25   5.9047e-13
+  26 │  0.382683       22.3983      -4.17309e-13  2.63704e-32   4.17309e-13
+  27 │  0.45399        26.6294       2.82674e-13  2.02901e-41   2.82674e-13
+  28 │  0.522499       31.8847      -1.83761e-13  8.84734e-54   1.83761e-13
+  29 │  0.587785       38.5184       1.1452e-13   6.91125e-71   1.1452e-13
+  30 │  0.649448       47.0529      -6.81739e-14  3.83343e-95   6.81739e-14
+  31 │  0.707107       58.2843       3.85239e-14  1.50656e-130  3.85239e-14
+  32 │  0.760406       73.4745      -2.04703e-14  4.33436e-184  2.04703e-14
+  33 │  0.809017       94.7214       1.009e-14    1.11219e-268  1.009e-14
+  34 │  0.85264       125.722       -4.52416e-15  0.0           4.52416e-15
+  35 │  0.891007      173.497        1.79246e-15  0.0           1.79246e-15
+  36 │  0.92388       252.741       -5.99785e-16  0.0           5.99785e-16
+  37 │  0.951057      398.635        1.5712e-16   0.0           1.5712e-16
+  38 │  0.97237       713.849       -2.79489e-17  0.0           2.79489e-17
+  39 │  0.987688     1614.48         2.45275e-18  0.0           2.45275e-18
+  40 │  0.996917     6477.89        -3.83156e-20  0.0           3.83156e-20
+  41 │  1.0           Inf            0.0          0.0           0.0
+
+Maximum absolute error: 2.165203021216311e-12
+</code></pre></p></p>
+<p>The condition number of our matrix \(\mathrm{A}\) &#40;\(=\mathbf{D}_x^2 - \mathbf{Diag}{(x_i)}\)&#41; was 15,522.6. Which is much smaller than the matrices we obtained for the fourth and tenth-order finite difference method. </p>
+<div class="page-foot">
+  <div class="copyright">
+    &copy; Brenton Horne. I do not claim to be infallible, so feel free to open <a href="https://github.com/fusion809/fusion809.github.io/issues/new">issues</a> or <a href="https://github.com/fusion809/fusion809.github.io/pulls">pull requests</a> on GitHub if you notice flaws or things that can be improved. 
+<br/>I favour Oxford spelling, so if you notice I generally use different spelling to Australian spelling, that is probably why.
+<br/><a href="/">Homepage</a>. Source code: <a href="https://github.com/fusion809/fusion809.github.io">https://github.com/fusion809/fusion809.github.io</a>.
+<br/>Website built with <a href="https://github.com/tlienart/Franklin.jl">Franklin.jl</a>.
+<br/>
+  <button type='button' class='collapsible'>Show content pages list</button>
+<div class='content'><p>
+<h3 style="text-indent: 0%">Mathematical solver and related pages</h3>
+<h4 style="text-indent: 0%; margin-inline-start: 0px;">Partial differential equation solver (non-interactive)</h4>
+<a href="/heatEqAttempt/" style="font-weight: bold;">Heat equation solver</a>
+<h4 style="text-indent: 0%; margin-inline-start: 0px;">Ordinary differential equation solvers (interactive)</h4>
+<ul class="flexcols">
+    <li><a href="/Chen/">Chen system solver</a></li>
+    <li><a href="/coupledDuffing/">Coupled Duffing equations solver</a></li>
+    <li><a href="/doubleElasticPendulum/">Double elastic pendulum solver</a></li>
+    <li><a href="/doublePendulum/">Double pendulum solver</a></li>
+    <li><a href="/Duffing/">Duffing equations solver</a></li>
+    <li><a href="/elasticPendulum/">Elastic pendulum solver</a></li>
+    <li><a href="/Lorenz/">Lorenz equations solver</a></li>
+    <li><a href="/LotkaVolterra/">Lotka-Volterra equations solver</a></li>
+    <li><a href="/projectile/">Projectile motion solver</a></li>
+    <li><a href="/Rabinovich-Fabrikant/">Rabinovich-Fabrikant equations solver</a></li>
+    <li><a href="/Rossler/">R&ouml;ssler system solver</a></li>
+    <li><a href="/SEIRS/">SEIRS system solver</a></li>
+    <li><a href="/simplePendulum/wErrorAnalysis">Simple pendulum simulator with error analysis</a></li>
+    <li><a href="/simplePendulum/woErrorAnalysis">Simple pendulum simulator without error analysis</a></li>
+    <li><a href="/singlePendulum/">Single pendulum: solver/equations derivation</a></li>
+    <li><a href="/SIR/">SIR system solver</a></li>
+    <li><a href="/triplePendulum/">Triple pendulum solver</a></li>
+</ul>
+<div style="text-indent: 0%;"><a href="/simplex/" style="font-weight: bold;">Simplex linear programme solver</a>
+    (interactive)</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Complex analysis pages</h3>
+    <ul class="flexcols">
+        <li><a href="/complexAnalysis/circleR2RedditInt/">Contour integration with a pole on the contour itself</a></li>
+        <li><a href="/complexAnalysis/x2cosmxoverx4pa4sq/">Evaluating \(\displaystyle \int_{-\infty}^{\infty} \dfrac{x^2\cos{mx}}{(x^4+a^4)^2} dx\) using contour integration</a></li>
+        <li><a href="/complexAnalysis/sinxoverxtimesx8plusa8/">Evaluating \(\displaystyle \int_{-\infty}^{\infty} \dfrac{\sin{mx}}{x(x^8+a^8)} dx\) using contour integration</a></li>
+    </ul>
+</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Numerical mathematics</h3>
+    <ul class="flexcols">
+        <li><a href="/sqrt/">Root finding without a calculator</a></li>
+        <li><a href="/RKF45/">Runge-Kutta-Fehlberg 4/5th-order method</a></li>
+    </ul>
+</div>
+<div class="clearfix">
+    <h3 style="text-indent: 0%">Lagrangian mechanics pages</h3>
+    <ul class="flexcols">
+        <li><a href="/doubleElasticPendulum/derivation/">Double elastic pendulum with dissipation.</a></li>
+        <li><a href="/doublePendulum/derivation/">Double pendulum with dissipation and massive rods.</a></li>
+        <li><a href="/fidello/">An introduction to university physics for Fidello.</a></li>
+        <li><a href="/downhill-descent/">Modelling downhill descent with particular reference to Castle Hill.</a></li>
+        <li><a href="/triplePendulum/derivation/">Derivation of the equations of motion of the triple pendulum.</a></li>
+    </ul>
+</div>
+<div class="clearfix" style="width: 100%;"><h3 style="text-indent: 0%">Other mathematics</h3>
+    <ul class="flexcols">
+        <li><a href="/FunctionIntegrator/">FunctionIntegrator.jl package description page</a></li>
+        <li><a href="/STV+/">Proposed electoral system: single transferable vote plus</a></li>
+    </ul>
+</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Education, my personal opinion largely</h3>
+<ul class="flexcols">
+    <li><a href="/advice_for_wannabe_PhD_students/">Advice for undergraduate students wishing to study a PhD.</a></li>
+    <li><a href="/PhD_entry_article/">Meeting the entry requirements of Australian PhD programmes</a></li>
+    <li><a href="/Australian_education_system/">The Australian education system with a particular focus on the Queensland education system</a></li>
+</ul>
+</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Linux</h3>
+    <ul>
+        <li><a href="/Linux/Linux-distros-comparison/">Linux distributions: identifying the ideal use cases.</a></li>
+        <li><a href="/LFS/">Linux From Scratch (LFS) virtual machine (VM)</a></li>
+    </ul>
+</div>
+</p></div>
+
+
+<!-- JS at the bottom -->
+<script>
+  var coll = document.getElementsByClassName("collapsible");
+  var i;
+
+  for (i = 0; i < coll.length; i++) {
+    coll[i].addEventListener("click", function () {
+      this.classList.toggle("active");
+      var content = this.nextElementSibling;
+      if (content.style.display === "block") {
+        content.style.display = "none";
+      } else {
+        content.style.display = "block";
+      }
+    });
+  }
+</script>
+    <br/>Last modified: 16 December 2026.
+  </div>
+</div>
+</div><!-- CONTENT ENDS HERE -->
+      </div> <!-- end of id=main -->
+  </div> <!-- end of id=layout -->
+  <script src="/libs/pure/ui.min.js"></script>
+  
+      <script src="/libs/katex/katex.min.js"></script>
+<script src="/libs/katex/auto-render.min.js"></script>
+<script>renderMathInElement(document.body, { throwOnError: false })</script>
+
+  
+  
+  <script src="/libs/common/codeListings.js"></script>
+</body>
+</html>

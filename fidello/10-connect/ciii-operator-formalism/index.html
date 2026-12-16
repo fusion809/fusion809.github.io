@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+   <link rel="stylesheet" href="/libs/katex/katex.min.css">
+ 
+  
+  <link rel="stylesheet" href="/css/franklin.css">
+<link rel="stylesheet" href="/css/pure.css">
+<!--<link rel="stylesheet" href="/css/side-menu.css">-->
+<!-- style adjustments -->
+<!--The width specified in frankin content under @media determines how wide the website is-->
+<style>
+.franklin-content{padding:0px;}
+@media (min-width: 940px) {
+  .franklin-content {width: 100%; margin: 0px; padding-left:  1px}
+}
+</style>
+<link rel="icon" href="/assets/favicon.png">
+
+  <script src="/libs/common/navPanel.js"></script>
+  
+   <title>Tag</title> 
+  
+  
+  
+</head>
+
+    <div id="layout">
+  <!-- Menu toggle / hamburger icon -->
+  <div id="main"> <!-- Closed in foot -->
+    <div class="header">
+      <h1>Tag</h1>
+    </div>
+
+    <!-- TOC Sidebar -->
+    <div id="toc-toggle">
+      <button onclick="toggleTOC()">Navigation</button>
+    </div>
+
+    <nav id="toc-panel">
+    </nav>
+
+    <!-- Content appended here --><div class="franklin-content"><h3 id="operator_formalism"><a href="#operator_formalism" class="header-anchor">Operator formalism</a></h3>
+<p>Another connection between what we have covered and quantum mechanics is in the operator formalism of quantum mechanics. In it, we represent the state of our physical system using a function called the wavefunction which is denoted as \(\psi\), which can also thought of as a vector. We can calculate the wavefunction using Schrödinger&#39;s equation:</p>
+<a id="schrod" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
+i\hbar \dfrac{\partial \psi}{\partial t} &= \left(-\dfrac{\hbar^2}{2m}\Delta + V(\mathbf{x})\right)\psi. \tag{1}
+\end{align}\]</div>
+<p>\(V(\mathbf{x})\) is the potential energy and \(\Delta\) is the Laplacian which is essentially just \(\dfrac{\partial^2}{\partial x^2} + \dfrac{\partial^2}{\partial y^2}+\dfrac{\partial^2}{\partial z^2}\). The right-hand side of Equation <span class="eqref">(<a href="#schrod">1</a>)</span> can also be represented by \(\hat{H}\psi\) where \(\hat{H}\) is the Hamiltonian operator and calculates, from the wavefunction, the total energy of our system. Another important link to classical mechanics that I have already alluded to is that Schrödinger&#39;s equation was derived using the Hamilton-Jacobi equation. Specifically, Schrödinger used the Hamilton-Jacobi equation to derive an action that he then extremized and out from that popped his equation. </p>
+<h4 id="example_simple_harmonic_oscillator_in_1d"><a href="#example_simple_harmonic_oscillator_in_1d" class="header-anchor">Example: simple harmonic oscillator in 1D</a></h4>
+<p>The simple harmonic oscillator in 1D has the potential energy:</p>
+<div class="nonumber">\[\begin{aligned}
+V(x) &= \dfrac{k}{2}x^2. 
+\end{aligned}\]</div>
+<p>Hence the Schrödinger equation becomes:</p>
+<div class="nonumber">\[\begin{aligned}
+i\hbar \dfrac{\partial \psi}{\partial t} &= \left(-\dfrac{\hbar^2}{2m}\dfrac{\partial^2}{\partial x^2} + \dfrac{k}{2}x^2\right)\psi. 
+\end{aligned}\]</div>
+<p>Using separation of variables with \(\psi(x,t)=X(x)T(t)\), we obtain:</p>
+<div class="nonumber">\[\begin{aligned}
+i\hbar X(x)\dot{T}(t) &= -\dfrac{\hbar^2}{2m} X''(x)T(t) + \dfrac{k}{2}x^2X(x)T(t). 
+\end{aligned}\]</div>
+<p>Dividing by \(\psi\) yields:</p>
+<div class="nonumber">\[\begin{aligned}
+\dfrac{i\hbar \dot{T}(t)}{T(t)} &= -\dfrac{\hbar^2X''(x)}{2mX(x)} + \dfrac{kx^2}{2}. 
+\end{aligned}\]</div>
+<p>On the left, we have an expression that depends exclusively on \(t\) and on the right we have something that depends exclusively on \(x\). Hence they both must equal a constant, we will call this \(E\). Why \(E\)? Because in quantum mechanics, we are actually taught this should be the energy of our system. </p>
+<p>Hence our PDE becomes:</p>
+<div class="nonumber">\[\begin{aligned}
+i\hbar \dot{T}(t) &= ET(t)  \\
+\implies T(t) &= e^{\frac{Et}{i\hbar}}  \\
+-\dfrac{\hbar^2}{2m} X''(x) + \dfrac{kx^2}{2}X(x) &= EX(x)  \\
+-\dfrac{\hbar^2}{2m} X''(x) + \left(\dfrac{kx^2}{2}-E\right)X(x) &= 0  \\
+X''(x) -\dfrac{2m}{\hbar^2} \left(\dfrac{kx^2}{2}-E\right)X(x) &= 0. 
+\end{aligned}\]</div>
+<p>Technically, speaking there should be an arbitrary constant multiplying \(T(t)\), but in quantum mechanics we choose \(T(t)\) to have unit amplitude, that is \(|T(t)|^2=1\). Hence why we disregarded this constant. If we let \(\omega = \sqrt{\frac{k}{m}}\), then our \(X(x)\) equation becomes:</p>
+<div class="nonumber">\[\begin{aligned}
+X''(x) -\dfrac{2m}{\hbar^2} \left(\dfrac{m \omega^2 x^2}{2}-E\right)X(x) &= 0. 
+\end{aligned}\]</div>
+<p>Let \(\xi = \sqrt{\frac{m\omega}{\hbar}} x\), hence \(x=\sqrt{\frac{\hbar}{m\omega}}\xi\) then:</p>
+<div class="nonumber">\[\begin{aligned}
+x^2 &= \dfrac{\hbar}{m\omega}\xi^2  \\
+\dfrac{d^2}{dx^2} &= \dfrac{m\omega}{\hbar} \dfrac{d^2}{d\xi^2}  \\
+\dfrac{m\omega}{\hbar} \dfrac{d^2 X(\xi)}{d\xi^2} - \dfrac{2m}{\hbar^2} \left( \dfrac{m \omega^2}{2} \dfrac{\hbar}{m\omega}\xi^2 - E\right)X(\xi) &= 0  \\
+\dfrac{m\omega}{\hbar} \dfrac{d^2 X(\xi)}{d\xi^2} - \dfrac{2m}{\hbar^2} \left( \dfrac{\omega \hbar}{2}\xi^2 - E\right)X(\xi) &= 0  \\
+\dfrac{d^2 X(\xi)}{d\xi^2} - \dfrac{\hbar}{m\omega} \cdot \dfrac{2m}{\hbar^2} \left( \dfrac{\omega \hbar}{2}\xi^2 - E\right)X(\xi) &= 0  \\
+\dfrac{d^2 X(\xi)}{d\xi^2} - \dfrac{2}{\omega\hbar} \left( \dfrac{\omega \hbar}{2}\xi^2 - E\right)X(\xi) &= 0  \\
+\dfrac{d^2 X(\xi)}{d\xi^2} - \dfrac{2}{\omega\hbar} \left( \dfrac{\omega \hbar}{2}\xi^2 - E\right)X(\xi) &= 0  \\
+\dfrac{d^2 X(\xi)}{d\xi^2} - \xi^2X(\xi) + \dfrac{2}{\omega \hbar}EX(\xi) &= 0. 
+\end{aligned}\]</div>
+<p>Let \(\lambda = \dfrac{2}{\omega \hbar} E\).</p>
+<div class="nonumber">\[\begin{aligned}
+\dfrac{d^2 X(\xi)}{d\xi^2} - (\xi^2 - \lambda)X(\xi) &= 0. 
+\end{aligned}\]</div>
+<p>As \(\xi \rightarrow \infty\), our ODE becomes well approximated by:</p>
+<div class="nonumber">\[\begin{aligned}
+\dfrac{d^2 X(\xi)}{d\xi^2} - \xi^2 X(\xi) &= 0. 
+\end{aligned}\]</div>
+<p>Would \(X=e^{-\frac{\xi^2}{2}}\) well approximate this?</p>
+<div class="nonumber">\[\begin{aligned}
+\dfrac{d}{d\xi} \left(-\xi e^{-\frac{\xi^2}{2}}\right) - \xi^2 e^{-\frac{\xi^2}{2}} &= 0  \\
+\dfrac{d}{d\xi} \left(-\xi e^{-\frac{\xi^2}{2}}\right) - \xi^2 e^{-\frac{\xi^2}{2}} &= 0  \\
+-e^{-\frac{\xi^2}{2}} + \xi^2 e^{-\frac{\xi^2}{2}} - \xi^2 e^{-\frac{\xi^2}{2}} &= 0  \\
+-e^{-\frac{\xi^2}{2}} &= 0. 
+\end{aligned}\]</div>
+<p>Well, if \(\xi\) is large, the left-hand side is well approximated by zero. To account for \(X(\xi)\)&#39;s behaviour for smaller \(\xi\), let us suppose that \(X(\xi)=H(\xi)e^{-\frac{\xi^2}{2}}\) where \(H(\xi)\) is a function intend to solve for. Then our ODE for \(X\) becomes:</p>
+<div class="nonumber">\[\begin{aligned}
+\dfrac{d}{d\xi} \left(H'(\xi)e^{-\frac{\xi^2}{2}}-H(\xi)\xi e^{-\frac{\xi^2}{2}}\right) - (\xi^2-\lambda)H(\xi)e^{-\frac{\xi^2}{2}} &= 0  \\
+H''(\xi) e^{-\frac{\xi^2}{2}} - \xi H'(\xi)e^{-\frac{\xi^2}{2}} - H'(\xi) \xi e^{-\frac{\xi^2}{2}} - H(\xi)e^{-\frac{\xi^2}{2}} + \xi^2 H(\xi)e^{-\frac{\xi^2}{2}} - (\xi^2-\lambda)H(\xi)e^{-\frac{\xi^2}{2}} &= 0. 
+\end{aligned}\]</div>
+<p>Mutliplying by \(e^{\frac{\xi^2}{2}}\):</p>
+<div class="nonumber">\[\begin{alignedat}{2}
+H''(\xi) - \xi H'(\xi) - H'(\xi) \xi - H(\xi) + \xi^2 H(\xi)  - (\xi^2-\lambda)H(\xi) &= 0.
+H''(\xi) - 2\xi H'(\xi) + (\lambda-1)H(\xi) &= 0. 
+\end{alignedat}\]</div>
+<p>Interestingly, this is the physicists&#39; form of the Hermite differential equation, where \(\lambda - 1 = 2n\) for \(n \in \mathbb{N}\). Hence \(\lambda_n = 2n+1\) and \(H(\xi)\) is \(C_{2,n} H_n(\xi)\) &#40;\(C_{2,n}\) is just a constant&#41;. Hence:</p>
+<div class="nonumber">\[\begin{aligned}
+X_n(\xi) &= C_{2,n} H_n(\xi) e^{-\frac{\xi^2}{2}}  \\
+X_n(x) &= C_{2,n} H_n\left(\sqrt{\dfrac{m\omega}{\hbar}} x\right) e^{-\frac{m\omega x^2}{2\hbar}}  \\
+E_n &= \dfrac{\hbar \omega}{2} (2n+1)  \\
+&= \hbar \omega \left(n+\dfrac{1}{2}\right). 
+\end{aligned}\]</div>
+<p>We choose \(C_{2,n}\) to normalize \(X_n\), that is to ensure that \(\int_{-\infty}^{\infty} X_n(x)^2 dx = 1\). Why? Well, \(|\psi(x,t)|^2\) in quantum mechanics represents the probability amplitude of our particle. So if integrated over all space it should return 1. \(|T(t)|^2=1\) by its very nature as a complex exponential, hence we only need to worry about normalizing \(X_n\). Hermite polynomials have the quality:</p>
+<div class="nonumber">\[\begin{aligned}
+\int_{-\infty}^{\infty} H_n(x)^2 e^{-x^2} dx &= 2^n n!\sqrt{\pi}. 
+\end{aligned}\]</div>
+<p>Hence \(\langle X_n | X_n \rangle = 1\) becomes:</p>
+<div class="nonumber">\[\begin{aligned}
+C_{2,n}^2 \int_{-\infty}^{\infty} H_n\left(\sqrt{\dfrac{m\omega}{\hbar}} x\right)^2 e^{-\frac{m\omega x^2}{\hbar}} dx &= 1  \\
+\int_{-\infty}^{\infty} H_n\left(\sqrt{\dfrac{m\omega}{\hbar}} x\right)^2 e^{-\frac{m\omega x^2}{\hbar}} dx &= \dfrac{1}{C_{2,n}^2}. 
+\end{aligned}\]</div>
+<p>Using \(\xi = \sqrt{\frac{m\omega}{\hbar}} x\) and \(dx=\sqrt{\frac{\hbar}{m\omega}}d\xi\). Hence:</p>
+<div class="nonumber">\[\begin{aligned}
+\int_{-\infty}^{\infty} H_n(\xi)^2 e^{-\xi^2} \sqrt{\frac{\hbar}{m\omega}} d\xi &= \dfrac{1}{C_{2,n}^2}  \\
+\sqrt{\frac{\hbar}{m\omega}} \int_{-\infty}^{\infty} H_n(\xi)^2 e^{-\xi^2} d\xi &= \dfrac{1}{C_{2,n}^2}  \\
+\sqrt{\frac{\hbar}{m\omega}} 2^n n!\sqrt{\pi} &= \dfrac{1}{C_{2,n}^2}  \\
+\sqrt{\frac{\hbar \pi}{m\omega}} 2^n n! &= \dfrac{1}{C_{2,n}^2}  \\
+C_{2,n}^2 &= \sqrt{\dfrac{m\omega}{\hbar \pi}} \dfrac{1}{2^n n!}  \\
+C_{2,n} &= \sqrt[4]{\dfrac{m\omega}{\hbar \pi}} \dfrac{1}{2^{\frac{n}{2}} \sqrt{n!}}. 
+\end{aligned}\]</div>
+<p>Hence:</p>
+<div class="nonumber">\[\begin{aligned}
+\psi_n(x,t) &= X_n(t) T_n(t)  \\
+&= \sqrt[4]{\dfrac{m\omega}{\hbar \pi}} \dfrac{1}{2^{\frac{n}{2}} \sqrt{n!}} H_n\left(\sqrt{\dfrac{m\omega}{\hbar}} x\right) e^{-\frac{m\omega x^2}{2\hbar}} e^{-i\frac{\hbar \omega \left(n+\frac{1}{2}\right) t}{\hbar}}  \\
+&= \sqrt[4]{\dfrac{m\omega}{\hbar \pi}} \dfrac{1}{2^{\frac{n}{2}} \sqrt{n!}} H_n\left(\sqrt{\dfrac{m\omega}{\hbar}} x\right) e^{-\frac{m\omega x^2}{2\hbar}} e^{-i\omega \left(n+\frac{1}{2}\right) t}. 
+\end{aligned}\]</div>
+<h4 id="example_linear_potential_on_semi-infinite_domain"><a href="#example_linear_potential_on_semi-infinite_domain" class="header-anchor">Example: linear potential on semi-infinite domain</a></h4>
+<p>If \(V(x) = kx\) and \(x\in [0,\infty)\), then Schrödinger&#39;s Equation becomes:</p>
+<div class="nonumber">\[\begin{aligned}
+i\hbar \dfrac{\partial \psi}{\partial t} &= -\dfrac{\hbar^2}{2m} \dfrac{\partial^2 \psi}{\partial x^2} + kx\psi. 
+\end{aligned}\]</div>
+<p>Let \(\psi=X(x)T(t)\) then:</p>
+<div class="nonumber">\[\begin{aligned}
+i\hbar X(x)\dot{T}(t) &= -\dfrac{\hbar^2}{2m} X''(x)T(t) + kx X(x)T(t). 
+\end{aligned}\]</div>
+<p>Dividing by \(\psi\) yields:</p>
+<div class="nonumber">\[\begin{aligned}
+i\hbar \dfrac{\dot{T}(t)}{T(t)} &= -\dfrac{\hbar^2}{2m} \dfrac{X''(x)}{X(x)} + kx. 
+\end{aligned}\]</div>
+<p>Left-hand side &#40;LHS&#41; depends on \(t\) and right-hand side &#40;RHS&#41; depends on \(x\), hence both sides equal a constant, \(E\). Hence:</p>
+<div class="nonumber">\[\begin{aligned}
+i\hbar \dot{T}(t) &= ET(t)  \\
+\implies T(t) &= e^{\frac{Et}{i\hbar}}  \\
+-\dfrac{\hbar^2}{2m} X''(x) + kxX(x) &= EX(x)  \\
+-\dfrac{\hbar^2}{2m} X''(x) + (kx-E)X(x) &= 0. 
+\end{aligned}\]</div>
+<p>Let \(\xi = \alpha x+\beta\), \(x=\dfrac{\xi-\beta}{\alpha}\), then \(\dfrac{d^2}{dx^2} = \alpha^2 \dfrac{d^2}{d\xi^2}\) and \(kx=\dfrac{k\xi-k\beta}{\alpha}\). Hence</p>
+<a id="airyschrod" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
+-\dfrac{\hbar^2}{2m} \alpha^2 \dfrac{d^2 X}{d\xi^2} + \left(\dfrac{k\xi-k\beta}{\alpha}-E\right)X &= 0 \notag \\
+-\dfrac{\hbar^2}{2m} \alpha^2 \dfrac{d^2 X}{d\xi^2} + \left(\dfrac{k}{\alpha}\xi-\dfrac{k\beta}{\alpha} - E\right)X &= 0 \notag \\
+\dfrac{d^2 X}{d\xi^2} - \dfrac{2m}{\alpha^2 \hbar^2}\left(\dfrac{k}{\alpha}\xi-\dfrac{k\beta}{\alpha} - E\right)X &= 0 \notag \\
+\dfrac{d^2 X}{d\xi^2} - \dfrac{2mk\xi X}{\alpha^3 \hbar^2} + \left(\dfrac{2mk\beta}{\alpha^3\hbar^2} + \dfrac{2mE}{\alpha^2 \hbar^2}\right)X &= 0 \tag{2}
+\end{align}\]</div>
+<p>Our aim is to be able to rewrite our equation as the Airy equation for \(\xi\):</p>
+<div class="nonumber">\[\begin{aligned}
+\dfrac{d^2 X}{d\xi^2} - \xi X &= 0. 
+\end{aligned}\]</div>
+<p>To achieve this, we need the third term in Equation <span class="eqref">(<a href="#airyschrod">2</a>)</span> to disappear and the second term&#39;s coefficient to be one. Hence:</p>
+<div class="nonumber">\[\begin{aligned}
+\dfrac{2mk}{\alpha^3 \hbar^2} &= 1  \\
+\dfrac{2mk}{\hbar^2} &= \alpha^3  \\
+\alpha &= \sqrt[3]{\dfrac{2mk}{\hbar^2}}  \\
+\dfrac{2mk\beta}{\alpha^3\hbar^2} + \dfrac{2mE}{\alpha^2 \hbar^2} &= 0 
+\end{aligned}\]</div>
+<p>Multiplying both sides by \(\dfrac{\alpha^3\hbar^2}{2m}\) yields:</p>
+<div class="nonumber">\[\begin{aligned}
+k\beta + E\alpha &= 0  \\
+\beta &= -\dfrac{E\alpha}{k}  \\
+&= -\dfrac{E\sqrt[3]{\dfrac{2mk}{\hbar^2}}}{k}  \\
+&= E\sqrt[3]{\dfrac{2m}{\hbar^2 k^2}}. 
+\end{aligned}\]</div>
+<p>Hence:</p>
+<div class="nonumber">\[\begin{aligned}
+X(\xi) &= C_{1}\mathrm{Ai}(\xi) + C_2 \mathrm{Bi}(\xi)  \\
+&= C_1 \mathrm{Ai}(\alpha x + \beta) + C_2 \mathrm{Bi}(\alpha x + \beta)  \\
+&= C_1 \mathrm{Ai}\left(\sqrt[3]{\dfrac{2mk}{\hbar^2}} x - E\sqrt[3]{\dfrac{2m}{\hbar^2k^2}}\right) + C_2 \mathrm{Bi}\left(\sqrt[3]{\dfrac{2mk}{\hbar^2}} x - E\sqrt[3]{\dfrac{2m}{\hbar^2k^2}}\right). 
+\end{aligned}\]</div>
+<p>If \(\psi(0,t)=\psi(\infty,t)=0\) then only the \(\mathrm{Ai}\) term will have a non-zero coefficient. Also:</p>
+<div class="nonumber">\[\begin{aligned}
+\mathrm{Ai}\left( - E\sqrt[3]{\dfrac{2m}{\hbar^2k^2}}\right) &= 0. 
+\end{aligned}\]</div>
+<p>If we denote the \(n\)th zero of the Airy function as \(a_n\), then:</p>
+<div class="nonumber">\[\begin{aligned}
+- E\sqrt[3]{\dfrac{2m}{\hbar^2k^2}} &= a_n  \\
+E_n &= -a_n \sqrt[3]{\dfrac{\hbar^2 k^2}{2m}}. 
+\end{aligned}\]</div>
+<p>Hence:</p>
+<div class="nonumber">\[\begin{aligned}
+X_n(\xi) &= C_{1,n}\mathrm{Ai}\left(\sqrt[3]{\dfrac{2mk}{\hbar^2}} x + a_n\right). 
+\end{aligned}\]</div>
+<p>We will choose \(C_{1,n}\) to normalize \(X_n\). </p>
+<div class="nonumber">\[\begin{aligned}
+\langle X_n | X_n \rangle &= \int_0^{\infty} C_{1,n}^2\mathrm{Ai}\left(\sqrt[3]{\dfrac{2mk}{\hbar^2}} x + a_n\right)^2 dx  \\
+&= C_{1,n}^2 \int_0^{\infty} \mathrm{Ai}(\xi)^2 \sqrt[3]{\dfrac{\hbar^2}{2mk}} d\xi  \\
+&= C_{1,n}^2 \sqrt[3]{\dfrac{\hbar^2}{2mk}} \int_{a_n}^{\infty} \mathrm{Ai}(\xi)^2 d\xi  \\
+&= C_{1,n}^2 \sqrt[3]{\dfrac{\hbar^2}{2mk}} \left[x\mathrm{Ai}(\xi)^2 - \mathrm{Ai}'(\xi)^2\right]_{a_n}^{\infty}  \\
+&= -C_{1,n}^2 \sqrt[3]{\dfrac{\hbar^2}{2mk}} \left(a_n \mathrm{Ai}(a_n)^2 - \mathrm{Ai}'(a_n)^2\right). 
+\end{aligned}\]</div>
+<p>The antiderivative disappears at \(x=\infty\) as \(\mathrm{Ai}(\xi)\) goes to 0 very rapidly &#40;faster than \(\xi\) goes to infinity&#41; as \(\xi\rightarrow \infty\). \(\mathrm{Ai}'(\xi)\) also goes to zero rather quickly as \(\xi\rightarrow \infty\). \(\mathrm{Ai}(a_n)=0\) hence:</p>
+<div class="nonumber">\[\begin{aligned}
+\langle X_n | X_n \rangle &= C_{1,n}^2 \sqrt[3]{\dfrac{\hbar^2}{2mk}} \mathrm{Ai}'(a_n)^2. 
+\end{aligned}\]</div>
+<p>Setting to one yields:</p>
+<div class="nonumber">\[\begin{aligned}
+C_{1,n}^2 \sqrt[3]{\dfrac{\hbar^2}{2mk}} \mathrm{Ai}'(a_n)^2 &= 1  \\
+C_{1,n}^2 &= \sqrt[3]{\dfrac{2mk}{\hbar^2}} \dfrac{1}{\mathrm{Ai}'(a_n)^2}  \\
+C_{1,n} &= \sqrt[6]{\dfrac{2mk}{\hbar^2}} \dfrac{1}{\sqrt{|\mathrm{Ai}'(a_n)|}}. 
+\end{aligned}\]</div>
+<p>Hence:</p>
+<div class="nonumber">\[\begin{aligned}
+\psi_n(x,t) &= T_n(t) X_n(x)  \\
+&= \sqrt[6]{\dfrac{2mk}{\hbar^2}} \dfrac{1}{\sqrt{|\mathrm{Ai}'(a_n)|}} \mathrm{Ai}\left(\sqrt[3]{\dfrac{2mk}{\hbar^2}} x + a_n\right) e^{\frac{E_n t}{i\hbar}}  \\
+&= \sqrt[6]{\dfrac{2mk}{\hbar^2}} \dfrac{1}{\sqrt{|\mathrm{Ai}'(a_n)|}} \mathrm{Ai}\left(\sqrt[3]{\dfrac{2mk}{\hbar^2}} x + a_n\right) e^{\frac{-a_n \sqrt[3]{\frac{\hbar^2 k^2}{2m}} t}{i\hbar}}  \\
+&= \sqrt[6]{\dfrac{2mk}{\hbar^2}} \dfrac{1}{\sqrt{|\mathrm{Ai}'(a_n)|}} \mathrm{Ai}\left(\sqrt[3]{\dfrac{2mk}{\hbar^2}} x + a_n\right) e^{ia_n \sqrt[3]{\frac{k^2}{2m\hbar}} t}. 
+\end{aligned}\]</div>
+<div class="page-foot">
+  <div class="copyright">
+    &copy; Brenton Horne. I do not claim to be infallible, so feel free to open <a href="https://github.com/fusion809/fusion809.github.io/issues/new">issues</a> or <a href="https://github.com/fusion809/fusion809.github.io/pulls">pull requests</a> on GitHub if you notice flaws or things that can be improved. 
+<br/>I favour Oxford spelling, so if you notice I generally use different spelling to Australian spelling, that is probably why.
+<br/><a href="/">Homepage</a>. Source code: <a href="https://github.com/fusion809/fusion809.github.io">https://github.com/fusion809/fusion809.github.io</a>.
+<br/>Website built with <a href="https://github.com/tlienart/Franklin.jl">Franklin.jl</a>.
+<br/>
+  <button type='button' class='collapsible'>Show content pages list</button>
+<div class='content'><p>
+<h3 style="text-indent: 0%">Mathematical solver and related pages</h3>
+<h4 style="text-indent: 0%; margin-inline-start: 0px;">Partial differential equation solver (non-interactive)</h4>
+<a href="/heatEqAttempt/" style="font-weight: bold;">Heat equation solver</a>
+<h4 style="text-indent: 0%; margin-inline-start: 0px;">Ordinary differential equation solvers (interactive)</h4>
+<ul class="flexcols">
+    <li><a href="/Chen/">Chen system solver</a></li>
+    <li><a href="/coupledDuffing/">Coupled Duffing equations solver</a></li>
+    <li><a href="/doubleElasticPendulum/">Double elastic pendulum solver</a></li>
+    <li><a href="/doublePendulum/">Double pendulum solver</a></li>
+    <li><a href="/Duffing/">Duffing equations solver</a></li>
+    <li><a href="/elasticPendulum/">Elastic pendulum solver</a></li>
+    <li><a href="/Lorenz/">Lorenz equations solver</a></li>
+    <li><a href="/LotkaVolterra/">Lotka-Volterra equations solver</a></li>
+    <li><a href="/projectile/">Projectile motion solver</a></li>
+    <li><a href="/Rabinovich-Fabrikant/">Rabinovich-Fabrikant equations solver</a></li>
+    <li><a href="/Rossler/">R&ouml;ssler system solver</a></li>
+    <li><a href="/SEIRS/">SEIRS system solver</a></li>
+    <li><a href="/simplePendulum/wErrorAnalysis">Simple pendulum simulator with error analysis</a></li>
+    <li><a href="/simplePendulum/woErrorAnalysis">Simple pendulum simulator without error analysis</a></li>
+    <li><a href="/singlePendulum/">Single pendulum: solver/equations derivation</a></li>
+    <li><a href="/SIR/">SIR system solver</a></li>
+    <li><a href="/triplePendulum/">Triple pendulum solver</a></li>
+</ul>
+<div style="text-indent: 0%;"><a href="/simplex/" style="font-weight: bold;">Simplex linear programme solver</a>
+    (interactive)</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Complex analysis pages</h3>
+    <ul class="flexcols">
+        <li><a href="/complexAnalysis/circleR2RedditInt/">Contour integration with a pole on the contour itself</a></li>
+        <li><a href="/complexAnalysis/x2cosmxoverx4pa4sq/">Evaluating \(\displaystyle \int_{-\infty}^{\infty} \dfrac{x^2\cos{mx}}{(x^4+a^4)^2} dx\) using contour integration</a></li>
+        <li><a href="/complexAnalysis/sinxoverxtimesx8plusa8/">Evaluating \(\displaystyle \int_{-\infty}^{\infty} \dfrac{\sin{mx}}{x(x^8+a^8)} dx\) using contour integration</a></li>
+    </ul>
+</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Numerical mathematics</h3>
+    <ul class="flexcols">
+        <li><a href="/sqrt/">Root finding without a calculator</a></li>
+        <li><a href="/RKF45/">Runge-Kutta-Fehlberg 4/5th-order method</a></li>
+    </ul>
+</div>
+<div class="clearfix">
+    <h3 style="text-indent: 0%">Lagrangian mechanics pages</h3>
+    <ul class="flexcols">
+        <li><a href="/doubleElasticPendulum/derivation/">Double elastic pendulum with dissipation.</a></li>
+        <li><a href="/doublePendulum/derivation/">Double pendulum with dissipation and massive rods.</a></li>
+        <li><a href="/fidello/">An introduction to university physics for Fidello.</a></li>
+        <li><a href="/downhill-descent/">Modelling downhill descent with particular reference to Castle Hill.</a></li>
+        <li><a href="/triplePendulum/derivation/">Derivation of the equations of motion of the triple pendulum.</a></li>
+    </ul>
+</div>
+<div class="clearfix" style="width: 100%;"><h3 style="text-indent: 0%">Other mathematics</h3>
+    <ul class="flexcols">
+        <li><a href="/FunctionIntegrator/">FunctionIntegrator.jl package description page</a></li>
+        <li><a href="/STV+/">Proposed electoral system: single transferable vote plus</a></li>
+    </ul>
+</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Education, my personal opinion largely</h3>
+<ul class="flexcols">
+    <li><a href="/advice_for_wannabe_PhD_students/">Advice for undergraduate students wishing to study a PhD.</a></li>
+    <li><a href="/PhD_entry_article/">Meeting the entry requirements of Australian PhD programmes</a></li>
+    <li><a href="/Australian_education_system/">The Australian education system with a particular focus on the Queensland education system</a></li>
+</ul>
+</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Linux</h3>
+    <ul>
+        <li><a href="/Linux/Linux-distros-comparison/">Linux distributions: identifying the ideal use cases.</a></li>
+        <li><a href="/LFS/">Linux From Scratch (LFS) virtual machine (VM)</a></li>
+    </ul>
+</div>
+</p></div>
+
+
+<!-- JS at the bottom -->
+<script>
+  var coll = document.getElementsByClassName("collapsible");
+  var i;
+
+  for (i = 0; i < coll.length; i++) {
+    coll[i].addEventListener("click", function () {
+      this.classList.toggle("active");
+      var content = this.nextElementSibling;
+      if (content.style.display === "block") {
+        content.style.display = "none";
+      } else {
+        content.style.display = "block";
+      }
+    });
+  }
+</script>
+    <br/>Last modified: 16 December 2026.
+  </div>
+</div>
+</div><!-- CONTENT ENDS HERE -->
+      </div> <!-- end of id=main -->
+  </div> <!-- end of id=layout -->
+  <script src="/libs/pure/ui.min.js"></script>
+  
+      <script src="/libs/katex/katex.min.js"></script>
+<script src="/libs/katex/auto-render.min.js"></script>
+<script>renderMathInElement(document.body, { throwOnError: false })</script>
+
+  
+  
+  <script src="/libs/common/codeListings.js"></script>
+</body>
+</html>

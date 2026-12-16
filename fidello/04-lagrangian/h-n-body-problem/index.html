@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+   <link rel="stylesheet" href="/libs/katex/katex.min.css">
+ 
+  
+  <link rel="stylesheet" href="/css/franklin.css">
+<link rel="stylesheet" href="/css/pure.css">
+<!--<link rel="stylesheet" href="/css/side-menu.css">-->
+<!-- style adjustments -->
+<!--The width specified in frankin content under @media determines how wide the website is-->
+<style>
+.franklin-content{padding:0px;}
+@media (min-width: 940px) {
+  .franklin-content {width: 100%; margin: 0px; padding-left:  1px}
+}
+</style>
+<link rel="icon" href="/assets/favicon.png">
+
+  <script src="/libs/common/navPanel.js"></script>
+  
+   <title>Tag</title> 
+  
+  
+  
+</head>
+
+    <div id="layout">
+  <!-- Menu toggle / hamburger icon -->
+  <div id="main"> <!-- Closed in foot -->
+    <div class="header">
+      <h1>Tag</h1>
+    </div>
+
+    <!-- TOC Sidebar -->
+    <div id="toc-toggle">
+      <button onclick="toggleTOC()">Navigation</button>
+    </div>
+
+    <nav id="toc-panel">
+    </nav>
+
+    <!-- Content appended here --><div class="franklin-content"><h3 id="gravitational_n-body_problem"><a href="#gravitational_n-body_problem" class="header-anchor">Gravitational \(n\)-body problem</a></h3>
+<p>In this section, we will try to generalize our Lagrangian and system of equations from the previous section so that they are applicable to a gravitational system with an arbitrary number of bodies. Let \(M\) denote the static central mass, \(m_i\) the \(i\)th moving mass, \(r_i\) the distance from the central mass to the \(i\)th moving mass, \(\theta_i\) is the angle between the line formed by \(r_i\) and the positive \(x\)-axis, measured counter-clockwise. Which is essentially how we defined things in Figure <a class="figref" href="#threebody"></a>.</p>
+<p>So kinetic energy for this system should be pretty straight forward, namely it should simply be the sum of the kinetic energy of each individual body, in other words it should be:</p>
+<div class="nonumber">\[\begin{aligned}
+T &= \sum_{i=1}^{n-1} \dfrac{m_i(\dot{r}_i^2+r_i^2\dot{\theta}_i^2)}{2}. 
+\end{aligned}\]</div>
+<p>Where \(m_i\) is the \(i\)th moving body. As for potential energy, well there will be terms for the interaction between each of the \(n\) bodies. For interactions between the central mass and the moving bodies, these will simply be of the form \(-\dfrac{GMm_i}{r_i}\). As for the interactions between the moving bodies, their potential energy terms will be of the form \(-\dfrac{Gm_i m_j}{r_{ij}}\) where \(r_{ij}\) is the distance between masses \(i\) and \(j\). Hence:</p>
+<div class="nonumber">\[\begin{alignedat}{2}
+x_i &= r_i \cos{\theta_i},&\hspace{0.2cm}x_j &= r_j \cos{\theta_j}  \\
+y_i &= r_i \sin{\theta_i},&\hspace{0.2cm}y_j &= r_j \sin{\theta_j}. 
+\end{alignedat}\]</div>
+<p>Let us define the change in \(x\) between masses \(i\) and \(j\) as \(\Delta x_{ij}\) and the corresponding change in \(y\) is \(\Delta y_{ij}\). </p>
+<div class="nonumber">\[\begin{aligned}
+\Delta x_{ij} &= r_j \cos{\theta_j} - r_i \cos{\theta_i}  \\
+\Delta y_{ij} &= r_j \sin{\theta_j} - r_i \sin{\theta_i}. 
+\end{aligned}\]</div>
+<p>Hence their squares would be:</p>
+<div class="nonumber">\[\begin{aligned}
+\Delta x_{ij}^2 &= r_j^2 \cos^2{\theta_j} + r_i^2\cos^2{\theta_i} - 2r_ir_j \cos{\theta_i}\cos{\theta_j}  \\
+\Delta y_{ij}^2 &= r_j^2 \sin^2{\theta_j} + r_i^2\sin^2{\theta_i} - 2r_ir_j \sin{\theta_i}\sin{\theta_j}. 
+\end{aligned}\]</div>
+<p>Hence the squared distance between \(m_i\) and \(m_j\) is, by the Pythagorean theorem:</p>
+<div class="nonumber">\[\begin{aligned}
+r_{ij}^2 &= \Delta x_{ij}^2 + \Delta y_{ij}^2  \\
+&= r_j^2 \cos^2{\theta_j} + r_i^2\cos^2{\theta_i} - 2r_ir_j \cos{\theta_i}\cos{\theta_j} + r_j^2 \sin^2{\theta_j} + r_i^2\sin^2{\theta_i} - 2r_ir_j \sin{\theta_i}\sin{\theta_j}  \\
+&= r_i^2 (\cos^2{\theta_i}+\sin^2{\theta_i}) + r_j^2 (\cos^2{\theta_j}+\sin^2{\theta_j}) - 2r_i r_j (\cos{\theta_i}\cos{\theta_j} + \sin{\theta_i}\sin{\theta_j})  \\
+&= r_i^2 + r_j^2 - 2r_i r_j \cos{(\theta_j-\theta_i)}. 
+\end{aligned}\]</div>
+<p>Square rooting yields:</p>
+<div class="nonumber">\[\begin{aligned}
+r_{ij} &= \sqrt{r_i^2 + r_j^2 - 2r_i r_j \cos{(\theta_j-\theta_i)}}. 
+\end{aligned}\]</div>
+<p>As we can see, \(r_{ij} = r_{ji}\) due to cosine being an even function. Hence the potential energy is:</p>
+<div class="nonumber">\[\begin{aligned}
+V &= -\sum_{i=1}^{n-1} \left(\dfrac{GMm_i}{r_i} + \sum_{j>i}^{n-1} \dfrac{Gm_i m_j}{r_{ij}}\right). 
+\end{aligned}\]</div>
+<p>Why the \(j>i\) on the second sum? Well, to ensure we do not count the same terms but with a different order of their indices &#40;e.g. \(\dfrac{Gm_1 m_2}{r_{12}}\) and \(\dfrac{Gm_2 m_1}{r_{21}}\) are equivalent despite the different order of indices&#41; twice.  Hence:</p>
+<div class="nonumber">\[\begin{aligned}
+L &= \sum_{i=1}^{n-1} \left(\dfrac{m_i (\dot{r}_i^2 + r_i^2 \dot{\theta}_i^2)}{2} + \dfrac{GMm_i}{r_i} + \sum_{j>i}^{n-1} \dfrac{Gm_i m_j}{r_{ij}}\right) 
+\end{aligned}\]</div>
+<p>Next we will calculate \(\dfrac{\partial r_{ij}}{\partial q_k}\). For \(q_k=r_k\):</p>
+<div class="nonumber">\[\begin{aligned}
+\dfrac{\partial r_{ij}}{\partial r_k} &= \dfrac{2r_i \delta_{ik} + 2r_j \delta_{jk} - 2(\delta_{ik}r_j + r_i \delta_{jk})\cos{(\theta_j-\theta_i)}}{2r_{ij}}  \\
+&= \dfrac{r_i \delta_{ik} + r_j \delta_{jk} - (\delta_{ik}r_j + r_i \delta_{jk})\cos{(\theta_j-\theta_i)}}{r_{ij}}  \\
+&= \dfrac{\delta_{ik}(r_i - r_j\cos{(\theta_j-\theta_i)}) +  \delta_{jk}(r_j -r_i \cos{(\theta_j-\theta_i)})}{r_{ij}}. 
+\end{aligned}\]</div>
+<p>As for \(q_k=\theta_k\):</p>
+<div class="nonumber">\[\begin{aligned}
+\dfrac{\partial r_{ij}}{\partial \theta_k} &= \dfrac{2r_i r_j\sin{(\theta_j-\theta_i)}(\delta_{jk}-\delta_{ik})}{2r_{ij}}  \\
+&= \dfrac{r_i r_j\sin{(\theta_j-\theta_i)}(\delta_{jk}-\delta_{ik})}{r_{ij}}. 
+\end{aligned}\]</div>
+<p>Hence the canonical momentum for \(r_k\) is:</p>
+<div class="nonumber">\[\begin{aligned}
+p_{r_k} &= \dfrac{\partial L}{\partial \dot{r}_k}  \\
+&= \sum_{i=1}^{n-1} \left(\dfrac{m_i (2\dot{r}_i \delta_{ik})}{2}\right)  \\
+&= m_k \dot{r}_k. 
+\end{aligned}\]</div>
+<p>Hence its time derivative is:</p>
+<div class="nonumber">\[\begin{aligned}
+\dot{p}_{r_k} &= m_k \ddot{r}_k. 
+\end{aligned}\]</div>
+<p>As for the canonical momentum for \(\theta_k\), it is:</p>
+<div class="nonumber">\[\begin{aligned}
+p_{\theta_k} &= \dfrac{\partial L}{\partial \dot{\theta}_k}  \\
+&= \sum_{i=1}^{n-1} \left(\dfrac{m_i (2r_i^2 \dot{\theta}_i \delta_{ik})}{2}\right)  \\
+&= m_k r_k^2 \dot{\theta}_k. 
+\end{aligned}\]</div>
+<p>Differentiating with respect to \(t\) yields:</p>
+<div class="nonumber">\[\begin{aligned}
+\dot{p}_{\theta_k} &= 2m_k r_k \dot{r_k} \dot{\theta}_k + m r_k^2 \ddot{\theta}_k. 
+\end{aligned}\]</div>
+<p>As for \(\dfrac{\partial L}{\partial q_k}\):</p>
+<div class="nonumber">\[\begin{aligned}
+\dfrac{\partial L}{\partial r_k} &= \sum_{i=1}^{n-1} \left(\dfrac{m_i (2r_i\delta_{ik} \dot{\theta}_i^2)}{2} - \dfrac{GMm_i\delta_{ik}}{r_i^2} - \sum_{j>i}^{n-1} \dfrac{Gm_i m_j\left(\delta_{ik}(r_i - r_j\cos{(\theta_j-\theta_i)}) +  \delta_{jk}(r_j -r_i \cos{(\theta_j-\theta_i)})\right)}{r_{ij}^3}\right)  \\
+&= \sum_{i=1}^{n-1} \left(m_i \delta_{ik} \left[r_i \dot{\theta}_i^2 - \dfrac{GM}{r_i^2}\right] - \sum_{j>i}^{n-1} \dfrac{Gm_i m_j\left(\delta_{ik}(r_i - r_j\cos{(\theta_j-\theta_i)}) +  \delta_{jk}(r_j -r_i \cos{(\theta_j-\theta_i)})\right)}{r_{ij}^3}\right)  \\
+&= m_k r_k \dot{\theta}_k^2 - \dfrac{GMm_k}{r_k^2} - \sum_{i=1}^{n-1}\sum_{j>i}^{n-1} \dfrac{Gm_i m_j\left(\delta_{ik}(r_i - r_j\cos{(\theta_j-\theta_i)}) +  \delta_{jk}(r_j -r_i \cos{(\theta_j-\theta_i)})\right)}{r_{ij}^3}. 
+\end{aligned}\]</div>
+<p>The \(\delta_{ik}\) imposes that \(i=k\). Since \(j>i\) we get \(j=k+1, k+2, k+3, ...,  n-1\). So we are left only with the \(j\) sum for terms multiplied by \(\delta_{ik}\). As for \(\delta_{jk}\), it imposes that \(j=k\) which then requires, given \(j>i\), that \(i=1,2,3,...,k-1\). </p>
+<div class="nonumber">\[\begin{aligned}
+\sum_{i=1}^{n-1}\sum_{j>i}^{n-1} \dfrac{Gm_i m_j\left[\delta_{ik}(r_i - r_j \cos{(\theta_j-\theta_i)} )+ \delta_{jk}(r_j -r_i \cos{(\theta_j-\theta_i)})\right]}{r_{ij}^3} &= \sum_{j=k+1}^{n-1} \dfrac{Gm_{k}m_j (r_k-r_j\cos{(\theta_j-\theta_k)})}{r_{kj}^3} +  \\
+&\sum_{i=1}^{k-1} \dfrac{Gm_{i}m_k (r_k-r_i\cos{(\theta_k-\theta_i)})}{r_{ik}^3}. 
+\end{aligned}\]</div>
+<p>We can combine these sums into one, as \(r_{ij}=r_{ji}\) and \(\cos{(\theta_j-\theta_i)}=\cos{(\theta_i-\theta_j)}\):</p>
+<div class="nonumber">\[\begin{aligned}
+\sum_{j=k+1}^{n-1} \dfrac{Gm_{k}m_j (r_k-r_j\cos{(\theta_j-\theta_k)})}{r_{kj}^3} + \sum_{i=1}^{k-1} \dfrac{Gm_{i}m_k (r_k-r_i\cos{(\theta_k-\theta_i)})}{r_{ik}^3} &= \sum_{\substack{i=1 \\ i\neq k}}^{n-1} \dfrac{Gm_{i}m_k (r_k-r_i\cos{(\theta_k-\theta_i)})}{r_{ik}^3}. 
+\end{aligned}\]</div>
+<p>Hence \(\dfrac{\partial L}{\partial r_k}\) becomes:</p>
+<div class="nonumber">\[\begin{aligned}
+\dfrac{\partial L}{\partial r_k} &= m_k r_k \dot{\theta}_k^2 - \dfrac{GMm_k}{r_k^2} - \sum_{\substack{i=1 \\ i\neq k}}^{n-1} \dfrac{Gm_{i}m_k (r_k-r_i\cos{(\theta_k-\theta_i)})}{r_{ik}^3}. 
+\end{aligned}\]</div>
+<p>Hence the \(r_k\) equation of motion is:</p>
+<div class="nonumber">\[\begin{aligned}
+m_k\ddot{r}_k &= m_k r_k \dot{\theta}_k^2 - \dfrac{GMm_k}{r_k^2} - \sum_{\substack{i=1 \\ i\neq k}}^{n-1} \dfrac{Gm_{i}m_k (r_k-r_i\cos{(\theta_k-\theta_i)})}{r_{ik}^3}. 
+\end{aligned}\]</div>
+<p>Dividing by \(m_k\) yields:</p>
+<a id="d2rk" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
+\ddot{r}_k &= r_k \dot{\theta}_k^2 - \dfrac{GM}{r_k^2} - \sum_{\substack{i=1 \\ i\neq k}}^{n-1} \dfrac{Gm_{i} (r_k-r_i\cos{(\theta_k-\theta_i)})}{r_{ik}^3}. \tag{1}
+\end{align}\]</div>
+<p>As for \(\theta_k\), the canonical momentum and its time derivative are:</p>
+<div class="nonumber">\[\begin{aligned}
+p_{\theta_k} &= \dfrac{\partial L}{\partial \dot{\theta}_k}  \\
+&= \sum_{i=1}^{n-1} \left(\dfrac{2m_i r_i^2 \dot{\theta}_i \delta_{ik}}{2}\right)  \\
+&= m_k r_k^2 \dot{\theta}_k. 
+\end{aligned}\]</div>
+<p>Hence the time derivative of \(p_{\theta_k}\) is:</p>
+<div class="nonumber">\[\begin{aligned}
+\dot{p}_{\theta_k} &= 2m_kr_k \dot{r}_k \dot{\theta}_k + mr_k^2 \ddot{\theta}_k. 
+\end{aligned}\]</div>
+<p>As for the other component of Equations <span class="eqref">(<b>??</b>)</span>:</p>
+<div class="nonumber">\[\begin{aligned}
+\dfrac{\partial L}{\partial \theta_k} &= -\sum_{i=1}^{n-1} \sum_{j>i}^{n-1} \dfrac{Gm_im_j}{r_{ij}^2} \dfrac{\partial r_{ij}}{\partial \theta_k}  \\
+&= -\sum_{i=1}^{n-1} \sum_{j>i}^{n-1} \dfrac{Gm_im_jr_i r_j\sin{(\theta_j-\theta_i)}(\delta_{jk}-\delta_{ik})}{r_{ij}^3}  \\
+&= \sum_{j=k+1}^{n-1}\dfrac{Gm_k m_jr_k r_j\sin{(\theta_j-\theta_k)}}{r_{kj}^3} - \sum_{i=1}^{k-1} \dfrac{Gm_i m_kr_i r_k\sin{(\theta_k-\theta_i)}}{r_{ik}^3}  \\
+&= \sum_{\substack{i=1\\ i\neq k}}^{n-1} \dfrac{Gm_i m_kr_i r_k\sin{(\theta_i-\theta_k)}}{r_{ik}^3}. 
+\end{aligned}\]</div>
+<p>Hence the Euler-Lagrange equations for \(\theta_k\) can be expressed as:</p>
+<div class="nonumber">\[\begin{aligned}
+2m_kr_k \dot{r}_k \dot{\theta}_k + mr_k^2 \ddot{\theta}_k &= \sum_{\substack{i=1\\i\neq k}}^{n-1} \dfrac{Gm_i m_kr_i r_k\sin{(\theta_i-\theta_k)}}{r_{ik}^3}. 
+\end{aligned}\]</div>
+<p>Dividing both sides by \(mr_k^2\) yields:</p>
+<div class="nonumber">\[\begin{aligned}
+\dfrac{2\dot{r}_k\dot{\theta}_k}{r_k} + \ddot{\theta}_k &= \sum_{\substack{i=1\\i\neq k}}^{n-1} \dfrac{Gm_i r_i \sin{(\theta_i-\theta_k)}}{r_k r_{ik}^3}. 
+\end{aligned}\]</div>
+<p>Moving the first term on the left-hand side to the right-hand side yields:</p>
+<a id="d2thetak" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
+\ddot{\theta}_k &= -\dfrac{2\dot{r}_k\dot{\theta}_k}{r_k} + \sum_{\substack{i=1\\i\neq k}}^{n-1} \dfrac{Gm_i r_i \sin{(\theta_i-\theta_k)}}{r_k r_{ik}^3}. \tag{2}
+\end{align}\]</div>
+<h4 id="three-body_problem_comparison"><a href="#three-body_problem_comparison" class="header-anchor">Three-body problem comparison</a></h4>
+<p>An important verification of our working is that if \(n=3\), we should get the same equations as we obtained in <a href="#gravitational_three-body_problem">gravitational three-body problem</a>. If \(n=3\), we get for \(\ddot{r}_1\):</p>
+<div class="nonumber">\[\begin{aligned}
+\ddot{r}_1 &= r_1\dot{\theta}_1^2 - \dfrac{GM}{r_1^2} - \dfrac{Gm_2(r_1 - r_2\cos{(\theta_1-\theta_2)})}{r_{12}^3}  \\
+&= r_1\dot{\theta}_1^2 - \dfrac{GM}{r_1^2} - \dfrac{Gm_2(r_1 - r_2\cos{(\theta_2-\theta_1)})}{r_{12}^3}. 
+\end{aligned}\]</div>
+<p>This matches Equation <span class="eqref">(<b>??</b>)</span>. As for \(\ddot{r}_2\):</p>
+<div class="nonumber">\[\begin{aligned}
+\ddot{r}_2 &= r_2\dot{\theta}_2^2 - \dfrac{GM}{r_2^2} - \dfrac{Gm_1(r_2 - r_1\cos{(\theta_2-\theta_1)})}{r_{12}^3}. 
+\end{aligned}\]</div>
+<p>Which matches Equation <span class="eqref">(<b>??</b>)</span>. As for \(\ddot{\theta}_1\):</p>
+<div class="nonumber">\[\begin{aligned}
+\ddot{\theta}_1 &= -\dfrac{2\dot{r}_1\dot{\theta}_1}{r_1} + \dfrac{Gm_2r_2 \sin{(\theta_2-\theta_1)}}{r_1 r_{12}^3}. 
+\end{aligned}\]</div>
+<p>Which matches Equation <span class="eqref">(<b>??</b>)</span>. As for \(\ddot{\theta}_2\):</p>
+<div class="nonumber">\[\begin{aligned}
+\ddot{\theta}_2 &= -\dfrac{2\dot{r}_2\dot{\theta}_2}{r_2} + \dfrac{Gm_1r_1 \sin{(\theta_1-\theta_2)}}{r_2 r_{12}^3}  \\
+&= -\dfrac{2\dot{r}_2\dot{\theta}_2}{r_2} - \dfrac{Gm_1r_1 \sin{(\theta_2-\theta_1)}}{r_2 r_{12}^3}. 
+\end{aligned}\]</div>
+<p>Which matches Equation <span class="eqref">(<b>??</b>)</span>. Hence our \(n\)-body problem equations match our three-body problem equations when \(n=3\). </p>
+<h4 id="simulation"><a href="#simulation" class="header-anchor">Simulation</a></h4>
+<p>Code Listing <span class="code-listing-ref" data-label="nbody"><a class="code-listing-number" href="#"></a></span> produces the animation in Figure <a class="figref" href="#nbodyan"></a>. It solves Equations <span class="eqref">(<a href="#d2rk">1</a>)</span> and <span class="eqref">(<a href="#d2thetak">2</a>)</span> for \(n=4\) with the following initial conditions. We assume each of the orbits start out elliptical and \(a\) is their semi-major axis and \(e\) is their eccentricity. These parts of the initial conditions are:</p>
+<div class="nonumber">\[\begin{alignedat}{3}
+a_1 &= 5,&\hspace{0.2cm} a_2 &= 5,& \hspace{0.2cm} a_3 &= 10  \\
+e_1 &= 0.20,&\hspace{0.2cm} e_2 &= 0.05,& \hspace{0.2cm} e_3 &= 0.01. 
+\end{alignedat}\]</div>
+<p>We will start each of the moving masses at their periapsis. From this, we get the initial conditions Equations <span class="eqref">(<b>??</b>)</span>, <span class="eqref">(<b>??</b>)</span>, <span class="eqref">(<b>??</b>)</span>, and <span class="eqref">(<b>??</b>)</span>. As for \(G\) and the masses, they are the same as for the three-body problem simulation, except:</p>
+<div class="nonumber">\[\begin{aligned}
+m_3 &= 0.01. 
+\end{aligned}\]</div>
+<p>This relatively small \(m_3\) was chosen to represent potentially a planet in this system whereas the other masses are potentially stars. Why did I choose this? Because this system reminds me of the Netflix series <em>3 Body Problem</em>. As for the initial angles they are the same as for the three-body problem simulation, except:</p>
+<div class="nonumber">\[\begin{aligned}
+\theta_3(t_0) &= \dfrac{\pi}{3} + 0.06. 
+\end{aligned}\]</div>
+<p>The lack of most units is deliberate, as we are not analysing a real system. The numbers were chosen just to make the system&#39;s behaviour interesting. </p>
+<span class="code-listing-marker" data-label="nbody">N-body problem simulation code.</span>
+<pre><code class="language-julia">using DifferentialEquations
+using Plots, Measures, Colors
+using Printf, LaTeXStrings
+ENV&#91;&quot;GKSwstype&quot;&#93; &#61; &quot;100&quot;
+
+# &#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;
+# N-body gravitational system with a fixed central mass
+#
+# M is fixed at the origin.
+# N orbiting bodies interact gravitationally with M and with
+# one another.
+#
+# State vector:
+# u &#61; &#91;r₁,...,rₙ, θ₁,...,θₙ, ṙ₁,...,ṙₙ, θ̇₁,...,θ̇ₙ&#93;
+#
+# All quantities use normalized units.
+# &#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;&#61;
+
+# ------------------------------------------------------------
+# Parameters
+# ------------------------------------------------------------
+# Add or remove entries to change the number of orbiting bodies.
+# All parameter vectors must have the same length.
+G              &#61; 1.0
+M              &#61; 3.0
+masses         &#61; &#91;1.5, 2.0, 0.01&#93;
+N              &#61; length&#40;masses&#41;
+# Initial conditions
+## Semi-major axes
+a              &#61; &#91;5.0, 5.0, 15.0&#93;
+## Eccentricities
+e              &#61; &#91;0.20, 0.05, 0.01&#93;
+## Initial angular positions
+θ₀             &#61; &#91;
+    0.0
+    π - 0.15
+    π/3 &#43; 0.06
+&#93;
+# Frames per second of animation
+fps            &#61; 60
+# Solution params
+tspan          &#61; &#40;0.0, 60.0&#41;
+abstol         &#61; 1e-11
+reltol         &#61; 1e-11
+stepsize       &#61; 8/fps
+# Animation params
+marksize       &#61; 10
+legendfontsize &#61; 24
+guidefontsize  &#61; 24
+tickfontsize   &#61; 20
+titlefontsize  &#61; 30
+
+# ------------------------------------------------------------
+# Validate parameters
+# ------------------------------------------------------------
+@assert N &gt;&#61; 1 &quot;At least one orbiting body is required.&quot;
+@assert length&#40;a&#41; &#61;&#61; N &quot;The semimajor axis vector must have N entries.&quot;
+@assert length&#40;e&#41; &#61;&#61; N &quot;The eccentricity vector must have N entries.&quot;
+@assert all&#40;&gt;&#40;0&#41;, masses&#41; &quot;All orbiting masses must be positive.&quot;
+@assert all&#40;&gt;&#40;0&#41;, a&#41; &quot;All semimajor axes must be positive.&quot;
+@assert all&#40;x -&gt; 0 &lt;&#61; x &lt; 1, e&#41; &quot;Eccentricities must satisfy 0 ≤ e &lt; 1.&quot;
+
+# ------------------------------------------------------------
+# Initial approximate Keplerian orbits
+# ------------------------------------------------------------
+
+# Periapsis distances
+
+r₀ &#61; a .* &#40;1 .- e&#41;
+
+# Initial Keplerian periapsis velocities
+
+v₀ &#61; sqrt.&#40;G .* M .* &#40;1 .&#43; e&#41; ./ r₀&#41;
+
+# Radial velocities vanish at periapsis.
+
+ṙ₀ &#61; zeros&#40;N&#41;
+
+# Since v &#61; r θ̇:
+
+θ̇₀ &#61; v₀ ./ r₀
+
+# ------------------------------------------------------------
+# Initial state vector
+# ------------------------------------------------------------
+
+u₀ &#61; vcat&#40;
+    r₀,
+    θ₀,
+    ṙ₀,
+    θ̇₀
+&#41;
+
+# ------------------------------------------------------------
+# Equations of motion
+# ------------------------------------------------------------
+
+function n_body&#33;&#40;du, u, p, t&#41;
+
+    G, M, masses, N &#61; p
+
+    # Obtain views of the state vector.
+
+    r  &#61; @view u&#91;1:N&#93;
+    θ  &#61; @view u&#91;N&#43;1:2N&#93;
+    ṙ &#61; @view u&#91;2N&#43;1:3N&#93;
+    θ̇ &#61; @view u&#91;3N&#43;1:4N&#93;
+
+    # Obtain views of the derivative vector.
+
+    dr  &#61; @view du&#91;1:N&#93;
+    dθ  &#61; @view du&#91;N&#43;1:2N&#93;
+    dṙ &#61; @view du&#91;2N&#43;1:3N&#93;
+    dθ̇ &#61; @view du&#91;3N&#43;1:4N&#93;
+
+    # First-order kinematic equations.
+
+    dr .&#61; ṙ
+    dθ .&#61; θ̇
+
+    # --------------------------------------------------------
+    # Gravitational accelerations
+    # --------------------------------------------------------
+
+    for k in 1:N
+
+        # Angular differences relative to body k.
+
+        Δθ &#61; θ .- θ&#91;k&#93;
+
+        # Distances between body k and every other body.
+
+        rᵢₖ &#61; sqrt.&#40;
+            r&#91;k&#93;^2 .&#43;
+            r.^2 .-
+            2 .* r&#91;k&#93; .* r .* cos.&#40;Δθ&#41;
+        &#41;
+
+        # Exclude self-interaction.
+
+        rᵢₖ&#91;k&#93; &#61; Inf
+
+        # ----------------------------------------------------
+        # Radial acceleration
+        # ----------------------------------------------------
+
+        radial_interaction &#61; sum&#40;
+            masses .* &#40;
+                r&#91;k&#93; .- r .* cos.&#40;Δθ&#41;
+            &#41; ./ rᵢₖ.^3
+        &#41;
+
+        r̈ₖ &#61;
+            r&#91;k&#93;*θ̇&#91;k&#93;^2 -
+            G*M/r&#91;k&#93;^2 -
+            G*radial_interaction
+
+        # ----------------------------------------------------
+        # Angular acceleration
+        # ----------------------------------------------------
+
+        angular_interaction &#61; sum&#40;
+            masses .* r .* sin.&#40;Δθ&#41; ./ rᵢₖ.^3
+        &#41;
+
+        θ̈ₖ &#61;
+            -2*ṙ&#91;k&#93;*θ̇&#91;k&#93;/r&#91;k&#93; &#43;
+            G*angular_interaction/r&#91;k&#93;
+
+        dṙ&#91;k&#93; &#61; r̈ₖ
+        dθ̇&#91;k&#93; &#61; θ̈ₖ
+
+    end
+end
+
+# ------------------------------------------------------------
+# Integrate
+# ------------------------------------------------------------
+
+p &#61; &#40;G, M, masses, N&#41;
+
+prob &#61; ODEProblem&#40;
+    n_body&#33;,
+    u₀,
+    tspan,
+    p
+&#41;
+
+solut &#61; solve&#40;
+    prob,
+    Vern8&#40;&#41;,
+    saveat&#61;stepsize,
+    abstol&#61;abstol,
+    reltol&#61;reltol
+&#41;
+
+# ------------------------------------------------------------
+# Convert polar coordinates to Cartesian coordinates
+# ------------------------------------------------------------
+
+x &#61; &#91;
+    solut&#91;k, :&#93; .* cos.&#40;solut&#91;N&#43;k, :&#93;&#41;
+    for k in 1:N
+&#93;
+
+y &#61; &#91;
+    solut&#91;k, :&#93; .* sin.&#40;solut&#91;N&#43;k, :&#93;&#41;
+    for k in 1:N
+&#93;
+
+# ------------------------------------------------------------
+# Calculate pairwise separations
+# ------------------------------------------------------------
+
+separations &#61; Dict&#123;Tuple&#123;Int,Int&#125;,Vector&#123;Float64&#125;&#125;&#40;&#41;
+
+for k in 1:N-1
+    for i in k&#43;1:N
+
+        separations&#91;&#40;k,i&#41;&#93; &#61; sqrt.&#40;
+            &#40;x&#91;k&#93; .- x&#91;i&#93;&#41;.^2 .&#43;
+            &#40;y&#91;k&#93; .- y&#91;i&#93;&#41;.^2
+        &#41;
+
+    end
+end
+
+# ------------------------------------------------------------
+# Plot limits
+# ------------------------------------------------------------
+
+x_all &#61; vcat&#40;&#91;0.0&#93;, x...&#41;
+y_all &#61; vcat&#40;&#91;0.0&#93;, y...&#41;
+
+xmin &#61; minimum&#40;x_all&#41;
+xmax &#61; maximum&#40;x_all&#41;
+ymin &#61; minimum&#40;y_all&#41;
+ymax &#61; maximum&#40;y_all&#41;
+
+span &#61; max&#40;xmax - xmin, ymax - ymin&#41;
+
+margin &#61; 0.08 * span
+
+xc &#61; &#40;xmin &#43; xmax&#41;/2
+yc &#61; &#40;ymin &#43; ymax&#41;/2
+
+xmin &#61; xc - span/2 - margin
+xmax &#61; xc &#43; span/2 &#43; margin
+
+ymin &#61; yc - span/2 - margin
+ymax &#61; yc &#43; span/2 &#43; margin
+
+# ------------------------------------------------------------
+# Colours
+# ------------------------------------------------------------
+
+palette &#61; &#91;
+    RGB&#40;0.0, 0.0, 0.65&#41;,   # Dark blue
+    RGB&#40;0.0, 0.55, 0.55&#41;,  # Dark teal
+    RGB&#40;0.65, 0.0, 0.0&#41;,   # Dark red
+    RGB&#40;0.45, 0.0, 0.65&#41;,  # Purple
+    RGB&#40;0.0, 0.45, 0.15&#41;,  # Dark green
+    RGB&#40;0.65, 0.25, 0.0&#41;,  # Dark orange
+    RGB&#40;0.25, 0.25, 0.25&#41;, # Dark grey
+    RGB&#40;0.0, 0.4, 0.65&#41;    # Steel blue
+&#93;
+
+bodycolors &#61; &#91;palette&#91;mod1&#40;k, length&#40;palette&#41;&#41;&#93; for k in 1:N&#93;
+
+centralcolor &#61; RGB24&#40;65/255, 130/255, 65/255&#41;
+
+# ------------------------------------------------------------
+# Animation
+# ------------------------------------------------------------
+
+anim &#61; @animate for frame in eachindex&#40;solut.t&#41;
+
+    p &#61; plot&#40;
+        xlims&#61;&#40;xmin, xmax&#41;,
+        ylims&#61;&#40;ymin, ymax&#41;,
+        aspect_ratio&#61;:equal,
+        xlabel&#61;L&quot;x&quot;,
+        ylabel&#61;L&quot;y&quot;,
+        title&#61;&quot;&#36;&#40;N&#43;1&#41;-body system — t &#61; &#36;&#40;@sprintf&#40;&quot;&#37;.2f&quot;, solut.t&#91;frame&#93;&#41;&#41;&quot;,
+        guidefontsize&#61;guidefontsize,
+        tickfontsize&#61;tickfontsize,
+        titlefontsize&#61;titlefontsize,
+        legend&#61;:topleft,
+        legendfontsize&#61;legendfontsize,
+        left_margin&#61;2Plots.mm,
+        right_margin&#61;2Plots.mm,
+        top_margin&#61;2Plots.mm,
+        bottom_margin&#61;2Plots.mm,
+        size&#61;&#40;1600, 1600&#41;
+    &#41;
+
+    # Plot trajectories and current positions.
+
+    for k in 1:N
+
+        plot&#33;&#40;
+            p,
+            x&#91;k&#93;&#91;1:frame&#93;,
+            y&#91;k&#93;&#91;1:frame&#93;,
+            linewidth&#61;1,
+            color&#61;bodycolors&#91;k&#93;,
+            label&#61;false
+        &#41;
+
+        scatter&#33;&#40;
+            p,
+            &#91;x&#91;k&#93;&#91;frame&#93;&#93;,
+            &#91;y&#91;k&#93;&#91;frame&#93;&#93;,
+            markershape&#61;:circle,
+            markersize&#61;round&#40;marksize/2&#41;,
+            color&#61;bodycolors&#91;k&#93;,
+            markerstrokecolor&#61;bodycolors&#91;k&#93;,
+            label&#61;latexstring&#40;&quot;m_&#123;&#36;k&#125;&quot;&#41;
+        &#41;
+
+    end
+
+    # Central body.
+
+    scatter&#33;&#40;
+        p,
+        &#91;0.0&#93;,
+        &#91;0.0&#93;,
+        markershape&#61;:circle,
+        markersize&#61;marksize,
+        color&#61;centralcolor,
+        markerstrokecolor&#61;centralcolor,
+        label&#61;&quot;M&quot;
+    &#41;
+
+end
+
+# ------------------------------------------------------------
+# Save GIF
+#
+# saveat &#61; 1/fps
+# fps    &#61; fps
+#
+# One simulated second corresponds to one second of playback.
+# ------------------------------------------------------------
+
+gif&#40;
+    anim,
+    &quot;n_body_system.gif&quot;,
+    fps&#61;fps
+&#41;</code></pre>
+<p>As you can see, the orbits majorly and seemingly unpredictably change over time. This is pretty typical in the \(n\)-body problem: either the orbits are fairly stable and unchanging &#40;like the orbits of the planets in the Solar System&#41;, or they are unstable and prone to objects being ejected from the system or colliding with one another. </p>
+<figure id="nbodyan" style="float: right;"><img src="/n_body_system.gif" width="800px"/><figcaption>Four-body system simulation for the above parameters.</figcaption></figure>
+<div class="page-foot">
+  <div class="copyright">
+    &copy; Brenton Horne. I do not claim to be infallible, so feel free to open <a href="https://github.com/fusion809/fusion809.github.io/issues/new">issues</a> or <a href="https://github.com/fusion809/fusion809.github.io/pulls">pull requests</a> on GitHub if you notice flaws or things that can be improved. 
+<br/>I favour Oxford spelling, so if you notice I generally use different spelling to Australian spelling, that is probably why.
+<br/><a href="/">Homepage</a>. Source code: <a href="https://github.com/fusion809/fusion809.github.io">https://github.com/fusion809/fusion809.github.io</a>.
+<br/>Website built with <a href="https://github.com/tlienart/Franklin.jl">Franklin.jl</a>.
+<br/>
+  <button type='button' class='collapsible'>Show content pages list</button>
+<div class='content'><p>
+<h3 style="text-indent: 0%">Mathematical solver and related pages</h3>
+<h4 style="text-indent: 0%; margin-inline-start: 0px;">Partial differential equation solver (non-interactive)</h4>
+<a href="/heatEqAttempt/" style="font-weight: bold;">Heat equation solver</a>
+<h4 style="text-indent: 0%; margin-inline-start: 0px;">Ordinary differential equation solvers (interactive)</h4>
+<ul class="flexcols">
+    <li><a href="/Chen/">Chen system solver</a></li>
+    <li><a href="/coupledDuffing/">Coupled Duffing equations solver</a></li>
+    <li><a href="/doubleElasticPendulum/">Double elastic pendulum solver</a></li>
+    <li><a href="/doublePendulum/">Double pendulum solver</a></li>
+    <li><a href="/Duffing/">Duffing equations solver</a></li>
+    <li><a href="/elasticPendulum/">Elastic pendulum solver</a></li>
+    <li><a href="/Lorenz/">Lorenz equations solver</a></li>
+    <li><a href="/LotkaVolterra/">Lotka-Volterra equations solver</a></li>
+    <li><a href="/projectile/">Projectile motion solver</a></li>
+    <li><a href="/Rabinovich-Fabrikant/">Rabinovich-Fabrikant equations solver</a></li>
+    <li><a href="/Rossler/">R&ouml;ssler system solver</a></li>
+    <li><a href="/SEIRS/">SEIRS system solver</a></li>
+    <li><a href="/simplePendulum/wErrorAnalysis">Simple pendulum simulator with error analysis</a></li>
+    <li><a href="/simplePendulum/woErrorAnalysis">Simple pendulum simulator without error analysis</a></li>
+    <li><a href="/singlePendulum/">Single pendulum: solver/equations derivation</a></li>
+    <li><a href="/SIR/">SIR system solver</a></li>
+    <li><a href="/triplePendulum/">Triple pendulum solver</a></li>
+</ul>
+<div style="text-indent: 0%;"><a href="/simplex/" style="font-weight: bold;">Simplex linear programme solver</a>
+    (interactive)</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Complex analysis pages</h3>
+    <ul class="flexcols">
+        <li><a href="/complexAnalysis/circleR2RedditInt/">Contour integration with a pole on the contour itself</a></li>
+        <li><a href="/complexAnalysis/x2cosmxoverx4pa4sq/">Evaluating \(\displaystyle \int_{-\infty}^{\infty} \dfrac{x^2\cos{mx}}{(x^4+a^4)^2} dx\) using contour integration</a></li>
+        <li><a href="/complexAnalysis/sinxoverxtimesx8plusa8/">Evaluating \(\displaystyle \int_{-\infty}^{\infty} \dfrac{\sin{mx}}{x(x^8+a^8)} dx\) using contour integration</a></li>
+    </ul>
+</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Numerical mathematics</h3>
+    <ul class="flexcols">
+        <li><a href="/sqrt/">Root finding without a calculator</a></li>
+        <li><a href="/RKF45/">Runge-Kutta-Fehlberg 4/5th-order method</a></li>
+    </ul>
+</div>
+<div class="clearfix">
+    <h3 style="text-indent: 0%">Lagrangian mechanics pages</h3>
+    <ul class="flexcols">
+        <li><a href="/doubleElasticPendulum/derivation/">Double elastic pendulum with dissipation.</a></li>
+        <li><a href="/doublePendulum/derivation/">Double pendulum with dissipation and massive rods.</a></li>
+        <li><a href="/fidello/">An introduction to university physics for Fidello.</a></li>
+        <li><a href="/downhill-descent/">Modelling downhill descent with particular reference to Castle Hill.</a></li>
+        <li><a href="/triplePendulum/derivation/">Derivation of the equations of motion of the triple pendulum.</a></li>
+    </ul>
+</div>
+<div class="clearfix" style="width: 100%;"><h3 style="text-indent: 0%">Other mathematics</h3>
+    <ul class="flexcols">
+        <li><a href="/FunctionIntegrator/">FunctionIntegrator.jl package description page</a></li>
+        <li><a href="/STV+/">Proposed electoral system: single transferable vote plus</a></li>
+    </ul>
+</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Education, my personal opinion largely</h3>
+<ul class="flexcols">
+    <li><a href="/advice_for_wannabe_PhD_students/">Advice for undergraduate students wishing to study a PhD.</a></li>
+    <li><a href="/PhD_entry_article/">Meeting the entry requirements of Australian PhD programmes</a></li>
+    <li><a href="/Australian_education_system/">The Australian education system with a particular focus on the Queensland education system</a></li>
+</ul>
+</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Linux</h3>
+    <ul>
+        <li><a href="/Linux/Linux-distros-comparison/">Linux distributions: identifying the ideal use cases.</a></li>
+        <li><a href="/LFS/">Linux From Scratch (LFS) virtual machine (VM)</a></li>
+    </ul>
+</div>
+</p></div>
+
+
+<!-- JS at the bottom -->
+<script>
+  var coll = document.getElementsByClassName("collapsible");
+  var i;
+
+  for (i = 0; i < coll.length; i++) {
+    coll[i].addEventListener("click", function () {
+      this.classList.toggle("active");
+      var content = this.nextElementSibling;
+      if (content.style.display === "block") {
+        content.style.display = "none";
+      } else {
+        content.style.display = "block";
+      }
+    });
+  }
+</script>
+    <br/>Last modified: 16 December 2026.
+  </div>
+</div>
+</div><!-- CONTENT ENDS HERE -->
+      </div> <!-- end of id=main -->
+  </div> <!-- end of id=layout -->
+  <script src="/libs/pure/ui.min.js"></script>
+  
+      <script src="/libs/katex/katex.min.js"></script>
+<script src="/libs/katex/auto-render.min.js"></script>
+<script>renderMathInElement(document.body, { throwOnError: false })</script>
+
+  
+  
+  <script src="/libs/common/codeListings.js"></script>
+</body>
+</html>

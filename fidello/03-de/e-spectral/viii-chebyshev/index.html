@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+   <link rel="stylesheet" href="/libs/katex/katex.min.css">
+ 
+  
+  <link rel="stylesheet" href="/css/franklin.css">
+<link rel="stylesheet" href="/css/pure.css">
+<!--<link rel="stylesheet" href="/css/side-menu.css">-->
+<!-- style adjustments -->
+<!--The width specified in frankin content under @media determines how wide the website is-->
+<style>
+.franklin-content{padding:0px;}
+@media (min-width: 940px) {
+  .franklin-content {width: 100%; margin: 0px; padding-left:  1px}
+}
+</style>
+<link rel="icon" href="/assets/favicon.png">
+
+  <script src="/libs/common/navPanel.js"></script>
+  
+   <title>Tag</title> 
+  
+  
+  
+</head>
+
+    <div id="layout">
+  <!-- Menu toggle / hamburger icon -->
+  <div id="main"> <!-- Closed in foot -->
+    <div class="header">
+      <h1>Tag</h1>
+    </div>
+
+    <!-- TOC Sidebar -->
+    <div id="toc-toggle">
+      <button onclick="toggleTOC()">Navigation</button>
+    </div>
+
+    <nav id="toc-panel">
+    </nav>
+
+    <!-- Content appended here --><div class="franklin-content"><h3 id="chebyshev_spectral_methods"><a href="#chebyshev_spectral_methods" class="header-anchor">Chebyshev spectral methods</a></h3>
+<p>Many different orthogonal functions can be used when applying spectral methods. Among the most popular are Chebyshev polynomials of the first kind and Fourier series functions. Chebyshev polynomials of the first kind, \(T_i(x)\), are defined on \(x\in [-1,1]\) as:</p>
+<a id="tj" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
+T_j(x) = \cos(j\cos^{-1}{x}). \tag{1}
+\end{align}\]</div>
+<p>They are the solution to the Sturm-Liouville problem:</p>
+<div class="nonumber">\[\begin{aligned}
+\dfrac{d}{dx}\left(\sqrt{1-x^2}\dfrac{du}{dx}\right) &= -\dfrac{\lambda}{\sqrt{1-x^2}}u. 
+\end{aligned}\]</div>
+<p>The eigenvalues \(\lambda\) are given by:</p>
+<div class="nonumber">\[\begin{aligned}
+\lambda_j &= j^2. 
+\end{aligned}\]</div>
+<p>I would imagine that you are looking at Equation <span class="eqref">(<a href="#tj">1</a>)</span> and wondering, how can \(T_j\) be a polynomial when it is defined in terms of cosine and its inverse? Say \(j=0\), we get:</p>
+<div class="nonumber">\[\begin{aligned}
+T_0 &= \cos{0}  \\
+&=1. 
+\end{aligned}\]</div>
+<p>If \(j=1\), we get:</p>
+<div class="nonumber">\[\begin{aligned}
+T_1 &=\cos{\left(\cos^{-1}{x}\right)}  \\
+&=x. 
+\end{aligned}\]</div>
+<p>If \(j=2\), we get:</p>
+<div class="nonumber">\[\begin{aligned}
+T_2 &= \cos{\left(2\cos^{-1}{x}\right)}  \\
+&= \cos^2{\left(\cos^{-1}{x}\right)}-\sin^2{\left(\cos^{-1}{x}\right)}  \\
+&= \cos^2{\left(\cos^{-1}{x}\right)}- (1-\cos^2{\left(\cos^{-1}{x}\right)})  \\
+&= x^2 - (1-x^2)  \\
+&= 2x^2 - 1. 
+\end{aligned}\]</div>
+<p>This pattern continues on from here, too. Further, this is just one way to define Chebyshev polynomials of the first kind and is the most convenient way for when you are using them to approximate the solution to differential equations. That being said, they can also be defined using a recursion relation that makes the fact that they are polynomials all the more clear. Specifically this is the recursion relation (<a class="citation" data-bib-key="Ym95ZF9jaGVieXNoZXZfMjAwMA==" data-bib-entry="Qm95ZCwgSi4gUC4gKDIwMDApLiA8YSBocmVmPSJodHRwczovL2RlcHRzLndhc2hpbmd0b24uZWR1L3BoNTA2L0JveWQucGRmIj48ZW0+Q2hlYnlzaGV2IGFuZCBGb3VyaWVyIFNwZWN0cmFsIE1ldGhvZHM8L2VtPjwvYT4uIERPVkVSIFB1YmxpY2F0aW9ucywgSW5jLg==" href="#reference-626f79645f6368656279736865765f32303030">Boyd, 2000, p. 323</a>):</p>
+<div class="nonumber">\[\begin{alignedat}{2}
+T_0 &= 1,& \hspace{0.2cm} T_1 &= x  \\
+T_{j+1}(x) &= 2xT_j(x) - T_{j-1}(x) && \forall j \geq 1. 
+\end{alignedat}\]</div>
+<p>The grid points normally used are:</p>
+<div class="nonumber">\[\begin{aligned}
+x_i &= -\cos{\left(\dfrac{\pi i}{n}\right)}. 
+\end{aligned}\]</div>
+<p>This grid is called the Chebyshev-Lobatto grid. These points extremize the \(n\)th Chebyshev polynomial of the first kind and this makes the matrices we get easier to work with, as these matrices will be better conditioned &#40;that is, have a condition number close to one&#41;. </p>
+<p>As for the first derivative it is:</p>
+<div class="nonumber">\[\begin{aligned}
+T'_j(x) &= -\sin{(j\cos^{-1}{x})} \cdot -\dfrac{j}{\sqrt{1-x^2}}  \\
+&= \dfrac{j}{\sqrt{1-x^2}} \sin{(j\cos^{-1}{x})}. 
+\end{aligned}\]</div>
+<p>Interestingly, \(\dfrac{\sin{(j\cos^{-1}{x})}}{\sqrt{1-x^2}}\) has a name, it is \(U_{j-1}(x)\) where \(U_{j-1}\) denotes the \(j-1\)th Chebyshev polynomial of the second kind. It is important to note that this formula is undefined at \(x=\pm 1\); at these end points we have this identity (<a class="citation" data-bib-key="Ym95ZF9jaGVieXNoZXZfMjAwMA==" data-bib-entry="Qm95ZCwgSi4gUC4gKDIwMDApLiA8YSBocmVmPSJodHRwczovL2RlcHRzLndhc2hpbmd0b24uZWR1L3BoNTA2L0JveWQucGRmIj48ZW0+Q2hlYnlzaGV2IGFuZCBGb3VyaWVyIFNwZWN0cmFsIE1ldGhvZHM8L2VtPjwvYT4uIERPVkVSIFB1YmxpY2F0aW9ucywgSW5jLg==" href="#reference-626f79645f6368656279736865765f32303030">Boyd, 2000, p. 497</a>):</p>
+<div class="nonumber">\[\begin{aligned}
+T'_j(\pm 1) &= (\pm 1)^{j+1} j^2. 
+\end{aligned}\]</div>
+<p>As for the second derivative, it is:</p>
+<div class="nonumber">\[\begin{aligned}
+T''_j(x) &= -2xj \cdot -\dfrac{1}{2} \left(1-x^2\right)^{-3/2} \sin{(j\cos^{-1}{x})} - \dfrac{j}{\sqrt{1-x^2}} \cdot \dfrac{j}{\sqrt{1-x^2}} \cos{(j\cos^{-1}{x})}  \\
+&= \dfrac{xj}{(1-x^2)^{3/2}} \sin{(j\cos^{-1}{x})} - \dfrac{j^2}{1-x^2} T_j(x)  \\
+&= \dfrac{xjU_{j-1}(x)-j^2T_j(x)}{1-x^2}. 
+\end{aligned}\]</div>
+<p>As for the endpoints, the second derivative is defined as being:</p>
+<div class="nonumber">\[\begin{aligned}
+T''_j(\pm 1) &= (\pm 1)^{j+2} j^2 \cdot \dfrac{j^2-1}{3} 
+\end{aligned}\]</div>
+<p>at the endpoints (<a class="citation" data-bib-key="Ym95ZF9jaGVieXNoZXZfMjAwMA==" data-bib-entry="Qm95ZCwgSi4gUC4gKDIwMDApLiA8YSBocmVmPSJodHRwczovL2RlcHRzLndhc2hpbmd0b24uZWR1L3BoNTA2L0JveWQucGRmIj48ZW0+Q2hlYnlzaGV2IGFuZCBGb3VyaWVyIFNwZWN0cmFsIE1ldGhvZHM8L2VtPjwvYT4uIERPVkVSIFB1YmxpY2F0aW9ucywgSW5jLg==" href="#reference-626f79645f6368656279736865765f32303030">Boyd, 2000, p. 497</a>). </p>
+<p>I should mention that while our basis functions are limited to \(x\in [-1,1]\), this does not mean we are limited to \(x\in[-1,1]\) for the differential equations we can solve. As we can apply any number of different transformations to transform \(x_i\) from \([-1,1]\) to other domains. The most straight-forward is a linear transformation. Say we want to transform to \(y\in [a,b]\) we would use:</p>
+<div class="nonumber">\[\begin{aligned}
+y &= \dfrac{b-a}{2}x + \dfrac{b+a}{2}. 
+\end{aligned}\]</div>
+<p>We can also define a differentiation matrix. If \(\mathbf{dT} = (T'_j(x_i))\) and \(\mathbf{T}=(T_j(x_i))\) we can define the differentiation matrix:</p>
+<div class="nonumber">\[\begin{aligned}
+\mathbf{D} &= \mathbf{dT} \mathbf{T}^{-1}. 
+\end{aligned}\]</div>
+<p>This matrix, when run on a vector of function values at \(x_i\) computes its first derivative. If you multiply the vector by \(\mathbf{D}\) twice, you will get the second derivative. Let \(\mathbf{D}^{(2)}\) represent the second derivative matrix; it will equal \(\mathbf{D}^2=\mathbf{D}\mathbf{D}\). It can also be calculated using \(\mathbf{d^2T}=(T''_j(x_i))\) as \(\mathbf{D}^{(2)}=\mathbf{d^2T}\mathbf{T}^{-1}\). Luckily, there are also more efficient ways of calculating \(\mathbf{D}\), such as using &#40;where \(\mathbf{D}=(D_{ij})\)&#41; (<a class="citation" data-bib-key="dHJlZmV0aGVuX3NwZWN0cmFsXzIwMDA=" data-bib-entry="VHJlZmV0aGVuLCBMLiBOLiAoMjAwMCkuIDxhIGhyZWY9Imh0dHBzOi8vZWNsYXNzLnVvYS5nci9tb2R1bGVzL2RvY3VtZW50L2ZpbGUucGhwL1BIWVMyODkvJUNFJTkyJUNFJUI5JUNFJUIyJUNFJUJCJUNFJUFGJUNFJUIxL1RyZWZldGhlbl9TcGVjdHJhbF9NZXRob2RzX2luX01BVExBQi5wZGYiPjxlbT5TcGVjdHJhbCBNZXRob2RzIGluIE1BVExBQjwvZW0+PC9hPi4gU29jaWV0eSBmb3IgSW5kdXN0cmlhbCBhbmQgQXBwbGllZCBNYXRoZW1hdGljcy4=" href="#reference-74726566657468656e5f737065637472616c5f32303030">Trefethen, 2000, p. 53</a>):</p>
+<div class="nonumber">\[\begin{alignedat}{3}
+D_{ij} = \begin{cases}
+    -\dfrac{2n^2+1}{6}, & i=j=0 \\\\
+    \dfrac{2n^2+1}{6}, & i=j=n \\\\
+    -\dfrac{x_j}{2(1-x_j^2)}, & i=j, i\neq 0, n \\\\
+    \dfrac{(1+\delta_{i0}+\delta_{in})(-1)^{i+j}}{(1+\delta_{j0}+\delta_{jn})(x_i-x_j)}, & i\neq j.
+\end{cases} 
+\end{alignedat}\]</div>
+<section class="reference-list" aria-labelledby="reference-list-title"><h1 id="reference-list-title">Reference list</h1><ul style="list-style:none;margin:0;padding-left:0;"><li id="reference-626f79645f6368656279736865765f32303030" style="padding-left:2em;text-indent:-2em;">Boyd, J. P. (2000). <a href="https://depts.washington.edu/ph506/Boyd.pdf"><em>Chebyshev and Fourier Spectral Methods</em></a>. DOVER Publications, Inc.</li><li id="reference-74726566657468656e5f737065637472616c5f32303030" style="padding-left:2em;text-indent:-2em;">Trefethen, L. N. (2000). <a href="https://eclass.uoa.gr/modules/document/file.php/PHYS289/%CE%92%CE%B9%CE%B2%CE%BB%CE%AF%CE%B1/Trefethen_Spectral_Methods_in_MATLAB.pdf"><em>Spectral Methods in MATLAB</em></a>. Society for Industrial and Applied Mathematics.</li></ul></section><div class="page-foot">
+  <div class="copyright">
+    &copy; Brenton Horne. I do not claim to be infallible, so feel free to open <a href="https://github.com/fusion809/fusion809.github.io/issues/new">issues</a> or <a href="https://github.com/fusion809/fusion809.github.io/pulls">pull requests</a> on GitHub if you notice flaws or things that can be improved. 
+<br/>I favour Oxford spelling, so if you notice I generally use different spelling to Australian spelling, that is probably why.
+<br/><a href="/">Homepage</a>. Source code: <a href="https://github.com/fusion809/fusion809.github.io">https://github.com/fusion809/fusion809.github.io</a>.
+<br/>Website built with <a href="https://github.com/tlienart/Franklin.jl">Franklin.jl</a>.
+<br/>
+  <button type='button' class='collapsible'>Show content pages list</button>
+<div class='content'><p>
+<h3 style="text-indent: 0%">Mathematical solver and related pages</h3>
+<h4 style="text-indent: 0%; margin-inline-start: 0px;">Partial differential equation solver (non-interactive)</h4>
+<a href="/heatEqAttempt/" style="font-weight: bold;">Heat equation solver</a>
+<h4 style="text-indent: 0%; margin-inline-start: 0px;">Ordinary differential equation solvers (interactive)</h4>
+<ul class="flexcols">
+    <li><a href="/Chen/">Chen system solver</a></li>
+    <li><a href="/coupledDuffing/">Coupled Duffing equations solver</a></li>
+    <li><a href="/doubleElasticPendulum/">Double elastic pendulum solver</a></li>
+    <li><a href="/doublePendulum/">Double pendulum solver</a></li>
+    <li><a href="/Duffing/">Duffing equations solver</a></li>
+    <li><a href="/elasticPendulum/">Elastic pendulum solver</a></li>
+    <li><a href="/Lorenz/">Lorenz equations solver</a></li>
+    <li><a href="/LotkaVolterra/">Lotka-Volterra equations solver</a></li>
+    <li><a href="/projectile/">Projectile motion solver</a></li>
+    <li><a href="/Rabinovich-Fabrikant/">Rabinovich-Fabrikant equations solver</a></li>
+    <li><a href="/Rossler/">R&ouml;ssler system solver</a></li>
+    <li><a href="/SEIRS/">SEIRS system solver</a></li>
+    <li><a href="/simplePendulum/wErrorAnalysis">Simple pendulum simulator with error analysis</a></li>
+    <li><a href="/simplePendulum/woErrorAnalysis">Simple pendulum simulator without error analysis</a></li>
+    <li><a href="/singlePendulum/">Single pendulum: solver/equations derivation</a></li>
+    <li><a href="/SIR/">SIR system solver</a></li>
+    <li><a href="/triplePendulum/">Triple pendulum solver</a></li>
+</ul>
+<div style="text-indent: 0%;"><a href="/simplex/" style="font-weight: bold;">Simplex linear programme solver</a>
+    (interactive)</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Complex analysis pages</h3>
+    <ul class="flexcols">
+        <li><a href="/complexAnalysis/circleR2RedditInt/">Contour integration with a pole on the contour itself</a></li>
+        <li><a href="/complexAnalysis/x2cosmxoverx4pa4sq/">Evaluating \(\displaystyle \int_{-\infty}^{\infty} \dfrac{x^2\cos{mx}}{(x^4+a^4)^2} dx\) using contour integration</a></li>
+        <li><a href="/complexAnalysis/sinxoverxtimesx8plusa8/">Evaluating \(\displaystyle \int_{-\infty}^{\infty} \dfrac{\sin{mx}}{x(x^8+a^8)} dx\) using contour integration</a></li>
+    </ul>
+</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Numerical mathematics</h3>
+    <ul class="flexcols">
+        <li><a href="/sqrt/">Root finding without a calculator</a></li>
+        <li><a href="/RKF45/">Runge-Kutta-Fehlberg 4/5th-order method</a></li>
+    </ul>
+</div>
+<div class="clearfix">
+    <h3 style="text-indent: 0%">Lagrangian mechanics pages</h3>
+    <ul class="flexcols">
+        <li><a href="/doubleElasticPendulum/derivation/">Double elastic pendulum with dissipation.</a></li>
+        <li><a href="/doublePendulum/derivation/">Double pendulum with dissipation and massive rods.</a></li>
+        <li><a href="/fidello/">An introduction to university physics for Fidello.</a></li>
+        <li><a href="/downhill-descent/">Modelling downhill descent with particular reference to Castle Hill.</a></li>
+        <li><a href="/triplePendulum/derivation/">Derivation of the equations of motion of the triple pendulum.</a></li>
+    </ul>
+</div>
+<div class="clearfix" style="width: 100%;"><h3 style="text-indent: 0%">Other mathematics</h3>
+    <ul class="flexcols">
+        <li><a href="/FunctionIntegrator/">FunctionIntegrator.jl package description page</a></li>
+        <li><a href="/STV+/">Proposed electoral system: single transferable vote plus</a></li>
+    </ul>
+</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Education, my personal opinion largely</h3>
+<ul class="flexcols">
+    <li><a href="/advice_for_wannabe_PhD_students/">Advice for undergraduate students wishing to study a PhD.</a></li>
+    <li><a href="/PhD_entry_article/">Meeting the entry requirements of Australian PhD programmes</a></li>
+    <li><a href="/Australian_education_system/">The Australian education system with a particular focus on the Queensland education system</a></li>
+</ul>
+</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Linux</h3>
+    <ul>
+        <li><a href="/Linux/Linux-distros-comparison/">Linux distributions: identifying the ideal use cases.</a></li>
+        <li><a href="/LFS/">Linux From Scratch (LFS) virtual machine (VM)</a></li>
+    </ul>
+</div>
+</p></div>
+
+
+<!-- JS at the bottom -->
+<script>
+  var coll = document.getElementsByClassName("collapsible");
+  var i;
+
+  for (i = 0; i < coll.length; i++) {
+    coll[i].addEventListener("click", function () {
+      this.classList.toggle("active");
+      var content = this.nextElementSibling;
+      if (content.style.display === "block") {
+        content.style.display = "none";
+      } else {
+        content.style.display = "block";
+      }
+    });
+  }
+</script>
+    <br/>Last modified: 16 December 2026.
+  </div>
+</div>
+</div><!-- CONTENT ENDS HERE -->
+      </div> <!-- end of id=main -->
+  </div> <!-- end of id=layout -->
+  <script src="/libs/pure/ui.min.js"></script>
+  
+      <script src="/libs/katex/katex.min.js"></script>
+<script src="/libs/katex/auto-render.min.js"></script>
+<script>renderMathInElement(document.body, { throwOnError: false })</script>
+
+  
+  
+  <script src="/libs/common/codeListings.js"></script>
+</body>
+</html>

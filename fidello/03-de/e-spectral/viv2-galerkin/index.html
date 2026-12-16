@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+   <link rel="stylesheet" href="/libs/katex/katex.min.css">
+ 
+  
+  <link rel="stylesheet" href="/css/franklin.css">
+<link rel="stylesheet" href="/css/pure.css">
+<!--<link rel="stylesheet" href="/css/side-menu.css">-->
+<!-- style adjustments -->
+<!--The width specified in frankin content under @media determines how wide the website is-->
+<style>
+.franklin-content{padding:0px;}
+@media (min-width: 940px) {
+  .franklin-content {width: 100%; margin: 0px; padding-left:  1px}
+}
+</style>
+<link rel="icon" href="/assets/favicon.png">
+
+  <script src="/libs/common/navPanel.js"></script>
+  
+   <title>Tag</title> 
+  
+  
+  
+</head>
+
+    <div id="layout">
+  <!-- Menu toggle / hamburger icon -->
+  <div id="main"> <!-- Closed in foot -->
+    <div class="header">
+      <h1>Tag</h1>
+    </div>
+
+    <!-- TOC Sidebar -->
+    <div id="toc-toggle">
+      <button onclick="toggleTOC()">Navigation</button>
+    </div>
+
+    <nav id="toc-panel">
+    </nav>
+
+    <!-- Content appended here --><div class="franklin-content"><h4 id="galerkin_method"><a href="#galerkin_method" class="header-anchor">Galerkin method</a></h4>
+<p>Code Listing <span class="code-listing-ref" data-label="galerkinairy"><a class="code-listing-number" href="#"></a></span> was used to implement the Galerkin method for solving Equation <span class="eqref">(<b>??</b>)</span>. In this method, we use the test function \(v_j=(1-y^2)T_j(y)\) where \(j=0,1,2,3,...,n-2\). Why the \(1-y^2\) factor? Interestingly, it improves the condition number of the matrix we get. We will cover how later. Why only up to \(n-2\)? With our transformation, our Equation <span class="eqref">(<b>??</b>)</span> becomes, in terms of \(y\):</p>
+<div class="nonumber">\[\begin{aligned}
+\dfrac{(1-y)^2}{2L} \dfrac{d}{dy} \left( \dfrac{(1-y)^2}{2L} \dfrac{du}{dy} \right) - L\dfrac{1+y}{1-y}u &= 0  \\
+\left(\dfrac{(1-y)^2}{2L}\right)^2 u''(y) - \dfrac{(1-y)^3}{2L^2}u'(y) - L\dfrac{1+y}{1-y}u &= 0  \\
+\dfrac{(1-y)^4}{4L^2} u''(y) - \dfrac{(1-y)^3}{2L^2}u'(y) - L\dfrac{1+y}{1-y}u &= 0. 
+\end{aligned}\]</div>
+<p>Remember we have two additional conditions &mdash; from our boundary conditions &mdash; to impose on our solution. Specifically, we solve:</p>
+<div class="nonumber">\[\begin{aligned}
+\langle (1-y^2) T_j | \sum_{i=0}^n \left(\dfrac{(1-y)^4}{4L^2}T''_i(y) - \dfrac{(1-y)^3}{2L^2}T'_i(y) - L \dfrac{1+y}{1-y}T_i(y)\right)a_i \rangle &= 0  \\
+\sum_{i=0}^n \int_{-1}^1 \dfrac{(1-y^2) T_j(y)\left(\dfrac{(1-y)^4}{4L^2}T''_i(y) - \dfrac{(1-y)^3}{2L^2}T'_i(y) - L \dfrac{1+y}{1-y}T_i(y)\right)}{\sqrt{1-y^2}}a_i dy &= 0  \\
+\sum_{i=0}^n \int_{-1}^1 \sqrt{1-y^2} T_j(y)\left(\dfrac{(1-y)^4}{4L^2}T''_i(y) - \dfrac{(1-y)^3}{2L^2}T'_i(y) - L \dfrac{1+y}{1-y}T_i(y)\right)a_i dy &= 0. 
+\end{aligned}\]</div>
+<p>If we define:</p>
+<a id="aij" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
+A_{i,j} &= \int_{-1}^1 T_i(y)\sqrt{1-y^2}\left(\dfrac{(1-y)^4}{4L^2}T''_j(y) - \dfrac{(1-y)^3}{2L^2}T'_j(y) - L \dfrac{1+y}{1-y}T_j(y)\right)dy \tag{1} \\
+b_i &= 0, \hspace{0.1cm}i\in\{0, 1, 2, ..., n-2\}, j\in\{0, 1, 2, ..., n\}. \notag
+\end{align}\]</div>
+<p>Whereas for the boundary conditions we have:</p>
+<div class="nonumber">\[\begin{aligned}
+A_{n-1,j} &= T_j(-1)  \\
+A_{n, j} &= T_j(1)  \\
+b_{n-1} &= \mathrm{Ai}(0)  \\
+b_{n} &= 0. 
+\end{aligned}\]</div>
+<p>Applying the Galerkin method hence boils down to solving the matrix equation:</p>
+<div class="nonumber">\[\begin{aligned}
+\mathbf{A} \mathbf{a} &= \mathbf{b}. 
+\end{aligned}\]</div>
+<p>Alternatively, we can rearrange our system to yield the grid values at the extrema grid points:</p>
+<div class="nonumber">\[\begin{aligned}
+\mathbf{a} &= \mathbf{T}^{-1} \mathbf{u}  \\
+\mathbf{A} \mathbf{T}^{-1}\mathbf{u} &= \mathbf{b}. 
+\end{aligned}\]</div>
+<p>An important question arises from Equation <span class="eqref">(<a href="#aij">1</a>)</span>: how do we calculate the integrals involved? Well, this is where we apply Chebyshev-Gauss quadrature. Chebyshev-Gauss quadrature is a type of Gaussian quadrature, which are schemes for numerically integrating functions using techniques that are exact for polynomials of degree \(2n-1\) or below. In Chebyshev-Gauss quadrature, we apply the formula:</p>
+<div class="nonumber">\[\begin{aligned}
+\int_{-1}^1 \dfrac{f(y)}{\sqrt{1-y^2}} dy &\approx \dfrac{\pi}{n}\sum_{i=1}^n f(y_i). 
+\end{aligned}\]</div>
+<p>Where \(y_i\) are the zeros of the \(n\)th Chebyshev polynomial of the first kind. These zeros are given by:</p>
+<div class="nonumber">\[\begin{aligned}
+y_i = \cos\left(\dfrac{(2i-1)\pi}{2n}\right), \hspace{0.1cm}i\in\{1,2,3,...,n\}. 
+\end{aligned}\]</div>
+<p>This brings us to why there is a factor of \(1-y^2\) in our test functions. Due to how we have transformed our problem from \(y\in [-1,1]\) to \(x\in [0,\infty)\), combined with our weight function being \(\dfrac{1}{\sqrt{1-y^2}}\) we have singularities at the endpoints &#40;points where our integrand becomes undefined&#41;, so it is useful to address these singularities by multiplying by \(1-y^2\) &#40;which is zero at the endpoints&#41;. Hence:</p>
+<div class="nonumber">\[\begin{aligned}
+A_{i,j} &= \dfrac{\pi}{n}\sum_{k=1}^n T_i(y_k)(1-y_k^2)\left(\dfrac{(1-y_k)^4}{4L^2}T''_j(y_k) - \dfrac{(1-y_k)^3}{2L^2}T'_j(y_k) - L \dfrac{1+y_k}{1-y_k}T_j(y_k)\right) \hspace{0.1cm}\forall i\in \{0, 1, 2, ..., n-2\}, j\in \{0, 1, 2, ..., n\}. 
+\end{aligned}\]</div>
+<p><span class="code-listing-marker" data-label="galerkinairy">Galerkin method-based solution to Airy equation.</span>
+<pre><code class="language-julia">#&#33;/usr/bin/env julia
+
+&quot;&quot;&quot;
+Chebyshev weighted-residual solution of
+
+    u&#39;&#39;&#40;x&#41; - x*u&#40;x&#41; &#61; 0,   x ∈ &#91;0, ∞&#41;,
+    u&#40;0&#41; &#61; Ai&#40;0&#41;,          u&#40;∞&#41; &#61; 0.
+
+The rational map x &#61; ℓ&#40;1&#43;t&#41;/&#40;1-t&#41; maps &#91;0,∞&#93; to &#91;-1,1&#93;. The trial
+solution is Uₙ&#40;t&#41; &#61; Σ aᵢ Tᵢ&#40;t&#41;. The two boundary conditions are imposed
+strongly, while the residual is orthogonal to the Chebyshev polynomials
+Tⱼ&#40;t&#41;, j &#61; 0, …, n-2, in the Chebyshev inner product.
+
+Requires SpecialFunctions.jl for &#96;airyai&#96; &#40;only used to set Ai&#40;0&#41; and to
+report an error against the exact solution&#41;.
+&quot;&quot;&quot;
+
+using LinearAlgebra
+using SpecialFunctions
+
+&quot;&quot;&quot;Values of Tₖ&#40;t&#41;, Tₖ&#39;&#40;t&#41;, and Tₖ&#39;&#39;&#40;t&#41;, for k &#61; 0, …, n.&quot;&quot;&quot;
+function chebyshev_tables&#40;t::Float64, n::Int&#41;
+    T &#61; zeros&#40;n &#43; 1&#41;
+    dT &#61; zeros&#40;n &#43; 1&#41;
+    ddT &#61; zeros&#40;n &#43; 1&#41;
+
+    T&#91;1&#93; &#61; 1.0
+    if n &gt;&#61; 1
+        T&#91;2&#93; &#61; t
+        dT&#91;2&#93; &#61; 1.0
+    end
+
+    for k in 2:n
+        # Array index k&#43;1 corresponds to polynomial degree k.
+        T&#91;k &#43; 1&#93; &#61; 2t * T&#91;k&#93; - T&#91;k - 1&#93;
+        dT&#91;k &#43; 1&#93; &#61; 2T&#91;k&#93; &#43; 2t * dT&#91;k&#93; - dT&#91;k - 1&#93;
+        ddT&#91;k &#43; 1&#93; &#61; 4dT&#91;k&#93; &#43; 2t * ddT&#91;k&#93; - ddT&#91;k - 1&#93;
+    end
+    return T, dT, ddT
+end
+
+&quot;&quot;&quot;Evaluate Σₖ a&#91;k&#43;1&#93;Tₖ&#40;t&#41; by Clenshaw recurrence.&quot;&quot;&quot;
+function chebyshev_value&#40;a::AbstractVector, t::Real&#41;
+    bkp1 &#61; zero&#40;eltype&#40;a&#41;&#41;
+    bkp2 &#61; zero&#40;eltype&#40;a&#41;&#41;
+    for k in length&#40;a&#41;:-1:2
+        bk &#61; 2t * bkp1 - bkp2 &#43; a&#91;k&#93;
+        bkp2, bkp1 &#61; bkp1, bk
+    end
+    return a&#91;1&#93; &#43; t * bkp1 - bkp2
+end
+
+&quot;&quot;&quot;
+    airy_galerkin&#40;n&#61;32; L&#61;2.0, quadrature_points&#61;max&#40;64, 2n &#43; 8&#41;&#41;
+
+Solve for the n&#43;1 Chebyshev coefficients. &#96;L&#96; sets the scale of the
+rational compactification; values near the region in which the solution
+changes appreciably &#40;order one here&#41; work well.
+&quot;&quot;&quot;
+function airy_galerkin&#40;n::Int &#61; 40; L::Float64 &#61; 10.0,
+                       quadrature_points::Int &#61; max&#40;64, 2n &#43; 8&#41;&#41;
+    n &gt;&#61; 2 || throw&#40;ArgumentError&#40;&quot;n must be at least 2&quot;&#41;&#41;
+    L &gt; 0 || throw&#40;ArgumentError&#40;&quot;L must be positive&quot;&#41;&#41;
+    quadrature_points &gt;&#61; n &#43; 2 || throw&#40;ArgumentError&#40;
+        &quot;need at least n &#43; 2 Gauss--Chebyshev points&quot;&#41;&#41;
+
+    # A&#91;j&#43;1, i&#43;1&#93; &#61; &lt;T_j|L&#91;T_i&#93;&gt;, j&#61;0,…,n-2.
+    A &#61; zeros&#40;n - 1, n &#43; 1&#41;
+
+    # Calculate A_&#123;i,j&#125; using Chebyshev-Gauss quadrature
+    for q in 1:quadrature_points
+        θ &#61; &#40;q - 0.5&#41; * pi / quadrature_points
+        t &#61; cos&#40;θ&#41;
+        weight &#61; pi / quadrature_points
+        T, dT, ddT &#61; chebyshev_tables&#40;t, n&#41;
+
+        # Op is the transformed, polynomial-coefficient differential operator
+        OpT &#61; 1/4L^2*&#40;1 - t&#41;^4 .* ddT .-
+             1/2L^2 * &#40;1 - t&#41;^3 .* dT .-
+             L * &#40;1 &#43; t&#41;/&#40;1-t&#41; .* T
+
+        for j in 0:&#40;n - 2&#41;
+            test &#61; &#40;1-t^2&#41;*T&#91;j &#43; 1&#93;
+            @views A&#91;j &#43; 1, :&#93; .&#43;&#61; weight * test .* OpT
+        end
+    end
+
+    # Append U&#40;-1&#41;&#61;Ai&#40;0&#41; and U&#40;1&#41;&#61;0 to make an &#40;n&#43;1&#41; × &#40;n&#43;1&#41; system.
+    system &#61; Matrix&#123;Float64&#125;&#40;undef, n &#43; 1, n &#43; 1&#41;
+    system&#91;1:n-1, :&#93; .&#61; A
+    system&#91;n, :&#93; .&#61; &#91;&#40;-1.0&#41;^k for k in 0:n&#93;
+    system&#91;n &#43; 1, :&#93; .&#61; 1.0
+
+    rhs &#61; vcat&#40;zeros&#40;n - 1&#41;, airyai&#40;0.0&#41;, 0.0&#41;
+    coefficients &#61; system \ rhs
+
+    println&#40;&quot;Condition number &#61; &quot;, cond&#40;Matrix&#40;system&#41;&#41;&#41;
+    return &#40;; coefficients, L, n, quadrature_points&#41;
+end
+
+&quot;&quot;&quot;Evaluate the rational-Chebyshev approximation at x ≥ 0.&quot;&quot;&quot;
+function value&#40;solution, x::Real&#41;
+    x &gt;&#61; 0 || throw&#40;ArgumentError&#40;&quot;x must be non-negative&quot;&#41;&#41;
+    t &#61; isinf&#40;x&#41; ? 1.0 : &#40;x - solution.L&#41; / &#40;x &#43; solution.L&#41;
+    return chebyshev_value&#40;solution.coefficients, t&#41;
+end
+
+function report&#40;solution&#41;
+    points &#61; &#40;0.0, 0.5, 1.0, 2.0, 4.0, 8.0, 12.0&#41;
+
+    println&#40;&quot;n &#61; &quot;, solution.n, &quot;, L &#61; &quot;, solution.L,
+            &quot;, quadrature points &#61; &quot;, solution.quadrature_points&#41;
+    println&#40;&quot;\n      x       Galerkin u&#40;x&#41;        Ai&#40;x&#41;          absolute error&quot;&#41;
+
+    for x in points
+        numerical &#61; value&#40;solution, x&#41;
+        exact &#61; airyai&#40;x&#41;
+
+        println&#40;rpad&#40;string&#40;x&#41;, 8&#41;, &quot; &quot;,
+                lpad&#40;string&#40;round&#40;numerical, sigdigits&#61;11&#41;&#41;, 18&#41;, &quot;  &quot;,
+                lpad&#40;string&#40;round&#40;exact, sigdigits&#61;11&#41;&#41;, 14&#41;, &quot;  &quot;,
+                abs&#40;numerical - exact&#41;&#41;
+    end
+
+    grid &#61; range&#40;0.0, 12.0; length&#61;1001&#41;
+    max_error &#61; maximum&#40;abs&#40;value&#40;solution, x&#41; - airyai&#40;x&#41;&#41; for x in grid&#41;
+
+    left_bc_error &#61; abs&#40;value&#40;solution, 0.0&#41; - airyai&#40;0.0&#41;&#41;
+    right_bc_error &#61; abs&#40;value&#40;solution, Inf&#41;&#41;
+
+    println&#40;&quot;\nmax error on &#91;0,12&#93;: &quot;, max_error&#41;
+    println&#40;&quot;boundary residuals: |u&#40;0&#41;-Ai&#40;0&#41;| &#61; &quot;, left_bc_error,
+            &quot;, |u&#40;∞&#41;| &#61; &quot;, right_bc_error&#41;
+end
+
+solution &#61; airy_galerkin&#40;&#41;
+report&#40;solution&#41;</code></pre> <p><pre><code class="plaintext code-output">Condition number = 69.70497771118792
+n = 40, L = 10.0, quadrature points = 88
+
+      x       Galerkin u(x)        Ai(x)          absolute error
+0.0           0.35502805389   0.35502805389  1.1102230246251565e-16
+0.5           0.23169360648   0.23169360648  1.5365486660812167e-12
+1.0           0.13529241631   0.13529241631  5.63882274207117e-13
+2.0          0.034924130425  0.034924130423  1.626053458547716e-12
+4.0        0.00095156385936  0.0009515638512  8.15206365953336e-12
+8.0         4.6927590661e-8  4.6922076161e-8  5.514499613600053e-12
+12.0       -8.801209761e-12  1.3931846889000002e-13  8.940528229876618e-12
+
+max error on [0,12]: 1.0991259605599052e-11
+boundary residuals: |u(0)-Ai(0)| = 1.1102230246251565e-16, |u(∞)| = 2.0816681711721685e-17
+</code></pre></p></p>
+<p>As we can see from the above output, \(\mathbf{A}\) has a condition number of about 70. When I opted for \(v_j(y)=T_j(y)\), the condition number was about \(5.6\times 10^6\). As for \(v_j=(1-y)T_j(y)\) &#40;which just addresses the \(y=1\) and \(x=\infty\) singularity&#41; it gave the condition number of \(33,575.5\). Which suggests that \(v_j(y)=(1-y^2)T_j(y)\) is optimal from a numerical stability perspective.</p>
+<div class="page-foot">
+  <div class="copyright">
+    &copy; Brenton Horne. I do not claim to be infallible, so feel free to open <a href="https://github.com/fusion809/fusion809.github.io/issues/new">issues</a> or <a href="https://github.com/fusion809/fusion809.github.io/pulls">pull requests</a> on GitHub if you notice flaws or things that can be improved. 
+<br/>I favour Oxford spelling, so if you notice I generally use different spelling to Australian spelling, that is probably why.
+<br/><a href="/">Homepage</a>. Source code: <a href="https://github.com/fusion809/fusion809.github.io">https://github.com/fusion809/fusion809.github.io</a>.
+<br/>Website built with <a href="https://github.com/tlienart/Franklin.jl">Franklin.jl</a>.
+<br/>
+  <button type='button' class='collapsible'>Show content pages list</button>
+<div class='content'><p>
+<h3 style="text-indent: 0%">Mathematical solver and related pages</h3>
+<h4 style="text-indent: 0%; margin-inline-start: 0px;">Partial differential equation solver (non-interactive)</h4>
+<a href="/heatEqAttempt/" style="font-weight: bold;">Heat equation solver</a>
+<h4 style="text-indent: 0%; margin-inline-start: 0px;">Ordinary differential equation solvers (interactive)</h4>
+<ul class="flexcols">
+    <li><a href="/Chen/">Chen system solver</a></li>
+    <li><a href="/coupledDuffing/">Coupled Duffing equations solver</a></li>
+    <li><a href="/doubleElasticPendulum/">Double elastic pendulum solver</a></li>
+    <li><a href="/doublePendulum/">Double pendulum solver</a></li>
+    <li><a href="/Duffing/">Duffing equations solver</a></li>
+    <li><a href="/elasticPendulum/">Elastic pendulum solver</a></li>
+    <li><a href="/Lorenz/">Lorenz equations solver</a></li>
+    <li><a href="/LotkaVolterra/">Lotka-Volterra equations solver</a></li>
+    <li><a href="/projectile/">Projectile motion solver</a></li>
+    <li><a href="/Rabinovich-Fabrikant/">Rabinovich-Fabrikant equations solver</a></li>
+    <li><a href="/Rossler/">R&ouml;ssler system solver</a></li>
+    <li><a href="/SEIRS/">SEIRS system solver</a></li>
+    <li><a href="/simplePendulum/wErrorAnalysis">Simple pendulum simulator with error analysis</a></li>
+    <li><a href="/simplePendulum/woErrorAnalysis">Simple pendulum simulator without error analysis</a></li>
+    <li><a href="/singlePendulum/">Single pendulum: solver/equations derivation</a></li>
+    <li><a href="/SIR/">SIR system solver</a></li>
+    <li><a href="/triplePendulum/">Triple pendulum solver</a></li>
+</ul>
+<div style="text-indent: 0%;"><a href="/simplex/" style="font-weight: bold;">Simplex linear programme solver</a>
+    (interactive)</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Complex analysis pages</h3>
+    <ul class="flexcols">
+        <li><a href="/complexAnalysis/circleR2RedditInt/">Contour integration with a pole on the contour itself</a></li>
+        <li><a href="/complexAnalysis/x2cosmxoverx4pa4sq/">Evaluating \(\displaystyle \int_{-\infty}^{\infty} \dfrac{x^2\cos{mx}}{(x^4+a^4)^2} dx\) using contour integration</a></li>
+        <li><a href="/complexAnalysis/sinxoverxtimesx8plusa8/">Evaluating \(\displaystyle \int_{-\infty}^{\infty} \dfrac{\sin{mx}}{x(x^8+a^8)} dx\) using contour integration</a></li>
+    </ul>
+</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Numerical mathematics</h3>
+    <ul class="flexcols">
+        <li><a href="/sqrt/">Root finding without a calculator</a></li>
+        <li><a href="/RKF45/">Runge-Kutta-Fehlberg 4/5th-order method</a></li>
+    </ul>
+</div>
+<div class="clearfix">
+    <h3 style="text-indent: 0%">Lagrangian mechanics pages</h3>
+    <ul class="flexcols">
+        <li><a href="/doubleElasticPendulum/derivation/">Double elastic pendulum with dissipation.</a></li>
+        <li><a href="/doublePendulum/derivation/">Double pendulum with dissipation and massive rods.</a></li>
+        <li><a href="/fidello/">An introduction to university physics for Fidello.</a></li>
+        <li><a href="/downhill-descent/">Modelling downhill descent with particular reference to Castle Hill.</a></li>
+        <li><a href="/triplePendulum/derivation/">Derivation of the equations of motion of the triple pendulum.</a></li>
+    </ul>
+</div>
+<div class="clearfix" style="width: 100%;"><h3 style="text-indent: 0%">Other mathematics</h3>
+    <ul class="flexcols">
+        <li><a href="/FunctionIntegrator/">FunctionIntegrator.jl package description page</a></li>
+        <li><a href="/STV+/">Proposed electoral system: single transferable vote plus</a></li>
+    </ul>
+</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Education, my personal opinion largely</h3>
+<ul class="flexcols">
+    <li><a href="/advice_for_wannabe_PhD_students/">Advice for undergraduate students wishing to study a PhD.</a></li>
+    <li><a href="/PhD_entry_article/">Meeting the entry requirements of Australian PhD programmes</a></li>
+    <li><a href="/Australian_education_system/">The Australian education system with a particular focus on the Queensland education system</a></li>
+</ul>
+</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Linux</h3>
+    <ul>
+        <li><a href="/Linux/Linux-distros-comparison/">Linux distributions: identifying the ideal use cases.</a></li>
+        <li><a href="/LFS/">Linux From Scratch (LFS) virtual machine (VM)</a></li>
+    </ul>
+</div>
+</p></div>
+
+
+<!-- JS at the bottom -->
+<script>
+  var coll = document.getElementsByClassName("collapsible");
+  var i;
+
+  for (i = 0; i < coll.length; i++) {
+    coll[i].addEventListener("click", function () {
+      this.classList.toggle("active");
+      var content = this.nextElementSibling;
+      if (content.style.display === "block") {
+        content.style.display = "none";
+      } else {
+        content.style.display = "block";
+      }
+    });
+  }
+</script>
+    <br/>Last modified: 16 December 2026.
+  </div>
+</div>
+</div><!-- CONTENT ENDS HERE -->
+      </div> <!-- end of id=main -->
+  </div> <!-- end of id=layout -->
+  <script src="/libs/pure/ui.min.js"></script>
+  
+      <script src="/libs/katex/katex.min.js"></script>
+<script src="/libs/katex/auto-render.min.js"></script>
+<script>renderMathInElement(document.body, { throwOnError: false })</script>
+
+  
+  
+  <script src="/libs/common/codeListings.js"></script>
+</body>
+</html>

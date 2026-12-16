@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+   <link rel="stylesheet" href="/libs/katex/katex.min.css">
+ 
+  
+  <link rel="stylesheet" href="/css/franklin.css">
+<link rel="stylesheet" href="/css/pure.css">
+<!--<link rel="stylesheet" href="/css/side-menu.css">-->
+<!-- style adjustments -->
+<!--The width specified in frankin content under @media determines how wide the website is-->
+<style>
+.franklin-content{padding:0px;}
+@media (min-width: 940px) {
+  .franklin-content {width: 100%; margin: 0px; padding-left:  1px}
+}
+</style>
+<link rel="icon" href="/assets/favicon.png">
+
+  <script src="/libs/common/navPanel.js"></script>
+  
+   <title>Tag</title> 
+  
+  
+  
+</head>
+
+    <div id="layout">
+  <!-- Menu toggle / hamburger icon -->
+  <div id="main"> <!-- Closed in foot -->
+    <div class="header">
+      <h1>Tag</h1>
+    </div>
+
+    <!-- TOC Sidebar -->
+    <div id="toc-toggle">
+      <button onclick="toggleTOC()">Navigation</button>
+    </div>
+
+    <nav id="toc-panel">
+    </nav>
+
+    <!-- Content appended here --><div class="franklin-content"><h3 id="gravitational_two-body_problem"><a href="#gravitational_two-body_problem" class="header-anchor">Gravitational two-body problem</a></h3>
+<p><figure id="two-body" style="float: right;"><img src="/fidello/svg/Gravitational_two_body_problem.svg" width="500px"/><figcaption>A system consisting of two bodies in gravitational motion around each other.</figcaption></figure> In this example, we are modelling the motion of a moving mass around a mass centred at the origin. The relationship between these polar coordinates and our Cartesian coordinates are, for our moving mass:</p>
+<div class="nonumber">\[\begin{aligned}
+x &= r\cos{\theta}  \\
+y &= r\sin{\theta}. 
+\end{aligned}\]</div>
+<p>Their time derivatives are, by the product and chain rules:</p>
+<div class="nonumber">\[\begin{aligned}
+\dot{x} &= \dot{r} \cos{\theta} - r\dot{\theta}\sin{\theta}  \\
+\dot{y} &= \dot{r}\sin{\theta} + r\dot{\theta}\cos{\theta}. 
+\end{aligned}\]</div>
+<p>Hence velocity squared is:</p>
+<div class="nonumber">\[\begin{aligned}
+v^2 &= \dot{x}^2 + \dot{y}^2  \\
+&= (\dot{r} \cos{\theta} - r\dot{\theta}\sin{\theta})^2 + (\dot{r}\sin{\theta} + r\dot{\theta}\cos{\theta})^2 
+\end{aligned}\]</div>
+<p>Using the binomial theorem, we expand these two brackets to:</p>
+<div class="nonumber">\[\begin{aligned}
+v^2 &= \dot{r}^2 \cos^2{\theta} + r^2 \dot{\theta}^2 \sin^2{\theta} - 2r\dot{r}\dot{\theta}\cos{\theta}\sin{\theta} + \dot{r}^2 \sin^2{\theta} + r^2 \dot{\theta}^2 \cos^2{\theta} + 2r\dot{r} \dot{\theta}\sin{\theta}\cos{\theta} 
+\end{aligned}\]</div>
+<p>The \(2r\dot{r}\dot{\theta}\sin{\theta}\cos{\theta}\) terms have opposite signs and hence cancel each other out:</p>
+<div class="nonumber">\[\begin{aligned}
+v^2 &= \dot{r}^2 (\cos^2{\theta}+\sin^2{\theta}) + r^2 \dot{\theta}^2 (\sin^2{\theta}+\cos^2{\theta})  \\
+&= \dot{r}^2 + r^2 \dot{\theta}^2. 
+\end{aligned}\]</div>
+<p>This gives the kinetic energy:</p>
+<div class="nonumber">\[\begin{aligned}
+T &= \dfrac{m}{2} \left(\dot{r}^2 + r^2 \dot{\theta}^2\right). 
+\end{aligned}\]</div>
+<p>Where \(m\) is the mass of the moving mass. If \(M\) is the mass of the central mass and \(G\) is the gravitational constant:</p>
+<div class="nonumber">\[\begin{aligned}
+V &= -\dfrac{GMm}{r}. 
+\end{aligned}\]</div>
+<p>Hence the Lagrangian is:</p>
+<div class="nonumber">\[\begin{aligned}
+L &= T - V  \\
+&= \dfrac{m}{2}\left(\dot{r}^2 + r^2 \dot{\theta}^2\right) + \dfrac{GMm}{r}. 
+\end{aligned}\]</div>
+<p>The momentum canonical to \(\theta\) is:</p>
+<div class="nonumber">\[\begin{aligned}
+p_{\theta} &= \dfrac{\partial L}{\partial \dot{\theta}}  \\
+&= mr^2 \dot{\theta}. 
+\end{aligned}\]</div>
+<p>As for \(\dfrac{\partial L}{\partial \theta}\) it is:</p>
+<div class="nonumber">\[\begin{aligned}
+\dfrac{\partial L}{\partial \theta} &= 0. 
+\end{aligned}\]</div>
+<p>Hence the Euler-Lagrange equation for \(\theta\) is:</p>
+<div class="nonumber">\[\begin{aligned}
+\dfrac{d}{dt}\left(mr^2\dot{\theta}\right) &= 0. 
+\end{aligned}\]</div>
+<p>Which implies that \(mr^2 \dot{\theta}\), which is also called the angular momentum, is constant. We will denote this by \(p_{\theta}\). Hence:</p>
+<a id="thetadottwobody" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
+\dot{\theta} &= \dfrac{p_{\theta}}{mr^2}. \tag{1}
+\end{align}\]</div>
+<p>Hence the momentum canonical to \(r\) is:</p>
+<div class="nonumber">\[\begin{aligned}
+p_r &= \dfrac{\partial L}{\partial \dot{r}}  \\
+&= m\dot{r}. 
+\end{aligned}\]</div>
+<p>As for \(\dfrac{\partial L}{\partial r}\) is:</p>
+<div class="nonumber">\[\begin{aligned}
+\dfrac{\partial L}{\partial r} &= mr\dot{\theta}^2 - \dfrac{GMm}{r^2}. 
+\end{aligned}\]</div>
+<p>Hence the Euler-Lagrange equation for \(r\) is:</p>
+<div class="nonumber">\[\begin{aligned}
+m\ddot{r} - mr\dot{\theta}^2 + \dfrac{GMm}{r^2} &= 0. 
+\end{aligned}\]</div>
+<p>Dividing by \(m\) yields:</p>
+<a id="twobodyeq" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
+\ddot{r} - r\dot{\theta}^2 + \dfrac{GM}{r^2} &= 0. \tag{2}
+\end{align}\]</div>
+<p>Substituting in Equation <span class="eqref">(<a href="#thetadottwobody">1</a>)</span>:</p>
+<div class="nonumber">\[\begin{aligned}
+\ddot{r} - r\dfrac{p_{\theta}^2}{m^2r^4} + \dfrac{GM}{r^2} &= 0  \\
+\ddot{r} - \dfrac{p_{\theta}^2}{m^2r^3} + \dfrac{GM}{r^2} &= 0. 
+\end{aligned}\]</div>
+<p>Let \(u=\dfrac{1}{r}\). Then \(r=\dfrac{1}{u}\) and \(\dot{r}=-\dfrac{\dot{u}}{u^2}\). We are going to focus on geometrically solving this problem, so we will convert our differential equation from being with respect to \(t\) to being with respect to \(\theta\). Hence:</p>
+<div class="nonumber">\[\begin{aligned}
+\dot{u} &= \dfrac{du}{dt}  \\
+&= \dfrac{du}{d\theta} \dfrac{d\theta}{dt}. 
+\end{aligned}\]</div>
+<p>We will denote \(\dfrac{du}{d\theta}\) as \(u'\). Using Equation <span class="eqref">(<a href="#thetadottwobody">1</a>)</span> we get:</p>
+<div class="nonumber">\[\begin{aligned}
+\dot{u} &= u' \dfrac{p_{\theta}}{mr^2}  \\
+&= \dfrac{p_{\theta} u'u^2}{m}. 
+\end{aligned}\]</div>
+<p>Hence:</p>
+<div class="nonumber">\[\begin{aligned}
+\dot{r} &= -\dfrac{p_{\theta} u'u^2}{mu^2}  \\
+&= -\dfrac{p_{\theta}u'}{m}. 
+\end{aligned}\]</div>
+<p>Differentiating with respect to \(t\) again yields:</p>
+<div class="nonumber">\[\begin{aligned}
+\ddot{r} &= -\dfrac{p_{\theta}\dot{u'}}{m}. 
+\end{aligned}\]</div>
+<p>Hence:</p>
+<div class="nonumber">\[\begin{aligned}
+\dot{u'} &= \dfrac{d(u')}{dt}  \\
+&= \dfrac{d(u')}{d\theta} \dfrac{d\theta}{dt}  \\
+&= u'' \dfrac{p_{\theta}}{mr^2}  \\
+&= \dfrac{p_{\theta} u'' u^2}{m}. 
+\end{aligned}\]</div>
+<p>Hence:</p>
+<div class="nonumber">\[\begin{aligned}
+\ddot{r} &= -\dfrac{p_{\theta}^2 u''u^2}{m^2}. 
+\end{aligned}\]</div>
+<p>Substituting this into Equation <span class="eqref">(<a href="#twobodyeq">2</a>)</span> yields:</p>
+<div class="nonumber">\[\begin{aligned}
+-\dfrac{p_{\theta}^2 u''u^2}{m^2} - \dfrac{p_{\theta}^2 u^3}{m^2} + GMu^2 &= 0 
+\end{aligned}\]</div>
+<p>. Dividing both sides by \(u^2\) yields:</p>
+<div class="nonumber">\[\begin{aligned}
+-\dfrac{p_{\theta}^2 u''}{m^2} - \dfrac{p_{\theta}^2 u}{m^2} + GM &= 0 
+\end{aligned}\]</div>
+<p>Multiplying by \(-\dfrac{m^2}{p_{\theta}^2}\) yields:</p>
+<div class="nonumber">\[\begin{aligned}
+u'' + u - \dfrac{GMm^2}{p_{\theta}^2} &= 0. 
+\end{aligned}\]</div>
+<p>The solution to this ordinary differential equation is:</p>
+<div class="nonumber">\[\begin{aligned}
+u(\theta) &= C_1 \cos{\theta} + C_2 \sin{\theta} + \dfrac{GMm^2}{p_{\theta}^2}. 
+\end{aligned}\]</div>
+<p>Let \(\mu=\dfrac{GMm^2}{p_{\theta}^2}\). Say that we can rewrite our constants \(C_1\) and \(C_2\) as:</p>
+<div class="nonumber">\[\begin{aligned}
+C_1 &= e\mu \cos{\theta_0}  \\
+C_2 &= e\mu \sin{\theta_0}. 
+\end{aligned}\]</div>
+<p>Where \(e\) and \(\theta_0\) are new constants we have introduced and will explain once its relevance in \(r(\theta)\) becomes clearer. Therefore:</p>
+<div class="nonumber">\[\begin{aligned}
+u(\theta) &= e\mu\cos{\theta_0}\cos{\theta} + e\mu\sin{\theta_0}\sin{\theta} + \mu  \\
+&= \mu\left(1+e\left[\cos{\theta_0}\cos{\theta} + \sin{\theta_0}\sin{\theta}\right]\right)  \\
+&= \mu\left(1+e\cos{(\theta-\theta_0)}\right). 
+\end{aligned}\]</div>
+<p>Hence:</p>
+<div class="nonumber">\[\begin{aligned}
+r(\theta) &= \dfrac{1}{\mu\left(1+e\cos{(\theta-\theta_0)}\right)}. 
+\end{aligned}\]</div>
+<p>This is the equation for a conic section &#40;parabola, hyperbola or ellipse&#41; with \(e\) as its eccentricity and \(\theta_0\) is the angle at which the moving mass is closest to the central mass. If \(0 \leq e < 1\), it is an ellipse &#40;\(e=0\) makes it a perfect circle&#41;; if \(e=1\), it is a parabola; and if \(e>1\), it is a hyperbola. </p>
+<p>So this establishes to us that Lagrangian mechanics predicts that an object in orbit around a larger, central mass, will move in a conic section orbit. For the Moon&#39;s orbit around the Earth, \(e\) is also almost \(0\). For all the planets in the Solar System, their \(e\) values are between \(0\) and \(1\), giving them elliptical orbits, too.</p>
+<div class="page-foot">
+  <div class="copyright">
+    &copy; Brenton Horne. I do not claim to be infallible, so feel free to open <a href="https://github.com/fusion809/fusion809.github.io/issues/new">issues</a> or <a href="https://github.com/fusion809/fusion809.github.io/pulls">pull requests</a> on GitHub if you notice flaws or things that can be improved. 
+<br/>I favour Oxford spelling, so if you notice I generally use different spelling to Australian spelling, that is probably why.
+<br/><a href="/">Homepage</a>. Source code: <a href="https://github.com/fusion809/fusion809.github.io">https://github.com/fusion809/fusion809.github.io</a>.
+<br/>Website built with <a href="https://github.com/tlienart/Franklin.jl">Franklin.jl</a>.
+<br/>
+  <button type='button' class='collapsible'>Show content pages list</button>
+<div class='content'><p>
+<h3 style="text-indent: 0%">Mathematical solver and related pages</h3>
+<h4 style="text-indent: 0%; margin-inline-start: 0px;">Partial differential equation solver (non-interactive)</h4>
+<a href="/heatEqAttempt/" style="font-weight: bold;">Heat equation solver</a>
+<h4 style="text-indent: 0%; margin-inline-start: 0px;">Ordinary differential equation solvers (interactive)</h4>
+<ul class="flexcols">
+    <li><a href="/Chen/">Chen system solver</a></li>
+    <li><a href="/coupledDuffing/">Coupled Duffing equations solver</a></li>
+    <li><a href="/doubleElasticPendulum/">Double elastic pendulum solver</a></li>
+    <li><a href="/doublePendulum/">Double pendulum solver</a></li>
+    <li><a href="/Duffing/">Duffing equations solver</a></li>
+    <li><a href="/elasticPendulum/">Elastic pendulum solver</a></li>
+    <li><a href="/Lorenz/">Lorenz equations solver</a></li>
+    <li><a href="/LotkaVolterra/">Lotka-Volterra equations solver</a></li>
+    <li><a href="/projectile/">Projectile motion solver</a></li>
+    <li><a href="/Rabinovich-Fabrikant/">Rabinovich-Fabrikant equations solver</a></li>
+    <li><a href="/Rossler/">R&ouml;ssler system solver</a></li>
+    <li><a href="/SEIRS/">SEIRS system solver</a></li>
+    <li><a href="/simplePendulum/wErrorAnalysis">Simple pendulum simulator with error analysis</a></li>
+    <li><a href="/simplePendulum/woErrorAnalysis">Simple pendulum simulator without error analysis</a></li>
+    <li><a href="/singlePendulum/">Single pendulum: solver/equations derivation</a></li>
+    <li><a href="/SIR/">SIR system solver</a></li>
+    <li><a href="/triplePendulum/">Triple pendulum solver</a></li>
+</ul>
+<div style="text-indent: 0%;"><a href="/simplex/" style="font-weight: bold;">Simplex linear programme solver</a>
+    (interactive)</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Complex analysis pages</h3>
+    <ul class="flexcols">
+        <li><a href="/complexAnalysis/circleR2RedditInt/">Contour integration with a pole on the contour itself</a></li>
+        <li><a href="/complexAnalysis/x2cosmxoverx4pa4sq/">Evaluating \(\displaystyle \int_{-\infty}^{\infty} \dfrac{x^2\cos{mx}}{(x^4+a^4)^2} dx\) using contour integration</a></li>
+        <li><a href="/complexAnalysis/sinxoverxtimesx8plusa8/">Evaluating \(\displaystyle \int_{-\infty}^{\infty} \dfrac{\sin{mx}}{x(x^8+a^8)} dx\) using contour integration</a></li>
+    </ul>
+</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Numerical mathematics</h3>
+    <ul class="flexcols">
+        <li><a href="/sqrt/">Root finding without a calculator</a></li>
+        <li><a href="/RKF45/">Runge-Kutta-Fehlberg 4/5th-order method</a></li>
+    </ul>
+</div>
+<div class="clearfix">
+    <h3 style="text-indent: 0%">Lagrangian mechanics pages</h3>
+    <ul class="flexcols">
+        <li><a href="/doubleElasticPendulum/derivation/">Double elastic pendulum with dissipation.</a></li>
+        <li><a href="/doublePendulum/derivation/">Double pendulum with dissipation and massive rods.</a></li>
+        <li><a href="/fidello/">An introduction to university physics for Fidello.</a></li>
+        <li><a href="/downhill-descent/">Modelling downhill descent with particular reference to Castle Hill.</a></li>
+        <li><a href="/triplePendulum/derivation/">Derivation of the equations of motion of the triple pendulum.</a></li>
+    </ul>
+</div>
+<div class="clearfix" style="width: 100%;"><h3 style="text-indent: 0%">Other mathematics</h3>
+    <ul class="flexcols">
+        <li><a href="/FunctionIntegrator/">FunctionIntegrator.jl package description page</a></li>
+        <li><a href="/STV+/">Proposed electoral system: single transferable vote plus</a></li>
+    </ul>
+</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Education, my personal opinion largely</h3>
+<ul class="flexcols">
+    <li><a href="/advice_for_wannabe_PhD_students/">Advice for undergraduate students wishing to study a PhD.</a></li>
+    <li><a href="/PhD_entry_article/">Meeting the entry requirements of Australian PhD programmes</a></li>
+    <li><a href="/Australian_education_system/">The Australian education system with a particular focus on the Queensland education system</a></li>
+</ul>
+</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Linux</h3>
+    <ul>
+        <li><a href="/Linux/Linux-distros-comparison/">Linux distributions: identifying the ideal use cases.</a></li>
+        <li><a href="/LFS/">Linux From Scratch (LFS) virtual machine (VM)</a></li>
+    </ul>
+</div>
+</p></div>
+
+
+<!-- JS at the bottom -->
+<script>
+  var coll = document.getElementsByClassName("collapsible");
+  var i;
+
+  for (i = 0; i < coll.length; i++) {
+    coll[i].addEventListener("click", function () {
+      this.classList.toggle("active");
+      var content = this.nextElementSibling;
+      if (content.style.display === "block") {
+        content.style.display = "none";
+      } else {
+        content.style.display = "block";
+      }
+    });
+  }
+</script>
+    <br/>Last modified: 16 December 2026.
+  </div>
+</div>
+</div><!-- CONTENT ENDS HERE -->
+      </div> <!-- end of id=main -->
+  </div> <!-- end of id=layout -->
+  <script src="/libs/pure/ui.min.js"></script>
+  
+      <script src="/libs/katex/katex.min.js"></script>
+<script src="/libs/katex/auto-render.min.js"></script>
+<script>renderMathInElement(document.body, { throwOnError: false })</script>
+
+  
+  
+  <script src="/libs/common/codeListings.js"></script>
+</body>
+</html>

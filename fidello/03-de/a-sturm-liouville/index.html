@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+   <link rel="stylesheet" href="/libs/katex/katex.min.css">
+ 
+  
+  <link rel="stylesheet" href="/css/franklin.css">
+<link rel="stylesheet" href="/css/pure.css">
+<!--<link rel="stylesheet" href="/css/side-menu.css">-->
+<!-- style adjustments -->
+<!--The width specified in frankin content under @media determines how wide the website is-->
+<style>
+.franklin-content{padding:0px;}
+@media (min-width: 940px) {
+  .franklin-content {width: 100%; margin: 0px; padding-left:  1px}
+}
+</style>
+<link rel="icon" href="/assets/favicon.png">
+
+  <script src="/libs/common/navPanel.js"></script>
+  
+   <title>Tag</title> 
+  
+  
+  
+</head>
+
+    <div id="layout">
+  <!-- Menu toggle / hamburger icon -->
+  <div id="main"> <!-- Closed in foot -->
+    <div class="header">
+      <h1>Tag</h1>
+    </div>
+
+    <!-- TOC Sidebar -->
+    <div id="toc-toggle">
+      <button onclick="toggleTOC()">Navigation</button>
+    </div>
+
+    <nav id="toc-panel">
+    </nav>
+
+    <!-- Content appended here --><div class="franklin-content"><h2 id="sturm-liouville_problems"><a href="#sturm-liouville_problems" class="header-anchor">Sturm-Liouville problems</a></h2>
+<p>Sturm-Liouville problems, in general, are of the form (<a class="citation" data-bib-key="dHJlbmNoXzEzMl8yMDI0" data-bib-entry="VHJlbmNoLCBXLiBGLiAoMjAyNCkuIDxhIGhyZWY9Imh0dHBzOi8vbWF0aC5saWJyZXRleHRzLm9yZy9Cb29rc2hlbHZlcy9EaWZmZXJlbnRpYWxfRXF1YXRpb25zL0VsZW1lbnRhcnlfRGlmZmVyZW50aWFsX0VxdWF0aW9uc193aXRoX0JvdW5kYXJ5X1ZhbHVlX1Byb2JsZW1zXyhUcmVuY2gpLzEzJTNBX0JvdW5kYXJ5X1ZhbHVlX1Byb2JsZW1zX2Zvcl9TZWNvbmRfT3JkZXJfTGluZWFyX0VxdWF0aW9ucy8xMy4wMiUzQV9TdHVybS1MaW91dmlsbGVfUHJvYmxlbXMiPjEzLjI6IFN0dXJtLUxpb3V2aWxsZSBQcm9ibGVtczwvYT4uIEluIDxlbT5EaWZmZXJlbnRpYWwgRXF1YXRpb25zPC9lbT4uIE1hdGhlbWF0aWNzIExpYnJlVGV4dHMu" href="#reference-7472656e63685f3133325f32303234">Trench, 2024</a>)
+:</p>
+<a id="slp" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
+\dfrac{d}{dx}\left[p(x) \dfrac{dy}{dx}\right] + q(x)y &= -\lambda r(x) y. \tag{1}
+\end{align}\]</div>
+<p>Where \(p>0\), \(r\geq 0\). \(r(x)\) is referred to as the <em>weight</em> function. There are also boundary conditions imposed as part of a Sturm-Liouville problem, namely (<a class="citation" data-bib-key="bGVibF81MV8yMDI1" data-bib-entry="TGVibCwgSi4gKDIwMjUpLiA8YSBocmVmPSJodHRwczovL21hdGgubGlicmV0ZXh0cy5vcmcvQm9va3NoZWx2ZXMvRGlmZmVyZW50aWFsX0VxdWF0aW9ucy9EaWZmZXJlbnRpYWxfRXF1YXRpb25zX2Zvcl9FbmdpbmVlcnNfKExlYmwpLzUlM0FfRWlnZW52YWx1ZV9wcm9ibGVtcy81LjElM0FfU3R1cm0tTGlvdXZpbGxlX3Byb2JsZW1zIj41LjE6IFN0dXJtLUxpb3V2aWxsZSBwcm9ibGVtczwvYT4uIEluIDxlbT5EaWZmZXJlbnRpYWwgRXF1YXRpb25zPC9lbT4uIE1hdGhlbWF0aWNzIExpYnJlVGV4dHMu" href="#reference-6c65626c5f35315f32303235">Lebl, 2025</a>)
+:</p>
+<div class="nonumber">\[\begin{aligned}
+\alpha_1 y(a) -\alpha_2 y'(a) &= 0  \\
+\beta_1 y(b) + \beta_2 y'(b) &= 0. 
+\end{aligned}\]</div>
+<p>Where \(\alpha_1\) and \(\alpha_2\) cannot both be simultaneously zero and nor can \(\beta_1\) and \(\beta_2\). \(\lambda\) can take on a set of discrete values, which are called eigenvalues. Each eigenvalue corresponds to a different solution \(y\) which is called the corresponding eigenfunction. We usually order the eigenvalues, and the corresponding eigenfunctions, by the absolute value of the eigenvalue in ascending order. So the first eigenvalue is the one with the smallest absolute value and the first eigenfunction is the eigenfunction corresponding to the eigenvalue with the lowest absolute value. </p>
+<p>An interesting quality of eigenfunctions is that they are orthogonal &#40;similarly to the eigenvectors of a matrix&#41;. That means that:</p>
+<div class="nonumber">\[\begin{aligned}
+\langle y_m | y_n \rangle &= \int_a^b y_m y_n r(x) dx  \\
+&= c_m \delta_{mn}. 
+\end{aligned}\]</div>
+<p>Where \(c_m\) is some constant and \(\langle y_m | y_n \rangle\) is called the inner product between \(y_m\) and \(y_n\). If \(c_m=1\) for all \(m\), then the eigenfunctions are said to be orthonormal. Interestingly, the dot product between two vectors is also referred to as the inner product. There are a lot of parallels between Sturm-Liouville theory and the study of matrices and vectors. </p>
+<p>I thought I would cover Sturm-Liouville problems here as they are relevant to the separation of variables technique for solving several physically-relevant partial differential equations like the heat equation, wave equation and Schrödinger&#39;s equation. Further, the eigenfunctions of some Sturm-Liouville problems are useful when employed in spectral methods to approximate the solution to differential equations for which exact solutions are not possible. </p>
+<p>I should also clarify that while Sturm-Liouville problems are linear and homogeneous by their very nature, many do not have exact solutions. This is actually part of why in quantum mechanics there is a rather flexible technique for approximating the solution to the Schrödinger equation when an exact solution is elusive. This technique is called perburbation theory and it actually employs a power series. </p>
+<h3 id="hilbert_space"><a href="#hilbert_space" class="header-anchor">Hilbert space</a></h3>
+<p>I thought I should also introduce to you the concept of a Hilbert space at this point, as the eigenfunctions of a Sturm-Liouville function are said to exist within a Hilbert space and this terminology comes up a lot in quantum mechanics (<a class="citation" data-bib-key="bWNtYWhvbl9kZW15c3RpZmllZF8yMDA1" data-bib-entry="TWNNYWhvbiwgRC4gKDIwMDUpLiA8ZW0+UXVhbnR1bSBNZWNoYW5pY3MgRGVNWVNUaUZpZUQ6IEEgU2VsZi1UZWFjaGluZyBHdWlkZTwvZW0+LiBNY0dyYXctSGlsbC4=" href="#reference-6d636d61686f6e5f64656d79737469666965645f32303035">McMahon, 2005, p. 100</a>).</p>
+<p>Before I cover Hilbert spaces specifically, I should cover a vector space. A vector space is essentially a space where vectors exist and the vectors in this space must satisfy several conditions regarding addition, subtract and multiplication by scalars (<a class="citation" data-bib-key="d2Vpc3N0ZWluX3ZlY3Rvcl8yMDI2" data-bib-entry="V2Vpc3N0ZWluLCBFLiBXLiAoMjAyNikuIDxhIGhyZWY9Imh0dHBzOi8vbWF0aHdvcmxkLndvbGZyYW0uY29tL1ZlY3RvclNwYWNlLmh0bWwiPjxlbT5WZWN0b3IgU3BhY2U8L2VtPjwvYT4uIFdvbGZyYW0gUmVzZWFyY2gsIEluYy4=" href="#reference-77656973737465696e5f766563746f725f32303236">Weisstein, 2026</a>)
+. An example is \(\mathbb{R}^n\), which is \(n\)-dimensional Euclidean space. In this space, vectors are defined as lists of \(n\) real numbers. For instance, in \(\mathbb{R}^3\), \((1,5,6)\) would be an example of a vector. Functions can also be thought of as vectors, as they also fulfill the addition, subtraction and multiplication by scalar conditions of vector spaces. Consequently, functions are a part of some vector spaces. </p>
+<p>Hilbert spaces are vector spaces over real or complex numbers that have an inner product defined on them and hence a concept of length known as the norm (<a class="citation" data-bib-key="d2Vpc3N0ZWluX2hpbGJlcnRfMjAyNg==" data-bib-entry="V2Vpc3N0ZWluLCBFLiBXLiAoMjAyNikuIDxhIGhyZWY9Imh0dHBzOi8vbWF0aHdvcmxkLndvbGZyYW0uY29tL0hpbGJlcnRTcGFjZS5odG1sIj48ZW0+SGlsYmVydCBTcGFjZTwvZW0+PC9hPi4gV29sZnJhbSBSZXNlYXJjaCwgSW5jLg==" href="#reference-77656973737465696e5f68696c626572745f32303236">Weisstein, 2026</a>)
+. The norm of a vector is the square root of the inner product between the vector and itself (<a class="citation" data-bib-key="d2Vpc3N0ZWluX2hpbGJlcnRfMjAyNg==" data-bib-entry="V2Vpc3N0ZWluLCBFLiBXLiAoMjAyNikuIDxhIGhyZWY9Imh0dHBzOi8vbWF0aHdvcmxkLndvbGZyYW0uY29tL0hpbGJlcnRTcGFjZS5odG1sIj48ZW0+SGlsYmVydCBTcGFjZTwvZW0+PC9hPi4gV29sZnJhbSBSZXNlYXJjaCwgSW5jLg==" href="#reference-77656973737465696e5f68696c626572745f32303236">Weisstein, 2026</a>)
+. They also include function spaces like \(L^2\), which spans all real and complex-valued functions that take real inputs (<a class="citation" data-bib-key="d2Vpc3N0ZWluX2hpbGJlcnRfMjAyNg==" data-bib-entry="V2Vpc3N0ZWluLCBFLiBXLiAoMjAyNikuIDxhIGhyZWY9Imh0dHBzOi8vbWF0aHdvcmxkLndvbGZyYW0uY29tL0hpbGJlcnRTcGFjZS5odG1sIj48ZW0+SGlsYmVydCBTcGFjZTwvZW0+PC9hPi4gV29sZnJhbSBSZXNlYXJjaCwgSW5jLg==" href="#reference-77656973737465696e5f68696c626572745f32303236">Weisstein, 2026</a>)
+.</p>
+<section class="reference-list" aria-labelledby="reference-list-title"><h1 id="reference-list-title">Reference list</h1><ul style="list-style:none;margin:0;padding-left:0;"><li id="reference-6c65626c5f35315f32303235" style="padding-left:2em;text-indent:-2em;">Lebl, J. (2025). <a href="https://math.libretexts.org/Bookshelves/Differential_Equations/Differential_Equations_for_Engineers_(Lebl)/5%3A_Eigenvalue_problems/5.1%3A_Sturm-Liouville_problems">5.1: Sturm-Liouville problems</a>. In <em>Differential Equations</em>. Mathematics LibreTexts.</li><li id="reference-6d636d61686f6e5f64656d79737469666965645f32303035" style="padding-left:2em;text-indent:-2em;">McMahon, D. (2005). <em>Quantum Mechanics DeMYSTiFieD: A Self-Teaching Guide</em>. McGraw-Hill.</li><li id="reference-7472656e63685f3133325f32303234" style="padding-left:2em;text-indent:-2em;">Trench, W. F. (2024). <a href="https://math.libretexts.org/Bookshelves/Differential_Equations/Elementary_Differential_Equations_with_Boundary_Value_Problems_(Trench)/13%3A_Boundary_Value_Problems_for_Second_Order_Linear_Equations/13.02%3A_Sturm-Liouville_Problems">13.2: Sturm-Liouville Problems</a>. In <em>Differential Equations</em>. Mathematics LibreTexts.</li><li id="reference-77656973737465696e5f68696c626572745f32303236" style="padding-left:2em;text-indent:-2em;">Weisstein, E. W. (2026). <a href="https://mathworld.wolfram.com/HilbertSpace.html"><em>Hilbert Space</em></a>. Wolfram Research, Inc.</li><li id="reference-77656973737465696e5f766563746f725f32303236" style="padding-left:2em;text-indent:-2em;">Weisstein, E. W. (2026). <a href="https://mathworld.wolfram.com/VectorSpace.html"><em>Vector Space</em></a>. Wolfram Research, Inc.</li></ul></section><div class="page-foot">
+  <div class="copyright">
+    &copy; Brenton Horne. I do not claim to be infallible, so feel free to open <a href="https://github.com/fusion809/fusion809.github.io/issues/new">issues</a> or <a href="https://github.com/fusion809/fusion809.github.io/pulls">pull requests</a> on GitHub if you notice flaws or things that can be improved. 
+<br/>I favour Oxford spelling, so if you notice I generally use different spelling to Australian spelling, that is probably why.
+<br/><a href="/">Homepage</a>. Source code: <a href="https://github.com/fusion809/fusion809.github.io">https://github.com/fusion809/fusion809.github.io</a>.
+<br/>Website built with <a href="https://github.com/tlienart/Franklin.jl">Franklin.jl</a>.
+<br/>
+  <button type='button' class='collapsible'>Show content pages list</button>
+<div class='content'><p>
+<h3 style="text-indent: 0%">Mathematical solver and related pages</h3>
+<h4 style="text-indent: 0%; margin-inline-start: 0px;">Partial differential equation solver (non-interactive)</h4>
+<a href="/heatEqAttempt/" style="font-weight: bold;">Heat equation solver</a>
+<h4 style="text-indent: 0%; margin-inline-start: 0px;">Ordinary differential equation solvers (interactive)</h4>
+<ul class="flexcols">
+    <li><a href="/Chen/">Chen system solver</a></li>
+    <li><a href="/coupledDuffing/">Coupled Duffing equations solver</a></li>
+    <li><a href="/doubleElasticPendulum/">Double elastic pendulum solver</a></li>
+    <li><a href="/doublePendulum/">Double pendulum solver</a></li>
+    <li><a href="/Duffing/">Duffing equations solver</a></li>
+    <li><a href="/elasticPendulum/">Elastic pendulum solver</a></li>
+    <li><a href="/Lorenz/">Lorenz equations solver</a></li>
+    <li><a href="/LotkaVolterra/">Lotka-Volterra equations solver</a></li>
+    <li><a href="/projectile/">Projectile motion solver</a></li>
+    <li><a href="/Rabinovich-Fabrikant/">Rabinovich-Fabrikant equations solver</a></li>
+    <li><a href="/Rossler/">R&ouml;ssler system solver</a></li>
+    <li><a href="/SEIRS/">SEIRS system solver</a></li>
+    <li><a href="/simplePendulum/wErrorAnalysis">Simple pendulum simulator with error analysis</a></li>
+    <li><a href="/simplePendulum/woErrorAnalysis">Simple pendulum simulator without error analysis</a></li>
+    <li><a href="/singlePendulum/">Single pendulum: solver/equations derivation</a></li>
+    <li><a href="/SIR/">SIR system solver</a></li>
+    <li><a href="/triplePendulum/">Triple pendulum solver</a></li>
+</ul>
+<div style="text-indent: 0%;"><a href="/simplex/" style="font-weight: bold;">Simplex linear programme solver</a>
+    (interactive)</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Complex analysis pages</h3>
+    <ul class="flexcols">
+        <li><a href="/complexAnalysis/circleR2RedditInt/">Contour integration with a pole on the contour itself</a></li>
+        <li><a href="/complexAnalysis/x2cosmxoverx4pa4sq/">Evaluating \(\displaystyle \int_{-\infty}^{\infty} \dfrac{x^2\cos{mx}}{(x^4+a^4)^2} dx\) using contour integration</a></li>
+        <li><a href="/complexAnalysis/sinxoverxtimesx8plusa8/">Evaluating \(\displaystyle \int_{-\infty}^{\infty} \dfrac{\sin{mx}}{x(x^8+a^8)} dx\) using contour integration</a></li>
+    </ul>
+</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Numerical mathematics</h3>
+    <ul class="flexcols">
+        <li><a href="/sqrt/">Root finding without a calculator</a></li>
+        <li><a href="/RKF45/">Runge-Kutta-Fehlberg 4/5th-order method</a></li>
+    </ul>
+</div>
+<div class="clearfix">
+    <h3 style="text-indent: 0%">Lagrangian mechanics pages</h3>
+    <ul class="flexcols">
+        <li><a href="/doubleElasticPendulum/derivation/">Double elastic pendulum with dissipation.</a></li>
+        <li><a href="/doublePendulum/derivation/">Double pendulum with dissipation and massive rods.</a></li>
+        <li><a href="/fidello/">An introduction to university physics for Fidello.</a></li>
+        <li><a href="/downhill-descent/">Modelling downhill descent with particular reference to Castle Hill.</a></li>
+        <li><a href="/triplePendulum/derivation/">Derivation of the equations of motion of the triple pendulum.</a></li>
+    </ul>
+</div>
+<div class="clearfix" style="width: 100%;"><h3 style="text-indent: 0%">Other mathematics</h3>
+    <ul class="flexcols">
+        <li><a href="/FunctionIntegrator/">FunctionIntegrator.jl package description page</a></li>
+        <li><a href="/STV+/">Proposed electoral system: single transferable vote plus</a></li>
+    </ul>
+</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Education, my personal opinion largely</h3>
+<ul class="flexcols">
+    <li><a href="/advice_for_wannabe_PhD_students/">Advice for undergraduate students wishing to study a PhD.</a></li>
+    <li><a href="/PhD_entry_article/">Meeting the entry requirements of Australian PhD programmes</a></li>
+    <li><a href="/Australian_education_system/">The Australian education system with a particular focus on the Queensland education system</a></li>
+</ul>
+</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Linux</h3>
+    <ul>
+        <li><a href="/Linux/Linux-distros-comparison/">Linux distributions: identifying the ideal use cases.</a></li>
+        <li><a href="/LFS/">Linux From Scratch (LFS) virtual machine (VM)</a></li>
+    </ul>
+</div>
+</p></div>
+
+
+<!-- JS at the bottom -->
+<script>
+  var coll = document.getElementsByClassName("collapsible");
+  var i;
+
+  for (i = 0; i < coll.length; i++) {
+    coll[i].addEventListener("click", function () {
+      this.classList.toggle("active");
+      var content = this.nextElementSibling;
+      if (content.style.display === "block") {
+        content.style.display = "none";
+      } else {
+        content.style.display = "block";
+      }
+    });
+  }
+</script>
+    <br/>Last modified: 16 December 2026.
+  </div>
+</div>
+</div><!-- CONTENT ENDS HERE -->
+      </div> <!-- end of id=main -->
+  </div> <!-- end of id=layout -->
+  <script src="/libs/pure/ui.min.js"></script>
+  
+      <script src="/libs/katex/katex.min.js"></script>
+<script src="/libs/katex/auto-render.min.js"></script>
+<script>renderMathInElement(document.body, { throwOnError: false })</script>
+
+  
+  
+  <script src="/libs/common/codeListings.js"></script>
+</body>
+</html>

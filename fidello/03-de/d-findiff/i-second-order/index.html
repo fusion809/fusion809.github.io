@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+   <link rel="stylesheet" href="/libs/katex/katex.min.css">
+ 
+  
+  <link rel="stylesheet" href="/css/franklin.css">
+<link rel="stylesheet" href="/css/pure.css">
+<!--<link rel="stylesheet" href="/css/side-menu.css">-->
+<!-- style adjustments -->
+<!--The width specified in frankin content under @media determines how wide the website is-->
+<style>
+.franklin-content{padding:0px;}
+@media (min-width: 940px) {
+  .franklin-content {width: 100%; margin: 0px; padding-left:  1px}
+}
+</style>
+<link rel="icon" href="/assets/favicon.png">
+
+  <script src="/libs/common/navPanel.js"></script>
+  
+   <title>Tag</title> 
+  
+  
+  
+</head>
+
+    <div id="layout">
+  <!-- Menu toggle / hamburger icon -->
+  <div id="main"> <!-- Closed in foot -->
+    <div class="header">
+      <h1>Tag</h1>
+    </div>
+
+    <!-- TOC Sidebar -->
+    <div id="toc-toggle">
+      <button onclick="toggleTOC()">Navigation</button>
+    </div>
+
+    <nav id="toc-panel">
+    </nav>
+
+    <!-- Content appended here --><div class="franklin-content"><h3 id="second-order_example"><a href="#second-order_example" class="header-anchor">Second-order example</a></h3>
+<p>For instance, if we had the equation \(y''=-y\) and \(y(0)=y(2\pi)=1\) &#40;which implies \(y(x)=\cos{x}\)&#41;, we would define \(x_0\) as the start of our domain, which for our ODE is \(0\). If we divide our domain into \(n+1\) equally spaced points then \(h=\dfrac{2\pi}{n}\). Hence:</p>
+<div class="nonumber">\[\begin{aligned}
+x_i &= hi  \\
+&= \dfrac{2\pi i}{n}. 
+\end{aligned}\]</div>
+<p>Let \(y_i\) denote \(y(x_i)\). Then using the Taylor series expansion at \(a=x_i\):</p>
+<div class="nonumber">\[\begin{aligned}
+y_{i+1} &= y_i + y'_i h + \dfrac{y''_i}{2}h^2 + \dfrac{y'''_i}{6} h^3 + \mathcal{O}(h^4)  \\
+y_{i-1} &= y_i - y'_i h + \dfrac{y''_i}{2} h^2 - \dfrac{y'''_i}{6} h^3 + \mathcal{O}(h^4)  \\
+y_{i+1}-y_{i-1} &= y_i + y'_i h + \dfrac{y''_i}{2}h^2  + \dfrac{y'''_i}{6} h^3- \left(y_i - y'_i h + \dfrac{y''_i}{2} h^2 - \dfrac{y'''_i}{6} h^3\right) + \mathcal{O}(h^4)  \\
+&= 2y'_i h + \dfrac{y'''_i}{3} h^3 + \mathcal{O}(h^4)  \\
+&= 2y'_i h + \mathcal{O}(h^3). 
+\end{aligned}\]</div>
+<p>Now we need to explain what \(\mathcal{O}(h^4)\) is. It essentially refers to terms proportional to \(h^4\) and higher powers of \(h\). The reason they did not cancel out when we calculated \(y_{i+1}-y_{i-1}\) is because they would differ between \(y_{i+1}\) and \(y_{i-1}\). Hence we can approximate \(y'_i\) as:</p>
+<div class="nonumber">\[\begin{aligned}
+y'_i &= \dfrac{y_{i+1}-y_{i-1}}{2h} + \dfrac{\mathcal{O}(h^3)}{2h}  \\
+&=\dfrac{y_{i+1}-y_{i-1}}{2h} + \mathcal{O}(h^2). 
+\end{aligned}\]</div>
+<p>If we add \(y_{i+1}\) and \(y_{i-1}\), we should cancel out the \(y'_i h\) and \(\dfrac{y'''_i}{6} h^3\) terms. To get rid of \(y_i\), we will subtract \(2y_i\):</p>
+<div class="nonumber">\[\begin{aligned}
+y_{i+1}-2y_i+y_{i-1} &= y''_i h^2 + \mathcal{O}(h^4)  \\
+y''_i &= \dfrac{y_{i+1}-2y_i+y_{i-1}}{h^2} + \dfrac{\mathcal{O}(h^4)}{h^2}  \\
+&= \dfrac{y_{i+1}-2y_i+y_{i-1}}{h^2} + \mathcal{O}(h^2). 
+\end{aligned}\]</div>
+<p>Hence we have estimates for both \(y''_i\) and \(y'_i\) that have local truncation errors of \(\mathcal{O}(h^2)\). Consequently, they are second-order estimates for \(y''_i\) and \(y'_i\), respectively. Substituting into our differential equation, ignoring the \(\mathcal{O}(h^2)\) yields and adding our boundary conditions:</p>
+<div class="nonumber">\[\begin{aligned}
+y''_i &= y_i  \\
+\dfrac{y_{i+1}-2y_i+y_{i-1}}{h^2} &= y_i  \\
+y_{i+1}-2y_i+y_{i-1} &= h^2 y_i  \\
+y_{i+1}-(2+h^2)y_i + y_{i-1} &= 0  \\
+y_0 &= 1  \\
+y_N &= 1. 
+\end{aligned}\]</div>
+<p>We can now write this in matrix form as:</p>
+<div class="nonumber">\[\begin{alignedat}{14}
+\begin{bmatrix}
+1 & 0 & 0 & 0 & 0 & ... \\
+1 & -2+h^2 & 1 & 0 & 0 & ... \\
+0 & 1 & -2+h^2 & 1 & 0 & ... \\
+... & ... & ... & ... & ... & ... \\
+0 & 0 & 0 & 0 & ... & 1
+\end{bmatrix} \begin{bmatrix}
+y_0 \\
+y_1 \\
+y_2 \\
+... \\
+y_n
+\end{bmatrix} &= \begin{bmatrix}
+1 \\
+0 \\
+0 \\
+0 \\
+... \\
+1
+\end{bmatrix}. 
+\end{alignedat}\]</div>
+<p>Code Listing <span class="code-listing-ref" data-label="findiff"><a class="code-listing-number" href="#"></a></span> contains code for implementing the finite difference method for our ODE. </p>
+<span class="code-listing-marker" data-label="findiff">Implementation of a second-order finite difference method for solving $y''=-y$ with $y(0)=y(2\pi)=1$.</span>
+<pre><code class="language-julia">using LinearAlgebra, DataFrames
+
+N &#61; 20
+h &#61; 2π / N
+
+d  &#61; vcat&#40;1.0, fill&#40;-2 &#43; h^2, N - 1&#41;, 1.0&#41;
+dl &#61; vcat&#40;ones&#40;N - 1&#41;, 0.0&#41;
+du &#61; vcat&#40;0.0, ones&#40;N - 1&#41;&#41;
+
+A &#61; Tridiagonal&#40;dl, d, du&#41;
+
+b &#61; zeros&#40;N &#43; 1&#41;
+b&#91;1&#93; &#61; 1
+b&#91;end&#93; &#61; 1
+
+x &#61; LinRange&#40;0, 2pi, N&#43;1&#41;;
+y &#61; A \ b
+yex &#61; cos.&#40;x&#41;;
+df &#61; DataFrame&#40;x&#61;x, Approximation&#61;y, Exact&#61;yex, Error&#61;abs.&#40;y.-yex&#41;&#41;
+show&#40;stdout, MIME&#40;&quot;text/plain&quot;&#41;, df&#41;
+println&#40;&#41;</code></pre>
+<p>As we can see from the below output, our implementation of the finite difference method is rather inaccurate. Higher order approximations for the derivative can be achieved by using more grid point values at each step, but this does make the matrices more complex. <p><pre><code class="plaintext code-output">21×4 DataFrame
+ Row │ x         Approximation  Exact         Error
+     │ Float64   Float64        Float64       Float64
+─────┼────────────────────────────────────────────────────
+   1 │ 0.0          1.0          1.0          0.0
+   2 │ 0.314159     0.954706     0.951057     0.00364919
+   3 │ 0.628319     0.815186     0.809017     0.00616874
+   4 │ 0.942478     0.59521      0.587785     0.00742491
+   5 │ 1.25664      0.31649      0.309017     0.0074727
+   6 │ 1.5708       0.00653295   6.12323e-17  0.00653295
+   7 │ 1.88496     -0.304069    -0.309017     0.00494842
+   8 │ 2.19911     -0.58466     -0.587785     0.00312552
+   9 │ 2.51327     -0.807547    -0.809017     0.00146971
+  10 │ 2.82743     -0.950733    -0.951057     0.000323399
+  11 │ 3.14159     -1.00009     -1.0          8.53515e-5
+  12 │ 3.45575     -0.950733    -0.951057     0.000323399
+  13 │ 3.76991     -0.807547    -0.809017     0.00146971
+  14 │ 4.08407     -0.58466     -0.587785     0.00312552
+  15 │ 4.39823     -0.304069    -0.309017     0.00494842
+  16 │ 4.71239      0.00653295  -1.83697e-16  0.00653295
+  17 │ 5.02655      0.31649      0.309017     0.0074727
+  18 │ 5.34071      0.59521      0.587785     0.00742491
+  19 │ 5.65487      0.815186     0.809017     0.00616874
+  20 │ 5.96903      0.954706     0.951057     0.00364919
+  21 │ 6.28319      1.0          1.0          0.0
+</code></pre></p></p>
+<div class="page-foot">
+  <div class="copyright">
+    &copy; Brenton Horne. I do not claim to be infallible, so feel free to open <a href="https://github.com/fusion809/fusion809.github.io/issues/new">issues</a> or <a href="https://github.com/fusion809/fusion809.github.io/pulls">pull requests</a> on GitHub if you notice flaws or things that can be improved. 
+<br/>I favour Oxford spelling, so if you notice I generally use different spelling to Australian spelling, that is probably why.
+<br/><a href="/">Homepage</a>. Source code: <a href="https://github.com/fusion809/fusion809.github.io">https://github.com/fusion809/fusion809.github.io</a>.
+<br/>Website built with <a href="https://github.com/tlienart/Franklin.jl">Franklin.jl</a>.
+<br/>
+  <button type='button' class='collapsible'>Show content pages list</button>
+<div class='content'><p>
+<h3 style="text-indent: 0%">Mathematical solver and related pages</h3>
+<h4 style="text-indent: 0%; margin-inline-start: 0px;">Partial differential equation solver (non-interactive)</h4>
+<a href="/heatEqAttempt/" style="font-weight: bold;">Heat equation solver</a>
+<h4 style="text-indent: 0%; margin-inline-start: 0px;">Ordinary differential equation solvers (interactive)</h4>
+<ul class="flexcols">
+    <li><a href="/Chen/">Chen system solver</a></li>
+    <li><a href="/coupledDuffing/">Coupled Duffing equations solver</a></li>
+    <li><a href="/doubleElasticPendulum/">Double elastic pendulum solver</a></li>
+    <li><a href="/doublePendulum/">Double pendulum solver</a></li>
+    <li><a href="/Duffing/">Duffing equations solver</a></li>
+    <li><a href="/elasticPendulum/">Elastic pendulum solver</a></li>
+    <li><a href="/Lorenz/">Lorenz equations solver</a></li>
+    <li><a href="/LotkaVolterra/">Lotka-Volterra equations solver</a></li>
+    <li><a href="/projectile/">Projectile motion solver</a></li>
+    <li><a href="/Rabinovich-Fabrikant/">Rabinovich-Fabrikant equations solver</a></li>
+    <li><a href="/Rossler/">R&ouml;ssler system solver</a></li>
+    <li><a href="/SEIRS/">SEIRS system solver</a></li>
+    <li><a href="/simplePendulum/wErrorAnalysis">Simple pendulum simulator with error analysis</a></li>
+    <li><a href="/simplePendulum/woErrorAnalysis">Simple pendulum simulator without error analysis</a></li>
+    <li><a href="/singlePendulum/">Single pendulum: solver/equations derivation</a></li>
+    <li><a href="/SIR/">SIR system solver</a></li>
+    <li><a href="/triplePendulum/">Triple pendulum solver</a></li>
+</ul>
+<div style="text-indent: 0%;"><a href="/simplex/" style="font-weight: bold;">Simplex linear programme solver</a>
+    (interactive)</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Complex analysis pages</h3>
+    <ul class="flexcols">
+        <li><a href="/complexAnalysis/circleR2RedditInt/">Contour integration with a pole on the contour itself</a></li>
+        <li><a href="/complexAnalysis/x2cosmxoverx4pa4sq/">Evaluating \(\displaystyle \int_{-\infty}^{\infty} \dfrac{x^2\cos{mx}}{(x^4+a^4)^2} dx\) using contour integration</a></li>
+        <li><a href="/complexAnalysis/sinxoverxtimesx8plusa8/">Evaluating \(\displaystyle \int_{-\infty}^{\infty} \dfrac{\sin{mx}}{x(x^8+a^8)} dx\) using contour integration</a></li>
+    </ul>
+</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Numerical mathematics</h3>
+    <ul class="flexcols">
+        <li><a href="/sqrt/">Root finding without a calculator</a></li>
+        <li><a href="/RKF45/">Runge-Kutta-Fehlberg 4/5th-order method</a></li>
+    </ul>
+</div>
+<div class="clearfix">
+    <h3 style="text-indent: 0%">Lagrangian mechanics pages</h3>
+    <ul class="flexcols">
+        <li><a href="/doubleElasticPendulum/derivation/">Double elastic pendulum with dissipation.</a></li>
+        <li><a href="/doublePendulum/derivation/">Double pendulum with dissipation and massive rods.</a></li>
+        <li><a href="/fidello/">An introduction to university physics for Fidello.</a></li>
+        <li><a href="/downhill-descent/">Modelling downhill descent with particular reference to Castle Hill.</a></li>
+        <li><a href="/triplePendulum/derivation/">Derivation of the equations of motion of the triple pendulum.</a></li>
+    </ul>
+</div>
+<div class="clearfix" style="width: 100%;"><h3 style="text-indent: 0%">Other mathematics</h3>
+    <ul class="flexcols">
+        <li><a href="/FunctionIntegrator/">FunctionIntegrator.jl package description page</a></li>
+        <li><a href="/STV+/">Proposed electoral system: single transferable vote plus</a></li>
+    </ul>
+</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Education, my personal opinion largely</h3>
+<ul class="flexcols">
+    <li><a href="/advice_for_wannabe_PhD_students/">Advice for undergraduate students wishing to study a PhD.</a></li>
+    <li><a href="/PhD_entry_article/">Meeting the entry requirements of Australian PhD programmes</a></li>
+    <li><a href="/Australian_education_system/">The Australian education system with a particular focus on the Queensland education system</a></li>
+</ul>
+</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Linux</h3>
+    <ul>
+        <li><a href="/Linux/Linux-distros-comparison/">Linux distributions: identifying the ideal use cases.</a></li>
+        <li><a href="/LFS/">Linux From Scratch (LFS) virtual machine (VM)</a></li>
+    </ul>
+</div>
+</p></div>
+
+
+<!-- JS at the bottom -->
+<script>
+  var coll = document.getElementsByClassName("collapsible");
+  var i;
+
+  for (i = 0; i < coll.length; i++) {
+    coll[i].addEventListener("click", function () {
+      this.classList.toggle("active");
+      var content = this.nextElementSibling;
+      if (content.style.display === "block") {
+        content.style.display = "none";
+      } else {
+        content.style.display = "block";
+      }
+    });
+  }
+</script>
+    <br/>Last modified: 16 December 2026.
+  </div>
+</div>
+</div><!-- CONTENT ENDS HERE -->
+      </div> <!-- end of id=main -->
+  </div> <!-- end of id=layout -->
+  <script src="/libs/pure/ui.min.js"></script>
+  
+      <script src="/libs/katex/katex.min.js"></script>
+<script src="/libs/katex/auto-render.min.js"></script>
+<script>renderMathInElement(document.body, { throwOnError: false })</script>
+
+  
+  
+  <script src="/libs/common/codeListings.js"></script>
+</body>
+</html>

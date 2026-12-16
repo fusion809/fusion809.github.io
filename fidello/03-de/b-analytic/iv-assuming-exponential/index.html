@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+   <link rel="stylesheet" href="/libs/katex/katex.min.css">
+ 
+  
+  <link rel="stylesheet" href="/css/franklin.css">
+<link rel="stylesheet" href="/css/pure.css">
+<!--<link rel="stylesheet" href="/css/side-menu.css">-->
+<!-- style adjustments -->
+<!--The width specified in frankin content under @media determines how wide the website is-->
+<style>
+.franklin-content{padding:0px;}
+@media (min-width: 940px) {
+  .franklin-content {width: 100%; margin: 0px; padding-left:  1px}
+}
+</style>
+<link rel="icon" href="/assets/favicon.png">
+
+  <script src="/libs/common/navPanel.js"></script>
+  
+   <title>Tag</title> 
+  
+  
+  
+</head>
+
+    <div id="layout">
+  <!-- Menu toggle / hamburger icon -->
+  <div id="main"> <!-- Closed in foot -->
+    <div class="header">
+      <h1>Tag</h1>
+    </div>
+
+    <!-- TOC Sidebar -->
+    <div id="toc-toggle">
+      <button onclick="toggleTOC()">Navigation</button>
+    </div>
+
+    <nav id="toc-panel">
+    </nav>
+
+    <!-- Content appended here --><div class="franklin-content"><h3 id="assuming_an_exponential_solution"><a href="#assuming_an_exponential_solution" class="header-anchor">Assuming an exponential solution</a></h3>
+<p>Another method we could use for this sort of ODE is only applicable to ODEs with constant coefficients. That is, ODEs of the form:</p>
+<div class="nonumber">\[\begin{aligned}
+\sum_{i=0}^{n} a_i \dfrac{d^i y}{dx^i} &= 0. 
+\end{aligned}\]</div>
+<p>Where \(a_i\) are constant numbers. In this method, we assume that:</p>
+<div class="nonumber">\[\begin{aligned}
+y &= \sum_{j=1}^{n} C_j e^{r_j x}. 
+\end{aligned}\]</div>
+<p>Where \(C_j\) is a constant that depends on our initial conditions and \(r_j\) depends on our equation. Susbstituting into our ODE yields:</p>
+<div class="nonumber">\[\begin{aligned}
+\sum_{i=0}^{n} \sum_{j=1}^{n} a_i C_j r_j^i e^{r_j x} &= 0  \\
+\sum_{j=1}^{n} C_j e^{r_j x}\sum_{i=0}^{n} a_i r_j^i &= 0. 
+\end{aligned}\]</div>
+<p>Hence we have to solve:</p>
+<div class="nonumber">\[\begin{aligned}
+\sum_{i=0}^{n} a_i r_j^i &= 0. 
+\end{aligned}\]</div>
+<p>for \(j\in \{1,2,3,...,n\}\). This is really just a polynomial equation of degree \(n\) that we need to solve and \(r_j\) is just the \(j\)th solution to this equation. For \(y'=y\), for instance \(a_0=-1\) and \(a_1=1\) and hence we need to solve:</p>
+<div class="nonumber">\[\begin{alignedat}{2}
+-r_j^0 + r_j &= 0
+\implies r_j &= 1. 
+\end{alignedat}\]</div>
+<p>Hence our solution is:</p>
+<div class="nonumber">\[\begin{aligned}
+y(x) &= \sum_{j=1}^1 C_j e^{x}  \\
+&= C_1 e^x. 
+\end{aligned}\]</div>
+<p>And with \(y(0)=1\) we obtain \(C_1=1\). Hence \(y(x)=e^x\). To see how it works, let us try to solve \(y'''+6y''+11y'+6y=0\). Hence our polynomial equation is:</p>
+<div class="nonumber">\[\begin{aligned}
+r_j^3 + 6r_j^2 + 11r_j + 6 = 0. 
+\end{aligned}\]</div>
+<p>Substituting \(r_j=-1\) into the left-hand side of this equation yields \(0\). Hence \(r_j+1\) is a factor. Using synthetic division &#40;polynomial long division will work equally well&#41; we get:</p>
+<div class="nonumber">\[\begin{alignedat}{6}
+\begin{array}{cc}
+    \begin{array}{r} \\ -1 \\ \end{array}
+    &
+    \begin{array}{|rrrr} \ 
+        1 & 6 & 11 & 6 \\
+          & -1 & -5  & -6    \\
+        \hline 
+        1 & 5 & 6 & 0
+    \end{array}
+\end{array}. 
+\end{alignedat}\]</div>
+<p>Hence our polynomial equation becomes:</p>
+<div class="nonumber">\[\begin{aligned}
+(r_j+1)(r_j^2+5r_j+6) &= 0. 
+\end{aligned}\]</div>
+<p>3 and 2 multiply to give 6 and add to give 5, hence the quadratic factor can be factorized as \((r_j+2)(r_j+3)\):</p>
+<div class="nonumber">\[\begin{aligned}
+(r_j+1)(r_j+2)(r_j+3) &= 0. 
+\end{aligned}\]</div>
+<p>Applying the null factor law and rearranging yields:</p>
+<div class="nonumber">\[\begin{aligned}
+r_1 &= -1  \\
+r_2 &= -2  \\
+r_3 &= -3. 
+\end{aligned}\]</div>
+<p>Hence \(y(x) = C_1 e^{-x} + C_2 e^{-2x} + C_3 e^{-3x}\) where \(C_1\), \(C_2\) and \(C_3\) depend on our initial conditions.</p>
+<div class="page-foot">
+  <div class="copyright">
+    &copy; Brenton Horne. I do not claim to be infallible, so feel free to open <a href="https://github.com/fusion809/fusion809.github.io/issues/new">issues</a> or <a href="https://github.com/fusion809/fusion809.github.io/pulls">pull requests</a> on GitHub if you notice flaws or things that can be improved. 
+<br/>I favour Oxford spelling, so if you notice I generally use different spelling to Australian spelling, that is probably why.
+<br/><a href="/">Homepage</a>. Source code: <a href="https://github.com/fusion809/fusion809.github.io">https://github.com/fusion809/fusion809.github.io</a>.
+<br/>Website built with <a href="https://github.com/tlienart/Franklin.jl">Franklin.jl</a>.
+<br/>
+  <button type='button' class='collapsible'>Show content pages list</button>
+<div class='content'><p>
+<h3 style="text-indent: 0%">Mathematical solver and related pages</h3>
+<h4 style="text-indent: 0%; margin-inline-start: 0px;">Partial differential equation solver (non-interactive)</h4>
+<a href="/heatEqAttempt/" style="font-weight: bold;">Heat equation solver</a>
+<h4 style="text-indent: 0%; margin-inline-start: 0px;">Ordinary differential equation solvers (interactive)</h4>
+<ul class="flexcols">
+    <li><a href="/Chen/">Chen system solver</a></li>
+    <li><a href="/coupledDuffing/">Coupled Duffing equations solver</a></li>
+    <li><a href="/doubleElasticPendulum/">Double elastic pendulum solver</a></li>
+    <li><a href="/doublePendulum/">Double pendulum solver</a></li>
+    <li><a href="/Duffing/">Duffing equations solver</a></li>
+    <li><a href="/elasticPendulum/">Elastic pendulum solver</a></li>
+    <li><a href="/Lorenz/">Lorenz equations solver</a></li>
+    <li><a href="/LotkaVolterra/">Lotka-Volterra equations solver</a></li>
+    <li><a href="/projectile/">Projectile motion solver</a></li>
+    <li><a href="/Rabinovich-Fabrikant/">Rabinovich-Fabrikant equations solver</a></li>
+    <li><a href="/Rossler/">R&ouml;ssler system solver</a></li>
+    <li><a href="/SEIRS/">SEIRS system solver</a></li>
+    <li><a href="/simplePendulum/wErrorAnalysis">Simple pendulum simulator with error analysis</a></li>
+    <li><a href="/simplePendulum/woErrorAnalysis">Simple pendulum simulator without error analysis</a></li>
+    <li><a href="/singlePendulum/">Single pendulum: solver/equations derivation</a></li>
+    <li><a href="/SIR/">SIR system solver</a></li>
+    <li><a href="/triplePendulum/">Triple pendulum solver</a></li>
+</ul>
+<div style="text-indent: 0%;"><a href="/simplex/" style="font-weight: bold;">Simplex linear programme solver</a>
+    (interactive)</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Complex analysis pages</h3>
+    <ul class="flexcols">
+        <li><a href="/complexAnalysis/circleR2RedditInt/">Contour integration with a pole on the contour itself</a></li>
+        <li><a href="/complexAnalysis/x2cosmxoverx4pa4sq/">Evaluating \(\displaystyle \int_{-\infty}^{\infty} \dfrac{x^2\cos{mx}}{(x^4+a^4)^2} dx\) using contour integration</a></li>
+        <li><a href="/complexAnalysis/sinxoverxtimesx8plusa8/">Evaluating \(\displaystyle \int_{-\infty}^{\infty} \dfrac{\sin{mx}}{x(x^8+a^8)} dx\) using contour integration</a></li>
+    </ul>
+</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Numerical mathematics</h3>
+    <ul class="flexcols">
+        <li><a href="/sqrt/">Root finding without a calculator</a></li>
+        <li><a href="/RKF45/">Runge-Kutta-Fehlberg 4/5th-order method</a></li>
+    </ul>
+</div>
+<div class="clearfix">
+    <h3 style="text-indent: 0%">Lagrangian mechanics pages</h3>
+    <ul class="flexcols">
+        <li><a href="/doubleElasticPendulum/derivation/">Double elastic pendulum with dissipation.</a></li>
+        <li><a href="/doublePendulum/derivation/">Double pendulum with dissipation and massive rods.</a></li>
+        <li><a href="/fidello/">An introduction to university physics for Fidello.</a></li>
+        <li><a href="/downhill-descent/">Modelling downhill descent with particular reference to Castle Hill.</a></li>
+        <li><a href="/triplePendulum/derivation/">Derivation of the equations of motion of the triple pendulum.</a></li>
+    </ul>
+</div>
+<div class="clearfix" style="width: 100%;"><h3 style="text-indent: 0%">Other mathematics</h3>
+    <ul class="flexcols">
+        <li><a href="/FunctionIntegrator/">FunctionIntegrator.jl package description page</a></li>
+        <li><a href="/STV+/">Proposed electoral system: single transferable vote plus</a></li>
+    </ul>
+</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Education, my personal opinion largely</h3>
+<ul class="flexcols">
+    <li><a href="/advice_for_wannabe_PhD_students/">Advice for undergraduate students wishing to study a PhD.</a></li>
+    <li><a href="/PhD_entry_article/">Meeting the entry requirements of Australian PhD programmes</a></li>
+    <li><a href="/Australian_education_system/">The Australian education system with a particular focus on the Queensland education system</a></li>
+</ul>
+</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Linux</h3>
+    <ul>
+        <li><a href="/Linux/Linux-distros-comparison/">Linux distributions: identifying the ideal use cases.</a></li>
+        <li><a href="/LFS/">Linux From Scratch (LFS) virtual machine (VM)</a></li>
+    </ul>
+</div>
+</p></div>
+
+
+<!-- JS at the bottom -->
+<script>
+  var coll = document.getElementsByClassName("collapsible");
+  var i;
+
+  for (i = 0; i < coll.length; i++) {
+    coll[i].addEventListener("click", function () {
+      this.classList.toggle("active");
+      var content = this.nextElementSibling;
+      if (content.style.display === "block") {
+        content.style.display = "none";
+      } else {
+        content.style.display = "block";
+      }
+    });
+  }
+</script>
+    <br/>Last modified: 16 December 2026.
+  </div>
+</div>
+</div><!-- CONTENT ENDS HERE -->
+      </div> <!-- end of id=main -->
+  </div> <!-- end of id=layout -->
+  <script src="/libs/pure/ui.min.js"></script>
+  
+      <script src="/libs/katex/katex.min.js"></script>
+<script src="/libs/katex/auto-render.min.js"></script>
+<script>renderMathInElement(document.body, { throwOnError: false })</script>
+
+  
+  
+  <script src="/libs/common/codeListings.js"></script>
+</body>
+</html>

@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="181.433mm"
+   height="178.72701mm"
+   viewBox="0 0 181.433 178.727"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
+   sodipodi:docname="Circle.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm"
+     inkscape:zoom="0.6299603"
+     inkscape:cx="306.36851"
+     inkscape:cy="225.41103"
+     inkscape:window-width="1918"
+     inkscape:window-height="518"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1" />
+  <defs
+     id="defs1">
+    <linearGradient
+       id="linearGradient9"
+       inkscape:collect="always">
+      <stop
+         style="stop-color:#000000;stop-opacity:1;"
+         offset="0"
+         id="stop9" />
+      <stop
+         style="stop-color:#000000;stop-opacity:0;"
+         offset="1"
+         id="stop10" />
+    </linearGradient>
+    <marker
+       style="overflow:visible"
+       id="marker2"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       inkscape:stockid="Triangle arrow"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       inkscape:isstock="true"
+       inkscape:collect="always"
+       preserveAspectRatio="xMidYMid">
+      <path
+         transform="scale(0.5)"
+         style="fill:context-stroke;fill-rule:evenodd;stroke:context-stroke;stroke-width:1pt"
+         d="M 5.77,0 -2.88,5 V -5 Z"
+         id="path2" />
+    </marker>
+    <marker
+       style="overflow:visible"
+       id="Triangle"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       inkscape:stockid="Triangle arrow"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       inkscape:isstock="true"
+       inkscape:collect="always"
+       preserveAspectRatio="xMidYMid">
+      <path
+         transform="scale(0.5)"
+         style="fill:context-stroke;fill-rule:evenodd;stroke:context-stroke;stroke-width:1pt"
+         d="M 5.77,0 -2.88,5 V -5 Z"
+         id="path135" />
+    </marker>
+    <marker
+       style="overflow:visible"
+       id="marker2-7"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       inkscape:stockid="Triangle arrow"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       inkscape:isstock="true"
+       inkscape:collect="always"
+       preserveAspectRatio="xMidYMid">
+      <path
+         transform="scale(0.5)"
+         style="fill:context-stroke;fill-rule:evenodd;stroke:context-stroke;stroke-width:1pt"
+         d="M 5.77,0 -2.88,5 V -5 Z"
+         id="path2-5" />
+    </marker>
+    <marker
+       style="overflow:visible"
+       id="Triangle-3"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       inkscape:stockid="Triangle arrow"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       inkscape:isstock="true"
+       inkscape:collect="always"
+       preserveAspectRatio="xMidYMid">
+      <path
+         transform="scale(0.5)"
+         style="fill:context-stroke;fill-rule:evenodd;stroke:context-stroke;stroke-width:1pt"
+         d="M 5.77,0 -2.88,5 V -5 Z"
+         id="path135-5" />
+    </marker>
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient9"
+       id="linearGradient10"
+       x1="142.88509"
+       y1="114.33722"
+       x2="146.53963"
+       y2="114.33722"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="translate(-1.26,-6.7725)" />
+  </defs>
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(4.654315,-13.262192)">
+    <path
+       style="fill:#000000;stroke:#000000;stroke-width:1;marker-start:url(#marker2);marker-end:url(#Triangle)"
+       d="m 79.379873,187.93835 c 0,-165.060007 0,-165.060007 0,-165.060007"
+       id="path1" />
+    <path
+       style="fill:#000000;stroke:#000000;stroke-width:1;marker-start:url(#marker2-7);marker-end:url(#Triangle-3)"
+       d="m -1.1032429,102.74267 c 165.0597329,0 165.0597329,0 165.0597329,0"
+       id="path1-9" />
+    <text
+       xml:space="preserve"
+       style="font-size:10.5833px;font-family:'Liberation Serif';-inkscape-font-specification:'Liberation Serif';writing-mode:lr-tb;direction:ltr;fill:#000000;stroke:#000000;stroke-width:0.265;stroke-dasharray:none"
+       x="168.98424"
+       y="105.62787"
+       id="text2"><tspan
+         sodipodi:role="line"
+         id="tspan2"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:10.5833px;font-family:'Hasklug Nerd Font';-inkscape-font-specification:'Hasklug Nerd Font, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;stroke-width:0.265;stroke-dasharray:none"
+         x="168.98424"
+         y="105.62787">x</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:10.5833px;font-family:'Liberation Serif';-inkscape-font-specification:'Liberation Serif';writing-mode:lr-tb;direction:ltr;fill:#000000;stroke:#000000;stroke-width:0.265;stroke-dasharray:none"
+       x="82.480453"
+       y="21.038157"
+       id="text2-9"><tspan
+         sodipodi:role="line"
+         id="tspan2-6"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:10.5833px;font-family:'Hasklug Nerd Font';-inkscape-font-specification:'Hasklug Nerd Font, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;stroke-width:0.265;stroke-dasharray:none"
+         x="82.480453"
+         y="21.038157">y</tspan></text>
+    <path
+       style="fill:#000000;stroke:#000000;stroke-width:1"
+       d="M 118.79375,100.57923 Z"
+       id="path4" />
+    <path
+       style="fill:#000000;stroke:#000000;stroke-width:1"
+       d="M 119.09073,101.1732 Z"
+       id="path5" />
+    <text
+       xml:space="preserve"
+       style="font-family:Sans-Serif;-inkscape-font-specification:Sans-Serif;writing-mode:lr-tb;direction:ltr;baseline-shift:baseline;fill:#000000;stroke-width:0.264583;stroke-linecap:square;stroke-linejoin:round"
+       x="114.41557"
+       y="51.600494"
+       id="text6"><tspan
+         sodipodi:role="line"
+         id="tspan6"
+         style="baseline-shift:baseline;stroke-width:0.264583"
+         x="114.41557"
+         y="51.600494">x<tspan
+   style="font-size:65%;baseline-shift:super"
+   id="tspan12">2</tspan>+y<tspan
+   style="font-size:65%;baseline-shift:super"
+   id="tspan11">2</tspan>=r<tspan
+   style="font-size:65%;baseline-shift:super"
+   id="tspan10">2</tspan></tspan></text>
+    <ellipse
+       id="path7"
+       style="fill:#000000;stroke:#000000;stroke-width:0.264583"
+       cx="93.835533"
+       cy="90.240532"
+       rx="0.027971752"
+       ry="0.027971795" />
+    <ellipse
+       style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-linecap:square;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
+       id="path9"
+       cx="79.831573"
+       cy="102.85182"
+       rx="60.05991"
+       ry="60.060001" />
+    <text
+       xml:space="preserve"
+       style="font-size:10.5833px;font-family:Sans-Serif;-inkscape-font-specification:Sans-Serif;writing-mode:lr-tb;direction:ltr;fill:#000000;fill-opacity:1;stroke:#000000;stroke-width:0.264583;stroke-linecap:square;stroke-linejoin:round;stroke-opacity:1"
+       x="140.7961"
+       y="110.72661"
+       id="text9"><tspan
+         sodipodi:role="line"
+         id="tspan9"
+         style="fill:#000000;fill-opacity:1;stroke:#000000;stroke-width:0.264583;stroke-opacity:1"
+         x="140.7961"
+         y="110.72661">r</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:10.5833px;font-family:Sans-Serif;-inkscape-font-specification:Sans-Serif;writing-mode:lr-tb;direction:ltr;fill:#000000;fill-opacity:1;stroke:#000000;stroke-width:0.264583;stroke-linecap:square;stroke-linejoin:round;stroke-opacity:1"
+       x="81.010475"
+       y="41.370892"
+       id="text9-0"><tspan
+         sodipodi:role="line"
+         id="tspan9-6"
+         style="fill:#000000;fill-opacity:1;stroke:#000000;stroke-width:0.264583;stroke-opacity:1"
+         x="81.010475"
+         y="41.370892">r</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:10.5833px;font-family:Sans-Serif;-inkscape-font-specification:Sans-Serif;writing-mode:lr-tb;direction:ltr;fill:#000000;fill-opacity:1;stroke:#000000;stroke-width:0.264583;stroke-linecap:square;stroke-linejoin:round;stroke-opacity:1"
+       x="9.585535"
+       y="109.70918"
+       id="text9-3"><tspan
+         sodipodi:role="line"
+         id="tspan9-5"
+         style="fill:#000000;fill-opacity:1;stroke:#000000;stroke-width:0.264583;stroke-opacity:1"
+         x="9.585535"
+         y="109.70918">-r</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:10.5833px;font-family:Sans-Serif;-inkscape-font-specification:Sans-Serif;writing-mode:lr-tb;direction:ltr;fill:#000000;fill-opacity:1;stroke:#000000;stroke-width:0.264583;stroke-linecap:square;stroke-linejoin:round;stroke-opacity:1"
+       x="81.206978"
+       y="170.05078"
+       id="text9-3-2"><tspan
+         sodipodi:role="line"
+         id="tspan9-5-7"
+         style="fill:#000000;fill-opacity:1;stroke:#000000;stroke-width:0.264583;stroke-opacity:1"
+         x="81.206978"
+         y="170.05078">-r</tspan></text>
+  </g>
+</svg>

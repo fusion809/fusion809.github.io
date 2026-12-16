@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+   <link rel="stylesheet" href="/libs/katex/katex.min.css">
+ 
+  
+  <link rel="stylesheet" href="/css/franklin.css">
+<link rel="stylesheet" href="/css/pure.css">
+<!--<link rel="stylesheet" href="/css/side-menu.css">-->
+<!-- style adjustments -->
+<!--The width specified in frankin content under @media determines how wide the website is-->
+<style>
+.franklin-content{padding:0px;}
+@media (min-width: 940px) {
+  .franklin-content {width: 100%; margin: 0px; padding-left:  1px}
+}
+</style>
+<link rel="icon" href="/assets/favicon.png">
+
+  <script src="/libs/common/navPanel.js"></script>
+  
+   <title>Tag</title> 
+  
+  
+  
+</head>
+
+    <div id="layout">
+  <!-- Menu toggle / hamburger icon -->
+  <div id="main"> <!-- Closed in foot -->
+    <div class="header">
+      <h1>Tag</h1>
+    </div>
+
+    <!-- TOC Sidebar -->
+    <div id="toc-toggle">
+      <button onclick="toggleTOC()">Navigation</button>
+    </div>
+
+    <nav id="toc-panel">
+    </nav>
+
+    <!-- Content appended here --><div class="franklin-content"><h3 id="projectile_motion"><a href="#projectile_motion" class="header-anchor">Projectile motion</a></h3>
+<p>Let us analyse what happens when a projectile is fired into the air. Let \(x\) represent the horizontal direction and \(y\) represent the vertical direction. Our potential energy here would be \(mgy\), hence it is independent of the generalized velocities and we can use the \(H=T+V\) definition of the Hamiltonian.</p>
+<div class="nonumber">\[\begin{aligned}
+H &= \dfrac{m}{2}(\dot{x}^2+\dot{y}^2) + mgy. 
+\end{aligned}\]</div>
+<p>As for our canonical momentum:</p>
+<div class="nonumber">\[\begin{alignedat}{2}
+p_x &= m\dot{x} \hspace{0.2cm}\implies \dot{x} &&= \dfrac{p_x}{m}  \\
+p_y &= m\dot{y} \hspace{0.2cm}\implies \dot{y} &&= \dfrac{p_y}{m}. 
+\end{alignedat}\]</div>
+<p>Hence our Hamiltonian can be rewritten as:</p>
+<div class="nonumber">\[\begin{aligned}
+H &= \dfrac{p_x^2+p_y^2}{2m} + mgy. 
+\end{aligned}\]</div>
+<p>As for air resistance it could be approximated by:</p>
+<div class="nonumber">\[\begin{aligned}
+\mathbf{F}_D &= -\dfrac{\rho C_D A|v|\textbf{v}}{2}  \\
+&= -\dfrac{\rho C_D A\sqrt{\dot{x}^2+\dot{y}^2}}{2} (\dot{x}, \dot{y}). 
+\end{aligned}\]</div>
+<p>As for our covariant basis vectors they are, since we are using Cartesian coordinates:</p>
+<div class="nonumber">\[\begin{aligned}
+\dfrac{\partial \mathbf{r}}{\partial x} &= (1, 0)  \\
+\dfrac{\partial \mathbf{r}}{\partial y} &= (0, 1). 
+\end{aligned}\]</div>
+<p>Hence the generalized non-conservative force in the \(x\) direction is:</p>
+<div class="nonumber">\[\begin{aligned}
+Q_x &= -\dfrac{\rho C_D A\sqrt{\dot{x}^2+\dot{y}^2}}{2} (\dot{x}, \dot{y}) \cdot (1,0)  \\
+&= -\dfrac{\rho C_D A\dot{x}\sqrt{\dot{x}^2+\dot{y}^2}}{2}  \\
+&= -\dfrac{\rho C_D A\dfrac{p_x}{m}\sqrt{\dfrac{p_x^2}{m^2}+\dfrac{p_y^2}{m^2}}}{2}  \\
+&= -\dfrac{\rho C_D A p_x\sqrt{p_x^2+p_y^2}}{2m^2}. 
+\end{aligned}\]</div>
+<p>As for the generalized non-conservative force in the \(y\) direction, it is:</p>
+<div class="nonumber">\[\begin{aligned}
+Q_y &= -\dfrac{\rho C_D A\sqrt{\dot{x}^2+\dot{y}^2}}{2} (\dot{x}, \dot{y}) \cdot (0, 1)  \\
+&= -\dfrac{\rho C_D A\dot{y}\sqrt{\dot{x}^2+\dot{y}^2}}{2}  \\
+&= -\dfrac{\rho C_D A\dfrac{p_y}{m}\sqrt{\dfrac{p_x^2}{m^2}+\dfrac{p_y^2}{m^2}}}{2}  \\
+&= -\dfrac{\rho C_D A p_y\sqrt{p_x^2+p_y^2}}{2m^2}. 
+\end{aligned}\]</div>
+<p>Our equations of motion are:</p>
+<div class="nonumber">\[\begin{aligned}
+\dot{x} &= \dfrac{\partial H}{\partial p_x}  \\
+\dot{y} &= \dfrac{\partial H}{\partial p_y}  \\
+\dot{p}_x &= -\dfrac{\partial H}{\partial x} + Q_x  \\
+\dot{p}_y &= -\dfrac{\partial H}{\partial y} + Q_y. 
+\end{aligned}\]</div>
+<p>Hence for projectile motion they become:</p>
+<a id="dxpm" class="anchor"></a><a id="dypm" class="anchor"></a><a id="dpxpm" class="anchor"></a><a id="dpypm" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
+\dot{x} &= \dfrac{p_x}{m} \tag{1} \\
+\dot{y} &= \dfrac{p_y}{m} \tag{2} \\
+\dot{p}_x &= -\dfrac{\rho C_D A p_x\sqrt{p_x^2+p_y^2}}{2m^2} \tag{3} \\
+\dot{p}_y &= -mg -\dfrac{\rho C_D A p_y\sqrt{p_x^2+p_y^2}}{2m^2}. \tag{4}
+\end{align}\]</div>
+<p>Code Listing <span class="code-listing-ref" data-label="projmotion"><a class="code-listing-number" href="#"></a></span> is Julia code for implementing an animation based on Equations <span class="eqref">(<a href="#dxpm">1</a>)</span>, <span class="eqref">(<a href="#dypm">2</a>)</span>, <span class="eqref">(<a href="#dpxpm">3</a>)</span> and <span class="eqref">(<a href="#dpypm">4</a>)</span>.</p>
+<p><span class="code-listing-marker" data-label="projmotion">Projectile motion simulation code.</span>
+<pre><code class="language-julia">using DifferentialEquations
+using Plots
+using LaTeXStrings
+ENV&#91;&quot;GKSwstype&quot;&#93; &#61; &quot;100&quot;
+
+# Constants
+g &#61; 9.81
+m &#61; 1.0
+ρ &#61; 1.225
+C_D &#61; 0.47
+A &#61; 0.01
+fps &#61; 30
+
+# Equations of motion
+function projectile&#33;&#40;du, u, p, t&#41;
+    x, y, px, py &#61; u
+
+    v &#61; sqrt&#40;px^2 &#43; py^2&#41;
+
+    du&#91;1&#93; &#61; px / m
+    du&#91;2&#93; &#61; py / m
+    du&#91;3&#93; &#61; -&#40;ρ * C_D * A * px * v&#41; / &#40;2m^2&#41;
+    du&#91;4&#93; &#61; -m*g - &#40;ρ * C_D * A * py * v&#41; / &#40;2m^2&#41;
+end
+
+# Ground condition
+function ground_condition&#40;u, t, integrator&#41;
+    u&#91;2&#93;
+end
+
+# Terminate when the projectile crosses y &#61; 0 while descending
+function ground_affect&#33;&#40;integrator&#41;
+    terminate&#33;&#40;integrator&#41;
+end
+
+ground_callback &#61; ContinuousCallback&#40;
+    ground_condition,
+    nothing,           # Do nothing when crossing y &#61; 0 upwards
+    ground_affect&#33;    # Terminate when crossing y &#61; 0 downwards
+&#41;
+
+# Initial conditions
+x₀ &#61; 0.0
+y₀ &#61; 0.0
+vx₀ &#61; 30.0
+vy₀ &#61; 30.0
+
+u₀ &#61; &#91;x₀, y₀, m*vx₀, m*vy₀&#93;
+
+# Integrate
+tspan &#61; &#40;0.0, 10.0&#41;
+
+prob &#61; ODEProblem&#40;projectile&#33;, u₀, tspan&#41;
+
+sol &#61; solve&#40;
+    prob,
+    callback&#61;ground_callback,
+    saveat&#61;1/fps
+&#41;
+
+# Animation limits
+xmin &#61; minimum&#40;sol&#91;1, :&#93;&#41;
+xmax &#61; maximum&#40;sol&#91;1, :&#93;&#41;
+ymax &#61; maximum&#40;sol&#91;2, :&#93;&#41; * 1.1
+
+# Animation
+anim &#61; @animate for i in eachindex&#40;sol.t&#41;
+
+    Plots.plot&#40;
+        sol&#91;1, 1:i&#93;,
+        sol&#91;2, 1:i&#93;,
+        xlabel&#61;L&quot;x\;&#40;\mathrm&#123;metres&#125;&#41;&quot;,
+        ylabel&#61;L&quot;y\;&#40;\mathrm&#123;metres&#125;&#41;&quot;,
+        label&#61;false,
+        aspect_ratio&#61;:equal,
+        xlims&#61;&#40;xmin, xmax&#41;,
+        ylims&#61;&#40;0, ymax&#41;
+    &#41;
+
+    Plots.scatter&#33;&#40;
+        &#91;sol&#91;1, i&#93;&#93;,
+        &#91;sol&#91;2, i&#93;&#93;,
+        label&#61;false,
+        markersize&#61;6
+    &#41;
+end
+
+Plots.gif&#40;anim, &quot;projectile_motion.gif&quot;, fps&#61;fps&#41;</code></pre> Figure <a class="figref" href="#projectile_motion"></a> is an animation of projectile motion created using the above Julia code.</p>
+<figure id="projectile_motion" style="float: right;"><img src="/projectile_motion.gif" width="700px"/><figcaption>Projectile motion animation.</figcaption></figure>
+<div class="page-foot">
+  <div class="copyright">
+    &copy; Brenton Horne. I do not claim to be infallible, so feel free to open <a href="https://github.com/fusion809/fusion809.github.io/issues/new">issues</a> or <a href="https://github.com/fusion809/fusion809.github.io/pulls">pull requests</a> on GitHub if you notice flaws or things that can be improved. 
+<br/>I favour Oxford spelling, so if you notice I generally use different spelling to Australian spelling, that is probably why.
+<br/><a href="/">Homepage</a>. Source code: <a href="https://github.com/fusion809/fusion809.github.io">https://github.com/fusion809/fusion809.github.io</a>.
+<br/>Website built with <a href="https://github.com/tlienart/Franklin.jl">Franklin.jl</a>.
+<br/>
+  <button type='button' class='collapsible'>Show content pages list</button>
+<div class='content'><p>
+<h3 style="text-indent: 0%">Mathematical solver and related pages</h3>
+<h4 style="text-indent: 0%; margin-inline-start: 0px;">Partial differential equation solver (non-interactive)</h4>
+<a href="/heatEqAttempt/" style="font-weight: bold;">Heat equation solver</a>
+<h4 style="text-indent: 0%; margin-inline-start: 0px;">Ordinary differential equation solvers (interactive)</h4>
+<ul class="flexcols">
+    <li><a href="/Chen/">Chen system solver</a></li>
+    <li><a href="/coupledDuffing/">Coupled Duffing equations solver</a></li>
+    <li><a href="/doubleElasticPendulum/">Double elastic pendulum solver</a></li>
+    <li><a href="/doublePendulum/">Double pendulum solver</a></li>
+    <li><a href="/Duffing/">Duffing equations solver</a></li>
+    <li><a href="/elasticPendulum/">Elastic pendulum solver</a></li>
+    <li><a href="/Lorenz/">Lorenz equations solver</a></li>
+    <li><a href="/LotkaVolterra/">Lotka-Volterra equations solver</a></li>
+    <li><a href="/projectile/">Projectile motion solver</a></li>
+    <li><a href="/Rabinovich-Fabrikant/">Rabinovich-Fabrikant equations solver</a></li>
+    <li><a href="/Rossler/">R&ouml;ssler system solver</a></li>
+    <li><a href="/SEIRS/">SEIRS system solver</a></li>
+    <li><a href="/simplePendulum/wErrorAnalysis">Simple pendulum simulator with error analysis</a></li>
+    <li><a href="/simplePendulum/woErrorAnalysis">Simple pendulum simulator without error analysis</a></li>
+    <li><a href="/singlePendulum/">Single pendulum: solver/equations derivation</a></li>
+    <li><a href="/SIR/">SIR system solver</a></li>
+    <li><a href="/triplePendulum/">Triple pendulum solver</a></li>
+</ul>
+<div style="text-indent: 0%;"><a href="/simplex/" style="font-weight: bold;">Simplex linear programme solver</a>
+    (interactive)</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Complex analysis pages</h3>
+    <ul class="flexcols">
+        <li><a href="/complexAnalysis/circleR2RedditInt/">Contour integration with a pole on the contour itself</a></li>
+        <li><a href="/complexAnalysis/x2cosmxoverx4pa4sq/">Evaluating \(\displaystyle \int_{-\infty}^{\infty} \dfrac{x^2\cos{mx}}{(x^4+a^4)^2} dx\) using contour integration</a></li>
+        <li><a href="/complexAnalysis/sinxoverxtimesx8plusa8/">Evaluating \(\displaystyle \int_{-\infty}^{\infty} \dfrac{\sin{mx}}{x(x^8+a^8)} dx\) using contour integration</a></li>
+    </ul>
+</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Numerical mathematics</h3>
+    <ul class="flexcols">
+        <li><a href="/sqrt/">Root finding without a calculator</a></li>
+        <li><a href="/RKF45/">Runge-Kutta-Fehlberg 4/5th-order method</a></li>
+    </ul>
+</div>
+<div class="clearfix">
+    <h3 style="text-indent: 0%">Lagrangian mechanics pages</h3>
+    <ul class="flexcols">
+        <li><a href="/doubleElasticPendulum/derivation/">Double elastic pendulum with dissipation.</a></li>
+        <li><a href="/doublePendulum/derivation/">Double pendulum with dissipation and massive rods.</a></li>
+        <li><a href="/fidello/">An introduction to university physics for Fidello.</a></li>
+        <li><a href="/downhill-descent/">Modelling downhill descent with particular reference to Castle Hill.</a></li>
+        <li><a href="/triplePendulum/derivation/">Derivation of the equations of motion of the triple pendulum.</a></li>
+    </ul>
+</div>
+<div class="clearfix" style="width: 100%;"><h3 style="text-indent: 0%">Other mathematics</h3>
+    <ul class="flexcols">
+        <li><a href="/FunctionIntegrator/">FunctionIntegrator.jl package description page</a></li>
+        <li><a href="/STV+/">Proposed electoral system: single transferable vote plus</a></li>
+    </ul>
+</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Education, my personal opinion largely</h3>
+<ul class="flexcols">
+    <li><a href="/advice_for_wannabe_PhD_students/">Advice for undergraduate students wishing to study a PhD.</a></li>
+    <li><a href="/PhD_entry_article/">Meeting the entry requirements of Australian PhD programmes</a></li>
+    <li><a href="/Australian_education_system/">The Australian education system with a particular focus on the Queensland education system</a></li>
+</ul>
+</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Linux</h3>
+    <ul>
+        <li><a href="/Linux/Linux-distros-comparison/">Linux distributions: identifying the ideal use cases.</a></li>
+        <li><a href="/LFS/">Linux From Scratch (LFS) virtual machine (VM)</a></li>
+    </ul>
+</div>
+</p></div>
+
+
+<!-- JS at the bottom -->
+<script>
+  var coll = document.getElementsByClassName("collapsible");
+  var i;
+
+  for (i = 0; i < coll.length; i++) {
+    coll[i].addEventListener("click", function () {
+      this.classList.toggle("active");
+      var content = this.nextElementSibling;
+      if (content.style.display === "block") {
+        content.style.display = "none";
+      } else {
+        content.style.display = "block";
+      }
+    });
+  }
+</script>
+    <br/>Last modified: 16 December 2026.
+  </div>
+</div>
+</div><!-- CONTENT ENDS HERE -->
+      </div> <!-- end of id=main -->
+  </div> <!-- end of id=layout -->
+  <script src="/libs/pure/ui.min.js"></script>
+  
+      <script src="/libs/katex/katex.min.js"></script>
+<script src="/libs/katex/auto-render.min.js"></script>
+<script>renderMathInElement(document.body, { throwOnError: false })</script>
+
+  
+  
+  <script src="/libs/common/codeListings.js"></script>
+</body>
+</html>

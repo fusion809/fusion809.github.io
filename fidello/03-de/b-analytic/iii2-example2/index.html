@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+   <link rel="stylesheet" href="/libs/katex/katex.min.css">
+ 
+  
+  <link rel="stylesheet" href="/css/franklin.css">
+<link rel="stylesheet" href="/css/pure.css">
+<!--<link rel="stylesheet" href="/css/side-menu.css">-->
+<!-- style adjustments -->
+<!--The width specified in frankin content under @media determines how wide the website is-->
+<style>
+.franklin-content{padding:0px;}
+@media (min-width: 940px) {
+  .franklin-content {width: 100%; margin: 0px; padding-left:  1px}
+}
+</style>
+<link rel="icon" href="/assets/favicon.png">
+
+  <script src="/libs/common/navPanel.js"></script>
+  
+   <title>Tag</title> 
+  
+  
+  
+</head>
+
+    <div id="layout">
+  <!-- Menu toggle / hamburger icon -->
+  <div id="main"> <!-- Closed in foot -->
+    <div class="header">
+      <h1>Tag</h1>
+    </div>
+
+    <!-- TOC Sidebar -->
+    <div id="toc-toggle">
+      <button onclick="toggleTOC()">Navigation</button>
+    </div>
+
+    <nav id="toc-panel">
+    </nav>
+
+    <!-- Content appended here --><div class="franklin-content"><h4 id="example_y-xy0"><a href="#example_y-xy0" class="header-anchor">Example: \(y''-xy=0\)</a></h4>
+<p>Let us try to solve the Airy equation \(y''-xy=0\) using the power series method. Differenting \(y'\) again to get \(y''\) yields:</p>
+<div class="nonumber">\[\begin{aligned}
+y'' &= \sum_{n=2}^{\infty} a_n n (n-1) x^{n-2}  \\
+&= \sum_{n=0}^{\infty} a_{n+2} (n+2)(n+1) x^n. 
+\end{aligned}\]</div>
+<p>As for \(xy\) it is:</p>
+<div class="nonumber">\[\begin{aligned}
+xy &= \sum_{n=0}^{\infty} a_n x^{n+1}  \\
+&= \sum_{n=1}^{\infty} a_{n-1} x^{n}. 
+\end{aligned}\]</div>
+<p>Hence our ODE becomes:</p>
+<div class="nonumber">\[\begin{aligned}
+\sum_{n=0}^{\infty} a_{n+2} (n+2)(n+1) x^n - \sum_{n=1}^{\infty} a_{n-1} x^{n} &= 0  \\
+2a_2 + \sum_{n=1}^{\infty} \left( a_{n+2} (n+2)(n+1) - a_{n-1} \right) x^{n} &= 0. 
+\end{aligned}\]</div>
+<p>Equating coefficients of like powers of \(x\) on both sides yields \(a_2=0\) and:</p>
+<div class="nonumber">\[\begin{aligned}
+a_{n+2} &= \dfrac{a_{n-1}}{(n+2)(n+1)}  \\
+&= \dfrac{a_{n-4}}{(n+2)(n+1)(n-1)(n-2)}  \\
+&= \dfrac{a_{n-7}}{(n+2)(n+1)(n-1)(n-2)(n-4)(n-5)}  \\
+&= \dfrac{a_{n+2-3k}}{\prod_{i=0}^{k-1}(n+2-3i)(n+1-3i)}. 
+\end{aligned}\]</div>
+<p>Decrementing \(n+2\) to \(n\) yields:</p>
+<div class="nonumber">\[\begin{aligned}
+a_n &= \dfrac{a_{n-3k}}{\prod_{i=0}^{k-1}(n-3i)(n-1-3i)}. 
+\end{aligned}\]</div>
+<p>Okay, if \(n\) is divisible by three, then the maximum \(k\) value possible is \(k=\dfrac{n}{3}\). Hence:</p>
+<div class="nonumber">\[\begin{aligned}
+a_n &= \dfrac{a_0}{\prod_{i=0}^{\frac{n}{3}-1}(n-3i)(n-1-3i)}. 
+\end{aligned}\]</div>
+<p>It is important to note that this will only hold for \(n\geq 3\), as otherwise our product upper bound will be less than the lower bound. Although, interestingly products with upper bounds less than lower bounds equal one, so this will allow us to extend this to \(n=0\) as well. </p>
+<p>If \(n-1\) is divisible by three, then \(k=\dfrac{n-1}{3}\) and:</p>
+<div class="nonumber">\[\begin{aligned}
+a_n &= \dfrac{a_1}{\prod_{i=0}^{\frac{n-1}{3}-1}(n-3i)(n-1-3i)}. 
+\end{aligned}\]</div>
+<p>As for \(n-2\) is divisible by three, then \(k=\dfrac{n-2}{3}\) and:</p>
+<div class="nonumber">\[\begin{aligned}
+a_n &= \dfrac{a_2}{\prod_{i=0}^{\frac{n-2}{3}-1}(n-3i)(n-1-3i)}  \\
+&= 0. 
+\end{aligned}\]</div>
+<p>\(a_n\) equals \(0\) for this situation because \(a_2=0\).</p>
+<p>Hence:</p>
+<div class="nonumber">\[\begin{alignedat}{4}
+a_n &= \left\{ \begin{array}{lll}
+\dfrac{a_0}{\prod_{i=0}^{\frac{n}{3}-1}(n-3i)(n-1-3i)} & \iff n \bmod 3 & = 0 \\[1.2em]
+\dfrac{a_1}{\prod_{i=0}^{\frac{n-1}{3}-1}(n-3i)(n-1-3i)} & \iff n \bmod 3 & = 1 \\[1.2em]
+0 & \iff n \bmod 3 & = 2
+\end{array} \right. 
+\end{alignedat}\]</div>
+<p>If you need help understanding the symbols above, see the <a href="#mathematical_symbols">Mathematical symbols</a> section. To represent these three possibilities in our sum, we can replace \(n=3k\) for \(n \bmod 3=0\) and \(n=3k+1\) for \(n\bmod 3=1\) and sum over \(k=0\) to \(k=\infty\). As for the \(n\bmod 3 = 2\) possibility, since it is just zero we will omit it.</p>
+<div class="nonumber">\[\begin{aligned}
+y &= \sum_{k=0}^{\infty} \dfrac{a_0 x^{3k}}{\prod_{i=0}^{k-1}(3k-3i)(3k-1-3i)} + \sum_{k=0}^{\infty} \dfrac{a_1 x^{3k+1}}{\prod_{i=0}^{k-1}(3k+1-3i)(3k-3i)}  \\
+&= \sum_{k=0}^{\infty} x^{3k} \left(\dfrac{a_0}{\prod_{i=0}^{k-1}(3k-3i)(3k-1-3i)} + \dfrac{a_1 x}{\prod_{i=0}^{k-1}(3k+1-3i)(3k-3i)}\right). 
+\end{aligned}\]</div>
+<p>Substituting in \(x=0\) yields:</p>
+<div class="nonumber">\[\begin{aligned}
+y(0) &= a_0. 
+\end{aligned}\]</div>
+<p>If we differentiate \(y\), we get:</p>
+<div class="nonumber">\[\begin{aligned}
+y' &= \sum_{k=0}^{\infty} x^{3k-1} \left(\dfrac{3ka_0}{\prod_{i=0}^{k-1}(3k-3i)(3k-1-3i)} + \dfrac{(3k+1)a_1 x}{\prod_{i=0}^{k-1}(3k+1-3i)(3k-3i)}\right). 
+\end{aligned}\]</div>
+<p>Substituting in \(x=0\) yields:</p>
+<div class="nonumber">\[\begin{aligned}
+y'(0) &= a_1. 
+\end{aligned}\]</div>
+<p>Hence we can write \(y\) as:</p>
+<div class="nonumber">\[\begin{aligned}
+y &= \sum_{k=0}^{\infty} x^{3k} \left(\dfrac{y(0)}{\prod_{i=0}^{k-1}(3k-3i)(3k-1-3i)} + \dfrac{y'(0) x}{\prod_{i=0}^{k-1}(3k+1-3i)(3k-3i)}\right). 
+\end{aligned}\]</div>
+<p>We can simplify the denominator a little using the fact that:</p>
+<div class="nonumber">\[\begin{aligned}
+\prod_{i=0}^{k-1}(3k-3i)(3k-1-3i) &= \dfrac{(3k)!}{\prod_{i=0}^{k-1}(3k-2-3i)}  \\
+\prod_{i=0}^{k-1}(3k+1-3i)(3k-3i) &= \dfrac{(3k+1)!}{\prod_{i=0}^{k-1}(3k-1-3i)}. 
+\end{aligned}\]</div>
+<p>Hence we can rewrite \(y\) as:</p>
+<div class="nonumber">\[\begin{aligned}
+y &= \sum_{k=0}^{\infty} x^{3k} \left(\dfrac{y(0)\prod_{i=0}^{k-1}(3k-2-3i)}{(3k)!} + \dfrac{y'(0) x\prod_{i=0}^{k-1}(3k-1-3i)}{(3k+1)!}\right)  \\
+&= \sum_{k=0}^{\infty} x^{3k} \left(\dfrac{y(0)\prod_{i=0}^{k-1}(3k-2-3i)}{(3k)!} + \dfrac{y'(0) x\prod_{i=0}^{k-1}(3k-1-3i)}{(3k+1)!}\right). 
+\end{aligned}\]</div>
+<div class="page-foot">
+  <div class="copyright">
+    &copy; Brenton Horne. I do not claim to be infallible, so feel free to open <a href="https://github.com/fusion809/fusion809.github.io/issues/new">issues</a> or <a href="https://github.com/fusion809/fusion809.github.io/pulls">pull requests</a> on GitHub if you notice flaws or things that can be improved. 
+<br/>I favour Oxford spelling, so if you notice I generally use different spelling to Australian spelling, that is probably why.
+<br/><a href="/">Homepage</a>. Source code: <a href="https://github.com/fusion809/fusion809.github.io">https://github.com/fusion809/fusion809.github.io</a>.
+<br/>Website built with <a href="https://github.com/tlienart/Franklin.jl">Franklin.jl</a>.
+<br/>
+  <button type='button' class='collapsible'>Show content pages list</button>
+<div class='content'><p>
+<h3 style="text-indent: 0%">Mathematical solver and related pages</h3>
+<h4 style="text-indent: 0%; margin-inline-start: 0px;">Partial differential equation solver (non-interactive)</h4>
+<a href="/heatEqAttempt/" style="font-weight: bold;">Heat equation solver</a>
+<h4 style="text-indent: 0%; margin-inline-start: 0px;">Ordinary differential equation solvers (interactive)</h4>
+<ul class="flexcols">
+    <li><a href="/Chen/">Chen system solver</a></li>
+    <li><a href="/coupledDuffing/">Coupled Duffing equations solver</a></li>
+    <li><a href="/doubleElasticPendulum/">Double elastic pendulum solver</a></li>
+    <li><a href="/doublePendulum/">Double pendulum solver</a></li>
+    <li><a href="/Duffing/">Duffing equations solver</a></li>
+    <li><a href="/elasticPendulum/">Elastic pendulum solver</a></li>
+    <li><a href="/Lorenz/">Lorenz equations solver</a></li>
+    <li><a href="/LotkaVolterra/">Lotka-Volterra equations solver</a></li>
+    <li><a href="/projectile/">Projectile motion solver</a></li>
+    <li><a href="/Rabinovich-Fabrikant/">Rabinovich-Fabrikant equations solver</a></li>
+    <li><a href="/Rossler/">R&ouml;ssler system solver</a></li>
+    <li><a href="/SEIRS/">SEIRS system solver</a></li>
+    <li><a href="/simplePendulum/wErrorAnalysis">Simple pendulum simulator with error analysis</a></li>
+    <li><a href="/simplePendulum/woErrorAnalysis">Simple pendulum simulator without error analysis</a></li>
+    <li><a href="/singlePendulum/">Single pendulum: solver/equations derivation</a></li>
+    <li><a href="/SIR/">SIR system solver</a></li>
+    <li><a href="/triplePendulum/">Triple pendulum solver</a></li>
+</ul>
+<div style="text-indent: 0%;"><a href="/simplex/" style="font-weight: bold;">Simplex linear programme solver</a>
+    (interactive)</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Complex analysis pages</h3>
+    <ul class="flexcols">
+        <li><a href="/complexAnalysis/circleR2RedditInt/">Contour integration with a pole on the contour itself</a></li>
+        <li><a href="/complexAnalysis/x2cosmxoverx4pa4sq/">Evaluating \(\displaystyle \int_{-\infty}^{\infty} \dfrac{x^2\cos{mx}}{(x^4+a^4)^2} dx\) using contour integration</a></li>
+        <li><a href="/complexAnalysis/sinxoverxtimesx8plusa8/">Evaluating \(\displaystyle \int_{-\infty}^{\infty} \dfrac{\sin{mx}}{x(x^8+a^8)} dx\) using contour integration</a></li>
+    </ul>
+</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Numerical mathematics</h3>
+    <ul class="flexcols">
+        <li><a href="/sqrt/">Root finding without a calculator</a></li>
+        <li><a href="/RKF45/">Runge-Kutta-Fehlberg 4/5th-order method</a></li>
+    </ul>
+</div>
+<div class="clearfix">
+    <h3 style="text-indent: 0%">Lagrangian mechanics pages</h3>
+    <ul class="flexcols">
+        <li><a href="/doubleElasticPendulum/derivation/">Double elastic pendulum with dissipation.</a></li>
+        <li><a href="/doublePendulum/derivation/">Double pendulum with dissipation and massive rods.</a></li>
+        <li><a href="/fidello/">An introduction to university physics for Fidello.</a></li>
+        <li><a href="/downhill-descent/">Modelling downhill descent with particular reference to Castle Hill.</a></li>
+        <li><a href="/triplePendulum/derivation/">Derivation of the equations of motion of the triple pendulum.</a></li>
+    </ul>
+</div>
+<div class="clearfix" style="width: 100%;"><h3 style="text-indent: 0%">Other mathematics</h3>
+    <ul class="flexcols">
+        <li><a href="/FunctionIntegrator/">FunctionIntegrator.jl package description page</a></li>
+        <li><a href="/STV+/">Proposed electoral system: single transferable vote plus</a></li>
+    </ul>
+</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Education, my personal opinion largely</h3>
+<ul class="flexcols">
+    <li><a href="/advice_for_wannabe_PhD_students/">Advice for undergraduate students wishing to study a PhD.</a></li>
+    <li><a href="/PhD_entry_article/">Meeting the entry requirements of Australian PhD programmes</a></li>
+    <li><a href="/Australian_education_system/">The Australian education system with a particular focus on the Queensland education system</a></li>
+</ul>
+</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Linux</h3>
+    <ul>
+        <li><a href="/Linux/Linux-distros-comparison/">Linux distributions: identifying the ideal use cases.</a></li>
+        <li><a href="/LFS/">Linux From Scratch (LFS) virtual machine (VM)</a></li>
+    </ul>
+</div>
+</p></div>
+
+
+<!-- JS at the bottom -->
+<script>
+  var coll = document.getElementsByClassName("collapsible");
+  var i;
+
+  for (i = 0; i < coll.length; i++) {
+    coll[i].addEventListener("click", function () {
+      this.classList.toggle("active");
+      var content = this.nextElementSibling;
+      if (content.style.display === "block") {
+        content.style.display = "none";
+      } else {
+        content.style.display = "block";
+      }
+    });
+  }
+</script>
+    <br/>Last modified: 16 December 2026.
+  </div>
+</div>
+</div><!-- CONTENT ENDS HERE -->
+      </div> <!-- end of id=main -->
+  </div> <!-- end of id=layout -->
+  <script src="/libs/pure/ui.min.js"></script>
+  
+      <script src="/libs/katex/katex.min.js"></script>
+<script src="/libs/katex/auto-render.min.js"></script>
+<script>renderMathInElement(document.body, { throwOnError: false })</script>
+
+  
+  
+  <script src="/libs/common/codeListings.js"></script>
+</body>
+</html>

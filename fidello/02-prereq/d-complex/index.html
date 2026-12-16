@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+   <link rel="stylesheet" href="/libs/katex/katex.min.css">
+ 
+  
+  <link rel="stylesheet" href="/css/franklin.css">
+<link rel="stylesheet" href="/css/pure.css">
+<!--<link rel="stylesheet" href="/css/side-menu.css">-->
+<!-- style adjustments -->
+<!--The width specified in frankin content under @media determines how wide the website is-->
+<style>
+.franklin-content{padding:0px;}
+@media (min-width: 940px) {
+  .franklin-content {width: 100%; margin: 0px; padding-left:  1px}
+}
+</style>
+<link rel="icon" href="/assets/favicon.png">
+
+  <script src="/libs/common/navPanel.js"></script>
+  
+   <title>Tag</title> 
+  
+  
+  
+</head>
+
+    <div id="layout">
+  <!-- Menu toggle / hamburger icon -->
+  <div id="main"> <!-- Closed in foot -->
+    <div class="header">
+      <h1>Tag</h1>
+    </div>
+
+    <!-- TOC Sidebar -->
+    <div id="toc-toggle">
+      <button onclick="toggleTOC()">Navigation</button>
+    </div>
+
+    <nav id="toc-panel">
+    </nav>
+
+    <!-- Content appended here --><div class="franklin-content"><h2 id="complex_numbers"><a href="#complex_numbers" class="header-anchor">Complex numbers</a></h2>
+<p>Complex numbers are numbers that involve both a real and an imaginary part. That is, they are of the form \(a+bi\) where \(a\) and \(b\) are both real numbers and \(i\) is the imaginary number. \(a\) is called the real part of the number and \(b\) is called the imaginary part of the number. Importantly, \(a\) and \(b\) can be zero, consequently all real numbers are technically complex numbers. We can display complex numbers in the complex plane &#40;also known as the Argand plane&#41; as vectors. Specifically, the \(y\) component of this vector is the imaginary part of our number and the \(x\) component is the real part of the number. </p>
+<figure id="complex" style="float: right;"><img src="/fidello/svg/Complex%20plane.svg" width="300px"/><figcaption>Number 2&#43;3i displayed in the complex plane.</figcaption></figure>
+<p>Figure <a class="figref" href="#complex"></a> shows the number \(2+3i\) displayed in the complex plane. The length of the vector, \(l\), can be calculated using the Pythagorean theorem as \(l=\sqrt{2^2+3^2}=\sqrt{13}\). \(l\) can also be called the modulus of our complex number. As for \(\theta\), the angle from the positive \(x\)-axis measure counterclockwise it can be found using the definition of the tangent function as \(\theta =\tan^{-1}{\dfrac{3}{2}}\). Note also that \(3=l\sin{\theta}\) and \(2=l\cos{\theta}\) by the definition of these trigonometric functions. </p>
+<p>Interestingly, these two qualities, the length of the complex number&#39;s vector and its angle, measured counterclockwise from the positive \(x\)-axis, can be used to uniquely define it. To see how, I must first share with you an interesting quality of the exponential function. Namely, that:</p>
+<div class="nonumber">\[\begin{aligned}
+e^{iz} &= \cos{z} + i\sin{z}. 
+\end{aligned}\]</div>
+<p>This is known as Euler&#39;s formula. Why does this formula hold? Replacing \(x\) with \(iz\) in Equation <span class="eqref">(<b>??</b>)</span> yields:</p>
+<div class="nonumber">\[\begin{aligned}
+e^{iz} &= \sum_{n=0}^{\infty} \dfrac{(iz)^n}{n!}. 
+\end{aligned}\]</div>
+<p>You may be thinking, so what? Well, powers of \(i\) have interesting properties. Namely, \(i^0=1\), \(i^1=i\), \(i^2=-1\), \(i^3=-i\) and \(i^4=1\). Generally, \(i^{4n}\) &#40;where \(n\) is an integer&#41; is equal to \(1\), \(i^{4n+1}\) is \(i\), \(i^{4n+2}\) is \(-1\) and \(i^{4n+3}\) is \(-i\). </p>
+<p>Focusing on even powers, we find that:</p>
+<div class="nonumber">\[\begin{aligned}
+i^{2n} &= (i^2)^n  \\
+&= (-1)^n. 
+\end{aligned}\]</div>
+<p>Whereas odd powers yield:</p>
+<div class="nonumber">\[\begin{aligned}
+i^{2n+1} &= i^{2n} i  \\
+&= (-1)^n i. 
+\end{aligned}\]</div>
+<p>Consequently:</p>
+<div class="nonumber">\[\begin{aligned}
+e^{iz} &= \sum_{n=0}^{\infty} \dfrac{(-1)^n z^{2n}}{(2n)!} + \dfrac{(-1)^n iz^{2n+1}}{(2n+1)!}  \\
+&= \sum_{n=0}^{\infty} \dfrac{(-1)^n z^{2n}}{(2n)!} + \sum_{n=0}^{\infty} \dfrac{(-1)^n iz^{2n+1}}{(2n+1)!}. 
+\end{aligned}\]</div>
+<p>\(i\) is a constant that does not depend on \(n\), hence we can factor it out of the second sum:</p>
+<div class="nonumber">\[\begin{aligned}
+e^{iz} &= \sum_{n=0}^{\infty} \dfrac{(-1)^n z^{2n}}{(2n)!} + i\sum_{n=0}^{\infty} \dfrac{(-1)^n z^{2n+1}}{(2n+1)!}. 
+\end{aligned}\]</div>
+<p>The first of these sums we can recognize as \(\cos{z}\) whereas the second is \(\sin{z}\). Hence:</p>
+<div class="nonumber">\[\begin{aligned}
+e^{iz} &= \cos{z} + i\sin{z}. 
+\end{aligned}\]</div>
+<p>An interesting thing to note that \(e^{iz}\) is that its modulus is one. How do I know this? Well, the modulus is defined as just the length of the complex number&#39;s vector in the complex plane, right? So for \(e^{iz}\) that would be:</p>
+<div class="nonumber">\[\begin{aligned}
+l &= \sqrt{\cos^2{z}+\sin^2{z}}  \\
+&= \sqrt{1}  \\
+&= 1. 
+\end{aligned}\]</div>
+<p>Here I used the trigonometric identity:</p>
+<div class="nonumber numbered-align">\[\begin{align}
+\cos^2{z}+\sin^2{z}=1 \hspace{0.1cm} \forall z \in \mathbb{R}. \tag{1}
+\end{align}\]</div>
+<p>Where \(\mathbb{R}\) is the set of real numbers. Okay, so getting back to how \(l\) and \(\theta\) can uniquely define a complex number. Well, interestingly you can write any complex number in the form \(le^{i\theta}\). Why? Well, recall that \(e^{i\theta}\) is just \(\cos{\theta}+i\sin{\theta}\). Looking at Figure <a class="figref" href="#complex"></a> we can clearly see that the \(x\) component of our vector is just \(l\cos{\theta}\), right? And we can also see that the \(y\) component is just \(l\sin{\theta}\) and if we expand our \(le^{i\theta}\) we get:</p>
+<div class="nonumber">\[\begin{aligned}
+le^{i\theta} &= l\cos{\theta} + il\sin{\theta}. 
+\end{aligned}\]</div>
+<p>Hence \(le^{i\theta} = x+iy\). For instance, for the complex number \(2+3i\) we can rewrite it as:</p>
+<div class="nonumber">\[\begin{aligned}
+2+3i &= \sqrt{13}e^{i\tan^{-1}{\frac{3}{2}}}. 
+\end{aligned}\]</div>
+<p>I should also teach you about complex conjugation. Say we have \(z=2+3i\) then its complex conjugate, \(z^{*}\) is \(2-3i\). Essentially the sign of the imaginary sign is flipped when we take the complex conjugate. Likewise the complex conjugate of \(le^{i\theta}\) is \(le^{-i\theta}\). Hence \(|z|^2=z^{*} z\) should equal the length of our complex number squared. </p>
+<div class="page-foot">
+  <div class="copyright">
+    &copy; Brenton Horne. I do not claim to be infallible, so feel free to open <a href="https://github.com/fusion809/fusion809.github.io/issues/new">issues</a> or <a href="https://github.com/fusion809/fusion809.github.io/pulls">pull requests</a> on GitHub if you notice flaws or things that can be improved. 
+<br/>I favour Oxford spelling, so if you notice I generally use different spelling to Australian spelling, that is probably why.
+<br/><a href="/">Homepage</a>. Source code: <a href="https://github.com/fusion809/fusion809.github.io">https://github.com/fusion809/fusion809.github.io</a>.
+<br/>Website built with <a href="https://github.com/tlienart/Franklin.jl">Franklin.jl</a>.
+<br/>
+  <button type='button' class='collapsible'>Show content pages list</button>
+<div class='content'><p>
+<h3 style="text-indent: 0%">Mathematical solver and related pages</h3>
+<h4 style="text-indent: 0%; margin-inline-start: 0px;">Partial differential equation solver (non-interactive)</h4>
+<a href="/heatEqAttempt/" style="font-weight: bold;">Heat equation solver</a>
+<h4 style="text-indent: 0%; margin-inline-start: 0px;">Ordinary differential equation solvers (interactive)</h4>
+<ul class="flexcols">
+    <li><a href="/Chen/">Chen system solver</a></li>
+    <li><a href="/coupledDuffing/">Coupled Duffing equations solver</a></li>
+    <li><a href="/doubleElasticPendulum/">Double elastic pendulum solver</a></li>
+    <li><a href="/doublePendulum/">Double pendulum solver</a></li>
+    <li><a href="/Duffing/">Duffing equations solver</a></li>
+    <li><a href="/elasticPendulum/">Elastic pendulum solver</a></li>
+    <li><a href="/Lorenz/">Lorenz equations solver</a></li>
+    <li><a href="/LotkaVolterra/">Lotka-Volterra equations solver</a></li>
+    <li><a href="/projectile/">Projectile motion solver</a></li>
+    <li><a href="/Rabinovich-Fabrikant/">Rabinovich-Fabrikant equations solver</a></li>
+    <li><a href="/Rossler/">R&ouml;ssler system solver</a></li>
+    <li><a href="/SEIRS/">SEIRS system solver</a></li>
+    <li><a href="/simplePendulum/wErrorAnalysis">Simple pendulum simulator with error analysis</a></li>
+    <li><a href="/simplePendulum/woErrorAnalysis">Simple pendulum simulator without error analysis</a></li>
+    <li><a href="/singlePendulum/">Single pendulum: solver/equations derivation</a></li>
+    <li><a href="/SIR/">SIR system solver</a></li>
+    <li><a href="/triplePendulum/">Triple pendulum solver</a></li>
+</ul>
+<div style="text-indent: 0%;"><a href="/simplex/" style="font-weight: bold;">Simplex linear programme solver</a>
+    (interactive)</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Complex analysis pages</h3>
+    <ul class="flexcols">
+        <li><a href="/complexAnalysis/circleR2RedditInt/">Contour integration with a pole on the contour itself</a></li>
+        <li><a href="/complexAnalysis/x2cosmxoverx4pa4sq/">Evaluating \(\displaystyle \int_{-\infty}^{\infty} \dfrac{x^2\cos{mx}}{(x^4+a^4)^2} dx\) using contour integration</a></li>
+        <li><a href="/complexAnalysis/sinxoverxtimesx8plusa8/">Evaluating \(\displaystyle \int_{-\infty}^{\infty} \dfrac{\sin{mx}}{x(x^8+a^8)} dx\) using contour integration</a></li>
+    </ul>
+</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Numerical mathematics</h3>
+    <ul class="flexcols">
+        <li><a href="/sqrt/">Root finding without a calculator</a></li>
+        <li><a href="/RKF45/">Runge-Kutta-Fehlberg 4/5th-order method</a></li>
+    </ul>
+</div>
+<div class="clearfix">
+    <h3 style="text-indent: 0%">Lagrangian mechanics pages</h3>
+    <ul class="flexcols">
+        <li><a href="/doubleElasticPendulum/derivation/">Double elastic pendulum with dissipation.</a></li>
+        <li><a href="/doublePendulum/derivation/">Double pendulum with dissipation and massive rods.</a></li>
+        <li><a href="/fidello/">An introduction to university physics for Fidello.</a></li>
+        <li><a href="/downhill-descent/">Modelling downhill descent with particular reference to Castle Hill.</a></li>
+        <li><a href="/triplePendulum/derivation/">Derivation of the equations of motion of the triple pendulum.</a></li>
+    </ul>
+</div>
+<div class="clearfix" style="width: 100%;"><h3 style="text-indent: 0%">Other mathematics</h3>
+    <ul class="flexcols">
+        <li><a href="/FunctionIntegrator/">FunctionIntegrator.jl package description page</a></li>
+        <li><a href="/STV+/">Proposed electoral system: single transferable vote plus</a></li>
+    </ul>
+</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Education, my personal opinion largely</h3>
+<ul class="flexcols">
+    <li><a href="/advice_for_wannabe_PhD_students/">Advice for undergraduate students wishing to study a PhD.</a></li>
+    <li><a href="/PhD_entry_article/">Meeting the entry requirements of Australian PhD programmes</a></li>
+    <li><a href="/Australian_education_system/">The Australian education system with a particular focus on the Queensland education system</a></li>
+</ul>
+</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Linux</h3>
+    <ul>
+        <li><a href="/Linux/Linux-distros-comparison/">Linux distributions: identifying the ideal use cases.</a></li>
+        <li><a href="/LFS/">Linux From Scratch (LFS) virtual machine (VM)</a></li>
+    </ul>
+</div>
+</p></div>
+
+
+<!-- JS at the bottom -->
+<script>
+  var coll = document.getElementsByClassName("collapsible");
+  var i;
+
+  for (i = 0; i < coll.length; i++) {
+    coll[i].addEventListener("click", function () {
+      this.classList.toggle("active");
+      var content = this.nextElementSibling;
+      if (content.style.display === "block") {
+        content.style.display = "none";
+      } else {
+        content.style.display = "block";
+      }
+    });
+  }
+</script>
+    <br/>Last modified: 16 December 2026.
+  </div>
+</div>
+</div><!-- CONTENT ENDS HERE -->
+      </div> <!-- end of id=main -->
+  </div> <!-- end of id=layout -->
+  <script src="/libs/pure/ui.min.js"></script>
+  
+      <script src="/libs/katex/katex.min.js"></script>
+<script src="/libs/katex/auto-render.min.js"></script>
+<script>renderMathInElement(document.body, { throwOnError: false })</script>
+
+  
+  
+  <script src="/libs/common/codeListings.js"></script>
+</body>
+</html>

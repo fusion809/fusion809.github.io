@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+   <link rel="stylesheet" href="/libs/katex/katex.min.css">
+ 
+  
+  <link rel="stylesheet" href="/css/franklin.css">
+<link rel="stylesheet" href="/css/pure.css">
+<!--<link rel="stylesheet" href="/css/side-menu.css">-->
+<!-- style adjustments -->
+<!--The width specified in frankin content under @media determines how wide the website is-->
+<style>
+.franklin-content{padding:0px;}
+@media (min-width: 940px) {
+  .franklin-content {width: 100%; margin: 0px; padding-left:  1px}
+}
+</style>
+<link rel="icon" href="/assets/favicon.png">
+
+  <script src="/libs/common/navPanel.js"></script>
+  
+   <title>Tag</title> 
+  
+  
+  
+</head>
+
+    <div id="layout">
+  <!-- Menu toggle / hamburger icon -->
+  <div id="main"> <!-- Closed in foot -->
+    <div class="header">
+      <h1>Tag</h1>
+    </div>
+
+    <!-- TOC Sidebar -->
+    <div id="toc-toggle">
+      <button onclick="toggleTOC()">Navigation</button>
+    </div>
+
+    <nav id="toc-panel">
+    </nav>
+
+    <!-- Content appended here --><div class="franklin-content"><h2 id="newtons_method"><a href="#newtons_method" class="header-anchor">Newton&#39;s method</a></h2>
+<p>Given we do later cover the <a href="#newton-kantorovich_method">Newton-Kantorovich method</a>, which is closely related to Newton&#39;s method, I thought I should probably cover Newton&#39;s method here. Newton&#39;s method, which is also known as the Newton-Raphson method, is a method for solving nonlinear algebraic equations, including systems of nonlinear algebraic equations. For instance, say we wanted to solve:</p>
+<div class="nonumber">\[\begin{aligned}
+x = \cos^2{x}. 
+\end{aligned}\]</div>
+<p>Then Newton&#39;s method would provide us a way to do so. Newton&#39;s method essentially finds the root of a function by looking at where its tangent line intersects the \(x\) axis. Another way to think about it is that it uses the first two terms &#40;the constant term and the linear term&#41; of the function&#39;s Taylor series to determine its \(x\) intercept.</p>
+<p>For our example, we would rearrange it to make it a function whose root we are finding, namely:</p>
+<div class="nonumber">\[\begin{aligned}
+f(x) &= x -\cos^2{x}  \\
+&= 0. 
+\end{aligned}\]</div>
+<p>Then Newton&#39;s method says we can apply this scheme to find its zero:</p>
+<div class="nonumber">\[\begin{aligned}
+x_{n+1}=x_n - \dfrac{f(x_n)}{f'(x_n)}. 
+\end{aligned}\]</div>
+<p>Where \(x_n\) is our \(n\)th approximation to \(x\). \(x_0\) will be our first guess as to \(f(x)\)&#39;s root. Newton&#39;s method will not always converge towards a solution if our initial guess is bad enough. Getting back to our example root-finding problem, I would guess \(x\in[0,1]\) would be where we would find the root for \(f(x)\). \(\cos^2{x}\) is always between \(0\) and \(1\) for all real \(x\), hence \(x\in[0,1]\) sounds like a viable solution. Let us try \(x=1\) as our first guess. Differentiating \(f(x)\) yields:</p>
+<div class="nonumber">\[\begin{aligned}
+f'(x) &= 1+2\sin{x}\cos{x}  \\
+&= 1+\sin{2x}. 
+\end{aligned}\]</div>
+<p>Hence Newton&#39;s method would come down to:</p>
+<div class="nonumber">\[\begin{aligned}
+x_{n+1} &= x_n - \dfrac{x_n-\cos^2{x_n}}{1+\sin{2x_n}}. 
+\end{aligned}\]</div>
+<p>For \(n=0\) we get:</p>
+<div class="nonumber">\[\begin{aligned}
+x_1 &= 1 - \dfrac{1-\cos^2{1}}{1+\sin{2}}  \\
+&\approx 0.6291445. 
+\end{aligned}\]</div>
+<p>For \(n=1\) and \(n=2\), we get:</p>
+<div class="nonumber">\[\begin{aligned}
+x_2 &= x_1 - \dfrac{x_1-\cos^2{x_1}}{1+\sin{2x_1}}  \\
+&= 0.6417386  \\
+x_3 &= x_2 - \dfrac{x_2-\cos^2{x_2}}{1+\sin{2x_2}}  \\
+&= 0.6417144. 
+\end{aligned}\]</div>
+<p>If we continue further iterations of Newton&#39;s method, we will find that \(x_n\) stays at \(0.6417144\) when rounding to seven decimal places. </p>
+<p>When I am left with only a pen and paper and nothing to do, sometimes I will actually use Newton&#39;s method to approximate square roots without a calculator. For instance, say we wanted to find \(\sqrt{2}\). We could solve the equation:</p>
+<div class="nonumber">\[\begin{aligned}
+f(x) &= x^2 - 2  \\
+&= 0. 
+\end{aligned}\]</div>
+<p>Hence \(f'(x)=2x\) and:</p>
+<div class="nonumber">\[\begin{aligned}
+x_{n+1} &= x_n -\dfrac{x_n^2-2}{2x_n}  \\
+&= x_n - \dfrac{x_n}{2} + \dfrac{1}{x_n}  \\
+&= \dfrac{x_n}{2} + \dfrac{1}{x_n}. 
+\end{aligned}\]</div>
+<p>Say we start with \(x_0=1.5\), then:</p>
+<div class="nonumber">\[\begin{aligned}
+x_1 &= \dfrac{1.5}{2} + \dfrac{1}{1.5}  \\
+&= 0.75 + 0.\bar{6}  \\
+&= 1.41\bar{6}.  \\
+x_2 &= \dfrac{1.41\bar{6}}{2} + \dfrac{1}{1.41\bar{6}}  \\
+&\approx 1.4142156862745097  \\
+x_3 &= \dfrac{1.4142156862745097}{2} + \dfrac{1}{1.4142156862745097}  \\
+&\approx 1.4142135623746899  \\
+x_4 &= \dfrac{1.4142135623746899}{2} + \dfrac{1}{1.4142135623746899}  \\
+&\approx 1.414213562373095. 
+\end{aligned}\]</div>
+<p>\(x_4\) is an accurate approximation of \(\sqrt{2}\) to 15 decimal places. </p>
+<p>How do we extend this method to solving a system of nonlinear algebraic equations? We use (<a class="citation" data-bib-key="Ym95ZF9jaGVieXNoZXZfMjAwMA==" data-bib-entry="Qm95ZCwgSi4gUC4gKDIwMDApLiA8YSBocmVmPSJodHRwczovL2RlcHRzLndhc2hpbmd0b24uZWR1L3BoNTA2L0JveWQucGRmIj48ZW0+Q2hlYnlzaGV2IGFuZCBGb3VyaWVyIFNwZWN0cmFsIE1ldGhvZHM8L2VtPjwvYT4uIERPVkVSIFB1YmxpY2F0aW9ucywgSW5jLg==" href="#reference-626f79645f6368656279736865765f32303030">Boyd, 2000, p. 527</a>):</p>
+<div class="nonumber">\[\begin{aligned}
+\mathbf{x}_{n+1} &= \mathbf{x}_n - \mathbf{J}_n^{-1}\mathbf{f}_n. 
+\end{aligned}\]</div>
+<p>\(\mathbf{x}_{n}\) is a column vector of our \(n\)th approximation to the independent variables that our system of equations depends on. \(\mathbf{f}_n\) is our system of equations written as a vector of functions we are simultaneously setting to zero evaluated at \(\mathbf{x}=\mathbf{x}_n\). \(\mathbf{J}_n\) is the Jacobian matrix evaluated at \(\mathbf{x}=\mathbf{x}_n\). What is the Jacobian matrix? Before we address this, let us number the elements of \(\mathbf{x}_n\) and \(\mathbf{f}_n\) \(1\) to \(m\). Where \(m\) is the number of equations we are solving and the number of unknowns we are solving them for. Then the Jacobian is a matrix with elements (<a class="citation" data-bib-key="Ym95ZF9jaGVieXNoZXZfMjAwMA==" data-bib-entry="Qm95ZCwgSi4gUC4gKDIwMDApLiA8YSBocmVmPSJodHRwczovL2RlcHRzLndhc2hpbmd0b24uZWR1L3BoNTA2L0JveWQucGRmIj48ZW0+Q2hlYnlzaGV2IGFuZCBGb3VyaWVyIFNwZWN0cmFsIE1ldGhvZHM8L2VtPjwvYT4uIERPVkVSIFB1YmxpY2F0aW9ucywgSW5jLg==" href="#reference-626f79645f6368656279736865765f32303030">Boyd, 2000, p. 526</a>):</p>
+<div class="nonumber">\[\begin{alignedat}{11}
+\mathbf{J} &= \begin{bmatrix}
+\dfrac{\partial f_1}{\partial x_1} & \dfrac{\partial f_1}{\partial x_2} & \dfrac{\partial f_1}{\partial x_3} & ... & \dfrac{\partial f_1}{\partial x_m} \\
+\dfrac{\partial f_2}{\partial x_1} & \dfrac{\partial f_2}{\partial x_2} & \dfrac{\partial f_2}{\partial x_3} & ... & \dfrac{\partial f_2}{\partial x_m} \\
+\dfrac{\partial f_3}{\partial x_1} & \dfrac{\partial f_3}{\partial x_2} & \dfrac{\partial f_3}{\partial x_3} & ... & \dfrac{\partial f_3}{\partial x_m} \\
+... & ... & ... & ... & ... \\
+\dfrac{\partial f_m}{\partial x_1} & \dfrac{\partial f_m}{\partial x_2} & \dfrac{\partial f_m}{\partial x_3} & ... & \dfrac{\partial f_m}{\partial x_m} \\
+\end{bmatrix}. 
+\end{alignedat}\]</div>
+<p>Which can be written more succinctly as:</p>
+<div class="nonumber">\[\begin{aligned}
+(J_{ij}) = \left(\dfrac{\partial f_i}{\partial x_j}\right). 
+\end{aligned}\]</div>
+<p>For example, say we have the equations:</p>
+<div class="nonumber">\[\begin{aligned}
+xy &= \log{(x+y)}  \\
+x^2 + y^2 &= 9. 
+\end{aligned}\]</div>
+<p>First we would rewrite these equations to set one side of them to zero:</p>
+<div class="nonumber">\[\begin{aligned}
+f_1(x,y) &= xy - \log{(x+y)}  \\
+&= 0  \\
+f_2(x,y) &= x^2 + y^2 - 9  \\
+&= 0. 
+\end{aligned}\]</div>
+<p>Hence \(\mathbf{f}\) is:</p>
+<div class="nonumber">\[\begin{aligned}
+\mathbf{f} &= \begin{bmatrix}
+xy - \log{(x+y)} \\
+x^2 + y^2 - 9
+\end{bmatrix}. 
+\end{aligned}\]</div>
+<p>And our Jacobian is:</p>
+<div class="nonumber">\[\begin{alignedat}{2}
+\mathbf{J} &= \begin{bmatrix}
+\dfrac{\partial f_1}{\partial x} & \dfrac{\partial f_1}{\partial y} \\
+\dfrac{\partial f_2}{\partial x} & \dfrac{\partial f_2}{\partial y}
+\end{bmatrix}  \\
+&= \begin{bmatrix}
+y - \dfrac{1}{x_n+y_n} & x- \dfrac{1}{x_n+y_n} \\
+2x & 2y
+\end{bmatrix}. 
+\end{alignedat}\]</div>
+<p>Hence Newton&#39;s method boils down to applying:</p>
+<div class="nonumber">\[\begin{alignedat}{2}
+\mathbf{x}_{n+1} &= \mathbf{x}_n - \mathbf{J}_n^{-1}\mathbf{f}_n  \\
+\begin{bmatrix}
+x_{n+1} \\
+y_{n+1}
+\end{bmatrix} &= \begin{bmatrix}
+x_n \\
+y_n
+\end{bmatrix} - \begin{bmatrix}
+y_n - \dfrac{1}{x_n+y_n} & x_n- \dfrac{1}{x_n+y_n} \\
+2x_n & 2y_n
+\end{bmatrix}^{-1}\begin{bmatrix}
+x_n y_n - \log{(x_n+y_n)} \\
+x_n^2 + y_n^2 - 9
+\end{bmatrix}. 
+\end{alignedat}\]</div>
+<p>We can rewrite \(y\) in terms of \(x\) in the second equation, yielding:</p>
+<div class="nonumber">\[\begin{aligned}
+y &= \pm \sqrt{9-x^2}. 
+\end{aligned}\]</div>
+<p>Hence \(x\in [-3,3]\) and \(y\in [-3,3]\). \(x+y>0\) due to the logarithm in the first equation, hence \(y>-x\). Let us choose \(x=2\) and \(y=+\sqrt{9-2^2}=\sqrt{5}\) as a first guess. </p>
+<p><span class="code-listing-marker" data-label="newtonsystem">Newton's method solution to $\mathbf{f}=\mathbf{0}$ with initial guess $x=2$ and $y=\sqrt{5}$.</span>
+<pre><code class="language-julia">using LinearAlgebra
+
+function newton_system&#40;&#41;
+    # Initial guesses
+    x &#61; 2.0
+    y &#61; sqrt&#40;5&#41;
+
+    # Iteration parameters
+    tol &#61; 1e-12
+    maxiter &#61; 100
+    iteration_error &#61; 1;
+    n &#61; 0; 
+
+    while iteration_error &gt; tol
+        n &#43;&#61; 1
+        s &#61; x &#43; y
+
+        # Residual vector
+        F &#61; &#91;
+            x*y - log&#40;s&#41;,
+            x^2 &#43; y^2 - 9
+        &#93;
+
+        # Jacobian matrix
+        J &#61; &#91;
+            y - 1/s   x - 1/s
+            2x        2y
+        &#93;
+
+        # Newton correction
+        Δ &#61; J \ F
+
+        # Update solution
+        x -&#61; Δ&#91;1&#93;
+        y -&#61; Δ&#91;2&#93;
+
+        # Correction magnitude
+        iteration_error &#61; norm&#40;Δ, Inf&#41;
+
+        println&#40;&quot;Iteration &#36;n: correction magnitude &#61; &#36;iteration_error&quot;&#41;
+    end
+
+    println&#40;&quot;\nNumerical solution:&quot;&#41;
+    println&#40;&quot;x &#61; &#36;x&quot;&#41;
+    println&#40;&quot;y &#61; &#36;y&quot;&#41;
+
+    return x, y
+end
+
+x, y &#61; newton_system&#40;&#41;</code></pre> <p><pre><code class="plaintext code-output">Iteration 1: correction magnitude = 7.171592071160942
+Iteration 2: correction magnitude = 3.3846060587446165
+Iteration 3: correction magnitude = 1.5583727343420737
+Iteration 4: correction magnitude = 0.6015046278196632
+Iteration 5: correction magnitude = 0.1278352945181429
+Iteration 6: correction magnitude = 0.00634735828336773
+Iteration 7: correction magnitude = 1.5726214268923762e-5
+Iteration 8: correction magnitude = 9.653699887703496e-11
+Iteration 9: correction magnitude = 3.006347332366074e-16
+
+Numerical solution:
+x = 0.4099865626018238
+y = 2.971853128686871
+</code></pre></p></p>
+<p>As we can see above, \(x=2\) and \(y=\sqrt{5}\) were actually pretty poor first guesses, but our solution still luckily converged. </p>
+<section class="reference-list" aria-labelledby="reference-list-title"><h1 id="reference-list-title">Reference list</h1><ul style="list-style:none;margin:0;padding-left:0;"><li id="reference-626f79645f6368656279736865765f32303030" style="padding-left:2em;text-indent:-2em;">Boyd, J. P. (2000). <a href="https://depts.washington.edu/ph506/Boyd.pdf"><em>Chebyshev and Fourier Spectral Methods</em></a>. DOVER Publications, Inc.</li></ul></section><div class="page-foot">
+  <div class="copyright">
+    &copy; Brenton Horne. I do not claim to be infallible, so feel free to open <a href="https://github.com/fusion809/fusion809.github.io/issues/new">issues</a> or <a href="https://github.com/fusion809/fusion809.github.io/pulls">pull requests</a> on GitHub if you notice flaws or things that can be improved. 
+<br/>I favour Oxford spelling, so if you notice I generally use different spelling to Australian spelling, that is probably why.
+<br/><a href="/">Homepage</a>. Source code: <a href="https://github.com/fusion809/fusion809.github.io">https://github.com/fusion809/fusion809.github.io</a>.
+<br/>Website built with <a href="https://github.com/tlienart/Franklin.jl">Franklin.jl</a>.
+<br/>
+  <button type='button' class='collapsible'>Show content pages list</button>
+<div class='content'><p>
+<h3 style="text-indent: 0%">Mathematical solver and related pages</h3>
+<h4 style="text-indent: 0%; margin-inline-start: 0px;">Partial differential equation solver (non-interactive)</h4>
+<a href="/heatEqAttempt/" style="font-weight: bold;">Heat equation solver</a>
+<h4 style="text-indent: 0%; margin-inline-start: 0px;">Ordinary differential equation solvers (interactive)</h4>
+<ul class="flexcols">
+    <li><a href="/Chen/">Chen system solver</a></li>
+    <li><a href="/coupledDuffing/">Coupled Duffing equations solver</a></li>
+    <li><a href="/doubleElasticPendulum/">Double elastic pendulum solver</a></li>
+    <li><a href="/doublePendulum/">Double pendulum solver</a></li>
+    <li><a href="/Duffing/">Duffing equations solver</a></li>
+    <li><a href="/elasticPendulum/">Elastic pendulum solver</a></li>
+    <li><a href="/Lorenz/">Lorenz equations solver</a></li>
+    <li><a href="/LotkaVolterra/">Lotka-Volterra equations solver</a></li>
+    <li><a href="/projectile/">Projectile motion solver</a></li>
+    <li><a href="/Rabinovich-Fabrikant/">Rabinovich-Fabrikant equations solver</a></li>
+    <li><a href="/Rossler/">R&ouml;ssler system solver</a></li>
+    <li><a href="/SEIRS/">SEIRS system solver</a></li>
+    <li><a href="/simplePendulum/wErrorAnalysis">Simple pendulum simulator with error analysis</a></li>
+    <li><a href="/simplePendulum/woErrorAnalysis">Simple pendulum simulator without error analysis</a></li>
+    <li><a href="/singlePendulum/">Single pendulum: solver/equations derivation</a></li>
+    <li><a href="/SIR/">SIR system solver</a></li>
+    <li><a href="/triplePendulum/">Triple pendulum solver</a></li>
+</ul>
+<div style="text-indent: 0%;"><a href="/simplex/" style="font-weight: bold;">Simplex linear programme solver</a>
+    (interactive)</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Complex analysis pages</h3>
+    <ul class="flexcols">
+        <li><a href="/complexAnalysis/circleR2RedditInt/">Contour integration with a pole on the contour itself</a></li>
+        <li><a href="/complexAnalysis/x2cosmxoverx4pa4sq/">Evaluating \(\displaystyle \int_{-\infty}^{\infty} \dfrac{x^2\cos{mx}}{(x^4+a^4)^2} dx\) using contour integration</a></li>
+        <li><a href="/complexAnalysis/sinxoverxtimesx8plusa8/">Evaluating \(\displaystyle \int_{-\infty}^{\infty} \dfrac{\sin{mx}}{x(x^8+a^8)} dx\) using contour integration</a></li>
+    </ul>
+</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Numerical mathematics</h3>
+    <ul class="flexcols">
+        <li><a href="/sqrt/">Root finding without a calculator</a></li>
+        <li><a href="/RKF45/">Runge-Kutta-Fehlberg 4/5th-order method</a></li>
+    </ul>
+</div>
+<div class="clearfix">
+    <h3 style="text-indent: 0%">Lagrangian mechanics pages</h3>
+    <ul class="flexcols">
+        <li><a href="/doubleElasticPendulum/derivation/">Double elastic pendulum with dissipation.</a></li>
+        <li><a href="/doublePendulum/derivation/">Double pendulum with dissipation and massive rods.</a></li>
+        <li><a href="/fidello/">An introduction to university physics for Fidello.</a></li>
+        <li><a href="/downhill-descent/">Modelling downhill descent with particular reference to Castle Hill.</a></li>
+        <li><a href="/triplePendulum/derivation/">Derivation of the equations of motion of the triple pendulum.</a></li>
+    </ul>
+</div>
+<div class="clearfix" style="width: 100%;"><h3 style="text-indent: 0%">Other mathematics</h3>
+    <ul class="flexcols">
+        <li><a href="/FunctionIntegrator/">FunctionIntegrator.jl package description page</a></li>
+        <li><a href="/STV+/">Proposed electoral system: single transferable vote plus</a></li>
+    </ul>
+</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Education, my personal opinion largely</h3>
+<ul class="flexcols">
+    <li><a href="/advice_for_wannabe_PhD_students/">Advice for undergraduate students wishing to study a PhD.</a></li>
+    <li><a href="/PhD_entry_article/">Meeting the entry requirements of Australian PhD programmes</a></li>
+    <li><a href="/Australian_education_system/">The Australian education system with a particular focus on the Queensland education system</a></li>
+</ul>
+</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Linux</h3>
+    <ul>
+        <li><a href="/Linux/Linux-distros-comparison/">Linux distributions: identifying the ideal use cases.</a></li>
+        <li><a href="/LFS/">Linux From Scratch (LFS) virtual machine (VM)</a></li>
+    </ul>
+</div>
+</p></div>
+
+
+<!-- JS at the bottom -->
+<script>
+  var coll = document.getElementsByClassName("collapsible");
+  var i;
+
+  for (i = 0; i < coll.length; i++) {
+    coll[i].addEventListener("click", function () {
+      this.classList.toggle("active");
+      var content = this.nextElementSibling;
+      if (content.style.display === "block") {
+        content.style.display = "none";
+      } else {
+        content.style.display = "block";
+      }
+    });
+  }
+</script>
+    <br/>Last modified: 16 December 2026.
+  </div>
+</div>
+</div><!-- CONTENT ENDS HERE -->
+      </div> <!-- end of id=main -->
+  </div> <!-- end of id=layout -->
+  <script src="/libs/pure/ui.min.js"></script>
+  
+      <script src="/libs/katex/katex.min.js"></script>
+<script src="/libs/katex/auto-render.min.js"></script>
+<script>renderMathInElement(document.body, { throwOnError: false })</script>
+
+  
+  
+  <script src="/libs/common/codeListings.js"></script>
+</body>
+</html>

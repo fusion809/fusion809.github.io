@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+   <link rel="stylesheet" href="/libs/katex/katex.min.css">
+ 
+  
+  <link rel="stylesheet" href="/css/franklin.css">
+<link rel="stylesheet" href="/css/pure.css">
+<!--<link rel="stylesheet" href="/css/side-menu.css">-->
+<!-- style adjustments -->
+<!--The width specified in frankin content under @media determines how wide the website is-->
+<style>
+.franklin-content{padding:0px;}
+@media (min-width: 940px) {
+  .franklin-content {width: 100%; margin: 0px; padding-left:  1px}
+}
+</style>
+<link rel="icon" href="/assets/favicon.png">
+
+  <script src="/libs/common/navPanel.js"></script>
+  
+   <title>Tag</title> 
+  
+  
+  
+</head>
+
+    <div id="layout">
+  <!-- Menu toggle / hamburger icon -->
+  <div id="main"> <!-- Closed in foot -->
+    <div class="header">
+      <h1>Tag</h1>
+    </div>
+
+    <!-- TOC Sidebar -->
+    <div id="toc-toggle">
+      <button onclick="toggleTOC()">Navigation</button>
+    </div>
+
+    <nav id="toc-panel">
+    </nav>
+
+    <!-- Content appended here --><div class="franklin-content"><h4 id="example_wave_equation_in_3d"><a href="#example_wave_equation_in_3d" class="header-anchor">Example: wave equation in 3D</a></h4>
+<p>The 3D wave equation is:</p>
+<a id="wave" class="anchor"></a><div class="nonumber numbered-align">\[\begin{align}
+\Delta u &= \dfrac{1}{c^2} \dfrac{\partial^2 u}{\partial t^2}. \tag{1}
+\end{align}\]</div>
+<p>Where \(c\) is the speed of the wave. Let our boundary and initial conditions be:</p>
+<a id="boundx" class="anchor"></a><a id="boundy" class="anchor"></a><a id="boundz" class="anchor"></a><a id="boundu" class="anchor"></a><a id="boundudot" class="anchor"></a><div class="nonumber numbered-align">\[\begin{alignat}{2}
+u(0,y,z,t) &= u(L_x,y,z,&t) &= 0 \tag{2} \\
+u(x,0,z,t) &= u(x,L_y,z,&t) &= 0 \tag{3} \\
+u(x,y,0,t) &= u(x,y,L_z,&t) &= 0 \tag{4} \\
+u(x,y,z,0) &= f(x, y, z) \tag{5} \\
+\dot{u}(x,y,z,0) &= g(x,y,z). \tag{6}
+\end{alignat}\]</div>
+<p>Equation <span class="eqref">(<a href="#wave">1</a>)</span> can be solved using \(u(x,y,z,t)=X(x)Y(y)Z(z)T(t)\). Hence Equation <span class="eqref">(<a href="#wave">1</a>)</span> becomes:</p>
+<div class="nonumber">\[\begin{aligned}
+\left(\dfrac{\partial^2}{\partial x^2} + \dfrac{\partial^2}{\partial y^2} + \dfrac{\partial^2}{\partial z^2}\right)X(x)Y(y)Z(z)T(t) &= \dfrac{\partial^2}{\partial t^2}\dfrac{1}{c^2} X(x)Y(y)Z(z)T(t)  \\
+X''(x)Y(y)Z(z)T(t) + X(x)Y''(y)Z(z)T(t) + X(x)Y(y)Z''(z)T(t) &= \dfrac{1}{c^2} X(x)Y(y)Z(z)\ddot{T}(t). 
+\end{aligned}\]</div>
+<p>Dividing by \(u(x,y,z,t)\) gives:</p>
+<div class="nonumber">\[\begin{aligned}
+\dfrac{X''(x)}{X(x)} + \dfrac{Y''(y)}{Y(y)} + \dfrac{Z''(z)}{Z(z)} &= \dfrac{1}{c^2} \dfrac{\ddot{T}(t)}{T(t)}. 
+\end{aligned}\]</div>
+<p>The left-hand side depends on \(x\), \(y\) and \(z\) whereas the right-hand side depends on \(t\). Hence we can equate both sides to a constant \(-\Lambda\). This also implies that \(\dfrac{X''}{X}\), \(\dfrac{Y''}{Y}\) and \(\dfrac{Z''}{Z}\) must equal constants that add up to \(-\Lambda\). Let these constants be called \(-\lambda_x\), \(-\lambda_y\) and \(-\lambda_z\) respectively:</p>
+<div class="nonumber">\[\begin{aligned}
+\dfrac{X''(x)}{X(x)} &= -\lambda_x  \\
+\dfrac{Y''(y)}{Y(y)} &= -\lambda_y  \\
+\dfrac{Z''(z)}{Z(z)} &= -\lambda_z  \\
+\dfrac{1}{c^2}\dfrac{\ddot{T}(t)}{T(t)} &= -\Lambda  \\
+\Lambda &= \lambda_x + \lambda_y + \lambda_z. 
+\end{aligned}\]</div>
+<p>Hence we have the \(X\) ODE:</p>
+<div class="nonumber">\[\begin{aligned}
+X''(x) + \lambda_x X(x) &= 0  \\
+X(0) &= 0  \\
+X(L_x) &= 0. 
+\end{aligned}\]</div>
+<p>Hence, following similar working to the previous section, we get:</p>
+<div class="nonumber">\[\begin{aligned}
+X(x) &= C \sin{\left(\sqrt{\lambda_x}x\right)}. 
+\end{aligned}\]</div>
+<p>There are no cosine terms because of the \(X(0)=0\) condition. As for \(X(L_x)=0\) it implies:</p>
+<div class="nonumber">\[\begin{aligned}
+\sin{\left(\sqrt{\lambda_x}L_x\right)} &= 0  \\
+\implies \sqrt{\lambda_x}L_x &= n_x \pi  \\
+\lambda_{n_x} &= \dfrac{n_x^2\pi^2}{L_x^2}  \\
+X_{n_x}(x) &= C_{n_x} \sin{\left(\dfrac{n_x \pi x}{L_x}\right)}. 
+\end{aligned}\]</div>
+<p>As for the heat equation, \(n_x \in \mathbb{Z}^{+}\). Due to the symmetry in our problem, we know that:</p>
+<div class="nonumber">\[\begin{aligned}
+\lambda_{n_y} &= \dfrac{n_y^2\pi^2}{L_y^2}  \\
+Y_{n_y}(y) &= C_{n_y} \sin{\left(\dfrac{n_y \pi y}{L_y}\right)}  \\
+\lambda_{n_z} &= \dfrac{n_z^2 \pi^2}{L_z^2}  \\
+Z_{n_z}(z) &= C_{n_z} \sin{\left(\dfrac{n_z \pi z}{L_z}\right)}. 
+\end{aligned}\]</div>
+<p>As for our \(T(t)\) equation, it is:</p>
+<div class="nonumber">\[\begin{aligned}
+\ddot{T}(t) + \dfrac{\dfrac{n_x^2 \pi^2}{L_x^2}+\dfrac{n_y^2 \pi^2}{L_y^2}+\dfrac{n_z^2 \pi^2}{L_z^2}}{c^2} T(t) &= 0  \\
+T_n(t) &= C_{1,n} \sin{\left(\sqrt{\dfrac{\dfrac{n_x^2 \pi^2}{L_x^2}+\dfrac{n_y^2 \pi^2}{L_y^2}+\dfrac{n_z^2 \pi^2}{L_z^2}}{c^2}}t\right)} + C_{2,n} \cos{\left(\sqrt{\dfrac{\dfrac{n_x^2 \pi^2}{L_x^2}+\dfrac{n_y^2 \pi^2}{L_y^2}+\dfrac{n_z^2 \pi^2}{L_z^2}}{c^2}}t\right)}  \\
+&= C_{1,n} \sin{\left(\dfrac{\pi t}{c}\sqrt{\dfrac{n_x^2}{L_x^2}+\dfrac{n_y^2}{L_y^2}+\dfrac{n_z^2}{L_z^2}}\right)} + C_{2,n} \cos{\left(\dfrac{\pi t}{c}\sqrt{\dfrac{n_x^2}{L_x^2}+\dfrac{n_y^2}{L_y^2}+\dfrac{n_z^2}{L_z^2}}\right)}. 
+\end{aligned}\]</div>
+<p>We will merge constants, so that \(C_{n_x}C_{n_y}C_{n_z}C_{1,n}\) will be replaced with \(C_{1,n_x,n_y,n_z}\) and \(C_{n_x}C_{n_y}C_{n_z}C_{2,n}\) will be replaced with \(C_{2,n_x,n_y,n_z}\). Hence \(u_n(x,y,z,t)\) is:</p>
+<div class="nonumber">\[\begin{aligned}
+u_n(x,y,z,t) &= X_{n_x}(x)Y_{n_y}(y)Z_{n_z}(z)T_{n}(t)  \\
+&= C_{1,n_x,n_y,n_z} \sin{\left(\dfrac{n_x \pi x}{L_x}\right)}\sin{\left(\dfrac{n_y \pi y}{L_y}\right)}\sin{\left(\dfrac{n_z \pi z}{L_z}\right)} \sin{\left(\dfrac{\pi t}{c}\sqrt{\dfrac{n_x^2}{L_x^2}+\dfrac{n_y^2}{L_y^2}+\dfrac{n_z^2}{L_z^2}}\right)} + C_{2,n_x,n_y,n_z}\sin{\left(\dfrac{n_x \pi x}{L_x}\right)}\sin{\left(\dfrac{n_y \pi y}{L_y}\right)}\sin{\left(\dfrac{n_z \pi z}{L_z}\right)} \cos{\left(\dfrac{\pi t}{c}\sqrt{\dfrac{n_x^2}{L_x^2}+\dfrac{n_y^2}{L_y^2}+\dfrac{n_z^2}{L_z^2}}\right)}. 
+\end{aligned}\]</div>
+<p>And \(u(x,y,z,t)\) is:</p>
+<div class="nonumber">\[\begin{aligned}
+u(x,y,z,t) &= \sum_{n_x=1}^{\infty} \sum_{n_y=1}^{\infty} \sum_{n_z=1}^{\infty} C_{1,n_x,n_y,n_z} \sin{\left(\dfrac{n_x \pi x}{L_x}\right)}\sin{\left(\dfrac{n_y \pi y}{L_y}\right)}\sin{\left(\dfrac{n_z \pi z}{L_z}\right)} \sin{\left(\dfrac{\pi t}{c}\sqrt{\dfrac{n_x^2}{L_x^2}+\dfrac{n_y^2}{L_y^2}+\dfrac{n_z^2}{L_z^2}}\right)} + C_{2,n_x,n_y,n_z}\sin{\left(\dfrac{n_x \pi x}{L_x}\right)}\sin{\left(\dfrac{n_y \pi y}{L_y}\right)}\sin{\left(\dfrac{n_z \pi z}{L_z}\right)} \cos{\left(\dfrac{\pi t}{c}\sqrt{\dfrac{n_x^2}{L_x^2}+\dfrac{n_y^2}{L_y^2}+\dfrac{n_z^2}{L_z^2}}\right)}. 
+\end{aligned}\]</div>
+<p>Using our initial conditions, we get:</p>
+<div class="nonumber">\[\begin{aligned}
+\sum_{n_x=1}^{\infty} \sum_{n_y=1}^{\infty} \sum_{n_z=1}^{\infty} C_{2,n_x,n_y,n_z}\sin{\left(\dfrac{n_x \pi x}{L_x}\right)}\sin{\left(\dfrac{n_y \pi y}{L_y}\right)}\sin{\left(\dfrac{n_z \pi z}{L_z}\right)} &= f(x,y,z). 
+\end{aligned}\]</div>
+<p>If we take the inner product between the sine functions in \(X_{n_x}\), \(Y_{n_y}\) and \(Z_{n_z}\), we should get our \(C_{2,n}\) coefficients. Taking the inner product with \(X_{n_x}\)&#39;s sine function and dividing by the norm of this sine function yields &#40;we will call \(n_x\) \(m_x\) in the sine function&#41;:</p>
+<div class="nonumber">\[\begin{aligned}
+\dfrac{\Big\langle f(x,y,z)\Big| \sin{\dfrac{\pi m_x x}{L_x}} \Big\rangle}{\Big\langle \sin{\dfrac{\pi m_x x}{L_x}}\Big| \sin{\dfrac{\pi m_x x}{L_x}}\Big\rangle} &= \dfrac{2}{L_x} \int_0^{L_x} f(x,y,z)\sin{\dfrac{\pi m_x x}{L_x}} dx  \\
+&= \sum_{n_x=1}^{\infty} \sum_{n_y=1}^{\infty} \sum_{n_z=1}^{\infty} C_{2,n_x,n_y,n_z}\delta_{n_x, m_x}\sin{\left(\dfrac{n_y \pi y}{L_y}\right)}\sin{\left(\dfrac{n_z \pi z}{L_z}\right)}  \\
+&= \sum_{n_y=1}^{\infty} \sum_{n_z=1}^{\infty} C_{2,m_x,n_y,n_z}\sin{\left(\dfrac{n_y \pi y}{L_y}\right)}\sin{\left(\dfrac{n_z \pi z}{L_z}\right)}. 
+\end{aligned}\]</div>
+<p>Taking the inner product with \(Y_{m_y}\)&#39;s sine function yields:</p>
+<div class="nonumber">\[\begin{aligned}
+\dfrac{\Big\langle \Big\langle f(x,y,z)\Big| \sin{\dfrac{\pi m_x x}{L_x}} \Big\rangle \Big| \sin{\dfrac{\pi m_y y}{L_y}}\Big\rangle}{\Big\langle \sin{\dfrac{\pi m_x x}{L_x}}\Big| \sin{\dfrac{\pi m_x x}{L_x}}\Big\rangle \Big\langle \sin{\dfrac{\pi m_y y}{L_y}}\Big| \sin{\dfrac{\pi m_y y}{L_y}}\Big\rangle} &= \dfrac{4}{L_x L_y} \int_0^{L_x} \int_0^{L_y} f(x,y,z) \sin{\left(\dfrac{m_x \pi x}{L_x}\right)}\sin{\left(\dfrac{m_y \pi y}{L_y}\right)} dx dy  \\
+&= \sum_{n_y=1}^{\infty} \sum_{n_z=1}^{\infty} C_{2,m_x,n_y,n_z}\delta_{n_y, m_y}\sin{\left(\dfrac{n_z \pi z}{L_z}\right)}  \\
+&= \sum_{n_z=1}^{\infty} C_{2,m_x,m_y,n_z}\sin{\left(\dfrac{n_z \pi z}{L_z}\right)}. 
+\end{aligned}\]</div>
+<p>Next, we will take the inner product with \(Z_{m_z}\)&#39;s sine function and divide it by its norm:</p>
+<div class="nonumber">\[\begin{aligned}
+\dfrac{\Big\langle \Big\langle \Big\langle f(x,y,z)\Big| \sin{\dfrac{\pi m_x x}{L_x}} \Big\rangle \Big| \sin{\dfrac{\pi m_y y}{L_y}}\Big\rangle \Big| \sin{\dfrac{\pi m_z z}{L_z}} \Big\rangle}{\Big\langle \sin{\dfrac{\pi m_x x}{L_x}}\Big| \sin{\dfrac{\pi m_x x}{L_x}}\Big\rangle \Big\langle \sin{\dfrac{\pi m_y y}{L_y}}\Big| \sin{\dfrac{\pi m_y y}{L_y}}\Big\rangle \Big\langle \sin{\dfrac{\pi m_z z}{L_z}}\Big| \sin{\dfrac{\pi m_z z}{L_z}}\Big\rangle} &= \dfrac{8}{L_x L_yL_z} \int_0^{L_x} \int_0^{L_y} \int_0^{L_z} f(x,y,z) \sin{\left(\dfrac{m_x \pi x}{L_x}\right)}\sin{\left(\dfrac{m_y \pi y}{L_y}\right)}\sin{\left(\dfrac{m_z \pi z}{L_z}\right)} dx dy dz  \\
+&= \sum_{n_z=1}^{\infty} C_{2,m_x,m_y,n_z}\delta_{m_z, n_z}  \\
+&= C_{2,m_x,m_y,m_z}. 
+\end{aligned}\]</div>
+<p>Hence, switching back to \(n_x\), \(n_y\) and \(n_z\) yields:</p>
+<div class="nonumber">\[\begin{aligned}
+C_{2,n_x,n_y,n_z} &= \dfrac{8}{L_xL_yL_z} \int_0^{L_x}\int_0^{L_y}\int_0^{L_z} f(x,y,z) \sin{\left(\dfrac{n_x \pi x}{L_x}\right)}\sin{\left(\dfrac{n_y \pi y}{L_y}\right)}\sin{\left(\dfrac{n_z \pi z}{L_z}\right)} dx dy dz. 
+\end{aligned}\]</div>
+<p>As for \(\dot{u}(x,y,z,0)\), we will first find \(\dot{u}(x,y,z,t)\):</p>
+<div class="nonumber">\[\begin{aligned}
+\dot{u}(x,y,z,t) &= \sum_{n_x=1}^{\infty} \sum_{n_y=1}^{\infty} \sum_{n_z=1}^{\infty} C_{1,n_x,n_y,n_z}\dfrac{\pi}{c}\sqrt{\dfrac{n_x^2}{L_x^2}+\dfrac{n_y^2}{L_y^2}+\dfrac{n_z^2}{L_z^2}} \sin{\left(\dfrac{n_x \pi x}{L_x}\right)}\sin{\left(\dfrac{n_y \pi y}{L_y}\right)}\sin{\left(\dfrac{n_z \pi z}{L_z}\right)} \cos{\left(\dfrac{\pi t}{c}\sqrt{\dfrac{n_x^2}{L_x^2}+\dfrac{n_y^2}{L_y^2}+\dfrac{n_z^2}{L_z^2}}\right)} + C_{2,n_x,n_y,n_z}\dfrac{\pi}{c}\sqrt{\dfrac{n_x^2}{L_x^2}+\dfrac{n_y^2}{L_y^2}+\dfrac{n_z^2}{L_z^2}} \sin{\left(\dfrac{n_x \pi x}{L_x}\right)}\sin{\left(\dfrac{n_y \pi y}{L_y}\right)}\sin{\left(\dfrac{n_z \pi z}{L_z}\right)} \sin{\left(\dfrac{\pi t}{c}\sqrt{\dfrac{n_x^2}{L_x^2}+\dfrac{n_y^2}{L_y^2}+\dfrac{n_z^2}{L_z^2}}\right)}. 
+\end{aligned}\]</div>
+<p>Substituting in \(t=0\):</p>
+<div class="nonumber">\[\begin{aligned}
+\dot{u}(x,y,z,0) &= \sum_{n_x=1}^{\infty} \sum_{n_y=1}^{\infty} \sum_{n_z=1}^{\infty} C_{1,n_x,n_y,n_z}\dfrac{\pi}{c}\sqrt{\dfrac{n_x^2}{L_x^2}+\dfrac{n_y^2}{L_y^2}+\dfrac{n_z^2}{L_z^2}} \sin{\left(\dfrac{n_x \pi x}{L_x}\right)}\sin{\left(\dfrac{n_y \pi y}{L_y}\right)}\sin{\left(\dfrac{n_z \pi z}{L_z}\right)}. 
+\end{aligned}\]</div>
+<p>Hence:</p>
+<div class="nonumber">\[\begin{aligned}
+C_{1,n_x,n_y,n_z} &= \dfrac{8c}{L_xL_yL_z \pi\sqrt{\dfrac{n_x^2}{L_x^2}+\dfrac{n_y^2}{L_y^2}+\dfrac{n_z^2}{L_z^2}}} \int_0^{L_x}\int_0^{L_y}\int_0^{L_z} g(x,y,z) \sin{\left(\dfrac{n_x \pi x}{L_x}\right)}\sin{\left(\dfrac{n_y \pi y}{L_y}\right)}\sin{\left(\dfrac{n_z \pi z}{L_z}\right)} dx dy dz  \\
+&= \dfrac{8c}{\pi\sqrt{n_x^2 L_y^2 L_z^2+n_y^2 L_x^2 L_z^2 +n_z^2 L_x^2 L_y^2}} \int_0^{L_x}\int_0^{L_y}\int_0^{L_z} g(x,y,z) \sin{\left(\dfrac{n_x \pi x}{L_x}\right)}\sin{\left(\dfrac{n_y \pi y}{L_y}\right)}\sin{\left(\dfrac{n_z \pi z}{L_z}\right)} dx dy dz. 
+\end{aligned}\]</div>
+<div class="page-foot">
+  <div class="copyright">
+    &copy; Brenton Horne. I do not claim to be infallible, so feel free to open <a href="https://github.com/fusion809/fusion809.github.io/issues/new">issues</a> or <a href="https://github.com/fusion809/fusion809.github.io/pulls">pull requests</a> on GitHub if you notice flaws or things that can be improved. 
+<br/>I favour Oxford spelling, so if you notice I generally use different spelling to Australian spelling, that is probably why.
+<br/><a href="/">Homepage</a>. Source code: <a href="https://github.com/fusion809/fusion809.github.io">https://github.com/fusion809/fusion809.github.io</a>.
+<br/>Website built with <a href="https://github.com/tlienart/Franklin.jl">Franklin.jl</a>.
+<br/>
+  <button type='button' class='collapsible'>Show content pages list</button>
+<div class='content'><p>
+<h3 style="text-indent: 0%">Mathematical solver and related pages</h3>
+<h4 style="text-indent: 0%; margin-inline-start: 0px;">Partial differential equation solver (non-interactive)</h4>
+<a href="/heatEqAttempt/" style="font-weight: bold;">Heat equation solver</a>
+<h4 style="text-indent: 0%; margin-inline-start: 0px;">Ordinary differential equation solvers (interactive)</h4>
+<ul class="flexcols">
+    <li><a href="/Chen/">Chen system solver</a></li>
+    <li><a href="/coupledDuffing/">Coupled Duffing equations solver</a></li>
+    <li><a href="/doubleElasticPendulum/">Double elastic pendulum solver</a></li>
+    <li><a href="/doublePendulum/">Double pendulum solver</a></li>
+    <li><a href="/Duffing/">Duffing equations solver</a></li>
+    <li><a href="/elasticPendulum/">Elastic pendulum solver</a></li>
+    <li><a href="/Lorenz/">Lorenz equations solver</a></li>
+    <li><a href="/LotkaVolterra/">Lotka-Volterra equations solver</a></li>
+    <li><a href="/projectile/">Projectile motion solver</a></li>
+    <li><a href="/Rabinovich-Fabrikant/">Rabinovich-Fabrikant equations solver</a></li>
+    <li><a href="/Rossler/">R&ouml;ssler system solver</a></li>
+    <li><a href="/SEIRS/">SEIRS system solver</a></li>
+    <li><a href="/simplePendulum/wErrorAnalysis">Simple pendulum simulator with error analysis</a></li>
+    <li><a href="/simplePendulum/woErrorAnalysis">Simple pendulum simulator without error analysis</a></li>
+    <li><a href="/singlePendulum/">Single pendulum: solver/equations derivation</a></li>
+    <li><a href="/SIR/">SIR system solver</a></li>
+    <li><a href="/triplePendulum/">Triple pendulum solver</a></li>
+</ul>
+<div style="text-indent: 0%;"><a href="/simplex/" style="font-weight: bold;">Simplex linear programme solver</a>
+    (interactive)</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Complex analysis pages</h3>
+    <ul class="flexcols">
+        <li><a href="/complexAnalysis/circleR2RedditInt/">Contour integration with a pole on the contour itself</a></li>
+        <li><a href="/complexAnalysis/x2cosmxoverx4pa4sq/">Evaluating \(\displaystyle \int_{-\infty}^{\infty} \dfrac{x^2\cos{mx}}{(x^4+a^4)^2} dx\) using contour integration</a></li>
+        <li><a href="/complexAnalysis/sinxoverxtimesx8plusa8/">Evaluating \(\displaystyle \int_{-\infty}^{\infty} \dfrac{\sin{mx}}{x(x^8+a^8)} dx\) using contour integration</a></li>
+    </ul>
+</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Numerical mathematics</h3>
+    <ul class="flexcols">
+        <li><a href="/sqrt/">Root finding without a calculator</a></li>
+        <li><a href="/RKF45/">Runge-Kutta-Fehlberg 4/5th-order method</a></li>
+    </ul>
+</div>
+<div class="clearfix">
+    <h3 style="text-indent: 0%">Lagrangian mechanics pages</h3>
+    <ul class="flexcols">
+        <li><a href="/doubleElasticPendulum/derivation/">Double elastic pendulum with dissipation.</a></li>
+        <li><a href="/doublePendulum/derivation/">Double pendulum with dissipation and massive rods.</a></li>
+        <li><a href="/fidello/">An introduction to university physics for Fidello.</a></li>
+        <li><a href="/downhill-descent/">Modelling downhill descent with particular reference to Castle Hill.</a></li>
+        <li><a href="/triplePendulum/derivation/">Derivation of the equations of motion of the triple pendulum.</a></li>
+    </ul>
+</div>
+<div class="clearfix" style="width: 100%;"><h3 style="text-indent: 0%">Other mathematics</h3>
+    <ul class="flexcols">
+        <li><a href="/FunctionIntegrator/">FunctionIntegrator.jl package description page</a></li>
+        <li><a href="/STV+/">Proposed electoral system: single transferable vote plus</a></li>
+    </ul>
+</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Education, my personal opinion largely</h3>
+<ul class="flexcols">
+    <li><a href="/advice_for_wannabe_PhD_students/">Advice for undergraduate students wishing to study a PhD.</a></li>
+    <li><a href="/PhD_entry_article/">Meeting the entry requirements of Australian PhD programmes</a></li>
+    <li><a href="/Australian_education_system/">The Australian education system with a particular focus on the Queensland education system</a></li>
+</ul>
+</div>
+<div class="clearfix"><h3 style="text-indent: 0%">Linux</h3>
+    <ul>
+        <li><a href="/Linux/Linux-distros-comparison/">Linux distributions: identifying the ideal use cases.</a></li>
+        <li><a href="/LFS/">Linux From Scratch (LFS) virtual machine (VM)</a></li>
+    </ul>
+</div>
+</p></div>
+
+
+<!-- JS at the bottom -->
+<script>
+  var coll = document.getElementsByClassName("collapsible");
+  var i;
+
+  for (i = 0; i < coll.length; i++) {
+    coll[i].addEventListener("click", function () {
+      this.classList.toggle("active");
+      var content = this.nextElementSibling;
+      if (content.style.display === "block") {
+        content.style.display = "none";
+      } else {
+        content.style.display = "block";
+      }
+    });
+  }
+</script>
+    <br/>Last modified: 16 December 2026.
+  </div>
+</div>
+</div><!-- CONTENT ENDS HERE -->
+      </div> <!-- end of id=main -->
+  </div> <!-- end of id=layout -->
+  <script src="/libs/pure/ui.min.js"></script>
+  
+      <script src="/libs/katex/katex.min.js"></script>
+<script src="/libs/katex/auto-render.min.js"></script>
+<script>renderMathInElement(document.body, { throwOnError: false })</script>
+
+  
+  
+  <script src="/libs/common/codeListings.js"></script>
+</body>
+</html>
