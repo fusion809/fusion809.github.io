@@ -49,6 +49,7 @@
 \includemd{fidello/02-prereq/i-vectors.md}
 \includemd{fidello/02-prereq/j-newton-method.md}
 \includemd{fidello/02-prereq/k-tensor/index.md}
+\includemd{fidello/02-prereq/k-tensor/i-metric.md}
 \includemd{fidello/02-prereq/k-tensor/i1-polar.md}
 \includemd{fidello/02-prereq/k-tensor/i2-calc.md}
 \includemd{fidello/02-prereq/k-tensor/ii-einstein.md}
