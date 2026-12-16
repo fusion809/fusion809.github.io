@@ -2,9 +2,9 @@
 <!-- Created with Inkscape (http://www.inkscape.org/) -->
 
 <svg
-   width="183mm"
-   height="178.52888mm"
-   viewBox="0 0 183 178.52888"
+   width="181.433mm"
+   height="178.72701mm"
+   viewBox="0 0 181.433 178.727"
    version="1.1"
    id="svg1"
    inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
@@ -24,11 +24,11 @@
      inkscape:pagecheckerboard="0"
      inkscape:deskcolor="#d1d1d1"
      inkscape:document-units="mm"
-     inkscape:zoom="1.2599206"
-     inkscape:cx="463.91811"
-     inkscape:cy="253.19055"
-     inkscape:window-width="1920"
-     inkscape:window-height="1080"
+     inkscape:zoom="0.6299603"
+     inkscape:cx="306.36851"
+     inkscape:cy="225.41103"
+     inkscape:window-width="1918"
+     inkscape:window-height="518"
      inkscape:window-x="0"
      inkscape:window-y="0"
      inkscape:window-maximized="1"
@@ -138,117 +138,119 @@
      inkscape:label="Layer 1"
      inkscape:groupmode="layer"
      id="layer1"
-     transform="translate(4.654315,-12.762192)">
+     transform="translate(4.654315,-13.262192)">
     <path
        style="fill:#000000;stroke:#000000;stroke-width:1;marker-start:url(#marker2);marker-end:url(#Triangle)"
-       d="m 79.38,187.74 c 0,-165.06 0,-165.06 0,-165.06"
+       d="m 79.379873,187.93835 c 0,-165.060007 0,-165.060007 0,-165.060007"
        id="path1" />
     <path
        style="fill:#000000;stroke:#000000;stroke-width:1;marker-start:url(#marker2-7);marker-end:url(#Triangle-3)"
-       d="m -1.1032402,102.54432 c 165.0599902,0 165.0599902,0 165.0599902,0"
+       d="m -1.1032429,102.74267 c 165.0597329,0 165.0597329,0 165.0597329,0"
        id="path1-9" />
     <text
        xml:space="preserve"
-       style="font-size:10.5833px;font-family:'Liberation Serif';-inkscape-font-specification:'Liberation Serif';writing-mode:lr-tb;direction:ltr;fill:#000000;stroke:#000000;stroke-width:1"
-       x="168.98438"
-       y="105.42961"
+       style="font-size:10.5833px;font-family:'Liberation Serif';-inkscape-font-specification:'Liberation Serif';writing-mode:lr-tb;direction:ltr;fill:#000000;stroke:#000000;stroke-width:0.265;stroke-dasharray:none"
+       x="168.98424"
+       y="105.62787"
        id="text2"><tspan
          sodipodi:role="line"
          id="tspan2"
-         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:10.5833px;font-family:'Hasklug Nerd Font';-inkscape-font-specification:'Hasklug Nerd Font, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;stroke-width:1"
-         x="168.98438"
-         y="105.42961">x</tspan></text>
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:10.5833px;font-family:'Hasklug Nerd Font';-inkscape-font-specification:'Hasklug Nerd Font, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;stroke-width:0.265;stroke-dasharray:none"
+         x="168.98424"
+         y="105.62787">x</tspan></text>
     <text
        xml:space="preserve"
-       style="font-size:10.5833px;font-family:'Liberation Serif';-inkscape-font-specification:'Liberation Serif';writing-mode:lr-tb;direction:ltr;fill:#000000;stroke:#000000;stroke-width:1"
-       x="82.480522"
-       y="20.83983"
+       style="font-size:10.5833px;font-family:'Liberation Serif';-inkscape-font-specification:'Liberation Serif';writing-mode:lr-tb;direction:ltr;fill:#000000;stroke:#000000;stroke-width:0.265;stroke-dasharray:none"
+       x="82.480453"
+       y="21.038157"
        id="text2-9"><tspan
          sodipodi:role="line"
          id="tspan2-6"
-         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:10.5833px;font-family:'Hasklug Nerd Font';-inkscape-font-specification:'Hasklug Nerd Font, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;stroke-width:1"
-         x="82.480522"
-         y="20.83983">y</tspan></text>
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:10.5833px;font-family:'Hasklug Nerd Font';-inkscape-font-specification:'Hasklug Nerd Font, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;stroke-width:0.265;stroke-dasharray:none"
+         x="82.480453"
+         y="21.038157">y</tspan></text>
     <path
        style="fill:#000000;stroke:#000000;stroke-width:1"
-       d="M 118.79394,100.38088 Z"
+       d="M 118.79375,100.57923 Z"
        id="path4" />
     <path
        style="fill:#000000;stroke:#000000;stroke-width:1"
-       d="M 119.09092,100.97485 Z"
+       d="M 119.09073,101.1732 Z"
        id="path5" />
     <text
        xml:space="preserve"
        style="font-family:Sans-Serif;-inkscape-font-specification:Sans-Serif;writing-mode:lr-tb;direction:ltr;baseline-shift:baseline;fill:#000000;stroke-width:0.264583;stroke-linecap:square;stroke-linejoin:round"
-       x="120.08566"
-       y="54.342194"
+       x="114.41557"
+       y="51.600494"
        id="text6"><tspan
          sodipodi:role="line"
          id="tspan6"
          style="baseline-shift:baseline;stroke-width:0.264583"
-         x="120.08566"
-         y="54.342194">x<tspan
+         x="114.41557"
+         y="51.600494">x<tspan
    style="font-size:65%;baseline-shift:super"
    id="tspan12">2</tspan>+y<tspan
    style="font-size:65%;baseline-shift:super"
    id="tspan11">2</tspan>=r<tspan
    style="font-size:65%;baseline-shift:super"
    id="tspan10">2</tspan></tspan></text>
-    <circle
+    <ellipse
        id="path7"
        style="fill:#000000;stroke:#000000;stroke-width:0.264583"
-       cx="93.835686"
-       cy="90.042191"
-       r="0.027971795" />
-    <circle
-       style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-linecap:square;stroke-linejoin:round;stroke-opacity:1;stroke-dasharray:none"
+       cx="93.835533"
+       cy="90.240532"
+       rx="0.027971752"
+       ry="0.027971795" />
+    <ellipse
+       style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-linecap:square;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
        id="path9"
-       cx="79.831703"
-       cy="102.65349"
-       r="60.060001" />
+       cx="79.831573"
+       cy="102.85182"
+       rx="60.05991"
+       ry="60.060001" />
     <text
        xml:space="preserve"
        style="font-size:10.5833px;font-family:Sans-Serif;-inkscape-font-specification:Sans-Serif;writing-mode:lr-tb;direction:ltr;fill:#000000;fill-opacity:1;stroke:#000000;stroke-width:0.264583;stroke-linecap:square;stroke-linejoin:round;stroke-opacity:1"
-       x="140.7962"
-       y="110.52836"
+       x="140.7961"
+       y="110.72661"
        id="text9"><tspan
          sodipodi:role="line"
          id="tspan9"
          style="fill:#000000;fill-opacity:1;stroke:#000000;stroke-width:0.264583;stroke-opacity:1"
-         x="140.7962"
-         y="110.52836">r</tspan></text>
+         x="140.7961"
+         y="110.72661">r</tspan></text>
     <text
        xml:space="preserve"
        style="font-size:10.5833px;font-family:Sans-Serif;-inkscape-font-specification:Sans-Serif;writing-mode:lr-tb;direction:ltr;fill:#000000;fill-opacity:1;stroke:#000000;stroke-width:0.264583;stroke-linecap:square;stroke-linejoin:round;stroke-opacity:1"
-       x="81.010544"
-       y="41.172585"
+       x="81.010475"
+       y="41.370892"
        id="text9-0"><tspan
          sodipodi:role="line"
          id="tspan9-6"
          style="fill:#000000;fill-opacity:1;stroke:#000000;stroke-width:0.264583;stroke-opacity:1"
-         x="81.010544"
-         y="41.172585">r</tspan></text>
+         x="81.010475"
+         y="41.370892">r</tspan></text>
     <text
        xml:space="preserve"
        style="font-size:10.5833px;font-family:Sans-Serif;-inkscape-font-specification:Sans-Serif;writing-mode:lr-tb;direction:ltr;fill:#000000;fill-opacity:1;stroke:#000000;stroke-width:0.264583;stroke-linecap:square;stroke-linejoin:round;stroke-opacity:1"
-       x="9.5855465"
-       y="109.51092"
+       x="9.585535"
+       y="109.70918"
        id="text9-3"><tspan
          sodipodi:role="line"
          id="tspan9-5"
          style="fill:#000000;fill-opacity:1;stroke:#000000;stroke-width:0.264583;stroke-opacity:1"
-         x="9.5855465"
-         y="109.51092">-r</tspan></text>
+         x="9.585535"
+         y="109.70918">-r</tspan></text>
     <text
        xml:space="preserve"
        style="font-size:10.5833px;font-family:Sans-Serif;-inkscape-font-specification:Sans-Serif;writing-mode:lr-tb;direction:ltr;fill:#000000;fill-opacity:1;stroke:#000000;stroke-width:0.264583;stroke-linecap:square;stroke-linejoin:round;stroke-opacity:1"
-       x="81.207047"
-       y="169.85258"
+       x="81.206978"
+       y="170.05078"
        id="text9-3-2"><tspan
          sodipodi:role="line"
          id="tspan9-5-7"
          style="fill:#000000;fill-opacity:1;stroke:#000000;stroke-width:0.264583;stroke-opacity:1"
-         x="81.207047"
-         y="169.85258">-r</tspan></text>
+         x="81.206978"
+         y="170.05078">-r</tspan></text>
   </g>
 </svg>
