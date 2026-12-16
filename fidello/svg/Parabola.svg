@@ -23,11 +23,11 @@
      inkscape:pagecheckerboard="0"
      inkscape:deskcolor="#d1d1d1"
      inkscape:document-units="mm"
-     inkscape:zoom="2.0241212"
-     inkscape:cx="255.66651"
-     inkscape:cy="170.19732"
-     inkscape:window-width="1918"
-     inkscape:window-height="1011"
+     inkscape:zoom="1.0120606"
+     inkscape:cx="289.01431"
+     inkscape:cy="244.05653"
+     inkscape:window-width="1198"
+     inkscape:window-height="1038"
      inkscape:window-x="0"
      inkscape:window-y="0"
      inkscape:window-maximized="1"
@@ -75,38 +75,38 @@
        id="path2-9-6" />
     <text
        xml:space="preserve"
-       style="font-size:10.5833px;font-family:Sans-Serif;-inkscape-font-specification:Sans-Serif;writing-mode:lr-tb;direction:ltr;fill:none;stroke:#000000;stroke-width:1;stroke-linecap:square;stroke-linejoin:round"
+       style="font-size:10.5833px;font-family:Sans-Serif;-inkscape-font-specification:Sans-Serif;writing-mode:lr-tb;direction:ltr;fill:none;stroke:#000000;stroke-width:0.265;stroke-linecap:square;stroke-linejoin:round;stroke-dasharray:none"
        x="132.2153"
        y="111.0145"
        id="text3"><tspan
          sodipodi:role="line"
          id="tspan3"
-         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:'Liberation Sans';-inkscape-font-specification:'Liberation Sans';stroke-width:1"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:'Liberation Sans';-inkscape-font-specification:'Liberation Sans';fill:#000000;fill-opacity:1;stroke-width:0.265;stroke-dasharray:none"
          x="132.2153"
          y="111.0145">y</tspan></text>
     <text
        xml:space="preserve"
-       style="font-size:10.5833px;font-family:Sans-Serif;-inkscape-font-specification:Sans-Serif;writing-mode:lr-tb;direction:ltr;fill:none;stroke:#000000;stroke-width:1;stroke-linecap:square;stroke-linejoin:round"
+       style="font-size:10.5833px;font-family:Sans-Serif;-inkscape-font-specification:Sans-Serif;writing-mode:lr-tb;direction:ltr;fill:none;stroke:#000000;stroke-width:0.265;stroke-linecap:square;stroke-linejoin:round;stroke-dasharray:none"
        x="183.32228"
        y="186.83846"
        id="text4"><tspan
          sodipodi:role="line"
          id="tspan4"
-         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:'Liberation Sans';-inkscape-font-specification:'Liberation Sans';stroke-width:1"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:'Liberation Sans';-inkscape-font-specification:'Liberation Sans';fill:#000000;fill-opacity:1;stroke-width:0.265;stroke-dasharray:none"
          x="183.32228"
          y="186.83846">x</tspan></text>
     <text
        xml:space="preserve"
-       style="font-size:10.5833px;font-family:Sans-Serif;-inkscape-font-specification:Sans-Serif;writing-mode:lr-tb;direction:ltr;fill:none;stroke:#000000;stroke-width:1;stroke-linecap:square;stroke-linejoin:round"
+       style="font-size:10.5833px;font-family:Sans-Serif;-inkscape-font-specification:Sans-Serif;writing-mode:lr-tb;direction:ltr;fill:none;stroke:#000000;stroke-width:0.265;stroke-linecap:square;stroke-linejoin:round;stroke-dasharray:none"
        x="168.59155"
        y="145.2993"
        id="text5"><tspan
          sodipodi:role="line"
          id="tspan5"
-         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:'Liberation Sans';-inkscape-font-specification:'Liberation Sans';stroke-width:1"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:'Liberation Sans';-inkscape-font-specification:'Liberation Sans';fill:#000000;fill-opacity:1;stroke-width:0.265;stroke-dasharray:none"
          x="168.59155"
          y="145.2993">y=x<tspan
-   style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:65%;font-family:'Liberation Sans';-inkscape-font-specification:'Liberation Sans';baseline-shift:super"
+   style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:65%;font-family:'Liberation Sans';-inkscape-font-specification:'Liberation Sans';baseline-shift:super;fill:#000000;fill-opacity:1;stroke-width:0.265;stroke-dasharray:none"
    id="tspan6">2</tspan></tspan></text>
   </g>
 </svg>
