@@ -84,12 +84,40 @@ Directional derivatives give us the gradient of our function in a specified dire
 #### Integral theorems
 There are several theorems involving integrals of vector quantities and vector products. For instance:
 \begin{align*}
-\int\int \int_V \nabla \cdot \mathbf{F} dV &= \int\int_{S} \mathbf{F} \cdot d\mathbf{S}.
+\iiint_V \nabla \cdot \mathbf{F} dV &= \iint_{S} \mathbf{F} \cdot d\mathbf{S}.
 \end{align*}
 Is known as the divergence theorem. Where $S$ is the surface of our object, $V$ is the volume of our object and $\mathbf{F}$ is our vector field. It equates the volume integral of the divergence of a vector field to the flux of the field through the boundary of the volume. 
 
-The stokes theorem states that:
+Stokes' theorem states that:
 \begin{align*}
-\int\int_S (\nabla \times \mathbf{F}) \cdot d\mathbf{S} &= \oint_C \mathbf{F} \cdot d\mathbf{r}.
+\iint_S (\nabla \times \mathbf{F}) \cdot d\mathbf{S} &= \oint_C \mathbf{F} \cdot d\mathbf{r}.
 \end{align*}
-Where $S$ is a surface and $C$ is its boundary. 
+Where $S$ is a surface and $C$ is a boundary curve oriented counterclockwise. The vector $d\mathbf{S}$ is perpendicular to the surface and points outward. 
+
+Green's theorem states that:
+\begin{align*}
+\oint_C Pdx + Qdy = \iint_R \left(\dfrac{\partial Q}{\partial x} - \dfrac{\partial P}{\partial y}\right)dA.
+\end{align*}
+Where $R$ is the region in the $xy$-plane that is enclosed by the curve $C$. $C$ is oriented counterclockwise.
+
+Say we wanted to integrate $P=x^3$ and $Q=y^2$ around a single in the $xy$ plane that is centred at the origin with radius 3. Then $x=3\cos{t}$, $dx=-3\sin{t} dt$, $y=3\sin{t}$ and $dy=3\cos{t}dt$ and $t\in [0,2\pi]$. Then:
+\begin{align*}
+\oint_C Pdx + Qdy &= \int_0^{2\pi} (3\cos{t})^3 \cdot -3\sin{t} dt + (3\sin{t})^2 \cdot 3\cos{t} dt \\
+&= \int_0^{2\pi} -81\cos^3{t}\sin{t} + 27\sin^2{t}\cos{t} dt.
+\end{align*}
+Via integration by substitution we obtain:
+\begin{align*}
+\oint_C Pdx + Qdy &= \left[\dfrac{81}{4} \cos^4{t} + \dfrac{27}{3}\sin^3{t}\right]_0^{2\pi} \\
+&= 0.
+\end{align*}
+The area integral we would instead tackle using polar coordinates. $dA=rdrd\theta$. $\dfrac{\partial Q}{\partial x}=0$ and $\dfrac{\partial P}{\partial y} = 0$. $x=r\cos{\theta}$ and $y=r\sin{\theta}$:
+\begin{align*}
+\iint_R \left(\dfrac{\partial Q}{\partial x} - \dfrac{\partial P}{\partial y}\right)dA &= \int_0^{2\pi} \int_{0}^3 \left(0 - 0\right) rdrd\theta \\
+&= 0.
+\end{align*}
+
+The gradient theorem states that:
+\begin{align*}
+\int_C \nabla f \cdot d\mathbf{r} &= f(\mathbf{r}_2) - f(\mathbf{r}_1).
+\end{align*}
+Where $\mathbf{r}_1$ is the starting point of the curve and $\mathbf{r}_2$ is the end point of the curve. This is essentially the line integral equivalent of the fundamental theorem of calculus.

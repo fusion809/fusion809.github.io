@@ -14,7 +14,13 @@ Specifically, we denote this limited sum as:
 \begin{align*}
 \mathrm{Area} &= \int_a^b f(x) dx
 \end{align*}
-I should say that if the area is above the $x$-axis, the integral will be positive; if it is below the $x$-axis, the integral will be negative. How do we calculate this integral in practice? We use a process called antidifferentiation. See, derivatives and integrals are actually exact opposites to each other. So to integrate a function, we merely need to antidifferentiate it and evaluated the difference between its value at our bounds ($x=a$ and $x=b$ for the above integral). We denote this process as:
+I should say that if the area is above the $x$-axis, the integral will be positive; if it is below the $x$-axis, the integral will be negative. How do we calculate this integral in practice? We use a process called antidifferentiation. See, derivatives and integrals are actually exact opposites to each other. Hence:
+\begin{align*}
+\int_a^b f'(x) dx &= f(b)-f(a).
+\end{align*}
+This is known as the fundamental theorem of calculus.
+
+So to integrate a function, we merely need to antidifferentiate it and evaluate the difference between its value at our bounds ($x=a$ and $x=b$ for the above integral). We denote this process as:
 \begin{align*}
 \int_a^b f(x) dx &= \left[F(x)\right]_a^b \\
 &= F(b)-F(a).
