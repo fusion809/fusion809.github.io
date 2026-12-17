@@ -92,8 +92,8 @@ function bib_authors(entry)
       given = length(words) > 1 ? join(words[1:end-1], " ") : ""
     end
     push!(surnames, surname)
-    initials = join((uppercase(first(strip(w))) * "." for w in split(given) if !isempty(strip(w))), " ")
-    push!(formatted, isempty(initials) ? surname : surname * ", " * initials)
+    initials = join((uppercase(first(strip(w))) for w in split(given) if !isempty(strip(w))), "")
+    push!(formatted, isempty(initials) ? surname : surname * " " * initials)
   end
   intext = length(surnames) == 1 ? surnames[1] : length(surnames) == 2 ? join(surnames, " & ") : surnames[1] * " et al."
   list = length(formatted) > 20 ? join(formatted[1:19], ", ") * ", … " * last(formatted) : length(formatted) > 1 ? join(formatted[1:end-1], ", ") * ", & " * last(formatted) : only(formatted)
@@ -117,13 +117,21 @@ function bib_apa_entry(key, entry)
     vol = get(entry, "volume", "")
     issue = get(entry, "number", "")
     pages = get(entry, "pages", "")
-    journalpart = isempty(journal) ? "" : italic(journal) * (isempty(vol) ? "" : ", " * italic(vol)) * (isempty(issue) ? "" : "(" * html_escape(issue) * ")") * (isempty(pages) ? "" : ", " * html_escape(replace(pages, "--" => "–"))) * ". "
-    doi = get(entry, "doi", "")
-    doi_url = isempty(doi) ? "" : "https://doi.org/" * replace(doi, r"^https?://(dx\.)?doi.org/" => "")
-    return "$(html_escape(authors)) ($(html_escape(year))). $(linked_title(title, get(entry, "url", ""))). $(journalpart)" * (isempty(doi_url) ? "" : "<a href=\"$(html_escape(doi_url))\">$(html_escape(doi_url))</a>")
+    vol_part = isempty(vol) ? "" : ", <strong>" * html_escape(vol) * "</strong>"
+    issue_part = isempty(issue) ? "" : (isempty(vol) ? ", " : " ") * "(" * html_escape(issue) * ")"
+    pages_part = isempty(pages) ? "" : ((isempty(vol) && isempty(issue)) ? ", " : ": ") * html_escape(replace(pages, "--" => "–"))
+    journalpart = isempty(journal) ? "" : italic(journal) * vol_part * issue_part * pages_part * "."
+    doi = strip(get(entry, "doi", ""))
+    doi_id = replace(doi, r"^https?://(dx\.)?doi\.org/" => "")
+    doi_url = isempty(doi_id) ? "" : "https://doi.org/" * doi_id
+    doi_part = isempty(doi_url) ? "" : " doi: <a href=\"$(html_escape(doi_url))\">$(html_escape(doi_id))</a>."
+    return strip("$(html_escape(authors)) ($(html_escape(year))). $(linked_title(title, get(entry, "url", ""))). $(journalpart)$(doi_part)")
   elseif kind in ("book", "misc")
     publisher = get(entry, "publisher", "")
-    return "$(html_escape(authors)) ($(html_escape(year))). $(title_html)." * (isempty(publisher) ? "" : " " * html_escape(publisher) * (endswith(publisher, ".") ? "" : "."))
+    isbn = kind == "book" ? strip(get(entry, "isbn", "")) : ""
+    pub_part = isempty(publisher) ? "" : " " * html_escape(publisher) * (endswith(publisher, ".") ? "" : ".")
+    isbn_part = isempty(isbn) ? "" : " ISBN <a href=\"https://www.google.com/search?tbm=bks&q=isbn:$(html_escape(isbn))\">$(html_escape(isbn))</a>."
+    return "$(html_escape(authors)) ($(html_escape(year))). $(title_html)." * pub_part * isbn_part
   elseif kind in ("inbook", "incollection")
     chapter = kind == "incollection" ? get(entry, "title", "Untitled") : get(entry, "chapter", "")
     booktitle = get(entry, "booktitle", get(entry, "title", ""))
@@ -169,8 +177,49 @@ function inherited_bib_setting(dir, name)
   return nothing, normpath(dir)
 end
 
+function normalize_multi_cite(s::AbstractString)
+  return replace(s, r"\\cite[ \t]*(\{[^{}\n]*\}(?:[ \t]*\{[^{}\n]*\})+)" => m -> begin
+    args = [strip(c.captures[1]) for c in eachmatch(r"\{([^{}\n]*)\}", m)]
+    "\\cite{" * join(args, "|") * "}"
+  end)
+end
+
+function trailing_brace_groups(ss::SubString{String})
+  src = parent(ss)
+  idx = lastindex(ss) + ncodeunits(ss) == 0 ? 1 : (ncodeunits(ss) + (ss.offset + 1))
+  # SubString{String} stores byte offset `ss.offset` and length `ss.ncodeunits`
+  pos = ss.offset + ss.ncodeunits + 1
+  groups = String[]
+  while pos <= ncodeunits(src)
+    # skip horizontal whitespace
+    while pos <= ncodeunits(src) && (codeunit(src, pos) == UInt8(' ') || codeunit(src, pos) == UInt8('\t'))
+      pos += 1
+    end
+    pos <= ncodeunits(src) && codeunit(src, pos) == UInt8('{') || break
+    start = pos + 1
+    pos += 1
+    depth = 1
+    while pos <= ncodeunits(src) && depth > 0
+      b = codeunit(src, pos)
+      if b == UInt8('\n')
+        depth = -1
+        break
+      elseif b == UInt8('{')
+        depth += 1
+      elseif b == UInt8('}')
+        depth -= 1
+      end
+      pos += 1
+    end
+    depth == 0 || break
+    push!(groups, strip(SubString(src, start, prevind(src, pos - 1))))
+  end
+  return groups
+end
+
 function bib_citation(com, _)
-  keys = strip.(split(Franklin.content(com.braces[1]), ","))
+  raw_arg = Franklin.content(com.braces[1])
+  extra_groups = !occursin("|", raw_arg) && (com.ss isa SubString{String}) ? trailing_brace_groups(com.ss) : String[]
   bibfile = Franklin.locvar("ref")
   page_path = normpath(joinpath(@__DIR__, String(Franklin.locvar(:fd_rpath))))
   page_dir = dirname(page_path)
@@ -188,13 +237,34 @@ function bib_citation(com, _)
   path = normpath(joinpath(root, string(bibfile)))
   isfile(path) || throw(ArgumentError("BibTeX file not found: $path"))
   entries = bibtex_entries(read(path, String))
+
+  # Parse pipe-separated groups from \cite{src1}{50}{src2}{5}, as well as
+  # comma-separated keys like \cite{src1, src2}.
+  parts = vcat(strip.(split(raw_arg, "|")), extra_groups)
+  cite_items = Tuple{String,String}[]
+  page_pattern = r"^\d+(?:\s*[-–,]\s*\d+)*$"
+  for part in parts
+    isempty(part) && continue
+    if occursin(page_pattern, part) && !haskey(entries, part) && !isempty(cite_items)
+      prev_key, prev_page = cite_items[end]
+      cite_items[end] = (prev_key, isempty(prev_page) ? part : prev_page * ", " * part)
+    else
+      for key in strip.(split(part, ","))
+        isempty(key) && continue
+        push!(cite_items, (key, ""))
+      end
+    end
+  end
+
   citations = String[]
-  for key in keys
+  for (key, page) in cite_items
     haskey(entries, key) || throw(ArgumentError("Citation key '$key' not found in $bibfile"))
     author, _ = bib_authors(entries[key])
     year = get(entries[key], "year", "n.d.")
-    push!(citations, "<span data-bib-key=\"$(base64encode(key))\" data-bib-entry=\"$(base64encode(bib_apa_entry(key, entries[key])))\">$(html_escape(author)), $(html_escape(year))</span>")
+    label = "$(html_escape(author)), $(html_escape(year))" * (isempty(page) ? "" : ", p. $(html_escape(page))")
+    push!(citations, "<span data-bib-key=\"$(base64encode(key))\" data-bib-entry=\"$(base64encode(bib_apa_entry(key, entries[key])))\">$(label)</span>")
   end
+  consume_attr = isempty(extra_groups) ? "" : "<span data-bib-consume=\"$(length(extra_groups))\"></span>"
   preview_script = raw"""
   <script>(function(){
     if (window.__bibReferenceListInstalled) return;
@@ -227,6 +297,46 @@ function bib_citation(com, _)
         }
         marker.outerHTML = '<a class="citation" href="#' + referenceId(key) + '">' + label + '</a>';
       });
+      Array.from(document.querySelectorAll('.franklin-content span[data-bib-consume]')).forEach(function(consume){
+        var count = parseInt(consume.getAttribute('data-bib-consume') || '0', 10);
+        var node = consume.nextSibling;
+        consume.parentNode.removeChild(consume);
+        while (node && node.nodeType === Node.ELEMENT_NODE && node.tagName === 'SCRIPT' && node.textContent.indexOf('__bibReferenceListInstalled') >= 0) {
+          node = node.nextSibling;
+        }
+        var consumed = 0;
+        var inGroup = false;
+        while (node && consumed < count) {
+          var next = node.nextSibling;
+          if (node.nodeType === Node.TEXT_NODE) {
+            var text = node.textContent;
+            var i = 0;
+            var out = '';
+            while (i < text.length && consumed < count) {
+              var ch = text[i];
+              if (!inGroup) {
+                if (ch === '{') {
+                  inGroup = true;
+                } else if (!/\s/.test(ch)) {
+                  out += text.slice(i);
+                  break;
+                }
+              } else if (ch === '}') {
+                inGroup = false;
+                consumed++;
+              }
+              i++;
+            }
+            if (consumed >= count && i < text.length) out += text.slice(i);
+            node.textContent = out;
+          } else if (inGroup) {
+            node.parentNode.removeChild(node);
+          } else {
+            break;
+          }
+          node = next;
+        }
+      });
       if (!entries.size || document.querySelector('.reference-list')) return;
       var section = document.createElement('section');
       section.className = 'reference-list';
@@ -255,7 +365,7 @@ function bib_citation(com, _)
     else renderBibReferences();
   })();</script>
   """
-  return "(" * join(citations, "; ") * ")" * preview_script
+  return "(" * join(citations, "; ") * ")" * consume_attr * preview_script
 end
 
 @eval Franklin function lx_cite(com::LxCom, lxdefs)
@@ -892,7 +1002,7 @@ function lx_includemd(com, _)
     if !isempty(cur_p)
         Franklin.register_md_dependency(cur_p, rpath)
     end
-    content = read(fpath, String)
+    content = normalize_multi_cite(read(fpath, String))
     return replace(content, r"\\juliacode\{([^}]+)\}" => m -> begin
         source_path = strip(match(r"\\juliacode\{([^}]+)\}", m).captures[1])
         source_file = isabspath(source_path) ? source_path : joinpath(Franklin.path(:folder), source_path)
@@ -970,7 +1080,7 @@ function hfun_include_md(params)
     if !isempty(cur_p)
         Franklin.register_md_dependency(cur_p, rpath)
     end
-    content = read(fpath, String)
+    content = normalize_multi_cite(read(fpath, String))
     return fd2html(content, internal=true)
 end
 

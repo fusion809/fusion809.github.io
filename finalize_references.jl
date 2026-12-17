@@ -183,6 +183,16 @@ function append_reference_lists(site_dir, output_names)
         captures = match(page_locator, matched).captures
         captures[1] * captures[2] * ", p. " * strip(captures[4]) * captures[3]
       end)
+      html = replace(html, r"<span data-bib-consume=\"(\d+)\"></span>((?:\s*(?:&#123;|\{)[\s\S]*?(?:&#125;|\}))+)" => matched -> begin
+        m = match(r"^<span data-bib-consume=\"(\d+)\"></span>([\s\S]*)$", matched)
+        n = parse(Int, m.captures[1])
+        rest = m.captures[2]
+        for _ in 1:n
+          rest = replace(rest, r"^\s*(?:&#123;|\{)[\s\S]*?(?:&#125;|\})" => ""; count=1)
+        end
+        return rest
+      end)
+      html = replace(html, r"<span data-bib-consume=\"\d+\"></span>" => "")
 
       sorted = sort(collect(cited); by=pair -> lowercase(strip(replace(last(pair), r"<[^>]+>" => ""))))
       items = join("<li id=\"$(reference_id(first(pair)))\" style=\"padding-left:2em;text-indent:-2em;\">" * last(pair) * "</li>" for pair in sorted)
