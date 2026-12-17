@@ -305,7 +305,10 @@ x &= \pm sqrt{10}.
 \mathrm{Area} &= \sum_{i=1}^n f\left(a+\dfrac{(b-a)i}{n}\right) \dfrac{b-a}{n}. 
 \end{aligned}\]</div> If we wanted a perfect approximation to the area we would have to take the limit as \(n\) approaches infinity, as in this case we would be using an infinite number of infinitesimal rectangles. In this limit, our sum becomes an integral, denoted by an elongated S, \(\int\).  Specifically, we denote this limited sum as: <div class="nonumber">\[\begin{aligned}
 \mathrm{Area} &= \int_a^b f(x) dx 
-\end{aligned}\]</div> I should say that if the area is above the \(x\)-axis, the integral will be positive; if it is below the \(x\)-axis, the integral will be negative. How do we calculate this integral in practice? We use a process called antidifferentiation. See, derivatives and integrals are actually exact opposites to each other. So to integrate a function, we merely need to antidifferentiate it and evaluated the difference between its value at our bounds &#40;\(x=a\) and \(x=b\) for the above integral&#41;. We denote this process as: <div class="nonumber">\[\begin{aligned}
+\end{aligned}\]</div> I should say that if the area is above the \(x\)-axis, the integral will be positive; if it is below the \(x\)-axis, the integral will be negative. How do we calculate this integral in practice? We use a process called antidifferentiation. See, derivatives and integrals are actually exact opposites to each other. Hence: <div class="nonumber">\[\begin{aligned}
+\int_a^b f'(x) dx &= f(b)-f(a). 
+\end{aligned}\]</div> This is known as the fundamental theorem of calculus.</p>
+<p>So to integrate a function, we merely need to antidifferentiate it and evaluate the difference between its value at our bounds &#40;\(x=a\) and \(x=b\) for the above integral&#41;. We denote this process as: <div class="nonumber">\[\begin{aligned}
 \int_a^b f(x) dx &= \left[F(x)\right]_a^b  \\
 &= F(b)-F(a). 
 \end{aligned}\]</div> Where \(F(x)\) is the antiderivative of \(f(x)\). As antidifferentiation is the opposite process to differentiation: <div class="nonumber">\[\begin{aligned}
@@ -1263,11 +1266,27 @@ v_1 & v_2 & v_3
 \end{aligned}\]</div></p>
 <h4 id="integral_theorems"><a href="#integral_theorems" class="header-anchor">Integral theorems</a></h4>
 <p>There are several theorems involving integrals of vector quantities and vector products. For instance: <div class="nonumber">\[\begin{aligned}
-\int\int \int_V \nabla \cdot \mathbf{F} dV &= \int\int_{S} \mathbf{F} \cdot d\mathbf{S}. 
+\iiint_V \nabla \cdot \mathbf{F} dV &= \iint_{S} \mathbf{F} \cdot d\mathbf{S}. 
 \end{aligned}\]</div> Is known as the divergence theorem. Where \(S\) is the surface of our object, \(V\) is the volume of our object and \(\mathbf{F}\) is our vector field. It equates the volume integral of the divergence of a vector field to the flux of the field through the boundary of the volume. </p>
-<p>The stokes theorem states that: <div class="nonumber">\[\begin{aligned}
-\int\int_S (\nabla \times \mathbf{F}) \cdot d\mathbf{S} &= \oint_C \mathbf{F} \cdot d\mathbf{r}. 
-\end{aligned}\]</div> Where \(S\) is a surface and \(C\) is its boundary.  <h2 id="newtons_method"><a href="#newtons_method" class="header-anchor">Newton&#39;s method</a></h2></p>
+<p>Stokes&#39; theorem states that: <div class="nonumber">\[\begin{aligned}
+\iint_S (\nabla \times \mathbf{F}) \cdot d\mathbf{S} &= \oint_C \mathbf{F} \cdot d\mathbf{r}. 
+\end{aligned}\]</div> Where \(S\) is a surface and \(C\) is a boundary curve oriented counterclockwise. The vector \(d\mathbf{S}\) is perpendicular to the surface and points outward. </p>
+<p>Green&#39;s theorem states that: <div class="nonumber">\[\begin{aligned}
+\oint_C Pdx + Qdy = \iint_R \left(\dfrac{\partial Q}{\partial x} - \dfrac{\partial P}{\partial y}\right)dA. 
+\end{aligned}\]</div> Where \(R\) is the region in the \(xy\)-plane that is enclosed by the curve \(C\). \(C\) is oriented counterclockwise.</p>
+<p>Say we wanted to integrate \(P=x^3\) and \(Q=y^2\) around a single in the \(xy\) plane that is centred at the origin with radius 3. Then \(x=3\cos{t}\), \(dx=-3\sin{t} dt\), \(y=3\sin{t}\) and \(dy=3\cos{t}dt\) and \(t\in [0,2\pi]\). Then: <div class="nonumber">\[\begin{aligned}
+\oint_C Pdx + Qdy &= \int_0^{2\pi} (3\cos{t})^3 \cdot -3\sin{t} dt + (3\sin{t})^2 \cdot 3\cos{t} dt  \\
+&= \int_0^{2\pi} -81\cos^3{t}\sin{t} + 27\sin^2{t}\cos{t} dt. 
+\end{aligned}\]</div> Via integration by substitution we obtain: <div class="nonumber">\[\begin{aligned}
+\oint_C Pdx + Qdy &= \left[\dfrac{81}{4} \cos^4{t} + \dfrac{27}{3}\sin^3{t}\right]_0^{2\pi}  \\
+&= 0. 
+\end{aligned}\]</div> The area integral we would instead tackle using polar coordinates. \(dA=rdrd\theta\). \(\dfrac{\partial Q}{\partial x}=0\) and \(\dfrac{\partial P}{\partial y} = 0\). \(x=r\cos{\theta}\) and \(y=r\sin{\theta}\): <div class="nonumber">\[\begin{aligned}
+\iint_R \left(\dfrac{\partial Q}{\partial x} - \dfrac{\partial P}{\partial y}\right)dA &= \int_0^{2\pi} \int_{0}^3 \left(0 - 0\right) rdrd\theta  \\
+&= 0. 
+\end{aligned}\]</div></p>
+<p>The gradient theorem states that: <div class="nonumber">\[\begin{aligned}
+\int_C \nabla f \cdot d\mathbf{r} &= f(\mathbf{r}_2) - f(\mathbf{r}_1). 
+\end{aligned}\]</div> Where \(\mathbf{r}_1\) is the starting point of the curve and \(\mathbf{r}_2\) is the end point of the curve. This is essentially the line integral equivalent of the fundamental theorem of calculus. <h2 id="newtons_method"><a href="#newtons_method" class="header-anchor">Newton&#39;s method</a></h2></p>
 <p>Given we do later cover the <a href="#newton-kantorovich_method">Newton-Kantorovich method</a>, which is closely related to Newton&#39;s method, I thought I should probably cover Newton&#39;s method here. Newton&#39;s method, which is also known as the Newton-Raphson method, is a method for solving nonlinear algebraic equations, including systems of nonlinear algebraic equations. For instance, say we wanted to solve: <div class="nonumber">\[\begin{aligned}
 x = \cos^2{x}. 
 \end{aligned}\]</div> Then Newton&#39;s method would provide us a way to do so. Newton&#39;s method essentially finds the root of a function by looking at where its tangent line intersects the \(x\) axis. Another way to think about it is that it uses the first two terms &#40;the constant term and the linear term&#41; of the function&#39;s Taylor series to determine its \(x\) intercept.</p>
