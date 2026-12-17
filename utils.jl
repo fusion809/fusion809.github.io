@@ -1793,7 +1793,7 @@ end)
         display = (mo.match == "\\[")
         ms = subs(hs, nextind(hs, mo.offset + 1), prevind(hs, mc.offset))
         write(jsbuffer, """
-            var html = katex.renderToString("$(escape_string(ms))", {displayMode: $display, throwOnError: false})
+            var html = katex.renderToString("$(escape_string(ms))", {displayMode: $display, throwOnError: false, output: "html"})
             console.log(html)
             """)
         i == length(matches)-1 || write(jsbuffer, """\nconsole.log("$splitter")\n""")
