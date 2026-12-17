@@ -1809,7 +1809,11 @@ end
     try
         write(io, take!(jsbuffer))
         close(io)
-        run(pipeline(`$(NODE()) $script_path`, stdout=outbuffer))
+        node_modules = joinpath(pwd(), "node_modules")
+        existing_node_path = get(ENV, "NODE_PATH", "")
+        node_path = isempty(existing_node_path) ? node_modules : node_modules * ":" * existing_node_path
+        cmd = addenv(`$(NODE()) $script_path`, "NODE_PATH" => node_path)
+        run(pipeline(cmd, stdout=outbuffer))
     finally
         isopen(io) && close(io)
         rm(script_path; force=true)
