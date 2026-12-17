@@ -15,7 +15,3 @@ Matrices are very important in physics and mathematics. In fact, the first formu
 \includemd{fidello/02-prereq/h-matrix/viii-determinant.md}
 \includemd{fidello/02-prereq/h-matrix/viv-eigenvectors.md}
 \includemd{fidello/02-prereq/h-matrix/x-transpose.md}
-
----
-
-← [Kronecker delta](/fidello/02-prereq/g-kronecker-delta/) | [Prerequisite mathematics](/fidello/02-prereq/) | [Vectors](/fidello/02-prereq/i-vector/) →

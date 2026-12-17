@@ -23,7 +23,3 @@ After we write our solution as Equation \eqref{spectral}, we discretize our grid
 \includemd{fidello/03-de/e-spectral/viv1-collocation.md}
 \includemd{fidello/03-de/e-spectral/viv2-galerkin.md}
 \includemd{fidello/03-de/e-spectral/x-eigenvalue.md}
-
----
-
-← [Finite difference method](/fidello/03-de/d-findiff/) | [Differential equations](/fidello/03-de/) | [Fourier transform](/fidello/03-de/f-fourier/) →

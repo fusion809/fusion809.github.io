@@ -1001,9 +1001,22 @@ The path is relative to the site root folder.
 Usage in a `.md` file:
     \\includemd{LFS/_motivations.md}
 """
-function hfun_fidello_chapters()
+function _fidello_extract_title(content::AbstractString, fallback::AbstractString)
+    tm = match(r"(?m)^\s*@def\s+title\s*=\s*\"([^\"]+)\"", content)
+    if !isnothing(tm)
+        return replace(tm.captures[1], r"(?:\s+[—–-]\s+[^—–-]+)*\s+[—–-]\s+Fidello$" => "")
+    end
+    hm = match(r"(?m)^\s*#+\s+(.+?)\s*$", content)
+    if !isnothing(hm)
+        return replace(strip(hm.captures[1]), r"\$([^$]+)\$" => s"\\(\1\\)")
+    end
+    return fallback
+end
+
+function _fidello_chapters_list()
     fidello_dir = joinpath(Franklin.path(:folder), "fidello")
-    chapters = Tuple{Int,String,String}[]
+    chapters = Tuple{Int,String,String,String}[]
+    isdir(fidello_dir) || return chapters
     for entry in readdir(fidello_dir)
         m = match(r"^(\d+)-(.+)$", entry)
         isnothing(m) && continue
@@ -1022,20 +1035,17 @@ function hfun_fidello_chapters()
         end
         content = read(md_path, String)
         isempty(strip(content)) && continue
-        tm = match(r"(?m)^\s*@def\s+title\s*=\s*\"([^\"]+)\"", content)
-        title = isnothing(tm) ? entry : replace(tm.captures[1], r"\s+[—–-]\s+Fidello$" => "")
-        push!(chapters, (num, title, url))
+        title = _fidello_extract_title(content, entry)
+        push!(chapters, (num, entry, title, url))
     end
     sort!(chapters; by=first)
-    items = join("  <li><a href=\"$(html_escape(url))\">$(html_escape(title))</a></li>\n" for (_, title, url) in chapters)
-    return "<ol>\n$(items)</ol>"
+    return chapters
 end
 
-function hfun_fidello_sections(params)
-    rel_dir = isempty(params) ? "fidello/03-de" : strip(params[1], '/')
+function _fidello_sections_list(rel_dir::AbstractString)
     base_dir = joinpath(Franklin.path(:folder), rel_dir)
-    isdir(base_dir) || return ""
     sections = Tuple{String,String,String}[]
+    isdir(base_dir) || return sections
     for entry in sort(readdir(base_dir))
         m = match(r"^([a-z]+)-(.+)$", entry)
         isnothing(m) && continue
@@ -1054,12 +1064,72 @@ function hfun_fidello_sections(params)
         end
         content = read(md_path, String)
         isempty(strip(content)) && continue
-        tm = match(r"(?m)^\s*@def\s+title\s*=\s*\"([^\"]+)\"", content)
-        title = isnothing(tm) ? entry : replace(tm.captures[1], r"(?:\s+[—–-]\s+[^—–-]+)*\s+[—–-]\s+Fidello$" => "")
+        title = _fidello_extract_title(content, entry)
         push!(sections, (entry, title, url))
     end
+    return sections
+end
+
+function hfun_fidello_chapters()
+    chapters = _fidello_chapters_list()
+    items = join("  <li><a href=\"$(html_escape(url))\">$(html_escape(title))</a></li>\n" for (_, _, title, url) in chapters)
+    return "<ol>\n$(items)</ol>"
+end
+
+function hfun_fidello_sections(params)
+    rel_dir = isempty(params) ? "fidello/03-de" : strip(params[1], '/')
+    sections = _fidello_sections_list(rel_dir)
     items = join("  <li><a href=\"$(html_escape(url))\">$(html_escape(title))</a></li>\n" for (_, title, url) in sections)
     return "<ol>\n$(items)</ol>"
+end
+
+function hfun_fidello_nav()
+    cur_url = string(something(Franklin.locvar(:fd_url), ""))
+    startswith(cur_url, "/") || (cur_url = "/" * cur_url)
+    cur_url = replace(cur_url, r"/index\.html$" => "/")
+    endswith(cur_url, "/") || (cur_url *= "/")
+    startswith(cur_url, "/fidello/") || return ""
+    cur_url == "/fidello/" && return ""
+    chapters = _fidello_chapters_list()
+    isempty(chapters) && return ""
+
+    cidx = findfirst(c -> c[4] == cur_url, chapters)
+    if !isnothing(cidx)
+        prev_html = cidx == 1 ?
+            "← <a href=\"/fidello/\">Introduction</a>" :
+            "← <a href=\"$(html_escape(chapters[cidx-1][4]))\">$(html_escape(chapters[cidx-1][3]))</a>"
+        mid_html = "<a href=\"/fidello/\">Table of contents</a>"
+        next_html = cidx == length(chapters) ? "" :
+            " | <a href=\"$(html_escape(chapters[cidx+1][4]))\">$(html_escape(chapters[cidx+1][3]))</a> →"
+        return "<hr />\n<p>$(prev_html) | $(mid_html)$(next_html)</p>"
+    end
+
+    parts = split(strip(cur_url, '/'), '/')
+    if length(parts) == 3 && parts[1] == "fidello"
+        chap_entry = parts[2]
+        pcidx = findfirst(c -> c[2] == chap_entry, chapters)
+        if !isnothing(pcidx)
+            sections = _fidello_sections_list("fidello/$(chap_entry)")
+            sidx = findfirst(s -> s[3] == cur_url, sections)
+            if !isnothing(sidx)
+                chap_title = chapters[pcidx][3]
+                chap_url = chapters[pcidx][4]
+                prev_html = sidx == 1 ?
+                    "← <a href=\"$(html_escape(chap_url))\">$(html_escape(chap_title))</a>" :
+                    "← <a href=\"$(html_escape(sections[sidx-1][3]))\">$(html_escape(sections[sidx-1][2]))</a>"
+                mid_html = "<a href=\"$(html_escape(chap_url))\">$(html_escape(chap_title))</a>"
+                next_html = if sidx < length(sections)
+                    " | <a href=\"$(html_escape(sections[sidx+1][3]))\">$(html_escape(sections[sidx+1][2]))</a> →"
+                elseif pcidx < length(chapters)
+                    " | <a href=\"$(html_escape(chapters[pcidx+1][4]))\">$(html_escape(chapters[pcidx+1][3]))</a> →"
+                else
+                    ""
+                end
+                return "<hr />\n<p>$(prev_html) | $(mid_html)$(next_html)</p>"
+            end
+        end
+    end
+    return ""
 end
 
 function lx_includemd(com, _)
@@ -2031,6 +2101,32 @@ Core.eval(Franklin, quote
 
         max_md_mtime = isempty(watched_files.md) ? 0.0 : maximum(values(watched_files.md))
         if max_md_mtime > _fd_loop_last_crossref_mtime[]
+            prev_mtime = _fd_loop_last_crossref_mtime[]
+            index_pages_to_rebuild = Set{Pair{String,String}}()
+            fidello_root = joinpath(path(:folder), "fidello")
+            for (fpair, t) in watched_files.md
+                t > prev_mtime || continue
+                inp = replace(joinpath(fpair...), "\\" => "/")
+                occursin("/fidello/", inp) || continue
+                parent_dir = dirname(fpair.first)
+                if startswith(fpair.first, fidello_root) && isfile(joinpath(fpair.first, "index.md")) && fpair.second != "index.md"
+                    push!(index_pages_to_rebuild, fpair.first => "index.md")
+                elseif startswith(parent_dir, fidello_root) && isfile(joinpath(parent_dir, "index.md"))
+                    push!(index_pages_to_rebuild, parent_dir => "index.md")
+                end
+                if isfile(joinpath(fidello_root, "index.md")) && fpair != (fidello_root => "index.md")
+                    push!(index_pages_to_rebuild, fidello_root => "index.md")
+                end
+            end
+            if !isempty(index_pages_to_rebuild)
+                layout = path(:layout)
+                head   = read(joinpath(layout, "head.html"),      String)
+                pgfoot = read(joinpath(layout, "page_foot.html"), String)
+                foot   = read(joinpath(layout, "foot.html"),      String)
+                for idx_pair in index_pages_to_rebuild
+                    process_file(:md, idx_pair, head, pgfoot, foot, 0.0)
+                end
+            end
             _resolve_fidello_cross_refs_live!(path(:site))
             _fd_loop_last_crossref_mtime[] = max_md_mtime
         end

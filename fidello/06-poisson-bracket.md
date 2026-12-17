@@ -54,8 +54,3 @@ In quantum mechanics, there is a similar construct called the commutator. Say, w
 \begin{align*}
 [\hat{A}, \hat{B}] &= \hat{A}\hat{B} - \hat{B}\hat{A}.
 \end{align*}
-
-
----
-
-← [Hamiltonian mechanics](/fidello/05-hamiltonian/) | [Table of contents](/fidello/) | [Noether's theorem](/fidello/07-noethers-theorem/) →

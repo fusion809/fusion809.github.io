@@ -20,7 +20,3 @@
 | $\hat{\mathbf{v}}$    | Unit vector v.                |
 | $\mathbf{v}$          | Vector v.                     |
 | $\therefore$          | Therefore.                    |
-
----
-
-← [Prerequisite mathematics](/fidello/02-prereq/) | [Prerequisite mathematics](/fidello/02-prereq/) | [Single-variable calculus](/fidello/02-prereq/b-singvar-calc/) →

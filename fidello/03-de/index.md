@@ -21,7 +21,3 @@ Other conditions are possible, too. For instance, boundary conditions could also
 # Sections
 
 {{fidello_sections fidello/03-de}}
-
----
-
-← [Prerequisite mathematics](/fidello/02-prereq/) | [Table of contents](/fidello/) | [Lagrangian mechanics](/fidello/04-lagrangian/) →

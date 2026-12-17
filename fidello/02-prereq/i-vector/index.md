@@ -55,7 +55,3 @@ It produces a vector that is perpendicular to both $\mathbf{a}$ and $\mathbf{b}$
 \includemd{fidello/02-prereq/i-vector/iii2-stokes.md}
 \includemd{fidello/02-prereq/i-vector/iii3-greens.md}
 \includemd{fidello/02-prereq/i-vector/iii4-grad.md}
-
----
-
-← [Matrices](/fidello/02-prereq/h-matrix/) | [Prerequisite mathematics](/fidello/02-prereq/) | [Newton's method](/fidello/02-prereq/j-newton-method/) →

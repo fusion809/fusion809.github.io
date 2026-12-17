@@ -16,7 +16,3 @@ This approach to mechanics actually lead directly to the Schrödinger equation. 
 
 \toc
 \includemd{fidello/08-hjacobi/a-simple-pendulum.md}
-
----
-
-← [Noether's theorem](/fidello/07-noethers-theorem/) | [Table of contents](/fidello/) | [Electromagnetism and Maxwell's equations](/fidello/09-maxwell/) →

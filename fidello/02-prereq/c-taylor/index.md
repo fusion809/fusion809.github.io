@@ -27,7 +27,3 @@ There are exceptions where Taylor series do not accurately compute the function 
 \includemd{fidello/02-prereq/c-taylor/i2-cosx.md}
 \includemd{fidello/02-prereq/c-taylor/i3-lnx+1.md}
 \includemd{fidello/02-prereq/c-taylor/ii-conclusion.md}
-
----
-
-← [Single-variable calculus](/fidello/02-prereq/b-singvar-calc/) | [Prerequisite mathematics](/fidello/02-prereq/) | [Complex numbers](/fidello/02-prereq/d-complex/) →

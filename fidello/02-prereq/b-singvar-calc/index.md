@@ -17,7 +17,3 @@ To understand this article, you need to be familiar with single-variable calculu
 \includemd{fidello/02-prereq/b-singvar-calc/v1-example.md}
 \includemd{fidello/02-prereq/b-singvar-calc/v2-substitution.md}
 \includemd{fidello/02-prereq/b-singvar-calc/v3-parts.md}
-
----
-
-← [Mathematical symbols](/fidello/02-prereq/a-symbols/) | [Prerequisite mathematics](/fidello/02-prereq/) | [Maclaurin and Taylor series](/fidello/02-prereq/c-taylor/) →

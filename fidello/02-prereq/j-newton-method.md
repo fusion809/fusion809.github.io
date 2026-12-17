@@ -141,7 +141,3 @@ Hence $x\in [-3,3]$ and $y\in [-3,3]$. $x+y>0$ due to the logarithm in the first
 \output{./code/newtonsystem}
 
 As we can see above, $x=2$ and $y=\sqrt{5}$ were actually pretty poor first guesses, but our solution still luckily converged. 
-
----
-
-← [Vectors](/fidello/02-prereq/i-vector/) | [Prerequisite mathematics](/fidello/02-prereq/) | [Tensors](/fidello/02-prereq/k-tensor/) →

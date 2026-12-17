@@ -10,7 +10,3 @@ For instance, for the product $\displaystyle \prod_{i=1}^n 2i-1$ we would multip
 &= 1 \times 3 \times 5 \\
 &= 15.
 \end{align*}
-
----
-
-← [Partial derivatives](/fidello/02-prereq/e-partdiff/) | [Prerequisite mathematics](/fidello/02-prereq/) | [Kronecker delta](/fidello/02-prereq/g-kronecker-delta/) →

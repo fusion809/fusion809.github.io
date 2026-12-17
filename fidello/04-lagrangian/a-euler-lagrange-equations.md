@@ -1,4 +1,7 @@
-# Euler-Lagrange equations
+@def hassim=false;
+@def title="Euler-Lagrange equations — Lagrangian mechanics — Fidello"
+@def mintoclevel=1
+
 When there are no non-conservative forces, the equations of motion can be derived by first determining our system's Lagrangian and then applying a set of partial differential equations known as the Euler-Lagrange equations to this Lagrangian. The Euler-Lagrange equations are:
 \begin{align}
     \hspace{4cm}\dfrac{d}{dt} \dfrac{\partial L}{\partial \dot{q}_i} - \dfrac{\partial L}{\partial q_i} &= 0, \hspace{2cm} i\in \{1,2,3,...,n\}.\label{ELE}

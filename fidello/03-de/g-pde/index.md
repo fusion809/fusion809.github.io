@@ -8,7 +8,3 @@ The methods for numerically integrating partial differential equations (PDEs) te
 \includemd{fidello/03-de/g-pde/i-heat-equation.md}
 \includemd{fidello/03-de/g-pde/i1-findiff.md}
 \includemd{fidello/03-de/g-pde/i2-chebyshev.md}
-
----
-
-← [Fourier transform](/fidello/03-de/f-fourier/) | [Differential equations](/fidello/03-de/) | [Newton-Kantorovich method](/fidello/03-de/h-newton-kantorovich/) →

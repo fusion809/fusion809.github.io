@@ -18,7 +18,3 @@ Quantum field theory focuses on quantum fields, such as those pertaining to elec
 \includemd{fidello/10-connect/cii-path-integral-formulation.md}
 \includemd{fidello/10-connect/ciii-operator-formalism.md}
 \includemd{fidello/10-connect/d-quantum-field-theory.md}
-
----
-
-← [Electromagnetism and Maxwell's equations](/fidello/09-maxwell/) | [Table of contents](/fidello/)

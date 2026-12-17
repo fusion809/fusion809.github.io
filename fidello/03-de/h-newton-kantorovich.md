@@ -123,7 +123,3 @@ Code Listing \coderef{newtonkantorovich} displays the code we used to implement 
 \figure{newtonkantorovichplot}{right}{600px}{/pendulum_theta.svg}{Newton-Kantorovich solution to the simple pendulum equation.}
 
 In this example, we used our knowledge of the problem to determine a viable initial guess. We often do not have this luxury and in this event, we will need to rely on another method. When we have an initial value problem like we did in this case, we can use a method such as Runge-Kutta fourth-order method to provide this initial guess. Alternatively, if we do not have initial conditions but instead have boundary or other conditions, we can try to approximate the corresponding initial conditions and then apply these initial value problem solving methods to get our initial guess. Sometimes we can get away with using a solution to our differential equation that is based on its Taylor series (e.g. Equation \eqref{MaclaurinSimpPen} for the simple pendulum) as our initial guess. 
-
----
-
-← [Numerical solution methods for partial differential equations](/fidello/03-de/g-pde/) | [Differential equations](/fidello/03-de/) | [Lagrangian mechanics](/fidello/04-lagrangian/) →

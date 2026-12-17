@@ -18,7 +18,3 @@ There are several analytic, in other words exact, methods for solving differenti
 \includemd{fidello/03-de/b-analytic/vii-separation-variables.md}
 \includemd{fidello/03-de/b-analytic/vii1-heat.md}
 \includemd{fidello/03-de/b-analytic/vii2-wave.md}
-
----
-
-← [Sturm-Liouville problems](/fidello/03-de/a-sturm-liouville/) | [Differential equations](/fidello/03-de/) | [Numerical methods for initial value problems](/fidello/03-de/c-numeric/) →

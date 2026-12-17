@@ -64,7 +64,3 @@ I should also teach you about complex conjugation. Say we have $z=2+3i$ then its
 
 \toc
 \includemd{fidello/02-prereq/d-complex/i-analysis.md}
-
----
-
-← [Maclaurin and Taylor series](/fidello/02-prereq/c-taylor/) | [Prerequisite mathematics](/fidello/02-prereq/) | [Partial derivatives](/fidello/02-prereq/e-partdiff/) →

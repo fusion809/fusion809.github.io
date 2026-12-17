@@ -10,7 +10,3 @@ Typically for classical mechanical systems, we will have initial value problems,
 \includemd{fidello/03-de/c-numeric/i-eulers.md}
 \includemd{fidello/03-de/c-numeric/ii-runge-kutta.md}
 \includemd{fidello/03-de/c-numeric/iii-runge-kutta-fehlberg.md}
-
----
-
-← [Analytical solution methods](/fidello/03-de/b-analytic/) | [Differential equations](/fidello/03-de/) | [Finite difference method](/fidello/03-de/d-findiff/) →

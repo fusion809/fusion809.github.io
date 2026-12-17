@@ -10,7 +10,3 @@ The Kronecker delta function is a function that takes two indices and returns ze
 \end{cases}.
 \end{align*}
 The indices for the Kronecker delta can also be written as superscripts, or as a mixture of one subscript and one superscript \cite{kay_schaums_1988}{3}.
-
----
-
-← [Product notation](/fidello/02-prereq/f-product-notation/) | [Prerequisite mathematics](/fidello/02-prereq/) | [Matrices](/fidello/02-prereq/h-matrix/) →

@@ -47,7 +47,3 @@ Okay, so that is the long way of finding out partial derivatives. Fortunately, t
 
 \toc
 \includemd{fidello/02-prereq/e-partdiff/i-heat.md}
-
----
-
-← [Complex numbers](/fidello/02-prereq/d-complex/) | [Prerequisite mathematics](/fidello/02-prereq/) | [Product notation](/fidello/02-prereq/f-product-notation/) →

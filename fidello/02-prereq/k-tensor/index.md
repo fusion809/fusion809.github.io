@@ -10,7 +10,3 @@ As previously said, tensors generalize matrices to higher dimensions. Scalars ar
 \includemd{fidello/02-prereq/k-tensor/i2-calc.md}
 \includemd{fidello/02-prereq/k-tensor/ii-einstein.md}
 \includemd{fidello/02-prereq/k-tensor/iii-pos.md}
-
----
-
-← [Newton's method](/fidello/02-prereq/j-newton-method/) | [Prerequisite mathematics](/fidello/02-prereq/) | [Fourier series](/fidello/02-prereq/l-fourier/) →

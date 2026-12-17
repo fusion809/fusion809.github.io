@@ -23,7 +23,3 @@ Its inverse is defined as \cite{trefethen_spectral_2000}{19}:
 f(x_j) &= \dfrac{1}{2\pi} \sum_{k=-n/2+1}^{n/2} \hat{f}_k e^{ikx_j}.
 \end{align*}
 The fast Fourier transform (FFT) is an especially efficient implementation of the discrete Fourier transform. This simply means that when you compute it, say in a programming language like Julia, it runs faster than you might otherwise expect while still returning the correct result. The DFT of the $m$th derivative of $f$ should be $(ik)^m\hat{f}_k$, except when $k=\frac{n}{2}$ and $m$ is odd in which case it would be $0$ \cite{trefethen_spectral_2000}{23}.
-
----
-
-← [Spectral methods](/fidello/03-de/e-spectral/) | [Differential equations](/fidello/03-de/) | [Numerical solution methods for partial differential equations](/fidello/03-de/g-pde/) →

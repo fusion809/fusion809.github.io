@@ -12,7 +12,3 @@ If we call the subject of our ODE, $u(x)$, then what we do is rewrite the deriva
 \includemd{fidello/03-de/d-findiff/i-second-order.md}
 \includemd{fidello/03-de/d-findiff/ii-fourth-order.md}
 \includemd{fidello/03-de/d-findiff/iii-tenth-order.md}
-
----
-
-← [Numerical methods for initial value problems](/fidello/03-de/c-numeric/) | [Differential equations](/fidello/03-de/) | [Spectral methods](/fidello/03-de/e-spectral/) →

@@ -23,7 +23,3 @@ Where $i$ is electric current and $q$ is electric charge.
 
 \toc
 \includemd{fidello/09-maxwell/i-waves.md}
-
----
-
-← [Hamilton-Jacobi equation](/fidello/08-hjacobi/) | [Table of contents](/fidello/) | [Connections](/fidello/10-connect/) →

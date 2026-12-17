@@ -20,7 +20,3 @@ Where:
 \begin{align*}
 c_n &= \dfrac{1}{T} \int_0^T f(x) e^{-\frac{2\pi i nx}{T}} dx.
 \end{align*}
-
----
-
-← [Tensors](/fidello/02-prereq/k-tensor/) | [Prerequisite mathematics](/fidello/02-prereq/) | [Multiple integrals](/fidello/02-prereq/m-multiple-integrals/) →

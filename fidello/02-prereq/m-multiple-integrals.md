@@ -67,7 +67,3 @@ I^2 &= \int_0^{2\pi} \left[ -\frac{e^{-u}}{2} \right]_0^\infty d\theta \\
 &= \pi.
 \end{align*}
 Since $I^2=\pi$, we have $I=\sqrt{\pi}$. We disregarding the negative possibility since the function $e^{-x^2}$ is always positive.
-
----
-
-← [Fourier series](/fidello/02-prereq/l-fourier/) | [Prerequisite mathematics](/fidello/02-prereq/) | [Differential equations](/fidello/03-de/) →

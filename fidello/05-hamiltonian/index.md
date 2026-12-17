@@ -29,7 +29,3 @@ Equations \eqref{Heq1} and \eqref{Heq2} are known as Hamilton's equations.
 \includemd{fidello/05-hamiltonian/di-simple-pendulum.md}
 \includemd{fidello/05-hamiltonian/dii-dampened-pendulum.md}
 \includemd{fidello/05-hamiltonian/diii-projectile-motion.md}
-
----
-
-← [Lagrangian mechanics](/fidello/04-lagrangian/) | [Table of contents](/fidello/) | [Poisson bracket](/fidello/06-poisson-bracket/) →
