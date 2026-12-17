@@ -44,7 +44,8 @@
     </nav>
 
     <!-- Content appended here --><div class="franklin-content"><h1 id="electromagnetism_and_maxwells_equations"><a href="#electromagnetism_and_maxwells_equations" class="header-anchor">Electromagnetism and Maxwell&#39;s equations</a></h1>
-<p>Given I have covered the differential side of vector calculus, I thought I should provide a brief introduction to Maxwell&#39;s equations which utilize divergence and curl.</p>
+<p>Given I have covered the differential side of vector calculus, I thought I should provide a brief introduction to Maxwell&#39;s equations which utilize divergence and curl. In differential vector form, Maxwell&#39;s equations are (<a class="citation" data-bib-key="bmF2ZV9tYXh3ZWxsXzE5OTk=" data-bib-entry="TmF2ZSBDUiAoMTk5OSkuIDxhIGhyZWY9Imh0dHA6Ly9oeXBlcnBoeXNpY3MucGh5LWFzdHIuZ3N1LmVkdS9oYmFzZS9lbGVjdHJpYy9tYXhlcS5odG1sIj48ZW0+TWF4d2VsbCYjMzk7cyBFcXVhdGlvbnM8L2VtPjwvYT4uIEdlb3JnaWEgU3RhdGUgVW5pdmVyc2l0eS4=" href="#reference-6e6176655f6d617877656c6c5f31393939">Nave, 1999</a>)
+:</p>
 <div class="nonumber">\[\begin{aligned}
 \nabla \times \mathbf{E} &= -\frac{\partial \mathbf{B}}{\partial t}  \\
 \nabla \cdot \mathbf{E} &= \frac{\rho}{\varepsilon}  \\
@@ -52,7 +53,16 @@
 \nabla \cdot \mathbf{B} &= 0 
 \end{aligned}\]</div>
 <p>Where \(\mathbf{E}\) is a vector representing the electric field, \(\mathbf{B}\) is a vector representing the magnetic field, \(\mathbf{J}\) is the electric current density vector, \(\rho\) is the electric charge density, \(\varepsilon\) is the dielectric permittivity and \(\mu\) is the magnetic permeability. </p>
-<div class="page-foot">
+<p>In integral form, they are (<a class="citation" data-bib-key="bmF2ZV9tYXh3ZWxsXzE5OTk=" data-bib-entry="TmF2ZSBDUiAoMTk5OSkuIDxhIGhyZWY9Imh0dHA6Ly9oeXBlcnBoeXNpY3MucGh5LWFzdHIuZ3N1LmVkdS9oYmFzZS9lbGVjdHJpYy9tYXhlcS5odG1sIj48ZW0+TWF4d2VsbCYjMzk7cyBFcXVhdGlvbnM8L2VtPjwvYT4uIEdlb3JnaWEgU3RhdGUgVW5pdmVyc2l0eS4=" href="#reference-6e6176655f6d617877656c6c5f31393939">Nave, 1999</a>)
+:</p>
+<div class="nonumber">\[\begin{aligned}
+\oint_S \mathbf{E} \cdot d\mathbf{r} &= -\dfrac{d\phi_B}{dt}  \\
+\iint_S \mathbf{E} \cdot d\mathbf{S} &= \dfrac{q}{\varepsilon}  \\
+\oint_S \mathbf{B} \cdot d\mathbf{r} &= \mu i + \mu \varepsilon \dfrac{\partial}{\partial t} \iint_S \mathbf{E} \cdot d\mathbf{S}  \\
+\iint_S \mathbf{B} \cdot d\mathbf{S} &= 0. 
+\end{aligned}\]</div>
+<p>Where \(i\) is electric current and \(q\) is electric charge.</p>
+<section class="reference-list" aria-labelledby="reference-list-title"><h1 id="reference-list-title">Reference list</h1><ul style="list-style:none;margin:0;padding-left:0;"><li id="reference-6e6176655f6d617877656c6c5f31393939" style="padding-left:2em;text-indent:-2em;">Nave CR (1999). <a href="http://hyperphysics.phy-astr.gsu.edu/hbase/electric/maxeq.html"><em>Maxwell&#39;s Equations</em></a>. Georgia State University.</li></ul></section><div class="page-foot">
   <div class="copyright">
     &copy; Brenton Horne. I do not claim to be infallible, so feel free to open <a href="https://github.com/fusion809/fusion809.github.io/issues/new">issues</a> or <a href="https://github.com/fusion809/fusion809.github.io/pulls">pull requests</a> on GitHub if you notice flaws or things that can be improved. 
 <br/>I favour Oxford spelling, so if you notice I generally use different spelling to Australian spelling, that is probably why.
