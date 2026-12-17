@@ -1,0 +1,2 @@
+### Calculus
+It is important to note that vectors can have functions for their components. Consequently, concepts we know from calculus can be applied to vectors, including differentiation and integration.

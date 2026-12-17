@@ -46,7 +46,14 @@
 \includemd{fidello/02-prereq/h-matrix/viii-determinant.md}
 \includemd{fidello/02-prereq/h-matrix/viv-eigenvectors.md}
 \includemd{fidello/02-prereq/h-matrix/x-transpose.md}
-\includemd{fidello/02-prereq/i-vectors.md}
+\includemd{fidello/02-prereq/i-vector/index.md}
+\includemd{fidello/02-prereq/i-vector/i-calc.md}
+\includemd{fidello/02-prereq/i-vector/ii-diff.md}
+\includemd{fidello/02-prereq/i-vector/iii-int.md}
+\includemd{fidello/02-prereq/i-vector/iii1-div.md}
+\includemd{fidello/02-prereq/i-vector/iii2-stokes.md}
+\includemd{fidello/02-prereq/i-vector/iii3-greens.md}
+\includemd{fidello/02-prereq/i-vector/iii4-grad.md}
 \includemd{fidello/02-prereq/j-newton-method.md}
 \includemd{fidello/02-prereq/k-tensor/index.md}
 \includemd{fidello/02-prereq/k-tensor/i-metric.md}

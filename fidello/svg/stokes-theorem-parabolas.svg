@@ -20,14 +20,14 @@
      inkscape:pagecheckerboard="0"
      inkscape:deskcolor="#d1d1d1"
      inkscape:zoom="0.33469721"
-     inkscape:cx="1939.0661"
-     inkscape:cy="1018.8313"
+     inkscape:cx="1577.5453"
+     inkscape:cy="445.17849"
      inkscape:window-width="1918"
      inkscape:window-height="518"
      inkscape:window-x="0"
      inkscape:window-y="0"
      inkscape:window-maximized="1"
-     inkscape:current-layer="g79" />
+     inkscape:current-layer="g117" />
   <defs
      id="defs1" />
   <g
@@ -1427,6 +1427,19 @@
              stroke-width="3.5"
              stroke-dasharray="none"
              id="path114" />
+          <text
+             xml:space="preserve"
+             style="font-size:40px;font-family:'Liberation Sans';-inkscape-font-specification:'Liberation Sans';writing-mode:lr-tb;direction:ltr;fill:#c74440;fill-opacity:1;stroke:#2d70b3;stroke-width:0.501;stroke-linecap:square;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
+             x="457.39435"
+             y="609.50702"
+             id="text3"><tspan
+               sodipodi:role="line"
+               id="tspan3"
+               style="stroke:#c74440;stroke-width:0.501;stroke-opacity:1;fill:#c74440;fill-opacity:1"
+               x="457.39435"
+               y="609.50702">y=x<tspan
+   style="font-size:65%;baseline-shift:super;stroke:#c74440;stroke-opacity:1;fill:#c74440;fill-opacity:1"
+   id="tspan4">2</tspan></tspan></text>
         </g>
       </g>
       <g
@@ -1462,5 +1475,18 @@
        id="labels-ba347c050b2b4e54" />
     <g
        id="labels-fcd6a373b8224dc4" />
+    <text
+       xml:space="preserve"
+       style="font-size:40px;font-family:'Liberation Sans';-inkscape-font-specification:'Liberation Sans';writing-mode:lr-tb;direction:ltr;fill:#ff00ff;stroke:#2d70b3;stroke-width:0.501;stroke-linecap:square;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
+       x="430.9859"
+       y="196.47888"
+       id="text1"><tspan
+         sodipodi:role="line"
+         id="tspan1"
+         style="fill:#2d70b3;fill-opacity:1;stroke:#2d70b3;stroke-width:0.501;stroke-dasharray:none;stroke-opacity:1"
+         x="430.9859"
+         y="196.47888">y=8-x<tspan
+   style="font-size:65%;baseline-shift:super;fill:#2d70b3;fill-opacity:1;stroke:#2d70b3;stroke-width:0.501;stroke-dasharray:none;stroke-opacity:1"
+   id="tspan2">2</tspan></tspan></text>
   </g>
 </svg>
