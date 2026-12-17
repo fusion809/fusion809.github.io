@@ -44,6 +44,12 @@
     <priority>0.5</priority>
 </url>
 <url>
+    <loc>https://fusion809.github.io/fidello/02-prereq/i-vector/iii1-div/index.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+</url>
+<url>
     <loc>https://fusion809.github.io/complexAnalysis/index.html</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -159,6 +165,12 @@
 </url>
 <url>
     <loc>https://fusion809.github.io/fidello/02-prereq/k-tensor/i2-calc/index.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+</url>
+<url>
+    <loc>https://fusion809.github.io/fidello/02-prereq/i-vector/iii3-greens/index.html</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
@@ -524,6 +536,12 @@
     <priority>0.5</priority>
 </url>
 <url>
+    <loc>https://fusion809.github.io/fidello/02-prereq/i-vector/ii-diff/index.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+</url>
+<url>
     <loc>https://fusion809.github.io/doublePendulum/index.html</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -734,13 +752,13 @@
     <priority>0.5</priority>
 </url>
 <url>
-    <loc>https://fusion809.github.io/fidello/10-connect/cii-path-integral-formulation/index.html</loc>
+    <loc>https://fusion809.github.io/fidello/02-prereq/i-vector/index.html</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
 </url>
 <url>
-    <loc>https://fusion809.github.io/fidello/02-prereq/i-vectors/index.html</loc>
+    <loc>https://fusion809.github.io/fidello/10-connect/cii-path-integral-formulation/index.html</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
@@ -800,6 +818,18 @@
     <priority>0.5</priority>
 </url>
 <url>
+    <loc>https://fusion809.github.io/fidello/02-prereq/i-vector/i-calc/index.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+</url>
+<url>
+    <loc>https://fusion809.github.io/fidello/02-prereq/i-vector/iii4-grad/index.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+</url>
+<url>
     <loc>https://fusion809.github.io/fidello/10-connect/ciii-operator-formalism/index.html</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -825,6 +855,12 @@
 </url>
 <url>
     <loc>https://fusion809.github.io/simplePendulum/wErrorAnalysis/index.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+</url>
+<url>
+    <loc>https://fusion809.github.io/fidello/02-prereq/i-vector/iii2-stokes/index.html</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
@@ -909,6 +945,12 @@
 </url>
 <url>
     <loc>https://fusion809.github.io/Rossler/index.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+</url>
+<url>
+    <loc>https://fusion809.github.io/fidello/02-prereq/i-vector/iii-int/index.html</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
