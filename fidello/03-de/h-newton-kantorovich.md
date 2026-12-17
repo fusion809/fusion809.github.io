@@ -1,4 +1,7 @@
-## Newton-Kantorovich method
+@def hassim=false;
+@def title="Newton-Kantorovich method — Differential equations — Fidello"
+@def mintoclevel=1
+
 When we have a nonlinear differential equation and we apply the finite difference method, finite element method, spectral element method or spectral method to fully discretize it, we obtain a nonlinear system of algebraic equations. Sometimes these systems might be integratable using a leap-frog mechanism such as we saw for the heat equation when we applied the second-orer finite difference method. Likewise, sometimes we can avoid this issue by only discretizing our problem in space. Which may leave us with an ODE system in time that we can integrate using initial value problem integration schemes like RKF45. 
 
 If, however, we are stuck with a nonlinear system of algebraic equations to solve, we could solve this using Newton's method, or alternatively we could first linearize our differential equation to avoid the need to use Newton's method. This linearization approach is called the Newton-Kantorovich method. 
@@ -120,3 +123,7 @@ Code Listing \coderef{newtonkantorovich} displays the code we used to implement 
 \figure{newtonkantorovichplot}{right}{600px}{/pendulum_theta.svg}{Newton-Kantorovich solution to the simple pendulum equation.}
 
 In this example, we used our knowledge of the problem to determine a viable initial guess. We often do not have this luxury and in this event, we will need to rely on another method. When we have an initial value problem like we did in this case, we can use a method such as Runge-Kutta fourth-order method to provide this initial guess. Alternatively, if we do not have initial conditions but instead have boundary or other conditions, we can try to approximate the corresponding initial conditions and then apply these initial value problem solving methods to get our initial guess. Sometimes we can get away with using a solution to our differential equation that is based on its Taylor series (e.g. Equation \eqref{MaclaurinSimpPen} for the simple pendulum) as our initial guess. 
+
+---
+
+← [Numerical solution methods for partial differential equations](/fidello/03-de/g-pde/) | [Differential equations](/fidello/03-de/) | [Lagrangian mechanics](/fidello/04-lagrangian/) →

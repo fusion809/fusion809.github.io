@@ -1,4 +1,4 @@
-### Laplace transform
+# Laplace transform
 The Laplace transform provides a method for converting linear ordinary differential equations into algebraic equations. It is defined as:
 \begin{align*}
 \mathcal{L}(f) &= \int_0^{\infty} f(t) e^{-st} dt.

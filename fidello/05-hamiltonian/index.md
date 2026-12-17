@@ -1,4 +1,7 @@
-# Hamiltonian mechanics
+@def hassim=false;
+@def title="Hamiltonian mechanics — Fidello"
+@def mintoclevel=1
+
 In Hamiltonian mechanics, we can *usually* define the Hamiltonian as:
 \begin{align}
 H &= T + V.\label{H}
@@ -17,3 +20,16 @@ The equations of motion with no non-conservative forces are:
 \dot{q}_i &= \dfrac{\partial H}{\partial p_i}.\label{Heq2}
 \end{align}
 Equations \eqref{Heq1} and \eqref{Heq2} are known as Hamilton's equations.
+
+\toc
+\includemd{fidello/05-hamiltonian/a-derivation.md}
+\includemd{fidello/05-hamiltonian/b-non-conservative-forces.md}
+\includemd{fidello/05-hamiltonian/c-symplectic-integration.md}
+\includemd{fidello/05-hamiltonian/d-examples.md}
+\includemd{fidello/05-hamiltonian/di-simple-pendulum.md}
+\includemd{fidello/05-hamiltonian/dii-dampened-pendulum.md}
+\includemd{fidello/05-hamiltonian/diii-projectile-motion.md}
+
+---
+
+← [Lagrangian mechanics](/fidello/04-lagrangian/) | [Table of contents](/fidello/) | [Poisson bracket](/fidello/06-poisson-bracket/) →

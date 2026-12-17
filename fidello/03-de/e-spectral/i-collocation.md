@@ -1,4 +1,4 @@
-### Collocation method
+# Collocation method
 The simplest spectral method we can use is called the collocation method. It involves writing a matrix equation for $\mathbf{a}$ (a vector containing $a_j$, the series coefficients) by enforcing that the differential equation holds exactly at an equal number of grid points to the number of terms in our series expansion, $n+1$. Then this equation would be:
 \begin{align}
 \mathbf{A}\mathbf{a} &= \mathbf{b}. \label{speca}

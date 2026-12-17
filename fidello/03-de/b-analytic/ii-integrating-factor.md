@@ -1,4 +1,4 @@
-### Integrating factor method
+# Integrating factor method
 Say we have a differential equation of the form:
 \begin{align}
 y'(x) + P(x)y(x) &= Q(x). \label{IntDE}
@@ -8,9 +8,9 @@ Then we can use the integrating factor method, where:
 I(x) &= e^{\int P(x) dx}.
 \end{align*}
 Say we multiply Equation \eqref{IntDE} by $I(x)$:
-\begin{align*}
+\begin{align}
 I(x)y'(x) + I(x)P(x)y(x) &= I(x)Q(x). \label{IntIDE}
-\end{align*}
+\end{align}
 Keeping in mind that $I'(x)=P(x)I(x)$. Then, using product rule of differentiation:
 \begin{align*}
 \dfrac{d}{dx}(I(x)y(x)) &= I(x)y'(x) + I'(x)y(x) \\

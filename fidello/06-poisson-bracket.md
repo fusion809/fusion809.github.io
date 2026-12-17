@@ -1,4 +1,7 @@
-# Poisson brackets
+@def hassim=false;
+@def title="Poisson bracket — Fidello"
+@def mintoclevel=1
+
 Poisson brackets provide us an elegant and powerful way to rewrite Hamilton's equations. If we have $n$ degrees of freedom and two functions $f$ and $g$ that depend on $p_i$ and $q_i$ \cite{cline_152_2026}:
 
 \begin{align}
@@ -46,8 +49,13 @@ This quality makes it unsurprising that Hamilton's equations can be rewritten as
 \dot{p}_k &= \{p_k, H\}. \label{pdotk}
 \end{align}
 
-## Connection to quantum mechanics
+# Connection to quantum mechanics
 In quantum mechanics, there is a similar construct called the commutator. Say, we have two operators $\hat{A}$ and $\hat{B}$, then the commutator is defined as
 \begin{align*}
 [\hat{A}, \hat{B}] &= \hat{A}\hat{B} - \hat{B}\hat{A}.
 \end{align*}
+
+
+---
+
+← [Hamiltonian mechanics](/fidello/05-hamiltonian/) | [Table of contents](/fidello/) | [Noether's theorem](/fidello/07-noethers-theorem/) →

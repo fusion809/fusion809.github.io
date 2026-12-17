@@ -1,4 +1,7 @@
-# Noether's theorem
+@def hassim=false;
+@def title="Noether's theorem — Fidello"
+@def mintoclevel=1
+
 Noether's theorem essentially states that for every continuous symmetry in the Lagrangian, there is a corresponding conservation law. For instance, time translation symmetry of the Lagrangian yields the conservation of energy. To show this, we will assume our Lagrangian does not explicitly depend on $t$. That is, $t$ itself does not appear directly in our Lagrangian. The only time dependence $L$ has on $t$ is through the dependence of $q_i$ and $\dot{q}_i$ on time. If the Lagrangian did explicitly depend on time, we would expect it not to have time translation symmetry. Say we increase time according to the transformation: $t\rightarrow t+dt$ where $dt$ is an infinitesimal change in $t$. 
 
 \begin{align}
@@ -84,3 +87,7 @@ Hence substituting Equation \eqref{H} into Equation \eqref{constE2} yields:
 So we see that Equations \eqref{H} and \eqref{HLeq} are equivalent if and only if potential energy is independent of generalized velocity. We also obtain that the Hamiltonian &mdash; which is the total energy of the system if potential energy is independent of generalized velocity &mdash; does not change when the Lagrangian is time symmetric, hence it is conserved.
 
 I should also mention that the Hamiltonian formulation of Noether's theorem uses Equation \eqref{dfdt}. As if a quantity that does not explictly depend on time commutes with the Hamiltonian under the Poisson bracket, this means it does not change over time and hence is conserved. 
+
+---
+
+← [Poisson bracket](/fidello/06-poisson-bracket/) | [Table of contents](/fidello/) | [Hamilton-Jacobi equation](/fidello/08-hjacobi/) →

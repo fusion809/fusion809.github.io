@@ -1,4 +1,4 @@
-### Determinant
+# Determinant
 Another matrix concept I should probably cover with you is called the determinant. It is a single number value you can obtain from the elements of a square matrix. For a matrix of size $2\times 2$ it is defined as:
 \begin{align*}
 \det\begin{bmatrix}

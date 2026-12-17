@@ -1,4 +1,4 @@
-### Simultaneous equations
+# Simultaneous equations
 We can write a series of linear simultaneous equations using matrices. Specifically, say we wanted to express:
 \begin{align*}
 x + 2y &= 4 \\

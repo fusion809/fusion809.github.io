@@ -1,7 +1,7 @@
-### Rearranging and integrating
+# Rearranging and integrating
 Many especially simple ODEs can be solved by simply rearranging our ODE and integrating where necessary to remove derivatives. 
 
-#### Example: Equation \eqref{firstDE}
+## Example: Equation \eqref{firstDE}
 For Equation \eqref{firstDE}, there would be a few ways we could solve this differential equation. As luckily each of the adjectives we used to describe it implies it should be easy to solve. One option is we could divide both sides by $y$ and integrate on $x$:
 \begin{align*}
 \int \dfrac{\dfrac{dy}{dx}}{y} dx &= \int dx.
@@ -26,7 +26,7 @@ Hence:
 y &= e^x.
 \end{align*}
 
-#### Example: $y''=y$
+## Example: $y''=y$
 This ODE is second-order, so an important first step will be trying to reduce the order of the derivative by one.
 
 \begin{align*}

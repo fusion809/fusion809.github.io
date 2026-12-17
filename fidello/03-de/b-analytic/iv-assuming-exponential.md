@@ -1,4 +1,4 @@
-### Assuming an exponential solution
+# Assuming an exponential solution
 Another method we could use for this sort of ODE is only applicable to ODEs with constant coefficients. That is, ODEs of the form:
 \begin{align*}
 \sum_{i=0}^{n} a_i \dfrac{d^i y}{dx^i} &= 0.

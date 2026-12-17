@@ -1,4 +1,7 @@
-## Partial derivatives
+@def hassim=false;
+@def title="Partial derivatives — Prerequisite mathematics — Fidello"
+@def mintoclevel=1
+
 Partial derivatives are just a straightforward extension of derivatives as you understand them already. The key difference is that they are derivatives of multivariable functions instead of single-variable functions. Further, when you differentiate with respect to one variable, all other variables are kept constant. If you would like to build a graphical image of what the partial derivative is, well recall that the derivative of a single-variable function is just the gradient of that function. Consequently, it is also the gradient of the tangent line to that function. The partial derivative is similar to that. As when we have a function with more than a single independent variable, we have the freedom to choose which variable or variables we wish to determine our function's gradient with respect to. 
 
 If you want to visualize this, imagine a surface defined by $z=f(x,y)$ for example. Because a tangent line is two dimensional and we are in three dimensional space, there can be more than one tangent line to a given point. As when constructing the tangent line, we must answer a question: in which direction do we want our line to be tangential to our surface? It could be tangential in the $x$ direction or the $y$ direction, or even in any arbitrary direction in the $xy$ plane. If we want the tangent line in the $x$ direction, we will need the partial derivative with respect to $x$ to get its gradient, whereas if we want the tangent line in the $y$ direction, we will need the partial derivative with respect to $y$ to get its gradient. More generally, for an arbitrary direction in the $xy$ plane we would use the directional derivative as it is called. 
@@ -41,3 +44,10 @@ Okay, so that is the long way of finding out partial derivatives. Fortunately, t
     \dfrac{\partial f}{\partial x} &= 2y \cdot 2x \\
     &= 4xy.
 \end{align*}
+
+\toc
+\includemd{fidello/02-prereq/e-partdiff/i-heat.md}
+
+---
+
+← [Complex numbers](/fidello/02-prereq/d-complex/) | [Prerequisite mathematics](/fidello/02-prereq/) | [Product notation](/fidello/02-prereq/f-product-notation/) →

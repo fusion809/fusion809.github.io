@@ -1,4 +1,4 @@
-### Functions
+# Functions
 Functions take at least one number as input, say $x$, and return exactly one output number. For instance, if:
 \begin{align*}
 f(x) &= x^2.

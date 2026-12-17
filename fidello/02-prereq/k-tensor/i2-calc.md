@@ -1,4 +1,4 @@
-#### Calculating the metric tensor
+## Calculating the metric tensor
 How do we calculate the metric tensor? Well, if $x^a$ denotes the Cartesian coordinates and $y^a$ denotes the set of coordinates your metric tensor pertains to. Then we calculate the Jacobian matrix where $\mathbf{f}=\mathbf{x}$ and the variables we differentiate $\mathbf{f}$'s components with respect to are $y^a$. That is:
 \begin{align*}
 J_{ab} &= \dfrac{\partial x^a}{\partial y^b}.\\

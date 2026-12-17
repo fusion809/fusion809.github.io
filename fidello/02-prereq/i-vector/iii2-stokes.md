@@ -1,4 +1,4 @@
-#### Stokes' theorem
+## Stokes' theorem
 Stokes' theorem states that \cite{spiegel_schaum_2009}{126}:
 \begin{align*}
 \iint_S (\nabla \times \mathbf{F}) \cdot d\mathbf{S} &= \oint_C \mathbf{F} \cdot d\mathbf{r}.

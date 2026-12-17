@@ -1,4 +1,4 @@
-### Gravitational three-body problem
+## Gravitational three-body problem
 \figure{threebody}{right}{500px}{/fidello/svg/Gravitational_three_body_problem.svg}{Gravitational three-body problem.}
 
 I thought a good example for you would be the gravitational three-body problem. As like the double pendulum problem, it exhibits chaos. Further, it is the premise of a popular scifi Netflix series *3 Body Problem*, which is based on a novel called *Remembrance of Earth's Past*. As you can see in Figure \figref{threebody}, our axes are selected such that the mass $M$ is centred at the origin. Consequently, the central mass does not move on our axes. So only the two other masses contribute to our system's kinetic energy:
@@ -114,7 +114,7 @@ Dividing both sides by $m_2r_2^2$:
 
 Equations \eqref{d2r1}, \eqref{d2r2}, \eqref{d2theta1} and \eqref{d2theta2} cannot be analytically solved, unlike the equations we obtained for the two-body problem. Consequently, we are forced to resort to numerical methods to solve this system. 
 
-#### Simulation
+### Simulation
 Code Listing \coderef{threebody} is Julia code to numerically solve the system for a made-up example of the three-body problem. We assume each of the orbits start out elliptical and $a$ is their semi-major axis and $e$ is their eccentricity. These parts of the initial conditions are:
 \begin{align*}
 a_1 &= 5,\hspace{0.2cm} a_2 &&= 5\\

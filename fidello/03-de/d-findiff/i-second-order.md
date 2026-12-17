@@ -1,4 +1,4 @@
-### Second-order example
+# Second-order example
 For instance, if we had the equation $y''=-y$ and $y(0)=y(2\pi)=1$ (which implies $y(x)=\cos{x}$), we would define $x_0$ as the start of our domain, which for our ODE is $0$. If we divide our domain into $n+1$ equally spaced points then $h=\dfrac{2\pi}{n}$. Hence:
 \begin{align*}
 x_i &= hi \\

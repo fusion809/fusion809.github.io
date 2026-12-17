@@ -1,4 +1,4 @@
-### Example: heat equation
+# Example: heat equation
 Suppose we have the initial and boundary conditions:
 \begin{align*}
 u(x,0) &= 90x(10-x) \\

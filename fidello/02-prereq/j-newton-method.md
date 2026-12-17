@@ -1,4 +1,7 @@
-## Newton's method
+@def hassim=false;
+@def title="Newton's method — Prerequisite mathematics — Fidello"
+@def mintoclevel=1
+
 Given we do later cover the [Newton-Kantorovich method](#newton-kantorovich_method), which is closely related to Newton's method, I thought I should probably cover Newton's method here. Newton's method, which is also known as the Newton-Raphson method, is a method for solving nonlinear algebraic equations, including systems of nonlinear algebraic equations. For instance, say we wanted to solve:
 \begin{align*}
 x = \cos^2{x}.
@@ -138,3 +141,7 @@ Hence $x\in [-3,3]$ and $y\in [-3,3]$. $x+y>0$ due to the logarithm in the first
 \output{./code/newtonsystem}
 
 As we can see above, $x=2$ and $y=\sqrt{5}$ were actually pretty poor first guesses, but our solution still luckily converged. 
+
+---
+
+← [Vectors](/fidello/02-prereq/i-vector/) | [Prerequisite mathematics](/fidello/02-prereq/) | [Tensors](/fidello/02-prereq/k-tensor/) →

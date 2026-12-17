@@ -1,4 +1,4 @@
-#### Integration by parts
+## Integration by parts
 Integration by parts is essentially the integral counterpart to the product rule of differentiation (Equation \eqref{proddiff}). In it, we apply the formula:
 \begin{align*}
 \int u v' dx &= uv - \int u'vdx.

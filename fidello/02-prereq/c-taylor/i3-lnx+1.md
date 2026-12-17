@@ -1,4 +1,4 @@
-#### $\ln{(x+1)}$
+## $\ln{(x+1)}$
 As another example, we will find the Maclaurin series for $\ln{(x+1)}$ so we can see why it only converges well for $|x| < -1$ where $|x|$ is the absolute value of $x$. The first derivative is $\dfrac{1}{x+1}$. Second derivative is $-\dfrac{1}{(x+1)^2}$. Third derivative is $\dfrac{2}{(x+1)^3}$. Fourth derivative is $-\dfrac{6}{(x+1)^4}$. So it seems to me that the pattern is that the numerator is $(-1)^{n-1} (n-1)!$ and the denominator is $(x+1)^n$. Hence:
 \begin{align}
 \dfrac{d^n}{dx^n} \ln{(x+1)} &= \dfrac{(-1)^{n-1}(n-1)!}{(x+1)^n}, \hspace{0.1cm} n \geq 1.

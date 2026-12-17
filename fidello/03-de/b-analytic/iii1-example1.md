@@ -1,4 +1,4 @@
-#### Example: $y'=y$
+## Example: $y'=y$
 Differentiating with respect to $x$ yields:
 \begin{align*}
 y'(x) &= \sum_{n=1}^{\infty} a_n nx^{n-1}.

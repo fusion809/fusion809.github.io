@@ -1,4 +1,4 @@
-### Dampened single pendulum
+## Dampened single pendulum
 In Figure \figref{phaseplot}, we see the orbits for a given set of initial conditions are closed systems. But this is for a conservative system; for non-conservative systems, where the Hamiltonian is not constant, the orbits are not closed systems and instead spiral towards the origin. Say we add Equation \eqref{Qtheta} to the right-hand side of Equation \eqref{pdotthetasimp}. This yields:
 \begin{align}
 \dot{p}_{\theta} &= -\dfrac{\partial H}{\partial \theta} + Q_{\theta} \nonumber \\

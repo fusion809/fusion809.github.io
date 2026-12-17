@@ -1,4 +1,4 @@
-#### Example: find the turning point(s) of $x^4-20x^2+64$ and classify them
+## Example: find the turning point(s) of $x^4-20x^2+64$ and classify them
 Differentiating $x^4-20x^2+64$ requires the application of the power rule and Equation \eqref{addrulediff}. Its derivative should be:
 \begin{align*}
 \dfrac{d}{dx} \left(x^4-20x^2+64\right) &= 4x^3 - 40x \\

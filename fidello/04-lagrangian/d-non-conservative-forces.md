@@ -1,4 +1,4 @@
-## Non-conservative forces
+# Non-conservative forces
 I guess next I should explain how we account for non-conservative forces. Essentially we replace the $0$ in Equations \eqref{ELE} with the generalized force $Q_i$. It is defined as:
 \begin{align}
     Q_i &\stackrel{\text{def}}{=} \sum_{j=1}^m \textbf{F}_j \cdot \dfrac{\partial \textbf{r}_j}{\partial q_i}. \label{Qir}

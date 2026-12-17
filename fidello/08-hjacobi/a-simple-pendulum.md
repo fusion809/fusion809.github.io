@@ -1,4 +1,4 @@
-## Example: simple pendulum
+# Example: simple pendulum
 To see the Hamilton-Jacobi equation in action, let us apply it to the simple pendulum. Replacing $p_{\theta}$ with $\dfrac{\partial S}{\partial \theta}$:
 
 \begin{align*}

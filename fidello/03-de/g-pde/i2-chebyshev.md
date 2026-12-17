@@ -1,4 +1,4 @@
-#### Chebyshev collocation approach
+## Chebyshev collocation approach
 We can also use Chebyshev differentiation matrices to calculate $\dfrac{\partial u}{\partial t}$ and $\dfrac{\partial^2 u}{\partial x^2}$ in terms of grid values and use this to formulate the problem as a matrix problem. A Chebyshev differentiation matrix-based approach to solving this 1D heat equation problem is provided in Code Listing \coderef{chebyshevheat}. Figure \figref{chebyshevheat} shows a surface plot of the solution $u(x,t)$ against $x$ and $t$.
 
 \codelisting{chebyshevheat}{Chebyshev differentiation matrix-based solution to 1D heat equation}{./code/chebyshevheat}{fidello/code/chebyshevheat.jl}

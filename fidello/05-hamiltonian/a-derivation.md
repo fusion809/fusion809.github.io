@@ -1,4 +1,4 @@
-## Derivation
+# Derivation
 We can derive these equations of motion by considering an infinitesimal change to our path and its effect on $H$, which we will denote as $dH$:
 \begin{align}
 dH &= \sum_{i=1}^n d(p_i\dot{q}_i) - dL \label{dH1}\\

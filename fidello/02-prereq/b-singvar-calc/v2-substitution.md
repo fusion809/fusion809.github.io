@@ -1,4 +1,4 @@
-#### Integration by substitution
+## Integration by substitution
 The integral equivalent to Equation \eqref{chaindiff} is called integration by substitution. In it, we attempt to change our variable of integration. Say, for instance, that we have the integral:
 \begin{align*}
 \int e^{\cos{x}} \sin{x} dx.

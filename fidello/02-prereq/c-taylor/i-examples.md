@@ -1,2 +1,2 @@
-### Examples 
+# Examples 
 Now, I know this probably seems pretty abstract to you right now. But let us try to figure out the Maclaurin series for some example functions for which the $n$th derivative is fairly easy to calculate. 

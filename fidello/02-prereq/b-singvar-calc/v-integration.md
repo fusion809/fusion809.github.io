@@ -1,4 +1,4 @@
-### Integration
+# Integration
 Integration provides us a way of calculating the area between the curve of a function $f(x)$ and the $x$-axis over a specified interval $x\in[a,b]$. 
 
 If we do not know how to calculate the area under a specific curve, $f(x)$, we could create several rectangles and put them under our curve and use these rectangles, whose area we can easily calculate as just width times height, to approximate the area under the curve. Say we wish to find the area under $f(x)$ for $x$ between $a$ and $b$, which we can write as $x\in [a,b]$. Say we want to use two rectangles to approximate this area. Then we would have a rectangle from $x=a$ to $x=\dfrac{a+b}{2}$ and another from $x=\dfrac{a+b}{2}$ to $x=b$. Say we select the height of the triangle to match our function exactly at its left side. Hence the first rectangle will have height $f(a)$ and the second will have height $f\left(\dfrac{a+b}{2}\right)$. As for the width of our rectangles, that would be $\dfrac{b-a}{2}$, which is half the width of the interval $[a,b]$. Hence our rectangle area would be:

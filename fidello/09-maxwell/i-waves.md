@@ -1,4 +1,4 @@
-## Electromagnetic waves
+# Electromagnetic waves
 In empty space, $\rho=0$ and $\mathbf{J}=\mathbf{0}$ as there is no electric charge and current. As for $\mu$ and $\varepsilon$ they become $\mu_0$ and $\varepsilon_0$ to represent their counterparts in empty space. Hence our equations become:
 \begin{align}
 \nabla \times \mathbf{E} &= -\frac{\partial \mathbf{B}}{\partial t} \label{curlE}\\

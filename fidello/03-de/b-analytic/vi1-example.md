@@ -1,4 +1,4 @@
-#### Example: $y''-y=\cos{x}$
+## Example: $y''-y=\cos{x}$
 To see the power of this approach, let us consider the equation:
 \begin{align*}
 y'' - y &= \cos{x}.

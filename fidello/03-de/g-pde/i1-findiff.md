@@ -1,4 +1,4 @@
-#### Finite difference method
+## Finite difference method
 Say we used a second-order approximation for the spatial and time derivatives and $u_{i,j}=u(x_i, t_j)$. Let $h_x$ denote the step size in the $x$ direction and $h_t$ denote the step size in the $t$ direction.
 \begin{align*}
 \dfrac{\partial u}{\partial t} \Big|_{x=x_i, t=t_j} &= \dfrac{u_{i,j+1}-u_{i,j-1}}{2h_t} \\

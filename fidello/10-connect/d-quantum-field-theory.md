@@ -1,7 +1,7 @@
-## Quantum field theory
+# Quantum field theory
 Lagrangians, Hamiltonians and actions also appear in quantum field theory, including The Standard Model of particle physics. In fact, if you want to see a dauntingly long and complex Lagrangian, Google The Standard Model Lagrangian.
 
-### Lagrangian field theory
+## Lagrangian field theory
 Lagrangian field theory is an integral part of quantum field theory. In it, we describe fields for particles and waves instead of the position of the components of our system and we write our Lagrangian density in terms of these fields. We will denote our field with $\phi$. The Lagrangian density can be integrated on space to get the Lagrangian. That is, if $L$ is the Lagrangian and $\mathcal{L}$ is the Lagrangian density:
 \begin{align*}
 L &= \int_{\mathbb{R}^3} \mathcal{L}(\phi, \partial_\mu \phi, \mathbf{x}, t) d^3 x.

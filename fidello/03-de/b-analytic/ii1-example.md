@@ -1,4 +1,4 @@
-#### Example: $y''+y'=\cos{x}$
+## Example: $y''+y'=\cos{x}$
 Say we have:
 \begin{align*}
 y'' + y' = \cos{x}.

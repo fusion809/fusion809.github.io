@@ -1,4 +1,4 @@
-#### Example: differentiate $e^x$ from first principles
+## Example: differentiate $e^x$ from first principles
 $f(x)=e^x$ hence $f'(x)$ is:
 \begin{align*}
 f'(x) &= \lim_{h\rightarrow 0} \dfrac{f(x+h)-f(x)}{h} \\

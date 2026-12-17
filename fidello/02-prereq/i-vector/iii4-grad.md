@@ -1,4 +1,4 @@
-#### Gradient theorem
+## Gradient theorem
 The gradient theorem states that:
 \begin{align*}
 \int_C \nabla f \cdot d\mathbf{r} &= f(\mathbf{r}_2) - f(\mathbf{r}_1).

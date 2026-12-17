@@ -1,4 +1,4 @@
-#### Green's theorem
+## Green's theorem
 Green's theorem states that \cite{spiegel_schaum_2009}{127}:
 \begin{align*}
 \oint_C Pdx + Qdy = \iint_R \left(\dfrac{\partial Q}{\partial x} - \dfrac{\partial P}{\partial y}\right)dA.

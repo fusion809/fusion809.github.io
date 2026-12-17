@@ -1,4 +1,4 @@
-#### Example: heat equation in 1D
+## Example: heat equation in 1D
 Say we had the heat equation, Equation \eqref{heat}. Then, if we are using the separation of variables technique, we would assume that $u(x,t)$ can be written as $u(x,t)=X(x)T(t)$. Then Equation \eqref{heat} becomes:
 \begin{align*}
 X(x)\dot{T}(t) &= \alpha X''(x)T(t).

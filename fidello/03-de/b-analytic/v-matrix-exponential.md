@@ -1,4 +1,4 @@
-### Assuming an exponential solution in matrix form
+# Assuming an exponential solution in matrix form
 We can write a homogeneous linear ODE with constant coefficients in matrix form as a system of first-order homogeneous ODEs with constant coefficients and then place them within matrices. Specifically, we can write them in the form:
 \begin{align*}
 \mathbf{y}' &= \mathbf{A}\mathbf{y}.

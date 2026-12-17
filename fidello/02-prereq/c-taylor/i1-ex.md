@@ -1,4 +1,4 @@
-#### $e^x$
+## $e^x$
 Say, for instance, we calculate the Maclaurin series for $e^x$. Why $e^x$? Because the $n$th derivative of $e^x$ is just $e^x$, and evaluating this at $x=0$ yields 1. Hence:
 
 \begin{align}

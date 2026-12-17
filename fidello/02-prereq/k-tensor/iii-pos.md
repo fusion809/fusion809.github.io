@@ -1,4 +1,4 @@
-### Positioning of indices
+# Positioning of indices
 You may be wondering whether the position of indices (whether they are subscripts or superscripts) is arbitrary. It is not. This brings us to a major strength of tensors, which is that they are easy to transform to new coordinate systems. Subscripts denote covariant components whereas superscripts denote contravariant components. This distinction is relevant when it comes to changing coordinate systems. If we have any tensor from the $y^a$ coordinate system with with can transform its covariant components like this \cite{kay_schaums_1988}{29}:
 \begin{align*}
 \bar{T}_c &= T_a \dfrac{\partial y^a}{\partial \bar{y}^c}.

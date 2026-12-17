@@ -1,4 +1,7 @@
-## Complex numbers
+@def hassim=false;
+@def title="Complex numbers — Prerequisite mathematics — Fidello"
+@def mintoclevel=1
+
 Complex numbers are numbers that involve both a real and an imaginary part. That is, they are of the form $a+bi$ where $a$ and $b$ are both real numbers and $i$ is the imaginary number. $a$ is called the real part of the number and $b$ is called the imaginary part of the number. Importantly, $a$ and $b$ can be zero, consequently all real numbers are technically complex numbers. We can display complex numbers in the complex plane (also known as the Argand plane) as vectors. Specifically, the $y$ component of this vector is the imaginary part of our number and the $x$ component is the real part of the number. 
 
 \figure{complex}{right}{300px}{/fidello/svg/Complex%20plane.svg}{Number 2+3i displayed in the complex plane.}
@@ -58,3 +61,10 @@ Hence $le^{i\theta} = x+iy$. For instance, for the complex number $2+3i$ we can 
 \end{align*}
 
 I should also teach you about complex conjugation. Say we have $z=2+3i$ then its complex conjugate, $z^{*}$ is $2-3i$. Essentially the sign of the imaginary sign is flipped when we take the complex conjugate. Likewise the complex conjugate of $le^{i\theta}$ is $le^{-i\theta}$. Hence $|z|^2=z^{*} z$ should equal the length of our complex number squared. 
+
+\toc
+\includemd{fidello/02-prereq/d-complex/i-analysis.md}
+
+---
+
+← [Maclaurin and Taylor series](/fidello/02-prereq/c-taylor/) | [Prerequisite mathematics](/fidello/02-prereq/) | [Partial derivatives](/fidello/02-prereq/e-partdiff/) →

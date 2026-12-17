@@ -1,4 +1,4 @@
-### Applications of Einstein summation notation
+# Applications of Einstein summation notation
 The Einstein summation notation can be used to more succinctly write the matrix product and dot product, if we add over repeated indices regardless of whether they are in subscripts or superscripts. Say we have two matrices $\mathbf{A}=(A_{ij})$ and $\mathbf{B}=(B_{jk})$, then the matrix product is:
 \begin{align*}
 \mathbf{A}\mathbf{B} &= (A_{ij} B_{jk}).

@@ -1,4 +1,7 @@
-## Maclaurin and Taylor series
+@def hassim=false;
+@def title="Maclaurin and Taylor series — Prerequisite mathematics — Fidello"
+@def mintoclevel=1
+
 If we have a function $f(x)$, it is usually possible to write an infinite sum (or series) that equals $f(x)$ using $f(x)$'s derivatives. Namely:
 
 \begin{align}
@@ -17,3 +20,14 @@ f(x) &= \sum_{n=0}^{\infty} \dfrac{d^n f}{dx^n}\Big|_{x=0} \dfrac{x^n}{n!} \labe
 Why do these equations hold? Well, try taking the $n$th derivative of Equations \eqref{Taylor} and \eqref{Maclaurin} and substituting in $x=a$ and $x=0$, respectively. You will find that you get $\dfrac{d^n f}{dx^n}\Big|_{x=a}$ and $\dfrac{d^n f}{dx^n}\Big|_{x=0}$, respectively. Consequently, our series matches our original function in its $n$th derivative for $n\in \mathbb{Z}^{+}$. Likewise, if you substitute in $x=a$ and $x=0$ into the Taylor and Maclaurin series, respectively, you should get $f(a)$ and $f(0)$, respectively. So we see that this is like a polynomial of infinite order that matches our original function for its value and derivatives value at one point. It turns out that this means it contains enough information to match our original function at other points, too.
 
 There are exceptions where Taylor series do not accurately compute the function they pertain to. For instance, points where the function is undefined can mess things up. As an example, $\ln{(x+1)}$'s Maclaurin series will only approximate $f(x)$ well for $-1 < x \leq 1$ as at $x=-1$ the function is undefined. Beyond these points, it will fail to converge (meaning it will not equal some finite number as terms for higher $n$ will not get rapidly smaller as $n$ gets bigger).
+
+\toc
+\includemd{fidello/02-prereq/c-taylor/i-examples.md}
+\includemd{fidello/02-prereq/c-taylor/i1-ex.md}
+\includemd{fidello/02-prereq/c-taylor/i2-cosx.md}
+\includemd{fidello/02-prereq/c-taylor/i3-lnx+1.md}
+\includemd{fidello/02-prereq/c-taylor/ii-conclusion.md}
+
+---
+
+← [Single-variable calculus](/fidello/02-prereq/b-singvar-calc/) | [Prerequisite mathematics](/fidello/02-prereq/) | [Complex numbers](/fidello/02-prereq/d-complex/) →

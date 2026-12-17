@@ -1,4 +1,4 @@
-#### Example: $y''-xy=0$
+## Example: $y''-xy=0$
 Let us try to solve the Airy equation $y''-xy=0$ using the power series method. Differenting $y'$ again to get $y''$ yields:
 \begin{align*}
 y'' &= \sum_{n=2}^{\infty} a_n n (n-1) x^{n-2} \\

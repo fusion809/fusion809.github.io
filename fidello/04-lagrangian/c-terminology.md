@@ -1,4 +1,4 @@
-## Terminology
+# Terminology
 In Equation \eqref{ELE}:
 \begin{align}
 p_i \stackrel{\text{def}}{=} \dfrac{\partial L}{\partial \dot{q}_i}\label{canmom}

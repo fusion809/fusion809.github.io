@@ -1,4 +1,4 @@
-### Addition/subtraction
+# Addition/subtraction
 Addition and subtraction between matrices is element-wise. So:
 \begin{align*}
 \mathbf{C} &= \mathbf{A}-\mathbf{B}.

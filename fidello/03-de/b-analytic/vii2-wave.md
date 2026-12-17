@@ -1,4 +1,4 @@
-#### Example: wave equation in 3D
+## Example: wave equation in 3D
 The 3D wave equation is:
 \begin{align}
 \Delta u &= \dfrac{1}{c^2} \dfrac{\partial^2 u}{\partial t^2}. \label{wave}

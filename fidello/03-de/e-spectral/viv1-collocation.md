@@ -1,4 +1,4 @@
-#### Collocation method
+## Collocation method
 Which allows us to calculate our differentiation matrix for $x$. It will simply be:
 \begin{align*}
 \mathbf{D}_x &= \mathbf{Diag}\left(\dfrac{(1-y_i)^2}{2L}\right)\mathbf{D}_y.

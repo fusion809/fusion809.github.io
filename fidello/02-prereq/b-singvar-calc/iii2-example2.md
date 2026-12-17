@@ -1,4 +1,4 @@
-#### Example: differentiate $x^2$ from first principles
+## Example: differentiate $x^2$ from first principles
 $f(x)=x^2$ hence $f'(x)$ is:
 \begin{align*}
 f'(x) &= \lim_{h\rightarrow 0} \dfrac{f(x+h)-f(x)}{h} \\

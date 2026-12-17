@@ -1,4 +1,4 @@
-#### Example: polar coordinates metric tensor
+## Example: polar coordinates metric tensor
 For polar coordinates, we use the metric tensor:
 \begin{align*}
 (g_{ab}) &= \begin{bmatrix}

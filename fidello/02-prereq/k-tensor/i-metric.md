@@ -1,4 +1,4 @@
-### Introduction to the metric tensor
+# Introduction to the metric tensor
 One of the most important tensors in relativity and differential geometry is the metric tensor, $g_{ab}$. As you can see by its number of indices, it is a rank-two tensor, that is, a matrix. It helps us specify distance in different coordinate systems and geometries. We typically use $x^a$ to denote our position vector and hence $dx^a$ to denote an infinitesimal change in position. Specifically, if we wish to calculate the infinitesimal displacement $ds$ that corresponds to this displacement:
 \begin{align*}
 ds^2 &= \sum_{a} \sum_{b} g_{ab} dx^a dx^b \\

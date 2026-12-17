@@ -1,4 +1,4 @@
-### Derivatives
+# Derivatives
 The derivative of a single-variable function is another function that defines its instantaneous rate of change with respect to that variable. Remember from your study of linear functions of the form $y=mx+c$ that the gradient (or rate of change) of such a function, $m$, is just its rise over run. Well, derivatives provide us a way to define the gradient for nonlinear functions. 
 
 The definition of a derivative starts off with us attempting to answer a pretty simple question: how can we define the gradient of a nonlinear function at a particular point, $x_0$? One option is we could take the rise over run of a function over an interval around $x_0$. Say this interval is $[x_0,x_0+h]$. Then we could define our gradient (which we will denote as $m$ in a way analogous to how we do with linear functions) as:

@@ -1,4 +1,7 @@
-## Vectors
+@def hassim=false;
+@def title="Vectors — Prerequisite mathematics — Fidello"
+@def mintoclevel=1
+
 Vectors can be thought of as arrows in space. They have $n$ components in $n$-dimensional space. So a vector in three-dimensional space will have three components. Vectors have two important qualities: direction and length. If you have a vector $\mathbf{v}$, its magnitude (or length) is denoted as $|\mathbf{v}|$ and is calculated by squaring each component of the vector, adding these squared components together, and taking the square root of the result. This is a result of the Pythagorean theorem. 
 
 Say we have a vector $\mathbf{v}=(1,1,1)$. This means it has length $1$ along the $x$ axis, $1$ along the $y$ axis and $1$ along the $z$ axis. So its overall length is $|\mathbf{v}|=\sqrt{1^2+1^2+1^2}=\sqrt{3}$. The positive signs indicate that it is pointing in the positive $x$, $y$ and $z$ directions, too. We can also write this vector as $\mathbf{v}=1\hat{\mathbf{i}}+1\hat{\mathbf{j}}+1\hat{\mathbf{k}}$, where $\hat{\mathbf{i}}$, $\hat{\mathbf{j}}$ and $\hat{\mathbf{k}}$ are the unit vectors in the $x$, $y$ and $z$ directions, respectively. They are unit vectors because they are of length $1$. 
@@ -42,3 +45,17 @@ b_1 & b_2
 &= (a_2b_3 - a_3b_2)\hat{\mathbf{i}} - (a_1b_3 - a_3b_1)\hat{\mathbf{j}} + (a_1b_2 - a_2b_1)\hat{\mathbf{k}}.
 \end{align*}
 It produces a vector that is perpendicular to both $\mathbf{a}$ and $\mathbf{b}$ and has length $|\mathbf{a}||\mathbf{b}|\sin{\theta}$ where $\theta$ is the angle between $\mathbf{a}$ and $\mathbf{b}$. The cross product is also anti-commutative, which means that $\mathbf{a} \times \mathbf{b} = -\mathbf{b} \times \mathbf{a}$.
+
+
+\toc
+\includemd{fidello/02-prereq/i-vector/i-calc.md}
+\includemd{fidello/02-prereq/i-vector/ii-diff.md}
+\includemd{fidello/02-prereq/i-vector/iii-int.md}
+\includemd{fidello/02-prereq/i-vector/iii1-div.md}
+\includemd{fidello/02-prereq/i-vector/iii2-stokes.md}
+\includemd{fidello/02-prereq/i-vector/iii3-greens.md}
+\includemd{fidello/02-prereq/i-vector/iii4-grad.md}
+
+---
+
+← [Matrices](/fidello/02-prereq/h-matrix/) | [Prerequisite mathematics](/fidello/02-prereq/) | [Newton's method](/fidello/02-prereq/j-newton-method/) →

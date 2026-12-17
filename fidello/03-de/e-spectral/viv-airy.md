@@ -1,4 +1,4 @@
-### Example: Airy equation on semi-infinite domain
+# Example: Airy equation on semi-infinite domain
 Say we wish to solve:
 \begin{align}
 u''-xu &= 0 \label{airy}

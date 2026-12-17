@@ -1,4 +1,4 @@
-### Heat equation
+# Heat equation
 One of the simplest partial differential equations is the heat equation. In its simplest form it is:
 \begin{align}
     \dfrac{\partial u}{\partial t} &= \alpha \dfrac{\partial^2 u}{\partial x^2} \label{heat}

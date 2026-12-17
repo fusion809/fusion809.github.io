@@ -1,4 +1,4 @@
-### Fourth-order example
+# Fourth-order example
 For instance, if we use the fourth-order approximation to $y''_i$ \cite{fornberg_classroom_1998}:
 \begin{align*}
 y''_i &= \dfrac{-y_{i+2}+16y_{i+1}-30y_i + 16y_{i-1}-y_{i-2}}{12h^2}.

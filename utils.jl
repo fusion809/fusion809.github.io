@@ -1001,6 +1001,67 @@ The path is relative to the site root folder.
 Usage in a `.md` file:
     \\includemd{LFS/_motivations.md}
 """
+function hfun_fidello_chapters()
+    fidello_dir = joinpath(Franklin.path(:folder), "fidello")
+    chapters = Tuple{Int,String,String}[]
+    for entry in readdir(fidello_dir)
+        m = match(r"^(\d+)-(.+)$", entry)
+        isnothing(m) && continue
+        num = parse(Int, m.captures[1])
+        full = joinpath(fidello_dir, entry)
+        if isdir(full)
+            md_path = joinpath(full, "index.md")
+            isfile(md_path) || continue
+            url = "/fidello/$(entry)/"
+        elseif endswith(entry, ".md")
+            md_path = full
+            slug = first(splitext(entry))
+            url = "/fidello/$(slug)/"
+        else
+            continue
+        end
+        content = read(md_path, String)
+        isempty(strip(content)) && continue
+        tm = match(r"(?m)^\s*@def\s+title\s*=\s*\"([^\"]+)\"", content)
+        title = isnothing(tm) ? entry : replace(tm.captures[1], r"\s+[—–-]\s+Fidello$" => "")
+        push!(chapters, (num, title, url))
+    end
+    sort!(chapters; by=first)
+    items = join("  <li><a href=\"$(html_escape(url))\">$(html_escape(title))</a></li>\n" for (_, title, url) in chapters)
+    return "<ol>\n$(items)</ol>"
+end
+
+function hfun_fidello_sections(params)
+    rel_dir = isempty(params) ? "fidello/03-de" : strip(params[1], '/')
+    base_dir = joinpath(Franklin.path(:folder), rel_dir)
+    isdir(base_dir) || return ""
+    sections = Tuple{String,String,String}[]
+    for entry in sort(readdir(base_dir))
+        m = match(r"^([a-z]+)-(.+)$", entry)
+        isnothing(m) && continue
+        full = joinpath(base_dir, entry)
+        if isdir(full)
+            md_path = joinpath(full, "index.md")
+            isfile(md_path) || continue
+            url = "/$(rel_dir)/$(entry)/"
+        elseif endswith(entry, ".md")
+            entry == "index.md" && continue
+            md_path = full
+            slug = first(splitext(entry))
+            url = "/$(rel_dir)/$(slug)/"
+        else
+            continue
+        end
+        content = read(md_path, String)
+        isempty(strip(content)) && continue
+        tm = match(r"(?m)^\s*@def\s+title\s*=\s*\"([^\"]+)\"", content)
+        title = isnothing(tm) ? entry : replace(tm.captures[1], r"(?:\s+[—–-]\s+[^—–-]+)*\s+[—–-]\s+Fidello$" => "")
+        push!(sections, (entry, title, url))
+    end
+    items = join("  <li><a href=\"$(html_escape(url))\">$(html_escape(title))</a></li>\n" for (_, title, url) in sections)
+    return "<ol>\n$(items)</ol>"
+end
+
 function lx_includemd(com, _)
     rpath = strip(Franklin.content(com.braces[1]))
     fpath = isabspath(rpath) ? rpath : joinpath(Franklin.path(:folder), rpath)
@@ -1245,6 +1306,120 @@ function normalize_align_pair_markers(s::AbstractString)
     return String(take!(out))
 end
 
+const _FIDELLO_EQ_OFFSETS_CACHE = Ref{Tuple{Float64,Dict{String,Int}}}((0.0, Dict{String,Int}()))
+
+function _expand_fidello_md(md_path::AbstractString, folder::AbstractString, seen::Set{String}=Set{String}())
+    norm = normpath(md_path)
+    norm in seen && return ""
+    push!(seen, norm)
+    isfile(norm) || return ""
+    txt = read(norm, String)
+    return replace(txt, r"\\includemd\{([^}]+)\}" => m -> begin
+        inc = strip(match(r"\\includemd\{([^}]+)\}", m).captures[1])
+        inc_path = isabspath(inc) ? inc : joinpath(folder, inc)
+        _expand_fidello_md(inc_path, folder, seen)
+    end)
+end
+
+function _count_fidello_numbered_equations(md_path::AbstractString, folder::AbstractString)
+    txt = _expand_fidello_md(md_path, folder)
+    txt = replace(txt, r"(?m)^```[^\n]*\n[\s\S]*?^```\s*$" => "")
+    total = 0
+    for m in eachmatch(r"\\begin\{align\}([\s\S]*?)\\end\{align\}", txt)
+        for row in Franklin.split_align_lines(m.captures[1])
+            line = strip(row)
+            isempty(line) && continue
+            occursin(r"\\(nonumber|notag)", line) && continue
+            total += 1
+        end
+    end
+    return total
+end
+
+function _ordered_fidello_md_pages(folder::AbstractString)
+    fidello_dir = joinpath(folder, "fidello")
+    isdir(fidello_dir) || return String[]
+    included = Set{String}()
+    for (root, dirs, files) in walkdir(fidello_dir)
+        filter!(d -> d != "__site", dirs)
+        for f in files
+            endswith(f, ".md") || continue
+            txt = read(joinpath(root, f), String)
+            for m in eachmatch(r"\\includemd\{([^}]+)\}", txt)
+                inc = replace(normpath(strip(m.captures[1])), "\\" => "/")
+                push!(included, inc)
+            end
+        end
+    end
+
+    pages = String[]
+    isfile(joinpath(fidello_dir, "index.md")) && push!(pages, "fidello/index.md")
+    chapters = Tuple{Int,String}[]
+    for entry in readdir(fidello_dir)
+        m = match(r"^(\d+)-", entry)
+        isnothing(m) && continue
+        push!(chapters, (parse(Int, m.captures[1]), entry))
+    end
+    sort!(chapters; by=first)
+    for (_, entry) in chapters
+        full = joinpath(fidello_dir, entry)
+        if isdir(full)
+            idx_rel = "fidello/$(entry)/index.md"
+            isfile(joinpath(folder, idx_rel)) && !(idx_rel in included) && push!(pages, idx_rel)
+            for sub in sort(readdir(full))
+                startswith(sub, "_") && continue
+                subfull = joinpath(full, sub)
+                if isdir(subfull) && isfile(joinpath(subfull, "index.md"))
+                    sub_rel = "fidello/$(entry)/$(sub)/index.md"
+                    !(sub_rel in included) && push!(pages, sub_rel)
+                elseif endswith(sub, ".md") && sub != "index.md"
+                    sub_rel = "fidello/$(entry)/$(sub)"
+                    !(sub_rel in included) && push!(pages, sub_rel)
+                end
+            end
+        elseif endswith(entry, ".md")
+            rel = "fidello/$(entry)"
+            !(rel in included) && push!(pages, rel)
+        end
+    end
+    return pages
+end
+
+function fidello_eq_offset()
+    rpath = try
+        replace(String(Franklin.locvar(:fd_rpath)), "\\" => "/")
+    catch
+        ""
+    end
+    startswith(rpath, "fidello/") || return 0
+    folder = Franklin.path(:folder)
+    fidello_dir = joinpath(folder, "fidello")
+    isdir(fidello_dir) || return 0
+
+    max_mt = 0.0
+    for (root, dirs, files) in walkdir(fidello_dir)
+        filter!(d -> d != "__site", dirs)
+        for f in files
+            endswith(f, ".md") || continue
+            mt = mtime(joinpath(root, f))
+            mt > max_mt && (max_mt = mt)
+        end
+    end
+
+    cached_mt, offsets = _FIDELLO_EQ_OFFSETS_CACHE[]
+    if max_mt > cached_mt || isempty(offsets)
+        new_offsets = Dict{String,Int}()
+        running = 0
+        for p in _ordered_fidello_md_pages(folder)
+            new_offsets[p] = running
+            running += _count_fidello_numbered_equations(joinpath(folder, p), folder)
+        end
+        _FIDELLO_EQ_OFFSETS_CACHE[] = (max_mt, new_offsets)
+        offsets = new_offsets
+    end
+    return get(offsets, rpath, 0)
+end
+
 function render_align_environment(com, numbered::Bool)
     rows = Franklin.split_align_lines(Franklin.content(com))
     rows = normalize_align_pair_markers.(rows)
@@ -1266,14 +1441,16 @@ function render_align_environment(com, numbered::Bool)
         number = nothing
         if !unnumbered
             Franklin.PAGE_EQREFS[Franklin.PAGE_EQREFS_COUNTER] += 1
-            number = Franklin.PAGE_EQREFS[Franklin.PAGE_EQREFS_COUNTER]
+            number = fidello_eq_offset() + Franklin.PAGE_EQREFS[Franklin.PAGE_EQREFS_COUNTER]
         end
         if !isnothing(label_match)
             label = Franklin.refstring(label_match.captures[1])
             if !isnothing(number)
                 Franklin.PAGE_EQREFS[label] = number
+                write(anchors, "<a id=\"$label\" class=\"anchor\" data-eqnum=\"$number\"></a>")
+            else
+                write(anchors, "<a id=\"$label\" class=\"anchor\"></a>")
             end
-            write(anchors, "<a id=\"$label\" class=\"anchor\"></a>")
             line = replace(line, label_match.match => "")
         end
 
@@ -1303,6 +1480,47 @@ Core.eval(Franklin, quote
     end
     function var"env_align*"(com, lxdefs)
         return getfield(utils_module(), :env_align_star)(com, lxdefs)
+    end
+    function lx_eqref(com::LxCom, _)
+        ref = strip(content(com.braces[1]))
+        rstr = refstring(ref)
+        num = get(PAGE_EQREFS, rstr, nothing)
+        isnothing(num) && return "<span class=\"eqref\" data-eqref=\"$(rstr)\">(<b>??</b>)</span>"
+        return "<span class=\"eqref\">(<a href=\"#$(rstr)\">$(num)</a>)</span>"
+    end
+    function lx_output(lxc::LxCom, lxd::Vector{LxDef}; reproc::Bool=false, res::Bool=false)
+        rpath   = strip(stent(lxc.braces[1]))
+        cpaths  = form_codepaths(rpath)
+        outpath = cpaths.out_path
+        respath = cpaths.res_path
+        if !isfile(outpath) && (startswith(rpath, "./code/") || startswith(rpath, "code/"))
+            name = basename(rpath)
+            for cand in (
+                joinpath(PATHS[:site], "assets", "fidello", "code", "output", name * ".out"),
+                joinpath(PATHS[:folder], "fidello", "code", "output", name * ".out"),
+            )
+                if isfile(cand)
+                    outpath = cand
+                    break
+                end
+            end
+        end
+        isfile(outpath) || return html_err("`$(lxc.ss)`: could not find the " *
+                                           "relevant output file.")
+        output = read(outpath, String)
+        if res
+            isfile(respath) || return html_err("`$(lxc.ss)`: could not find " *
+                                               "the relevant result file.")
+            result = read(respath, String)
+            if result != "nothing"
+                if !isempty(output) && !endswith(output, "\n")
+                    output *= "\n"
+                end
+                output *= replace(result, r"Main\.FD_SANDBOX_[0-9]+\." => "")
+            end
+        end
+        reproc || return html_code(output; class=locvar("code_output_class"))
+        return reprocess(output, lxd)
     end
 end)
 
@@ -1659,6 +1877,9 @@ Core.eval(Franklin, quote
         if case == :md
             FD_ENV[:SOURCE] = get_rpath(inp)
             convert_and_write(fpair..., head, pgfoot, foot, outp)
+            if occursin("/fidello/", replace(inp, "\\" => "/"))
+                _resolve_fidello_cross_refs_live!(path(:site))
+            end
         elseif case == :html
             FD_ENV[:SOURCE] = get_rpath(inp)
             set_cur_rpath(joinpath(fpair...))
@@ -1696,6 +1917,78 @@ Core.eval(Franklin, quote
     if !isdefined(Franklin, :_fd_loop_native)
         const _fd_loop_native = Ref{Any}(nothing)
     end
+    if !isdefined(Franklin, :_fd_loop_last_crossref_mtime)
+        const _fd_loop_last_crossref_mtime = Ref(0.0)
+    end
+
+    function _fidello_page_urls(site_dir::AbstractString)
+        fidello_site = joinpath(site_dir, "fidello")
+        isdir(fidello_site) || return Pair{String,String}[]
+        pages = Pair{String,String}[]
+        for (root, dirs, files) in walkdir(fidello_site)
+            filter!(d -> !startswith(d, "_") && d != "__site", dirs)
+            "index.html" in files || continue
+            full = joinpath(root, "index.html")
+            rel = replace(relpath(full, site_dir), "\\" => "/")
+            dir_rel = replace(relpath(root, site_dir), "\\" => "/")
+            url = "/" * dir_rel * "/"
+            push!(pages, rel => url)
+        end
+        sort!(pages; by=first)
+        return pages
+    end
+
+    function _resolve_fidello_cross_refs_live!(site_dir::AbstractString)
+        chapter_relpaths = _fidello_page_urls(site_dir)
+        isempty(chapter_relpaths) && return nothing
+        eq_map = Dict{String,Tuple{String,String}}()
+        code_map = Dict{String,Tuple{String,String}}()
+        anchor_map = Dict{String,String}()
+        for (relpath, url) in chapter_relpaths
+            full = joinpath(site_dir, relpath)
+            isfile(full) || continue
+            html = read(full, String)
+            for m in eachmatch(r"<a\s+id=\"([^\"]+)\"\s+class=\"anchor\"\s+data-eqnum=\"([^\"]+)\"></a>", html)
+                eq_map[m.captures[1]] = (url, m.captures[2])
+            end
+            for m in eachmatch(r"<span class=\"code-listing-num\" data-label=\"([^\"]+)\">(\d+)</span>", html)
+                code_map[m.captures[1]] = (url, m.captures[2])
+            end
+            for m in eachmatch(r"\bid=\"([^\"]+)\"", html)
+                haskey(anchor_map, m.captures[1]) || (anchor_map[m.captures[1]] = url)
+            end
+        end
+        for (relpath, _) in chapter_relpaths
+            full = joinpath(site_dir, relpath)
+            isfile(full) || continue
+            html = read(full, String)
+            orig = html
+            html = replace(html, r"<span class=\"eqref\" data-eqref=\"([^\"]+)\">\(<b>\?\?</b>\)</span>" => matched -> begin
+                ref = match(r"data-eqref=\"([^\"]+)\"", matched).captures[1]
+                entry = get(eq_map, ref, nothing)
+                isnothing(entry) && return matched
+                url, num = entry
+                "<span class=\"eqref\">(<a href=\"$(url)#$(ref)\">$(num)</a>)</span>"
+            end)
+            html = replace(html, r"<span class=\"code-listing-ref\" data-label=\"([^\"]+)\"><a class=\"code-listing-number\" href=\"#\"></a></span>" => matched -> begin
+                label = match(r"data-label=\"([^\"]+)\"", matched).captures[1]
+                entry = get(code_map, label, nothing)
+                isnothing(entry) && return matched
+                url, num = entry
+                "<span class=\"code-listing-ref\" data-label=\"$(label)\"><a class=\"code-listing-number\" href=\"$(url)#$(label)\">$(num)</a></span>"
+            end)
+            local_ids = Set(m.captures[1] for m in eachmatch(r"\bid=\"([^\"]+)\"", html))
+            html = replace(html, r"href=\"#([^\"]+)\"" => matched -> begin
+                target = match(r"href=\"#([^\"]+)\"", matched).captures[1]
+                (isempty(target) || target in local_ids) && return matched
+                url = get(anchor_map, target, nothing)
+                isnothing(url) && return matched
+                "href=\"$(url)#$(target)\""
+            end)
+            html != orig && write(full, html)
+        end
+        return nothing
+    end
 
     # This helper is redefined whenever Franklin reloads utils.jl. The stable
     # fd_loop wrapper below calls it through invokelatest, so watcher fixes can
@@ -1705,6 +1998,8 @@ Core.eval(Franklin, quote
                                         watched_files::NamedTuple)::Nothing
         if !_fd_loop_fragment_mtimes_initialized[]
             _fd_loop_native[](cycle_counter, fw, watched_files)
+            _resolve_fidello_cross_refs_live!(path(:site))
+            _fd_loop_last_crossref_mtime[] = isempty(watched_files.md) ? time() : maximum(values(watched_files.md))
             for fragment in keys(MD_INCLUDED_IN)
                 fpath = joinpath(path(:folder), fragment)
                 isfile(fpath) || continue
@@ -1734,6 +2029,12 @@ Core.eval(Franklin, quote
         # Let Franklin handle regular pages and file touches as usual.
         _fd_loop_native[](cycle_counter, fw, watched_files)
 
+        max_md_mtime = isempty(watched_files.md) ? 0.0 : maximum(values(watched_files.md))
+        if max_md_mtime > _fd_loop_last_crossref_mtime[]
+            _resolve_fidello_cross_refs_live!(path(:site))
+            _fd_loop_last_crossref_mtime[] = max_md_mtime
+        end
+
         isempty(changed_frags) && return nothing
 
         layout = path(:layout)
@@ -1757,6 +2058,7 @@ Core.eval(Franklin, quote
                 watched_files.md[parent_fpair] = mtime(parent_full)
             end
         end
+        isempty(parents_to_rebuild) || _resolve_fidello_cross_refs_live!(path(:site))
         return nothing
     end
 

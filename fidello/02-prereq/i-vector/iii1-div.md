@@ -1,4 +1,4 @@
-#### Divergence theorem
+## Divergence theorem
 For instance, the divergence theorem states that \cite{spiegel_schaum_2009}{126}:
 \begin{align*}
 \iiint_V \nabla \cdot \mathbf{F} dV &= \iint_{S} \mathbf{F} \cdot d\mathbf{S}.

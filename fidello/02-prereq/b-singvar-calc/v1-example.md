@@ -1,4 +1,4 @@
-#### Example: find the area between $x=0$ and $x=1$ under the curve $f(x)=x^2+4$. 
+## Example: find the area between $x=0$ and $x=1$ under the curve $f(x)=x^2+4$. 
 \begin{align*}
 \mathrm{Area} &= \int_0^1 x^2 + 4 dx \\
 &= \left[\dfrac{x^3}{3} + 4x\right]_0^1 \\

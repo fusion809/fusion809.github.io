@@ -1,4 +1,4 @@
-### Tenth-order example
+# Tenth-order example
 In Code Listing \coderef{findiff10th}, we implemented a general method for determining the coefficients in a specified order finite difference estimate of a given order derivative \cite{leveque_finite_2007}{11}. 
 
 \codelisting{findiff10th}{Implementation of the tenth-order finite difference method for $y''=-y$, $y(0)=y(2\pi)=1$.}{./code/findiff10th}{fidello/code/findiff10th.jl}

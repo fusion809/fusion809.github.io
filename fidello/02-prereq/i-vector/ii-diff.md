@@ -1,4 +1,4 @@
-### Differentiation
+# Differentiation
 We can also construct vectors using scalar functions and a vector operator known as the gradient operator. It is denoted as $\nabla$ and it is defined as \cite{spiegel_schaum_2009}{69}:
 \begin{align*}
 \nabla &= \left(\dfrac{\partial}{\partial x}, \dfrac{\partial}{\partial y}, \dfrac{\partial}{\partial z}\right).
