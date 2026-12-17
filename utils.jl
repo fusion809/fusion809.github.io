@@ -65,12 +65,17 @@ function bibtex_entries(source::AbstractString)
     body = source[start:prevind(source, stop)]
     fields = Dict{String,String}()
     for fm in eachmatch(r"(?is)([\w-]+)\s*=\s*(\{(?:[^{}]|\{[^{}]*\})*\}|\"(?:[^\"\\]|\\.)*\"|[^,]+)", body)
+      fname = lowercase(fm.captures[1])
       value = strip(fm.captures[2])
       value = (startswith(value, "{") && endswith(value, "}")) ||
               (startswith(value, "\"") && endswith(value, "\"")) ? chop(value; head=1, tail=1) : value
-      value = replace(value, r"\\[a-zA-Z]+\s*" => "", "~" => " ", r"\s+" => " ")
-      value = replace(value, "{" => "", "}" => "")
-      fields[lowercase(fm.captures[1])] = strip(value)
+      if fname in ("url", "doi")
+        value = replace(value, r"\s+" => "")
+      else
+        value = replace(value, r"\\[a-zA-Z]+\s*" => "", "~" => " ", r"\s+" => " ")
+        value = replace(value, "{" => "", "}" => "")
+      end
+      fields[fname] = strip(value)
     end
     entries[key] = merge(Dict("_type" => kind), fields)
   end
@@ -109,7 +114,8 @@ function bib_apa_entry(key, entry)
   linked_title = function(text, url; is_italic=false)
     rendered = is_italic ? italic(text) : html_escape(text)
     isempty(url) && return rendered
-    return "<a href=\"$(html_escape(url))\">$(rendered)</a>"
+    pdf_suffix = endswith(lowercase(strip(url)), ".pdf") ? " (PDF)" : ""
+    return "<a href=\"$(html_escape(url))\">$(rendered)</a>" * pdf_suffix
   end
   title_html = linked_title(title, get(entry, "url", ""); is_italic=true)
   if kind == "article"
