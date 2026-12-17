@@ -1,0 +1,1466 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   version="1.1"
+   width="1600"
+   height="1600"
+   id="svg117"
+   sodipodi:docname="stokes-theorem-parabolas.svg"
+   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview117"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="0.33469721"
+     inkscape:cx="1939.0661"
+     inkscape:cy="1018.8313"
+     inkscape:window-width="1918"
+     inkscape:window-height="518"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="g79" />
+  <defs
+     id="defs1" />
+  <g
+     transform="scale(2)"
+     id="g117">
+    <g
+       id="background-19c2f0472f1c40a3">
+      <rect
+         fill="#ffffff"
+         stroke="none"
+         x="0"
+         y="0"
+         width="1200"
+         height="800"
+         class="dcg-svg-background"
+         id="rect1" />
+    </g>
+    <g
+       id="graphpaper-033616db12c34753"
+       data-graph-part="graphpaper">
+      <g
+         id="grid-9918eb2420b34787">
+        <g
+           id="g79">
+          <path
+             fill="none"
+             stroke="#000000"
+             class="dcg-svg-minor-gridline"
+             paint-order="fill stroke markers"
+             d="M 24.5,0 V 800"
+             stroke-opacity="0.3"
+             stroke-miterlimit="10"
+             stroke-dasharray="none"
+             id="path1" />
+          <path
+             fill="none"
+             stroke="#000000"
+             class="dcg-svg-minor-gridline"
+             paint-order="fill stroke markers"
+             d="M 54.5,0 V 800"
+             stroke-opacity="0.3"
+             stroke-miterlimit="10"
+             stroke-dasharray="none"
+             id="path2" />
+          <path
+             fill="none"
+             stroke="#000000"
+             class="dcg-svg-minor-gridline"
+             paint-order="fill stroke markers"
+             d="M 84.5,0 V 800"
+             stroke-opacity="0.3"
+             stroke-miterlimit="10"
+             stroke-dasharray="none"
+             id="path3" />
+          <path
+             fill="none"
+             stroke="#000000"
+             class="dcg-svg-minor-gridline"
+             paint-order="fill stroke markers"
+             d="M 114.5,0 V 800"
+             stroke-opacity="0.3"
+             stroke-miterlimit="10"
+             stroke-dasharray="none"
+             id="path4" />
+          <path
+             fill="none"
+             stroke="#000000"
+             class="dcg-svg-minor-gridline"
+             paint-order="fill stroke markers"
+             d="M 144.5,0 V 800"
+             stroke-opacity="0.3"
+             stroke-miterlimit="10"
+             stroke-dasharray="none"
+             id="path5" />
+          <path
+             fill="none"
+             stroke="#000000"
+             class="dcg-svg-minor-gridline"
+             paint-order="fill stroke markers"
+             d="M 174.5,0 V 800"
+             stroke-opacity="0.3"
+             stroke-miterlimit="10"
+             stroke-dasharray="none"
+             id="path6" />
+          <path
+             fill="none"
+             stroke="#000000"
+             class="dcg-svg-minor-gridline"
+             paint-order="fill stroke markers"
+             d="M 204.5,0 V 800"
+             stroke-opacity="0.3"
+             stroke-miterlimit="10"
+             stroke-dasharray="none"
+             id="path7" />
+          <path
+             fill="none"
+             stroke="#000000"
+             class="dcg-svg-minor-gridline"
+             paint-order="fill stroke markers"
+             d="M 234.5,0 V 800"
+             stroke-opacity="0.3"
+             stroke-miterlimit="10"
+             stroke-dasharray="none"
+             id="path8" />
+          <path
+             fill="none"
+             stroke="#000000"
+             class="dcg-svg-minor-gridline"
+             paint-order="fill stroke markers"
+             d="M 264.5,0 V 800"
+             stroke-opacity="0.3"
+             stroke-miterlimit="10"
+             stroke-dasharray="none"
+             id="path9" />
+          <path
+             fill="none"
+             stroke="#000000"
+             class="dcg-svg-minor-gridline"
+             paint-order="fill stroke markers"
+             d="M 294.5,0 V 800"
+             stroke-opacity="0.3"
+             stroke-miterlimit="10"
+             stroke-dasharray="none"
+             id="path10" />
+          <path
+             fill="none"
+             stroke="#000000"
+             class="dcg-svg-minor-gridline"
+             paint-order="fill stroke markers"
+             d="M 324.5,0 V 800"
+             stroke-opacity="0.3"
+             stroke-miterlimit="10"
+             stroke-dasharray="none"
+             id="path11" />
+          <path
+             fill="none"
+             stroke="#000000"
+             class="dcg-svg-minor-gridline"
+             paint-order="fill stroke markers"
+             d="M 354.5,0 V 800"
+             stroke-opacity="0.3"
+             stroke-miterlimit="10"
+             stroke-dasharray="none"
+             id="path12" />
+          <path
+             fill="none"
+             stroke="#000000"
+             class="dcg-svg-minor-gridline"
+             paint-order="fill stroke markers"
+             d="M 414.5,0 V 800"
+             stroke-opacity="0.3"
+             stroke-miterlimit="10"
+             stroke-dasharray="none"
+             id="path13" />
+          <path
+             fill="none"
+             stroke="#000000"
+             class="dcg-svg-minor-gridline"
+             paint-order="fill stroke markers"
+             d="M 444.5,0 V 800"
+             stroke-opacity="0.3"
+             stroke-miterlimit="10"
+             stroke-dasharray="none"
+             id="path14" />
+          <path
+             fill="none"
+             stroke="#000000"
+             class="dcg-svg-minor-gridline"
+             paint-order="fill stroke markers"
+             d="M 474.5,0 V 800"
+             stroke-opacity="0.3"
+             stroke-miterlimit="10"
+             stroke-dasharray="none"
+             id="path15" />
+          <path
+             fill="none"
+             stroke="#000000"
+             class="dcg-svg-minor-gridline"
+             paint-order="fill stroke markers"
+             d="M 504.5,0 V 800"
+             stroke-opacity="0.3"
+             stroke-miterlimit="10"
+             stroke-dasharray="none"
+             id="path16" />
+          <path
+             fill="none"
+             stroke="#000000"
+             class="dcg-svg-minor-gridline"
+             paint-order="fill stroke markers"
+             d="M 534.5,0 V 800"
+             stroke-opacity="0.3"
+             stroke-miterlimit="10"
+             stroke-dasharray="none"
+             id="path17" />
+          <path
+             fill="none"
+             stroke="#000000"
+             class="dcg-svg-minor-gridline"
+             paint-order="fill stroke markers"
+             d="M 564.5,0 V 800"
+             stroke-opacity="0.3"
+             stroke-miterlimit="10"
+             stroke-dasharray="none"
+             id="path18" />
+          <path
+             fill="none"
+             stroke="#000000"
+             class="dcg-svg-minor-gridline"
+             paint-order="fill stroke markers"
+             d="M 594.5,0 V 800"
+             stroke-opacity="0.3"
+             stroke-miterlimit="10"
+             stroke-dasharray="none"
+             id="path19" />
+          <path
+             fill="none"
+             stroke="#000000"
+             class="dcg-svg-minor-gridline"
+             paint-order="fill stroke markers"
+             d="M 624.5,0 V 800"
+             stroke-opacity="0.3"
+             stroke-miterlimit="10"
+             stroke-dasharray="none"
+             id="path20" />
+          <path
+             fill="none"
+             stroke="#000000"
+             class="dcg-svg-minor-gridline"
+             paint-order="fill stroke markers"
+             d="M 654.5,0 V 800"
+             stroke-opacity="0.3"
+             stroke-miterlimit="10"
+             stroke-dasharray="none"
+             id="path21" />
+          <path
+             fill="none"
+             stroke="#000000"
+             class="dcg-svg-minor-gridline"
+             paint-order="fill stroke markers"
+             d="M 684.5,0 V 800"
+             stroke-opacity="0.3"
+             stroke-miterlimit="10"
+             stroke-dasharray="none"
+             id="path22" />
+          <path
+             fill="none"
+             stroke="#000000"
+             class="dcg-svg-minor-gridline"
+             paint-order="fill stroke markers"
+             d="M 714.5,0 V 800"
+             stroke-opacity="0.3"
+             stroke-miterlimit="10"
+             stroke-dasharray="none"
+             id="path23" />
+          <path
+             fill="none"
+             stroke="#000000"
+             class="dcg-svg-minor-gridline"
+             paint-order="fill stroke markers"
+             d="M 744.5,0 V 800"
+             stroke-opacity="0.3"
+             stroke-miterlimit="10"
+             stroke-dasharray="none"
+             id="path24" />
+          <path
+             fill="none"
+             stroke="#000000"
+             class="dcg-svg-minor-gridline"
+             paint-order="fill stroke markers"
+             d="M 774.5,0 V 800"
+             stroke-opacity="0.3"
+             stroke-miterlimit="10"
+             stroke-dasharray="none"
+             id="path25" />
+          <path
+             fill="none"
+             stroke="#000000"
+             class="dcg-svg-minor-gridline"
+             paint-order="fill stroke markers"
+             d="M 804.5,0 V 800"
+             stroke-opacity="0.3"
+             stroke-miterlimit="10"
+             stroke-dasharray="none"
+             id="path26" />
+          <path
+             fill="none"
+             stroke="#000000"
+             class="dcg-svg-minor-gridline"
+             paint-order="fill stroke markers"
+             d="M 834.5,0 V 800"
+             stroke-opacity="0.3"
+             stroke-miterlimit="10"
+             stroke-dasharray="none"
+             id="path27" />
+          <path
+             fill="none"
+             stroke="#000000"
+             class="dcg-svg-minor-gridline"
+             paint-order="fill stroke markers"
+             d="M 864.5,0 V 800"
+             stroke-opacity="0.3"
+             stroke-miterlimit="10"
+             stroke-dasharray="none"
+             id="path28" />
+          <path
+             fill="none"
+             stroke="#000000"
+             class="dcg-svg-minor-gridline"
+             paint-order="fill stroke markers"
+             d="M 894.5,0 V 800"
+             stroke-opacity="0.3"
+             stroke-miterlimit="10"
+             stroke-dasharray="none"
+             id="path29" />
+          <path
+             fill="none"
+             stroke="#000000"
+             class="dcg-svg-minor-gridline"
+             paint-order="fill stroke markers"
+             d="M 924.5,0 V 800"
+             stroke-opacity="0.3"
+             stroke-miterlimit="10"
+             stroke-dasharray="none"
+             id="path30" />
+          <path
+             fill="none"
+             stroke="#000000"
+             class="dcg-svg-minor-gridline"
+             paint-order="fill stroke markers"
+             d="M 954.5,0 V 800"
+             stroke-opacity="0.3"
+             stroke-miterlimit="10"
+             stroke-dasharray="none"
+             id="path31" />
+          <path
+             fill="none"
+             stroke="#000000"
+             class="dcg-svg-minor-gridline"
+             paint-order="fill stroke markers"
+             d="M 984.5,0 V 800"
+             stroke-opacity="0.3"
+             stroke-miterlimit="10"
+             stroke-dasharray="none"
+             id="path32" />
+          <path
+             fill="none"
+             stroke="#000000"
+             class="dcg-svg-minor-gridline"
+             paint-order="fill stroke markers"
+             d="M 1014.5,0 V 800"
+             stroke-opacity="0.3"
+             stroke-miterlimit="10"
+             stroke-dasharray="none"
+             id="path33" />
+          <path
+             fill="none"
+             stroke="#000000"
+             class="dcg-svg-minor-gridline"
+             paint-order="fill stroke markers"
+             d="M 1044.5,0 V 800"
+             stroke-opacity="0.3"
+             stroke-miterlimit="10"
+             stroke-dasharray="none"
+             id="path34" />
+          <path
+             fill="none"
+             stroke="#000000"
+             class="dcg-svg-minor-gridline"
+             paint-order="fill stroke markers"
+             d="M 1074.5,0 V 800"
+             stroke-opacity="0.3"
+             stroke-miterlimit="10"
+             stroke-dasharray="none"
+             id="path35" />
+          <path
+             fill="none"
+             stroke="#000000"
+             class="dcg-svg-minor-gridline"
+             paint-order="fill stroke markers"
+             d="M 1104.5,0 V 800"
+             stroke-opacity="0.3"
+             stroke-miterlimit="10"
+             stroke-dasharray="none"
+             id="path36" />
+          <path
+             fill="none"
+             stroke="#000000"
+             class="dcg-svg-minor-gridline"
+             paint-order="fill stroke markers"
+             d="M 1134.5,0 V 800"
+             stroke-opacity="0.3"
+             stroke-miterlimit="10"
+             stroke-dasharray="none"
+             id="path37" />
+          <path
+             fill="none"
+             stroke="#000000"
+             class="dcg-svg-minor-gridline"
+             paint-order="fill stroke markers"
+             d="M 1164.5,0 V 800"
+             stroke-opacity="0.3"
+             stroke-miterlimit="10"
+             stroke-dasharray="none"
+             id="path38" />
+          <path
+             fill="none"
+             stroke="#000000"
+             class="dcg-svg-minor-gridline"
+             paint-order="fill stroke markers"
+             d="M 1194.5,0 V 800"
+             stroke-opacity="0.3"
+             stroke-miterlimit="10"
+             stroke-dasharray="none"
+             id="path39" />
+          <path
+             fill="none"
+             stroke="#000000"
+             class="dcg-svg-minor-gridline"
+             paint-order="fill stroke markers"
+             d="M 0,777.5 H 1200"
+             stroke-opacity="0.3"
+             stroke-miterlimit="10"
+             stroke-dasharray="none"
+             id="path40" />
+          <path
+             fill="none"
+             stroke="#000000"
+             class="dcg-svg-minor-gridline"
+             paint-order="fill stroke markers"
+             d="M 0,747.5 H 1200"
+             stroke-opacity="0.3"
+             stroke-miterlimit="10"
+             stroke-dasharray="none"
+             id="path41" />
+          <path
+             fill="none"
+             stroke="#000000"
+             class="dcg-svg-minor-gridline"
+             paint-order="fill stroke markers"
+             d="M 0,717.5 H 1200"
+             stroke-opacity="0.3"
+             stroke-miterlimit="10"
+             stroke-dasharray="none"
+             id="path42" />
+          <path
+             fill="none"
+             stroke="#000000"
+             class="dcg-svg-minor-gridline"
+             paint-order="fill stroke markers"
+             d="M 0,687.5 H 1200"
+             stroke-opacity="0.3"
+             stroke-miterlimit="10"
+             stroke-dasharray="none"
+             id="path43" />
+          <path
+             fill="none"
+             stroke="#000000"
+             class="dcg-svg-minor-gridline"
+             paint-order="fill stroke markers"
+             d="M 0,627.5 H 1200"
+             stroke-opacity="0.3"
+             stroke-miterlimit="10"
+             stroke-dasharray="none"
+             id="path44" />
+          <path
+             fill="none"
+             stroke="#000000"
+             class="dcg-svg-minor-gridline"
+             paint-order="fill stroke markers"
+             d="M 0,597.5 H 1200"
+             stroke-opacity="0.3"
+             stroke-miterlimit="10"
+             stroke-dasharray="none"
+             id="path45" />
+          <path
+             fill="none"
+             stroke="#000000"
+             class="dcg-svg-minor-gridline"
+             paint-order="fill stroke markers"
+             d="M 0,537.5 H 1200"
+             stroke-opacity="0.3"
+             stroke-miterlimit="10"
+             stroke-dasharray="none"
+             id="path47" />
+          <path
+             fill="none"
+             stroke="#000000"
+             class="dcg-svg-minor-gridline"
+             paint-order="fill stroke markers"
+             d="M 0,507.5 H 1200"
+             stroke-opacity="0.3"
+             stroke-miterlimit="10"
+             stroke-dasharray="none"
+             id="path48" />
+          <path
+             fill="none"
+             stroke="#000000"
+             class="dcg-svg-minor-gridline"
+             paint-order="fill stroke markers"
+             d="M 0,477.5 H 1200"
+             stroke-opacity="0.3"
+             stroke-miterlimit="10"
+             stroke-dasharray="none"
+             id="path49" />
+          <path
+             fill="none"
+             stroke="#000000"
+             class="dcg-svg-minor-gridline"
+             paint-order="fill stroke markers"
+             d="M 0,447.5 H 1200"
+             stroke-opacity="0.3"
+             stroke-miterlimit="10"
+             stroke-dasharray="none"
+             id="path50" />
+          <path
+             fill="none"
+             stroke="#000000"
+             class="dcg-svg-minor-gridline"
+             paint-order="fill stroke markers"
+             d="M 0,417.5 H 1200"
+             stroke-opacity="0.3"
+             stroke-miterlimit="10"
+             stroke-dasharray="none"
+             id="path51" />
+          <path
+             fill="none"
+             stroke="#000000"
+             class="dcg-svg-minor-gridline"
+             paint-order="fill stroke markers"
+             d="M 0,387.5 H 1200"
+             stroke-opacity="0.3"
+             stroke-miterlimit="10"
+             stroke-dasharray="none"
+             id="path52" />
+          <path
+             fill="none"
+             stroke="#000000"
+             class="dcg-svg-minor-gridline"
+             paint-order="fill stroke markers"
+             d="M 0,357.5 H 1200"
+             stroke-opacity="0.3"
+             stroke-miterlimit="10"
+             stroke-dasharray="none"
+             id="path53" />
+          <path
+             fill="none"
+             stroke="#000000"
+             class="dcg-svg-minor-gridline"
+             paint-order="fill stroke markers"
+             d="M 0,327.5 H 1200"
+             stroke-opacity="0.3"
+             stroke-miterlimit="10"
+             stroke-dasharray="none"
+             id="path54" />
+          <path
+             fill="none"
+             stroke="#000000"
+             class="dcg-svg-minor-gridline"
+             paint-order="fill stroke markers"
+             d="M 0,297.5 H 1200"
+             stroke-opacity="0.3"
+             stroke-miterlimit="10"
+             stroke-dasharray="none"
+             id="path55" />
+          <path
+             fill="none"
+             stroke="#000000"
+             class="dcg-svg-minor-gridline"
+             paint-order="fill stroke markers"
+             d="M 0,267.5 H 1200"
+             stroke-opacity="0.3"
+             stroke-miterlimit="10"
+             stroke-dasharray="none"
+             id="path56" />
+          <path
+             fill="none"
+             stroke="#000000"
+             class="dcg-svg-minor-gridline"
+             paint-order="fill stroke markers"
+             d="M 0,237.5 H 1200"
+             stroke-opacity="0.3"
+             stroke-miterlimit="10"
+             stroke-dasharray="none"
+             id="path57" />
+          <path
+             fill="none"
+             stroke="#000000"
+             class="dcg-svg-minor-gridline"
+             paint-order="fill stroke markers"
+             d="M 0,207.5 H 1200"
+             stroke-opacity="0.3"
+             stroke-miterlimit="10"
+             stroke-dasharray="none"
+             id="path58" />
+          <path
+             fill="none"
+             stroke="#000000"
+             class="dcg-svg-minor-gridline"
+             paint-order="fill stroke markers"
+             d="M 0,177.5 H 1200"
+             stroke-opacity="0.3"
+             stroke-miterlimit="10"
+             stroke-dasharray="none"
+             id="path59" />
+          <path
+             fill="none"
+             stroke="#000000"
+             class="dcg-svg-minor-gridline"
+             paint-order="fill stroke markers"
+             d="M 0,147.5 H 1200"
+             stroke-opacity="0.3"
+             stroke-miterlimit="10"
+             stroke-dasharray="none"
+             id="path60" />
+          <path
+             fill="none"
+             stroke="#000000"
+             class="dcg-svg-minor-gridline"
+             paint-order="fill stroke markers"
+             d="M 0,117.5 H 1200"
+             stroke-opacity="0.3"
+             stroke-miterlimit="10"
+             stroke-dasharray="none"
+             id="path61" />
+          <path
+             fill="none"
+             stroke="#000000"
+             class="dcg-svg-minor-gridline"
+             paint-order="fill stroke markers"
+             d="M 0,87.5 H 1200"
+             stroke-opacity="0.3"
+             stroke-miterlimit="10"
+             stroke-dasharray="none"
+             id="path62" />
+          <path
+             fill="none"
+             stroke="#000000"
+             class="dcg-svg-minor-gridline"
+             paint-order="fill stroke markers"
+             d="M 0,57.5 H 1200"
+             stroke-opacity="0.3"
+             stroke-miterlimit="10"
+             stroke-dasharray="none"
+             id="path63" />
+          <path
+             fill="none"
+             stroke="#000000"
+             class="dcg-svg-minor-gridline"
+             paint-order="fill stroke markers"
+             d="M 0,27.5 H 1200"
+             stroke-opacity="0.3"
+             stroke-miterlimit="10"
+             stroke-dasharray="none"
+             id="path64" />
+          <path
+             fill="none"
+             stroke="#000000"
+             class="dcg-svg-major-gridline"
+             paint-order="fill stroke markers"
+             d="M 24.5,0 V 800"
+             stroke-opacity="0.428571"
+             stroke-miterlimit="10"
+             stroke-dasharray="none"
+             id="path65" />
+          <path
+             fill="none"
+             stroke="#000000"
+             class="dcg-svg-major-gridline"
+             paint-order="fill stroke markers"
+             d="M 144.5,0 V 800"
+             stroke-opacity="0.428571"
+             stroke-miterlimit="10"
+             stroke-dasharray="none"
+             id="path66" />
+          <path
+             fill="none"
+             stroke="#000000"
+             class="dcg-svg-major-gridline"
+             paint-order="fill stroke markers"
+             d="M 264.5,0 V 800"
+             stroke-opacity="0.428571"
+             stroke-miterlimit="10"
+             stroke-dasharray="none"
+             id="path67" />
+          <path
+             fill="none"
+             stroke="#000000"
+             class="dcg-svg-major-gridline"
+             paint-order="fill stroke markers"
+             d="M 504.5,0 V 800"
+             stroke-opacity="0.428571"
+             stroke-miterlimit="10"
+             stroke-dasharray="none"
+             id="path68" />
+          <path
+             fill="none"
+             stroke="#000000"
+             class="dcg-svg-major-gridline"
+             paint-order="fill stroke markers"
+             d="M 624.5,0 V 800"
+             stroke-opacity="0.428571"
+             stroke-miterlimit="10"
+             stroke-dasharray="none"
+             id="path69" />
+          <path
+             fill="none"
+             stroke="#000000"
+             class="dcg-svg-major-gridline"
+             paint-order="fill stroke markers"
+             d="M 744.5,0 V 800"
+             stroke-opacity="0.428571"
+             stroke-miterlimit="10"
+             stroke-dasharray="none"
+             id="path70" />
+          <path
+             fill="none"
+             stroke="#000000"
+             class="dcg-svg-major-gridline"
+             paint-order="fill stroke markers"
+             d="M 864.5,0 V 800"
+             stroke-opacity="0.428571"
+             stroke-miterlimit="10"
+             stroke-dasharray="none"
+             id="path71" />
+          <path
+             fill="none"
+             stroke="#000000"
+             class="dcg-svg-major-gridline"
+             paint-order="fill stroke markers"
+             d="M 984.5,0 V 800"
+             stroke-opacity="0.428571"
+             stroke-miterlimit="10"
+             stroke-dasharray="none"
+             id="path72" />
+          <path
+             fill="none"
+             stroke="#000000"
+             class="dcg-svg-major-gridline"
+             paint-order="fill stroke markers"
+             d="M 1104.5,0 V 800"
+             stroke-opacity="0.428571"
+             stroke-miterlimit="10"
+             stroke-dasharray="none"
+             id="path73" />
+          <path
+             fill="none"
+             stroke="#000000"
+             class="dcg-svg-major-gridline"
+             paint-order="fill stroke markers"
+             d="M 0,777.5 H 1200"
+             stroke-opacity="0.428571"
+             stroke-miterlimit="10"
+             stroke-dasharray="none"
+             id="path74" />
+          <path
+             fill="none"
+             stroke="#000000"
+             class="dcg-svg-major-gridline"
+             paint-order="fill stroke markers"
+             d="M 0,537.5 H 1200"
+             stroke-opacity="0.428571"
+             stroke-miterlimit="10"
+             stroke-dasharray="none"
+             id="path75" />
+          <path
+             fill="none"
+             stroke="#000000"
+             class="dcg-svg-major-gridline"
+             paint-order="fill stroke markers"
+             d="M 0,417.5 H 1200"
+             stroke-opacity="0.428571"
+             stroke-miterlimit="10"
+             stroke-dasharray="none"
+             id="path76" />
+          <path
+             fill="none"
+             stroke="#000000"
+             class="dcg-svg-major-gridline"
+             paint-order="fill stroke markers"
+             d="M 0,297.5 H 1200"
+             stroke-opacity="0.428571"
+             stroke-miterlimit="10"
+             stroke-dasharray="none"
+             id="path77" />
+          <path
+             fill="none"
+             stroke="#000000"
+             class="dcg-svg-major-gridline"
+             paint-order="fill stroke markers"
+             d="M 0,177.5 H 1200"
+             stroke-opacity="0.428571"
+             stroke-miterlimit="10"
+             stroke-dasharray="none"
+             id="path78" />
+          <path
+             fill="none"
+             stroke="#000000"
+             class="dcg-svg-major-gridline"
+             paint-order="fill stroke markers"
+             d="M 0,57.5 H 1200"
+             stroke-opacity="0.428571"
+             stroke-miterlimit="10"
+             stroke-dasharray="none"
+             id="path79" />
+          <text
+             xml:space="preserve"
+             style="font-size:40px;font-family:'Liberation Sans';-inkscape-font-specification:'Liberation Sans';writing-mode:lr-tb;direction:ltr;fill:#000000;stroke:#000000;stroke-width:0.500785;stroke-linecap:square;stroke-linejoin:round"
+             x="400.36188"
+             y="29.877752"
+             id="text117"><tspan
+               sodipodi:role="line"
+               id="tspan117"
+               style="font-size:40px;stroke-width:0.500787"
+               x="400.36188"
+               y="29.877752">y</tspan></text>
+          <text
+             xml:space="preserve"
+             style="font-size:40px;font-family:'Liberation Sans';-inkscape-font-specification:'Liberation Sans';writing-mode:lr-tb;direction:ltr;fill:#000000;stroke:#000000;stroke-width:0.500785;stroke-linecap:square;stroke-linejoin:round"
+             x="739.47437"
+             y="703.62109"
+             id="text118"><tspan
+               sodipodi:role="line"
+               id="tspan118"
+               style="stroke-width:0.500787"
+               x="739.47437"
+               y="703.62109">x</tspan></text>
+        </g>
+      </g>
+      <g
+         id="axis-5cec41ed05bb4053">
+        <g
+           id="yaxis-1f019174d43d4867"
+           data-graph-part="yaxis">
+          <title
+             id="title79">Y axis</title>
+          <g
+             id="g80">
+            <path
+               fill="none"
+               stroke="#000000"
+               class="dcg-svg-axis-line"
+               paint-order="fill stroke markers"
+               d="M 384,0 V 800"
+               stroke-opacity="0.9"
+               stroke-miterlimit="10"
+               stroke-width="2"
+               stroke-dasharray="none"
+               id="path80" />
+          </g>
+        </g>
+        <g
+           id="xaxis-0f2d783d646c44f1"
+           data-graph-part="xaxis">
+          <title
+             id="title80">X axis</title>
+          <g
+             id="g81">
+            <path
+               fill="none"
+               stroke="#000000"
+               class="dcg-svg-axis-line"
+               paint-order="fill stroke markers"
+               d="M 0,657 H 1200"
+               stroke-opacity="0.9"
+               stroke-miterlimit="10"
+               stroke-width="2"
+               stroke-dasharray="none"
+               id="path81" />
+          </g>
+        </g>
+        <g
+           id="g113">
+          <g
+             class="dcg-svg-axis-value"
+             id="g82">
+            <text
+               fill="none"
+               stroke="#ffffff"
+               font-family="Arial"
+               font-size="17px"
+               font-style="normal"
+               font-weight="normal"
+               text-decoration="normal"
+               x="374.4758"
+               y="675.38776"
+               text-anchor="middle"
+               stroke-miterlimit="2"
+               stroke-width="3"
+               stroke-dasharray="none"
+               id="text81">0</text>
+            <text
+               fill="#000000"
+               stroke="none"
+               font-family="Arial"
+               font-size="17px"
+               font-style="normal"
+               font-weight="normal"
+               text-decoration="normal"
+               x="374.4758"
+               y="675.38776"
+               text-anchor="middle"
+               id="text82">0</text>
+          </g>
+          <g
+             class="dcg-svg-axis-value"
+             id="g84">
+            <text
+               fill="none"
+               stroke="#ffffff"
+               font-family="Arial"
+               font-size="17px"
+               font-style="normal"
+               font-weight="normal"
+               text-decoration="normal"
+               x="21.372536"
+               y="675.38776"
+               text-anchor="middle"
+               stroke-miterlimit="2"
+               stroke-width="3"
+               stroke-dasharray="none"
+               id="text83">-6</text>
+            <text
+               fill="#000000"
+               stroke="none"
+               font-family="Arial"
+               font-size="17px"
+               font-style="normal"
+               font-weight="normal"
+               text-decoration="normal"
+               x="21.372536"
+               y="675.38776"
+               text-anchor="middle"
+               id="text84">-6</text>
+          </g>
+          <g
+             class="dcg-svg-axis-value"
+             id="g86">
+            <text
+               fill="none"
+               stroke="#ffffff"
+               font-family="Arial"
+               font-size="17px"
+               font-style="normal"
+               font-weight="normal"
+               text-decoration="normal"
+               x="141.37254"
+               y="675.38776"
+               text-anchor="middle"
+               stroke-miterlimit="2"
+               stroke-width="3"
+               stroke-dasharray="none"
+               id="text85">-4</text>
+            <text
+               fill="#000000"
+               stroke="none"
+               font-family="Arial"
+               font-size="17px"
+               font-style="normal"
+               font-weight="normal"
+               text-decoration="normal"
+               x="141.37254"
+               y="675.38776"
+               text-anchor="middle"
+               id="text86">-4</text>
+          </g>
+          <g
+             class="dcg-svg-axis-value"
+             id="g88">
+            <text
+               fill="none"
+               stroke="#ffffff"
+               font-family="Arial"
+               font-size="17px"
+               font-style="normal"
+               font-weight="normal"
+               text-decoration="normal"
+               x="261.37253"
+               y="675.38776"
+               text-anchor="middle"
+               stroke-miterlimit="2"
+               stroke-width="3"
+               stroke-dasharray="none"
+               id="text87">-2</text>
+            <text
+               fill="#000000"
+               stroke="none"
+               font-family="Arial"
+               font-size="17px"
+               font-style="normal"
+               font-weight="normal"
+               text-decoration="normal"
+               x="261.37253"
+               y="675.38776"
+               text-anchor="middle"
+               id="text88">-2</text>
+          </g>
+          <g
+             class="dcg-svg-axis-value"
+             id="g90">
+            <text
+               fill="none"
+               stroke="#ffffff"
+               font-family="Arial"
+               font-size="17px"
+               font-style="normal"
+               font-weight="normal"
+               text-decoration="normal"
+               x="504.20309"
+               y="675.38776"
+               text-anchor="middle"
+               stroke-miterlimit="2"
+               stroke-width="3"
+               stroke-dasharray="none"
+               id="text89">2</text>
+            <text
+               fill="#000000"
+               stroke="none"
+               font-family="Arial"
+               font-size="17px"
+               font-style="normal"
+               font-weight="normal"
+               text-decoration="normal"
+               x="504.20309"
+               y="675.38776"
+               text-anchor="middle"
+               id="text90">2</text>
+          </g>
+          <g
+             class="dcg-svg-axis-value"
+             id="g92">
+            <text
+               fill="none"
+               stroke="#ffffff"
+               font-family="Arial"
+               font-size="17px"
+               font-style="normal"
+               font-weight="normal"
+               text-decoration="normal"
+               x="624.20312"
+               y="675.38776"
+               text-anchor="middle"
+               stroke-miterlimit="2"
+               stroke-width="3"
+               stroke-dasharray="none"
+               id="text91">4</text>
+            <text
+               fill="#000000"
+               stroke="none"
+               font-family="Arial"
+               font-size="17px"
+               font-style="normal"
+               font-weight="normal"
+               text-decoration="normal"
+               x="624.20312"
+               y="675.38776"
+               text-anchor="middle"
+               id="text92">4</text>
+          </g>
+          <g
+             class="dcg-svg-axis-value"
+             id="g94">
+            <text
+               fill="none"
+               stroke="#ffffff"
+               font-family="Arial"
+               font-size="17px"
+               font-style="normal"
+               font-weight="normal"
+               text-decoration="normal"
+               x="744.20312"
+               y="675.38776"
+               text-anchor="middle"
+               stroke-miterlimit="2"
+               stroke-width="3"
+               stroke-dasharray="none"
+               id="text93">6</text>
+            <text
+               fill="#000000"
+               stroke="none"
+               font-family="Arial"
+               font-size="17px"
+               font-style="normal"
+               font-weight="normal"
+               text-decoration="normal"
+               x="744.20312"
+               y="675.38776"
+               text-anchor="middle"
+               id="text94">6</text>
+          </g>
+          <g
+             class="dcg-svg-axis-value"
+             id="g96">
+            <text
+               fill="none"
+               stroke="#ffffff"
+               font-family="Arial"
+               font-size="17px"
+               font-style="normal"
+               font-weight="normal"
+               text-decoration="normal"
+               x="864.20312"
+               y="675.38776"
+               text-anchor="middle"
+               stroke-miterlimit="2"
+               stroke-width="3"
+               stroke-dasharray="none"
+               id="text95">8</text>
+            <text
+               fill="#000000"
+               stroke="none"
+               font-family="Arial"
+               font-size="17px"
+               font-style="normal"
+               font-weight="normal"
+               text-decoration="normal"
+               x="864.20312"
+               y="675.38776"
+               text-anchor="middle"
+               id="text96">8</text>
+          </g>
+          <g
+             class="dcg-svg-axis-value"
+             id="g98">
+            <text
+               fill="none"
+               stroke="#ffffff"
+               font-family="Arial"
+               font-size="17px"
+               font-style="normal"
+               font-weight="normal"
+               text-decoration="normal"
+               x="984.20312"
+               y="675.38776"
+               text-anchor="middle"
+               stroke-miterlimit="2"
+               stroke-width="3"
+               stroke-dasharray="none"
+               id="text97">10</text>
+            <text
+               fill="#000000"
+               stroke="none"
+               font-family="Arial"
+               font-size="17px"
+               font-style="normal"
+               font-weight="normal"
+               text-decoration="normal"
+               x="984.20312"
+               y="675.38776"
+               text-anchor="middle"
+               id="text98">10</text>
+          </g>
+          <g
+             class="dcg-svg-axis-value"
+             id="g100">
+            <text
+               fill="none"
+               stroke="#ffffff"
+               font-family="Arial"
+               font-size="17px"
+               font-style="normal"
+               font-weight="normal"
+               text-decoration="normal"
+               x="1104.2031"
+               y="675.38776"
+               text-anchor="middle"
+               stroke-miterlimit="2"
+               stroke-width="3"
+               stroke-dasharray="none"
+               id="text99">12</text>
+            <text
+               fill="#000000"
+               stroke="none"
+               font-family="Arial"
+               font-size="17px"
+               font-style="normal"
+               font-weight="normal"
+               text-decoration="normal"
+               x="1104.2031"
+               y="675.38776"
+               text-anchor="middle"
+               id="text100">12</text>
+          </g>
+          <g
+             class="dcg-svg-axis-value"
+             id="g102">
+            <text
+               fill="none"
+               stroke="#ffffff"
+               font-family="Arial"
+               font-size="17px"
+               font-style="normal"
+               font-weight="normal"
+               text-decoration="normal"
+               x="371.64523"
+               y="781.88776"
+               text-anchor="middle"
+               stroke-miterlimit="2"
+               stroke-width="3"
+               stroke-dasharray="none"
+               id="text101">-2</text>
+            <text
+               fill="#000000"
+               stroke="none"
+               font-family="Arial"
+               font-size="17px"
+               font-style="normal"
+               font-weight="normal"
+               text-decoration="normal"
+               x="371.64523"
+               y="781.88776"
+               text-anchor="middle"
+               id="text102">-2</text>
+          </g>
+          <g
+             class="dcg-svg-axis-value"
+             id="g104">
+            <text
+               fill="none"
+               stroke="#ffffff"
+               font-family="Arial"
+               font-size="17px"
+               font-style="normal"
+               font-weight="normal"
+               text-decoration="normal"
+               x="374.4758"
+               y="541.88776"
+               text-anchor="middle"
+               stroke-miterlimit="2"
+               stroke-width="3"
+               stroke-dasharray="none"
+               id="text103">2</text>
+            <text
+               fill="#000000"
+               stroke="none"
+               font-family="Arial"
+               font-size="17px"
+               font-style="normal"
+               font-weight="normal"
+               text-decoration="normal"
+               x="374.4758"
+               y="541.88776"
+               text-anchor="middle"
+               id="text104">2</text>
+          </g>
+          <g
+             class="dcg-svg-axis-value"
+             id="g106">
+            <text
+               fill="none"
+               stroke="#ffffff"
+               font-family="Arial"
+               font-size="17px"
+               font-style="normal"
+               font-weight="normal"
+               text-decoration="normal"
+               x="374.4758"
+               y="421.88776"
+               text-anchor="middle"
+               stroke-miterlimit="2"
+               stroke-width="3"
+               stroke-dasharray="none"
+               id="text105">4</text>
+            <text
+               fill="#000000"
+               stroke="none"
+               font-family="Arial"
+               font-size="17px"
+               font-style="normal"
+               font-weight="normal"
+               text-decoration="normal"
+               x="374.4758"
+               y="421.88776"
+               text-anchor="middle"
+               id="text106">4</text>
+          </g>
+          <g
+             class="dcg-svg-axis-value"
+             id="g108">
+            <text
+               fill="none"
+               stroke="#ffffff"
+               font-family="Arial"
+               font-size="17px"
+               font-style="normal"
+               font-weight="normal"
+               text-decoration="normal"
+               x="374.4758"
+               y="301.88776"
+               text-anchor="middle"
+               stroke-miterlimit="2"
+               stroke-width="3"
+               stroke-dasharray="none"
+               id="text107">6</text>
+            <text
+               fill="#000000"
+               stroke="none"
+               font-family="Arial"
+               font-size="17px"
+               font-style="normal"
+               font-weight="normal"
+               text-decoration="normal"
+               x="374.4758"
+               y="301.88776"
+               text-anchor="middle"
+               id="text108">6</text>
+          </g>
+          <g
+             class="dcg-svg-axis-value"
+             id="g110">
+            <text
+               fill="none"
+               stroke="#ffffff"
+               font-family="Arial"
+               font-size="17px"
+               font-style="normal"
+               font-weight="normal"
+               text-decoration="normal"
+               x="374.4758"
+               y="181.88776"
+               text-anchor="middle"
+               stroke-miterlimit="2"
+               stroke-width="3"
+               stroke-dasharray="none"
+               id="text109">8</text>
+            <text
+               fill="#000000"
+               stroke="none"
+               font-family="Arial"
+               font-size="17px"
+               font-style="normal"
+               font-weight="normal"
+               text-decoration="normal"
+               x="374.4758"
+               y="181.88776"
+               text-anchor="middle"
+               id="text110">8</text>
+          </g>
+          <g
+             class="dcg-svg-axis-value"
+             id="g112">
+            <text
+               fill="none"
+               stroke="#ffffff"
+               font-family="Arial"
+               font-size="17px"
+               font-style="normal"
+               font-weight="normal"
+               text-decoration="normal"
+               x="369.7485"
+               y="61.887753"
+               text-anchor="middle"
+               stroke-miterlimit="2"
+               stroke-width="3"
+               stroke-dasharray="none"
+               id="text111">10</text>
+            <text
+               fill="#000000"
+               stroke="none"
+               font-family="Arial"
+               font-size="17px"
+               font-style="normal"
+               font-weight="normal"
+               text-decoration="normal"
+               x="369.7485"
+               y="61.887753"
+               text-anchor="middle"
+               id="text112">10</text>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g
+       id="expressions-f03dcb25f1904934">
+      <g
+         id="sketch-a34d77a32e7f4b53"
+         data-expression-id="1">
+        <title
+           id="title113">Expression 1</title>
+        <path
+           fill="#c74440"
+           stroke="none"
+           paint-order="stroke fill markers"
+           d=""
+           fill-opacity="0.4"
+           id="path113" />
+        <g
+           id="g114">
+          <path
+             fill="none"
+             stroke="#c74440"
+             class="dcg-svg-curve"
+             paint-order="fill stroke markers"
+             d="m 184.6861,-6.5 v 0 l 8.67328,56.74161 10.54687,65.23956 10.25391,59.87252 9.96093,54.8059 9.96094,51.49856 9.66797,46.82103 9.375,42.42675 9.08203,38.30713 8.78906,34.45358 8.4961,30.85751 8.20312,27.51037 7.91016,24.40355 7.61719,21.52847 7.32421,18.87655 7.03125,16.4392 6.73829,14.20785 6.44531,12.17392 6.15234,10.3288 6.15235,9.06709 5.85937,7.46231 5.56641,6.02918 5.5664,4.99636 5.27344,3.78066 4.6875,2.5824 4.39453,1.7558 4.10156,1.05797 4.10157,0.4972 4.10156,-0.0635 4.10156,-0.62432 4.10156,-1.18508 4.39454,-1.89199 4.6875,-2.72767 4.98046,-3.70066 5.27344,-4.81957 5.56641,-6.09297 5.5664,-7.1258 5.85938,-8.61664 6.15234,-10.27915 6.15235,-11.54085 6.44531,-13.44369 6.73828,-15.53534 7.03125,-17.82441 7.32422,-20.31946 7.32422,-22.10761 7.61719,-24.88877 7.91015,-27.89309 8.20313,-31.12916 8.49609,-34.60554 8.78906,-38.33085 9.08203,-42.31364 9.375,-46.56251 9.66797,-51.08603 9.96094,-55.8928 L 567.77344,95.62929 578.32031,29.238901 583.69358,-6.5"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             stroke-miterlimit="10"
+             stroke-width="3.5"
+             stroke-dasharray="none"
+             id="path114" />
+        </g>
+      </g>
+      <g
+         id="sketch-2d8fa18ae51f48d1"
+         data-expression-id="2">
+        <title
+           id="title114">Expression 2</title>
+        <path
+           fill="#2d70b3"
+           stroke="none"
+           paint-order="stroke fill markers"
+           d=""
+           fill-opacity="0.4"
+           id="path115" />
+        <g
+           id="g116">
+          <path
+             fill="none"
+             stroke="#2d70b3"
+             class="dcg-svg-curve"
+             paint-order="fill stroke markers"
+             d="m 189.96382,806.5 v 0 l 3.39556,-22.21411 10.54687,-65.23955 10.25391,-59.87253 9.96093,-54.8059 9.96094,-51.49856 9.66797,-46.82103 9.375,-42.42675 9.08203,-38.30713 8.78906,-34.45357 8.4961,-30.85752 8.20312,-27.51037 7.91016,-24.40355 7.61719,-21.52847 7.32421,-18.87654 7.03125,-16.43921 6.73829,-14.20785 6.44531,-12.17392 6.15234,-10.3288 6.15235,-9.06709 5.85937,-7.46231 5.56641,-6.02918 5.5664,-4.99635 5.27344,-3.78067 4.6875,-2.58239 4.39453,-1.75581 4.10156,-1.05796 4.10157,-0.49721 4.10156,0.0636 4.10156,0.62431 4.10156,1.18508 4.39454,1.892 4.6875,2.72766 4.98046,3.70066 5.27344,4.81957 5.56641,6.09297 5.5664,7.1258 5.85938,8.61665 6.15234,10.27914 6.15235,11.54086 6.44531,13.44368 6.73828,15.53534 7.03125,17.82441 7.32422,20.31947 7.32422,22.1076 7.61719,24.88877 7.91015,27.89309 8.20313,31.12916 8.49609,34.60555 8.78906,38.33085 9.08203,42.31364 9.375,46.5625 9.66797,51.08603 9.96094,55.8928 10.25391,60.99139 10.54687,66.39039 0.18213,1.2114"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             stroke-miterlimit="10"
+             stroke-width="3.5"
+             stroke-dasharray="none"
+             id="path116" />
+        </g>
+      </g>
+    </g>
+    <g
+       id="labels-ba347c050b2b4e54" />
+    <g
+       id="labels-fcd6a373b8224dc4" />
+  </g>
+</svg>
