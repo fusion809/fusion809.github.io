@@ -497,10 +497,10 @@ p1 &#61; plot&#40;
     linewidth &#61; 2
 &#41;
 
-savefig&#40;p1, &quot;pendulum_theta.svg&quot;&#41;</code></pre><div class="code-listing-caption">Code Listing <span class="code-listing-num" data-label="newtonkantorovich">1</span>: Script for solving simple pendulum problem with the Newton-Kantorovich method.</div></div> <pre><code class="plaintext code-output">Iteration 1: correction magnitude = 0.037082338828875024
-Iteration 2: correction magnitude = 0.0009045033139748112
-Iteration 3: correction magnitude = 1.773233192415757e-7
-Iteration 4: correction magnitude = 4.989112079927708e-13
+savefig&#40;p1, &quot;pendulum_theta.svg&quot;&#41;</code></pre><div class="code-listing-caption">Code Listing <span class="code-listing-num" data-label="newtonkantorovich">1</span>: Script for solving simple pendulum problem with the Newton-Kantorovich method.</div></div> <pre><code class="plaintext code-output">Iteration 1: correction magnitude = 0.03708233882773175
+Iteration 2: correction magnitude = 0.0009045033128063782
+Iteration 3: correction magnitude = 1.7732329421706107e-7
+Iteration 4: correction magnitude = 8.074207710464491e-13
 Newton-Kantorovich iteration converged.
 </code></pre> <figure id="newtonkantorovichplot" style="float: right;"><img src="/pendulum_theta.svg" width="600px" loading="lazy" decoding="async"/><figcaption>Newton-Kantorovich solution to the simple pendulum equation.</figcaption></figure></p>
 <p>In this example, we used our knowledge of the problem to determine a viable initial guess. We often do not have this luxury and in this event, we will need to rely on another method. When we have an initial value problem like we did in this case, we can use a method such as Runge-Kutta fourth-order method to provide this initial guess. Alternatively, if we do not have initial conditions but instead have boundary or other conditions, we can try to approximate the corresponding initial conditions and then apply these initial value problem solving methods to get our initial guess. Sometimes we can get away with using a solution to our differential equation that is based on its Taylor series &#40;e.g. Equation <span class="eqref">(<a href="/fidello/04-lagrangian/f-single-pendulum/wo-air-resistance/#maclaurinsimppen">3</a>)</span> for the simple pendulum&#41; as our initial guess. </p>
