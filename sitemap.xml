@@ -458,6 +458,12 @@
     <priority>0.5</priority>
 </url>
 <url>
+    <loc>https://fusion809.github.io/fidello/07-noethers-theorem/index.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+</url>
+<url>
     <loc>https://fusion809.github.io/fidello/02-prereq/g-kronecker-delta/index.html</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -567,6 +573,12 @@
 </url>
 <url>
     <loc>https://fusion809.github.io/fidello/02-prereq/index.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+</url>
+<url>
+    <loc>https://fusion809.github.io/fidello/06-poisson-bracket/index.html</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
@@ -759,12 +771,6 @@
 </url>
 <url>
     <loc>https://fusion809.github.io/fidello/10-connect/cii-path-integral-formulation/index.html</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-</url>
-<url>
-    <loc>https://fusion809.github.io/fidello/02-prereq/i-vectors/index.html</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>

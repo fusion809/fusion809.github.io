@@ -224,7 +224,75 @@ function append_reference_lists(site_dir, output_names)
       processed += 1
     end
   end
+  resolve_fidello_cross_refs!(site_dir)
   return processed
+end
+
+function resolve_fidello_cross_refs!(site_dir)
+  fidello_site = joinpath(site_dir, "fidello")
+  isdir(fidello_site) || return
+  chapter_relpaths = Pair{String,String}[]
+  for (root, dirs, files) in walkdir(fidello_site)
+    filter!(d -> !startswith(d, "_") && d != "__site", dirs)
+    "index.html" in files || continue
+    full = joinpath(root, "index.html")
+    rel = replace(relpath(full, site_dir), "\\" => "/")
+    dir_rel = replace(relpath(root, site_dir), "\\" => "/")
+    push!(chapter_relpaths, rel => "/" * dir_rel * "/")
+  end
+  sort!(chapter_relpaths; by=first)
+  eq_map = Dict{String,Tuple{String,String}}()
+  code_map = Dict{String,Tuple{String,String}}()
+  anchor_map = Dict{String,String}()
+
+  for (relpath, url) in chapter_relpaths
+    full = joinpath(site_dir, relpath)
+    isfile(full) || continue
+    html = read(full, String)
+    for m in eachmatch(r"<a\s+id=\"([^\"]+)\"\s+class=\"anchor\"\s+data-eqnum=\"([^\"]+)\"></a>", html)
+      eq_map[m.captures[1]] = (url, m.captures[2])
+    end
+    for m in eachmatch(r"<span class=\"code-listing-num\" data-label=\"([^\"]+)\">(\d+)</span>", html)
+      code_map[m.captures[1]] = (url, m.captures[2])
+    end
+    for m in eachmatch(r"\bid=\"([^\"]+)\"", html)
+      haskey(anchor_map, m.captures[1]) || (anchor_map[m.captures[1]] = url)
+    end
+  end
+
+  for (relpath, _) in chapter_relpaths
+    full = joinpath(site_dir, relpath)
+    isfile(full) || continue
+    html = read(full, String)
+    orig = html
+
+    html = replace(html, r"<span class=\"eqref\" data-eqref=\"([^\"]+)\">\(<b>\?\?</b>\)</span>" => matched -> begin
+      ref = match(r"data-eqref=\"([^\"]+)\"", matched).captures[1]
+      entry = get(eq_map, ref, nothing)
+      isnothing(entry) && return matched
+      url, num = entry
+      "<span class=\"eqref\">(<a href=\"$(url)#$(ref)\">$(num)</a>)</span>"
+    end)
+
+    html = replace(html, r"<span class=\"code-listing-ref\" data-label=\"([^\"]+)\"><a class=\"code-listing-number\" href=\"#\"></a></span>" => matched -> begin
+      label = match(r"data-label=\"([^\"]+)\"", matched).captures[1]
+      entry = get(code_map, label, nothing)
+      isnothing(entry) && return matched
+      url, num = entry
+      "<span class=\"code-listing-ref\" data-label=\"$(label)\"><a class=\"code-listing-number\" href=\"$(url)#$(label)\">$(num)</a></span>"
+    end)
+
+    local_ids = Set(m.captures[1] for m in eachmatch(r"\bid=\"([^\"]+)\"", html))
+    html = replace(html, r"href=\"#([^\"]+)\"" => matched -> begin
+      target = match(r"href=\"#([^\"]+)\"", matched).captures[1]
+      (isempty(target) || target in local_ids) && return matched
+      url = get(anchor_map, target, nothing)
+      isnothing(url) && return matched
+      "href=\"$(url)#$(target)\""
+    end)
+
+    html != orig && write(full, html)
+  end
 end
 
 function validate_reference_links(html_path)

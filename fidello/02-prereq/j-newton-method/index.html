@@ -21,8 +21,8 @@
 <link rel="icon" href="/assets/favicon.png">
 
   <script src="/libs/common/navPanel.js" defer></script>
-  
-   <title>Tag</title> 
+    
+   <title>Newton's method — Prerequisite mathematics — Fidello</title> 
   
   
   
@@ -32,7 +32,7 @@
   <!-- Menu toggle / hamburger icon -->
   <div id="main"> <!-- Closed in foot -->
     <div class="header">
-      <h1>Tag</h1>
+      <h1>Newton's method — Prerequisite mathematics — Fidello</h1>
     </div>
 
     <!-- TOC Sidebar -->
@@ -43,8 +43,7 @@
     <nav id="toc-panel">
     </nav>
 
-    <!-- Content appended here --><div class="franklin-content"><h2 id="newtons_method"><a href="#newtons_method" class="header-anchor">Newton&#39;s method</a></h2>
-<p>Given we do later cover the <a href="#newton-kantorovich_method">Newton-Kantorovich method</a>, which is closely related to Newton&#39;s method, I thought I should probably cover Newton&#39;s method here. Newton&#39;s method, which is also known as the Newton-Raphson method, is a method for solving nonlinear algebraic equations, including systems of nonlinear algebraic equations. For instance, say we wanted to solve:</p>
+    <!-- Content appended here --><div class="franklin-content"><p>Given we do later cover the <a href="#newton-kantorovich_method">Newton-Kantorovich method</a>, which is closely related to Newton&#39;s method, I thought I should probably cover Newton&#39;s method here. Newton&#39;s method, which is also known as the Newton-Raphson method, is a method for solving nonlinear algebraic equations, including systems of nonlinear algebraic equations. For instance, say we wanted to solve:</p>
 <div class="nonumber"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.2241em;vertical-align:-0.3621em;"></span><span class="mord"><span class="mtable"><span class="col-align-r"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8621em;"><span style="top:-2.9979em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mop"><span class="mop">cos</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">x</span></span><span class="mord">.</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.3621em;"><span></span></span></span></span></span></span></span></span></span></span></span></div>
 <p>Then Newton&#39;s method would provide us a way to do so. Newton&#39;s method essentially finds the root of a function by looking at where its tangent line intersects the <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span> axis. Another way to think about it is that it uses the first two terms &#40;the constant term and the linear term&#41; of the function&#39;s Taylor series to determine its <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span> intercept.</p>
 <p>For our example, we would rearrange it to make it a function whose root we are finding, namely:</p>
@@ -208,7 +207,7 @@ c5.3,-9.3,12,-14,20,-14
 H400000v40H845.2724
 s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
 c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
-M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1328em;"><span></span></span></span></span></span></span></span></span>.</div></div> <p><pre><code class="plaintext code-output">Iteration 1: correction magnitude = 7.171592071160942
+M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1328em;"><span></span></span></span></span></span></span></span></span>.</div></div> <pre><code class="plaintext code-output">Iteration 1: correction magnitude = 7.171592071160942
 Iteration 2: correction magnitude = 3.3846060587446165
 Iteration 3: correction magnitude = 1.5583727343420737
 Iteration 4: correction magnitude = 0.6015046278196632
@@ -221,7 +220,7 @@ Iteration 9: correction magnitude = 3.006347332366074e-16
 Numerical solution:
 x = 0.4099865626018238
 y = 2.971853128686871
-</code></pre></p></p>
+</code></pre></p>
 <p>As we can see above, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span> and <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.04em;vertical-align:-0.1328em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9072em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord">5</span></span></span><span style="top:-2.8672em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
 c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
 c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
@@ -234,6 +233,8 @@ H400000v40H845.2724
 s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
 c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
 M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1328em;"><span></span></span></span></span></span></span></span></span> were actually pretty poor first guesses, but our solution still luckily converged. </p>
+<hr />
+<p>← <a href="/fidello/02-prereq/i-vector/">Vectors</a> | <a href="/fidello/02-prereq/">Prerequisite mathematics</a> | <a href="/fidello/02-prereq/k-tensor/">Tensors</a> →</p>
 <section class="reference-list" aria-labelledby="reference-list-title"><h1 id="reference-list-title">Reference list</h1><ul style="list-style:none;margin:0;padding-left:0;"><li id="reference-626f79645f6368656279736865765f32303030" style="padding-left:2em;text-indent:-2em;">Boyd JP (2000). <a href="https://depts.washington.edu/ph506/Boyd.pdf"><em>Chebyshev and Fourier Spectral Methods</em></a> (PDF). DOVER Publications, Inc. ISBN <a href="https://www.google.com/search?tbm=bks&q=isbn:978-0-486-41183-5">978-0-486-41183-5</a>.</li></ul></section><div class="page-foot">
   <div class="copyright">
     &copy; Brenton Horne. I do not claim to be infallible, so feel free to open <a href="https://github.com/fusion809/fusion809.github.io/issues/new">issues</a> or <a href="https://github.com/fusion809/fusion809.github.io/pulls">pull requests</a> on GitHub if you notice flaws or things that can be improved. 
