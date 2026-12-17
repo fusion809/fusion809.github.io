@@ -10,7 +10,9 @@ This means that:
 \hat{\mathbf{k}} &= (0,0,1).
 \end{align*}
 
-Like with other matrices, we can add and subtract vectors by simply adding and subtracting their elements. We can also multiply a vector by a scalar, which means multiplying each element of the vector by the scalar. There are also two kinds of product we can define between vectors. The first is the dot product and the second is the cross product. The dot product takes two vectors and returns a scalar. For two vectors $\mathbf{a}=(a_1,a_2,a_3,\dots,a_n)$ and $\mathbf{b}=(b_1,b_2,b_3,\dots,b_n)$, the dot product is defined as:
+Like with other matrices, we can add and subtract vectors by simply adding and subtracting their elements. We can also multiply a vector by a scalar, which means multiplying each element of the vector by the scalar. There are also two kinds of product we can define between vectors. 
+
+The first is the dot product and the second is the cross product. The dot product, which is also known as the scalar or inner product, takes two vectors and returns a scalar. For two vectors $\mathbf{a}=(a_1,a_2,a_3,\dots,a_n)$ and $\mathbf{b}=(b_1,b_2,b_3,\dots,b_n)$, the dot product is defined as:
 \begin{align*}
 \mathbf{a}\cdot\mathbf{b} &= a_1b_1 + a_2b_2 + a_3b_3 + \dots + a_nb_n.
 \end{align*}
@@ -77,4 +79,17 @@ $\Delta$ is an operator known as the Laplacian. It is defined as:
 Directional derivatives give us the gradient of our function in a specified direction. We specify the direction using a unit vector (vector of length 1) $\hat{\mathbf{u}}$. Then the directional derivative in $\hat{\mathbf{u}}$'s direction is:
 \begin{align*}
 \nabla_{\hat{\mathbf{u}}} f &= \hat{\mathbf{u}} \cdot \nabla f.
-\end{align*} 
+\end{align*}
+
+#### Integral theorems
+There are several theorems involving integrals of vector quantities and vector products. For instance:
+\begin{align*}
+\int\int \int_V \nabla \cdot \mathbf{F} dV &= \int\int_{S} \mathbf{F} \cdot d\mathbf{S}.
+\end{align*}
+Is known as the divergence theorem. Where $S$ is the surface of our object, $V$ is the volume of our object and $\mathbf{F}$ is our vector field. It equates the volume integral of the divergence of a vector field to the flux of the field through the boundary of the volume. 
+
+The stokes theorem states that:
+\begin{align*}
+\int\int_S (\nabla \times \mathbf{F}) \cdot d\mathbf{S} &= \oint_C \mathbf{F} \cdot d\mathbf{r}.
+\end{align*}
+Where $S$ is a surface and $C$ is its boundary. 
