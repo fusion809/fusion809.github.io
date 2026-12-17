@@ -6,5 +6,5 @@
 
 So to punctuate how one applies Equations \eqref{ELE} and \eqref{ELENCF}, I thought I would give you a nice, simple example: the single pendulum. 
 
-\includemd{fidello/04-lagrangian/f-single-pendulum/wo-air-resistance.md}
-\includemd{fidello/04-lagrangian/f-single-pendulum/w-air-resistance.md}
+\includemd{fidello/04-lagrangian/f-single-pendulum/_wo-air-resistance.md}
+\includemd{fidello/04-lagrangian/f-single-pendulum/_w-air-resistance.md}
