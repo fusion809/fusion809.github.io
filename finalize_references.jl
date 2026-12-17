@@ -117,6 +117,24 @@ function append_reference_lists(site_dir, output_names)
         html = replace(html, error_span => rendered_output)
       end
 
+      # Number code listings and their \coderef links server-side.
+      listing_numbers = Dict{String,Int}()
+      listing_idx = 0
+      html = replace(html, r"<span class=\"code-listing-num\" data-label=\"([^\"]*)\"></span>" => matched -> begin
+        listing_idx += 1
+        label = match(r"data-label=\"([^\"]*)\"", matched).captures[1]
+        isempty(label) || (listing_numbers[label] = listing_idx)
+        "<span class=\"code-listing-num\" data-label=\"$(label)\">$(listing_idx)</span>"
+      end)
+      if !isempty(listing_numbers)
+        html = replace(html, r"<span class=\"code-listing-ref\" data-label=\"([^\"]+)\"><a class=\"code-listing-number\" href=\"#\"></a></span>" => matched -> begin
+          label = match(r"data-label=\"([^\"]+)\"", matched).captures[1]
+          num = get(listing_numbers, label, nothing)
+          isnothing(num) && return matched
+          "<span class=\"code-listing-ref\" data-label=\"$(label)\"><a class=\"code-listing-number\" href=\"#$(label)\">$(num)</a></span>"
+        end)
+      end
+
       has_reference_list = occursin(r"<section\b[^>]*\bclass=(?:\"[^\"]*\breference-list\b[^\"]*\"|'[^']*\breference-list\b[^']*')", html)
       if has_reference_list
         html = replace(html, "<h2 id=\"reference-list-title\">Reference list</h2>" => "<h1 id=\"reference-list-title\">Reference list</h1>")

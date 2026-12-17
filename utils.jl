@@ -1041,8 +1041,12 @@ function lx_codelisting(com, lxdefs)
         ref = strip(captures[1])
         number = get(Franklin.PAGE_EQREFS, Franklin.refstring(ref), nothing)
         isnothing(number) && return String(matched)
-        "<a class=\"eqref\" href=\"#$(html_escape(ref))\">($(number))</a>"
+        "~~~<a class=\"eqref\" href=\"#$(html_escape(ref))\">($(number))</a>~~~"
     end)
+    caption_html = strip(Franklin.fd2html(caption; internal=true))
+    if startswith(caption_html, "<p>") && endswith(caption_html, "</p>")
+        caption_html = caption_html[4:end-4]
+    end
     rpath = strip(Franklin.content(com.braces[3]))
     source_path = strip(Franklin.content(com.braces[4]))
     source_file = isabspath(source_path) ? source_path : joinpath(Franklin.path(:folder), source_path)
@@ -1055,8 +1059,9 @@ function lx_codelisting(com, lxdefs)
     source = read(source_file, String)
     fenced = "```julia:$(rpath)\n$(source)\n```"
     code_html = Franklin.resolve_code_block(SubString(fenced))
-    marker = "<span class=\"code-listing-marker\" data-label=\"$(label)\">$(caption)</span>"
-    return marker * "\n" * code_html
+    hidden_code_html = replace(code_html, r"^<pre\b" => "<pre hidden"; count=1)
+    escaped_label = html_escape(label)
+    return "<div class=\"code-listing\" id=\"$(escaped_label)\"><button type=\"button\" class=\"code-listing-toggle\" aria-expanded=\"false\">Show code</button>$(hidden_code_html)<div class=\"code-listing-caption\">Code Listing <span class=\"code-listing-num\" data-label=\"$(escaped_label)\"></span>: $(caption_html)</div></div>"
 end
 
 filter!(p -> p.first != raw"\codelisting", Franklin.LX_INTERNAL_COMMANDS)
@@ -1768,3 +1773,66 @@ Core.eval(Franklin, quote
         end
     end
 end)
+
+# Avoid OS E2BIG ("argument list too long") when prerendering large pages such as
+# fidello/index.md by writing the generated JS script to a temporary file instead
+# of passing it inline via `node -e "..."`, and match foot_katex.html's
+# `throwOnError: false` so a single equation quirk doesn't abort prerendering.
+@eval Franklin function js_prerender_katex(hs::String)::String
+    matches = collect(eachmatch(r"\\(\(|\[|\]|\))", hs))
+    isempty(matches) && return hs
+
+    jsbuffer = IOBuffer()
+    write(jsbuffer, """
+            const katex = require("$(escape_string(joinpath(PATHS[:libs], "katex", "katex.min.js")))");
+            """)
+    splitter = "_>fdsplit<_"
+
+    for i ∈ 1:2:length(matches)-1
+        mo, mc = matches[i:i+1]
+        display = (mo.match == "\\[")
+        ms = subs(hs, nextind(hs, mo.offset + 1), prevind(hs, mc.offset))
+        write(jsbuffer, """
+            var html = katex.renderToString("$(escape_string(ms))", {displayMode: $display, throwOnError: false})
+            console.log(html)
+            """)
+        i == length(matches)-1 || write(jsbuffer, """\nconsole.log("$splitter")\n""")
+    end
+    return js2html(hs, jsbuffer, matches, splitter)
+end
+
+@eval Franklin function js2html(hs::String, jsbuffer::IOBuffer,
+                                matches::Vector{RegexMatch},
+                                splitter::String)::String
+    outbuffer = IOBuffer()
+    script_path, io = mktemp(; cleanup=false)
+    try
+        write(io, take!(jsbuffer))
+        close(io)
+        run(pipeline(`$(NODE()) $script_path`, stdout=outbuffer))
+    finally
+        isopen(io) && close(io)
+        rm(script_path; force=true)
+    end
+
+    out = String(take!(outbuffer))
+    parts = split(out, splitter)
+
+    htmls = IOBuffer()
+    head, c = 1, 1
+    for i ∈ 1:2:length(matches)-1
+        mo, mc = matches[i:i+1]
+        write(htmls, subs(hs, head, prevind(hs, mo.offset)))
+        pp = strip(parts[c])
+        if startswith(pp, "<pre><code class=\"julia-repl")
+            pp = replace(pp, r"shell&gt;" => "<span class=hljs-metas>shell&gt;</span>")
+            pp = replace(pp, r"(\(.*?\)) pkg&gt;" => s"<span class=hljs-metap>\1 pkg&gt;</span>")
+        end
+        write(htmls, pp)
+        head = mc.offset + length(mc.match)
+        c += 1
+    end
+    head < lastindex(hs) && write(htmls, subs(hs, head, lastindex(hs)))
+
+    return String(take!(htmls))
+end
