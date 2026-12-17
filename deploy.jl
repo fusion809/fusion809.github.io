@@ -204,7 +204,7 @@ fidello_source = joinpath(@__DIR__, "fidello", "index.md")
 fidello_output = joinpath(@__DIR__, "__site", "fidello", "index.html")
 isfile(fidello_source) || error("Required Fidello source page is missing: $fidello_source")
 build_started_at = time()
-optimize(prerender=false, suppress_errors=false)
+optimize(prerender=true, suppress_errors=false)
 
 if !isfile(fidello_output)
   error("Franklin did not generate the required Fidello page: $fidello_output")
