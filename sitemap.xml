@@ -20,12 +20,6 @@
     <priority>0.5</priority>
 </url>
 <url>
-    <loc>https://fusion809.github.io/fidello/04-lagrangian/f-single-pendulum/wo-air-resistance/index.html</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-</url>
-<url>
     <loc>https://fusion809.github.io/fidello/02-prereq/d-complex/i-analysis/index.html</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -363,12 +357,6 @@
 </url>
 <url>
     <loc>https://fusion809.github.io/fidello/05-hamiltonian/diii-projectile-motion/index.html</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-</url>
-<url>
-    <loc>https://fusion809.github.io/fidello/04-lagrangian/f-single-pendulum/w-air-resistance/index.html</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
