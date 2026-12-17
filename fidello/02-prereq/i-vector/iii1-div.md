@@ -5,7 +5,7 @@ For instance, the divergence theorem states that \cite{spiegel_schaum_2009}{126}
 \end{align*}
 Where $S$ is the surface of our object, $V$ is the volume of our object and $\mathbf{F}$ is our vector field. It equates the volume integral of the divergence of a vector field to the flux of the field through the boundary of the volume. 
 
-Let us apply this to a sphere centred at the origin with radius 3 and the vector field $\mathbf{F}=(x^2, y^2, z^2)$. Then $\nabla \cdot \mathbf{F} = 2x + 2y - xy\sin{z}$. We will use spherical coordinates with $x=r\cos{\theta}\sin{\phi}$, $y=r\sin{\theta}\sin{\phi}$ and $z=r\cos{\phi}$. As for $d\mathbf{S}=(\dfrac{\partial \mathbf{r}}{\partial \theta} \times \dfrac{\partial \mathbf{r}}{\partial \phi}) d\theta d\phi$. Hence:
+Let us apply this to a sphere centred at the origin with radius 3 and the vector field $\mathbf{F}=(x^2, y^2, z^2)$. Then $\nabla \cdot \mathbf{F} = 2x + 2y + 2z$. We will use spherical coordinates with $x=r\cos{\theta}\sin{\phi}$, $y=r\sin{\theta}\sin{\phi}$ and $z=r\cos{\phi}$. As for $d\mathbf{S}=(\dfrac{\partial \mathbf{r}}{\partial \theta} \times \dfrac{\partial \mathbf{r}}{\partial \phi}) d\theta d\phi$. Hence:
 \begin{align*}
 \dfrac{\partial \mathbf{r}}{\partial \theta} &= (-r\sin{\theta}\sin{\phi}, r\cos{\theta}\sin{\phi}, 0) \\
 \dfrac{\partial \mathbf{r}}{\partial \phi} &= (r\cos{\theta}\cos{\phi}, r\sin{\theta}\cos{\phi}, -r\sin{\phi}) \\
