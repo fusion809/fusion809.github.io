@@ -4,9 +4,9 @@
 
 When we have a nonlinear differential equation and we apply the finite difference method, finite element method, spectral element method or spectral method to fully discretize it, we obtain a nonlinear system of algebraic equations. Sometimes these systems might be integratable using a leap-frog mechanism such as we saw for the heat equation when we applied the second-orer finite difference method. Likewise, sometimes we can avoid this issue by only discretizing our problem in space. Which may leave us with an ODE system in time that we can integrate using initial value problem integration schemes like RKF45. 
 
-If, however, we are stuck with a nonlinear system of algebraic equations to solve, we could solve this using Newton's method, or alternatively we could first linearize our differential equation to avoid the need to use Newton's method. This linearization approach is called the Newton-Kantorovich method. 
+If, however, we are stuck with a nonlinear system of algebraic equations to solve, we could solve this using Newton's method, or alternatively we could first linearize our differential equation to avoid the need to use Newton's method. This linearization approach is called the Newton-Kantorovich method \cite{boyd_chebyshev_2000}{527}. 
 
-Linearizing differential equations can be achieved by essentially using the first two terms (the constant term and linear term) of the differential equation's Taylor series. Specifically, we expand around our $n$th approximation to the solution to our differential equation. As an example, consider Equation \eqref{simppen}. We will later encounter this differential equation when we study the problem of the simple pendulum. We would define:
+Linearizing differential equations can be achieved by essentially using the first two terms (the constant term and linear term) of the differential equation's Taylor series \cite{boyd_chebyshev_2000}{527}. Specifically, we expand around our $n$th approximation to the solution to our differential equation. As an example, consider Equation \eqref{simppen}. We will later encounter this differential equation when we study the problem of the simple pendulum. We would define:
 \begin{align*}
 \theta_{n+1} &\def \theta_{n} + \Delta.
 \end{align*}
