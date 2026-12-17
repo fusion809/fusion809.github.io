@@ -9,6 +9,6 @@ x_i &= x_0 + hi.
 If we call the subject of our ODE, $u(x)$, then what we do is rewrite the derivatives of $u$ at each grid point in our ODE in terms of the grid-point values of $u$. These derivative approximations are based on Taylor series expansions of $u(x)$ around the grid points. We also construct equations for the grid point values to impose our boundary/other conditions. Then we solve the resulting system of algebraic equations for the grid point values of $u$.
 
 \toc
-\includemd{fidello/03-de/d-findiff/i-second-order.md}
-\includemd{fidello/03-de/d-findiff/ii-fourth-order.md}
-\includemd{fidello/03-de/d-findiff/iii-tenth-order.md}
+\includemd{fidello/03-de/d-findiff/_i-second-order.md}
+\includemd{fidello/03-de/d-findiff/_ii-fourth-order.md}
+\includemd{fidello/03-de/d-findiff/_iii-tenth-order.md}

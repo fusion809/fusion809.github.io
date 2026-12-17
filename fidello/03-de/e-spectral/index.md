@@ -11,15 +11,15 @@ Methods that approximate the solution to a differential equation over the entire
 After we write our solution as Equation \eqref{spectral}, we discretize our grid into points $x_i$ ($i \in \{0, 1, 2,...,n\}$) and truncate the above series expansion to $j\in \{0, 1, 2, ..., n\}$. What we do next depends on the precise method we are using. 
 
 \toc
-\includemd{fidello/03-de/e-spectral/i-collocation.md}
-\includemd{fidello/03-de/e-spectral/ii-basis.md}
-\includemd{fidello/03-de/e-spectral/iii-convergence.md}
-\includemd{fidello/03-de/e-spectral/iv-semi-analytical.md}
-\includemd{fidello/03-de/e-spectral/v-related.md}
-\includemd{fidello/03-de/e-spectral/vi-caveats.md}
-\includemd{fidello/03-de/e-spectral/vii-galerkin.md}
-\includemd{fidello/03-de/e-spectral/viii-chebyshev.md}
-\includemd{fidello/03-de/e-spectral/viv-airy.md}
-\includemd{fidello/03-de/e-spectral/viv1-collocation.md}
-\includemd{fidello/03-de/e-spectral/viv2-galerkin.md}
-\includemd{fidello/03-de/e-spectral/x-eigenvalue.md}
+\includemd{fidello/03-de/e-spectral/_i-collocation.md}
+\includemd{fidello/03-de/e-spectral/_ii-basis.md}
+\includemd{fidello/03-de/e-spectral/_iii-convergence.md}
+\includemd{fidello/03-de/e-spectral/_iv-semi-analytical.md}
+\includemd{fidello/03-de/e-spectral/_v-related.md}
+\includemd{fidello/03-de/e-spectral/_vi-caveats.md}
+\includemd{fidello/03-de/e-spectral/_vii-galerkin.md}
+\includemd{fidello/03-de/e-spectral/_viii-chebyshev.md}
+\includemd{fidello/03-de/e-spectral/_viv-airy.md}
+\includemd{fidello/03-de/e-spectral/_viv1-collocation.md}
+\includemd{fidello/03-de/e-spectral/_viv2-galerkin.md}
+\includemd{fidello/03-de/e-spectral/_x-eigenvalue.md}

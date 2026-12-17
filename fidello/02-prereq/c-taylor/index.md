@@ -22,8 +22,8 @@ Why do these equations hold? Well, try taking the $n$th derivative of Equations 
 There are exceptions where Taylor series do not accurately compute the function they pertain to. For instance, points where the function is undefined can mess things up. As an example, $\ln{(x+1)}$'s Maclaurin series will only approximate $f(x)$ well for $-1 < x \leq 1$ as at $x=-1$ the function is undefined. Beyond these points, it will fail to converge (meaning it will not equal some finite number as terms for higher $n$ will not get rapidly smaller as $n$ gets bigger).
 
 \toc
-\includemd{fidello/02-prereq/c-taylor/i-examples.md}
-\includemd{fidello/02-prereq/c-taylor/i1-ex.md}
-\includemd{fidello/02-prereq/c-taylor/i2-cosx.md}
-\includemd{fidello/02-prereq/c-taylor/i3-lnx+1.md}
-\includemd{fidello/02-prereq/c-taylor/ii-conclusion.md}
+\includemd{fidello/02-prereq/c-taylor/_i-examples.md}
+\includemd{fidello/02-prereq/c-taylor/_i1-ex.md}
+\includemd{fidello/02-prereq/c-taylor/_i2-cosx.md}
+\includemd{fidello/02-prereq/c-taylor/_i3-lnx+1.md}
+\includemd{fidello/02-prereq/c-taylor/_ii-conclusion.md}

@@ -7,6 +7,6 @@ In this article, however, we will encounter differential equations that have no 
 Typically for classical mechanical systems, we will have initial value problems, so in this section we will cover numerical methods for initial value problems.
 
 \toc
-\includemd{fidello/03-de/c-numeric/i-eulers.md}
-\includemd{fidello/03-de/c-numeric/ii-runge-kutta.md}
-\includemd{fidello/03-de/c-numeric/iii-runge-kutta-fehlberg.md}
+\includemd{fidello/03-de/c-numeric/_i-eulers.md}
+\includemd{fidello/03-de/c-numeric/_ii-runge-kutta.md}
+\includemd{fidello/03-de/c-numeric/_iii-runge-kutta-fehlberg.md}

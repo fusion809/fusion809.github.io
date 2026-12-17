@@ -46,4 +46,4 @@ Okay, so that is the long way of finding out partial derivatives. Fortunately, t
 \end{align*}
 
 \toc
-\includemd{fidello/02-prereq/e-partdiff/i-heat.md}
+\includemd{fidello/02-prereq/e-partdiff/_i-heat.md}

@@ -63,4 +63,4 @@ Hence $le^{i\theta} = x+iy$. For instance, for the complex number $2+3i$ we can 
 I should also teach you about complex conjugation. Say we have $z=2+3i$ then its complex conjugate, $z^{*}$ is $2-3i$. Essentially the sign of the imaginary sign is flipped when we take the complex conjugate. Likewise the complex conjugate of $le^{i\theta}$ is $le^{-i\theta}$. Hence $|z|^2=z^{*} z$ should equal the length of our complex number squared. 
 
 \toc
-\includemd{fidello/02-prereq/d-complex/i-analysis.md}
+\includemd{fidello/02-prereq/d-complex/_i-analysis.md}
