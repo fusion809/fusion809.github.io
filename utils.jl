@@ -284,23 +284,6 @@ function bib_citation(com, _)
         var key = decode(marker.getAttribute('data-bib-key'));
         entries.set(key, decode(marker.getAttribute('data-bib-entry')));
         var label = marker.innerHTML;
-        // Franklin inserts this preview script between the citation and any
-        // following page locator, so inspect the text immediately after it.
-        var preview = marker.nextSibling;
-        while (preview && !(preview.nodeType === Node.ELEMENT_NODE && preview.tagName === 'SCRIPT' && preview.textContent.indexOf('__bibReferenceListInstalled') >= 0)) {
-          preview = preview.nextSibling;
-        }
-        var following = preview ? preview.nextSibling : null;
-        while (following && following.nodeType === Node.TEXT_NODE && !following.textContent.trim()) {
-          following = following.nextSibling;
-        }
-        if (following && following.nodeType === Node.TEXT_NODE) {
-          var locator = following.textContent.match(/^\s*\{([^{}]+)\}/);
-          if (locator) {
-            label += ', p. ' + locator[1].trim();
-            following.textContent = following.textContent.replace(locator[0], '');
-          }
-        }
         marker.outerHTML = '<a class="citation" href="#' + referenceId(key) + '">' + label + '</a>';
       });
       Array.from(document.querySelectorAll('.franklin-content span[data-bib-consume]')).forEach(function(consume){
