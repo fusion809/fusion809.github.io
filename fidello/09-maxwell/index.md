@@ -25,7 +25,7 @@ There is also a tensor formulation of Maxwell's equations \cite{likharev_9_2021}
 \begin{align*}
 (A^{\mu}) &= \left(\dfrac{\phi}{c}, \mathbf{A}\right)
 \end{align*}
-\cite{likharev_9_2021}{palmer_s8_2010}{25}. Where $\phi$ is the electric (scalar) potential and $\mathbf{A}$ is the magnetic vector potential. It is related to the magnetic field vector through the equation $\nabla \times \mathbf{A} = \mathbf{B}$ \cite{feynman_ch_1964}. The electromagnetic field strength tensor can be denoted as:
+\cite{likharev_9_2021}{palmer_s8_2010}{25}. Where $\phi$ is the electric (scalar) potential, $c$ is the speed of light in a vacuum, and $\mathbf{A}$ is the magnetic vector potential. It is related to the magnetic field vector through the equation $\nabla \times \mathbf{A} = \mathbf{B}$ \cite{feynman_ch_1964}. The electromagnetic field strength tensor can be denoted as:
 \begin{align*}
 F^{\mu\nu} &= \partial^{\mu}A^{\nu} - \partial^{\nu}A^{\mu}
 \end{align*}
