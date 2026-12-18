@@ -1449,6 +1449,86 @@ function _ordered_fidello_md_pages(folder::AbstractString)
     return pages
 end
 
+function fidello_visual_numbers(folder::AbstractString)
+    figure_numbers = Dict{String,Int}()
+    listing_numbers = Dict{String,Int}()
+    figure_idx = 0
+    listing_idx = 0
+    for relpath in _ordered_fidello_md_pages(folder)
+        content = _expand_fidello_md(joinpath(folder, relpath), folder)
+        for m in eachmatch(r"\\figure\{([^}]+)\}", content)
+            label = strip(m.captures[1])
+            haskey(figure_numbers, label) && continue
+            figure_idx += 1
+            figure_numbers[label] = figure_idx
+        end
+        for m in eachmatch(r"\\codelisting\{([^}]+)\}", content)
+            label = strip(m.captures[1])
+            haskey(listing_numbers, label) && continue
+            listing_idx += 1
+            listing_numbers[label] = listing_idx
+        end
+    end
+    return figure_numbers, listing_numbers
+end
+
+function fidello_equation_numbers(folder::AbstractString)
+    equation_numbers = Dict{String,Tuple{Int,String}}()
+    equation_idx = 0
+    for relpath in _ordered_fidello_md_pages(folder)
+        content = _expand_fidello_md(joinpath(folder, relpath), folder)
+        route = if basename(relpath) == "index.md"
+            "/" * replace(dirname(relpath), "\\" => "/") * "/"
+        else
+            stem = joinpath(dirname(relpath), splitext(basename(relpath))[1])
+            "/" * replace(stem, "\\" => "/") * "/"
+        end
+        for env in eachmatch(r"\\begin\{align\}([\s\S]*?)\\end\{align\}", content)
+            for row in Franklin.split_align_lines(env.captures[1])
+                line = strip(row)
+                isempty(line) && continue
+                occursin(r"\\(nonumber|notag)", line) && continue
+                equation_idx += 1
+                for label_match in eachmatch(r"\\label\{([^}]+)\}", line)
+                    label = Franklin.refstring(strip(label_match.captures[1]))
+                    haskey(equation_numbers, label) ||
+                        (equation_numbers[label] = (equation_idx, route))
+                end
+            end
+        end
+    end
+    return equation_numbers
+end
+
+function apply_fidello_visual_numbers(html::AbstractString, folder::AbstractString)
+    figure_numbers, listing_numbers = fidello_visual_numbers(folder)
+    numbered = replace(String(html), r"<span class=\"code-listing-num\" data-label=\"([^\"]*)\">(?:\d+)?</span>" => matched -> begin
+        label = match(r"data-label=\"([^\"]*)\"", matched).captures[1]
+        number = get(listing_numbers, label, nothing)
+        isnothing(number) && return matched
+        "<span class=\"code-listing-num\" data-label=\"$(label)\">$(number)</span>"
+    end)
+    return replace(numbered, r"<figure\b([^>]*\bid=\"([^\"]+)\"[^>]*)>([\s\S]*?)(<figcaption\b[^>]*)>" => matched -> begin
+        captures = match(r"<figure\b([^>]*\bid=\"([^\"]+)\"[^>]*)>([\s\S]*?)(<figcaption\b[^>]*)>", matched).captures
+        number = get(figure_numbers, captures[2], nothing)
+        isnothing(number) && return matched
+        figure_attrs = replace(captures[1], r"\sdata-figure-number=\"\d+\"" => "")
+        caption_attrs = replace(captures[4], r"\sdata-figure-number=\"\d+\"" => "")
+        "<figure$(figure_attrs) data-figure-number=\"$(number)\">$(captures[3])$(caption_attrs) data-figure-number=\"$(number)\">"
+    end)
+end
+
+function write_fidello_visual_number_map(folder::AbstractString)
+    figures, listings = fidello_visual_numbers(folder)
+    json_object(numbers) = "{" * join(("\"$(escape_string(label))\":$(number)" for (label, number) in sort(collect(numbers); by=first)), ",") * "}"
+    equations = fidello_equation_numbers(folder)
+    equation_object = "{" * join(("\"$(escape_string(label))\":{\"number\":$(entry[1]),\"href\":\"$(escape_string(entry[2]))\"}" for (label, entry) in sort(collect(equations); by=first)), ",") * "}"
+    data = "{\"figures\":" * json_object(figures) * ",\"listings\":" * json_object(listings) * ",\"equations\":" * equation_object * "}"
+    map_path = joinpath(folder, "_libs", "common", "fidello-visual-numbers.txt")
+    write(map_path, data)
+    return map_path
+end
+
 function fidello_eq_offset()
     rpath = try
         replace(String(Franklin.locvar(:fd_rpath)), "\\" => "/")
@@ -1941,7 +2021,11 @@ Core.eval(Franklin, quote
         if case == :md
             FD_ENV[:SOURCE] = get_rpath(inp)
             convert_and_write(fpair..., head, pgfoot, foot, outp)
-            if occursin("/fidello/", replace(inp, "\\" => "/"))
+            source_rpath = replace(relpath(abspath(inp), path(:folder)), "\\" => "/")
+            if startswith(source_rpath, "fidello/")
+                page = read(outp, String)
+                helper = Base.invokelatest(getproperty, utils_module(), :apply_fidello_visual_numbers)
+                write(outp, Base.invokelatest(helper, page, path(:folder)))
                 _resolve_fidello_cross_refs_live!(path(:site))
             end
         elseif case == :html
@@ -2009,28 +2093,26 @@ Core.eval(Franklin, quote
         code_map = Dict{String,Tuple{String,String}}()
         figure_map = Dict{String,Tuple{String,String}}()
         anchor_map = Dict{String,String}()
-        listing_idx = 0
-        figure_idx = 0
-        for source_relpath in _ordered_fidello_md_pages(Franklin.path(:folder))
-            output_relpath = if basename(source_relpath) == "index.md"
-                joinpath(dirname(source_relpath), "index.html")
-            else
-                joinpath(dirname(source_relpath), splitext(basename(source_relpath))[1], "index.html")
-            end
-            output_path = joinpath(site_dir, output_relpath)
+        helper = Base.invokelatest(getproperty, utils_module(), :fidello_visual_numbers)
+        number_maps = Base.invokelatest(helper, Franklin.path(:folder))
+        figure_numbers, listing_numbers = number_maps
+        for (relpath, _) in chapter_relpaths
+            output_path = joinpath(site_dir, relpath)
             isfile(output_path) || continue
             page = read(output_path, String)
             page = replace(page, r"<span class=\"code-listing-num\" data-label=\"([^\"]*)\">(?:\d+)?</span>" => matched -> begin
-                listing_idx += 1
                 label = match(r"data-label=\"([^\"]*)\"", matched).captures[1]
-                "<span class=\"code-listing-num\" data-label=\"$(label)\">$(listing_idx)</span>"
+                number = get(listing_numbers, label, nothing)
+                isnothing(number) && return matched
+                "<span class=\"code-listing-num\" data-label=\"$(label)\">$(number)</span>"
             end)
             page = replace(page, r"<figure\b([^>]*\bid=\"([^\"]+)\"[^>]*)>([\s\S]*?)(<figcaption\b[^>]*)>" => matched -> begin
-                figure_idx += 1
                 captures = match(r"<figure\b([^>]*\bid=\"([^\"]+)\"[^>]*)>([\s\S]*?)(<figcaption\b[^>]*)>", matched).captures
+                number = get(figure_numbers, captures[2], nothing)
+                isnothing(number) && return matched
                 figure_attrs = replace(captures[1], r"\sdata-figure-number=\"\d+\"" => "")
                 caption_attrs = replace(captures[4], r"\sdata-figure-number=\"\d+\"" => "")
-                "<figure$(figure_attrs) data-figure-number=\"$(figure_idx)\">$(captures[3])$(caption_attrs) data-figure-number=\"$(figure_idx)\">"
+                "<figure$(figure_attrs) data-figure-number=\"$(number)\">$(captures[3])$(caption_attrs) data-figure-number=\"$(number)\">"
             end)
             page != read(output_path, String) && write(output_path, page)
         end
@@ -2065,15 +2147,15 @@ Core.eval(Franklin, quote
                 url, num = entry
                 "<span class=\"eqref\">(<a href=\"$(url)#$(ref)\">$(num)</a>)</span>"
             end)
-            html = replace(html, r"<span class=\"code-listing-ref\" data-label=\"([^\"]+)\"><a class=\"code-listing-number\" href=\"#\"></a></span>" => matched -> begin
+            html = replace(html, r"<span class=\"code-listing-ref\" data-label=\"([^\"]+)\"><a class=\"code-listing-number\" href=\"[^\"]*\">[^<]*</a></span>" => matched -> begin
                 label = match(r"data-label=\"([^\"]+)\"", matched).captures[1]
                 entry = get(code_map, label, nothing)
                 isnothing(entry) && return matched
                 url, num = entry
                 "<span class=\"code-listing-ref\" data-label=\"$(label)\"><a class=\"code-listing-number\" href=\"$(url)#$(label)\">$(num)</a></span>"
             end)
-            html = replace(html, r"<a class=\"figref(?:-full)?\" href=\"#([^\"]+)\"></a>" => matched -> begin
-                captures = match(r"<a class=\"figref(-full)?\" href=\"#([^\"]+)\"></a>", matched).captures
+            html = replace(html, r"<a class=\"figref(?:-full)?\" href=\"[^\"]*#([^\"]+)\">[^<]*</a>" => matched -> begin
+                captures = match(r"<a class=\"figref(-full)?\" href=\"[^\"]*#([^\"]+)\">[^<]*</a>", matched).captures
                 full_ref, label = captures
                 entry = get(figure_map, label, nothing)
                 isnothing(entry) && return matched
@@ -2273,3 +2355,5 @@ end
 
     return String(take!(htmls))
 end
+
+write_fidello_visual_number_map(dirname(@__FILE__))

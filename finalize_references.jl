@@ -151,14 +151,36 @@ function ordered_fidello_output_paths(site_dir)
   return outputs
 end
 
+function fidello_visual_number_maps(site_dir)
+  figures = Dict{String,Int}()
+  listings = Dict{String,Int}()
+  figure_index = 0
+  listing_index = 0
+  for path in ordered_fidello_output_paths(site_dir)
+    html = read(path, String)
+    for m in eachmatch(r"<figure\b[^>]*\bid=\"([^\"]+)\"", html)
+      label = m.captures[1]
+      haskey(figures, label) && continue
+      figure_index += 1
+      figures[label] = figure_index
+    end
+    for m in eachmatch(r"<span class=\"code-listing-num\" data-label=\"([^\"]*)\">", html)
+      label = m.captures[1]
+      haskey(listings, label) && continue
+      listing_index += 1
+      listings[label] = listing_index
+    end
+  end
+  return figures, listings
+end
+
 function append_reference_lists(site_dir, output_names)
   citation_span = r"<span\b([^>]*)>([\s\S]*?)</span>"
   citation_anchor = r"<a\b([^>]*)>([^<]*)</a>"
   preview_script = r"<script>\(function\(\)\{\s*if \(window\.__bibReferenceListInstalled[\s\S]*?</script>"
   page_locator = r"(<a class=\"citation\"[^>]*href=\"#[^\"]+\">)([^<]*)(</a>\s*\))\s*(?:&#123;|\{)([^{}&]+)(?:&#125;|\})"
   processed = 0
-  global_listing_idx = 0
-  global_figure_idx = 0
+  figure_numbers, listing_numbers_global = fidello_visual_number_maps(site_dir)
 
   html_paths = String[]
   for (root, _, files) in walkdir(site_dir), file in files
@@ -189,27 +211,27 @@ function append_reference_lists(site_dir, output_names)
       page_listing_idx = 0
       html = replace(html, r"<span class=\"code-listing-num\" data-label=\"([^\"]*)\">(?:\d+)?</span>" => matched -> begin
         page_listing_idx += 1
-        number = if is_primary_fidello_page
-          global_listing_idx += 1
-          global_listing_idx
+        label = match(r"data-label=\"([^\"]*)\"", matched).captures[1]
+        number = if is_fidello_page && haskey(listing_numbers_global, label)
+          listing_numbers_global[label]
         else
           page_listing_idx
         end
-        label = match(r"data-label=\"([^\"]*)\"", matched).captures[1]
         isempty(label) || (listing_numbers[label] = number)
         "<span class=\"code-listing-num\" data-label=\"$(label)\">$(number)</span>"
       end)
-      if is_primary_fidello_page
+      if is_fidello_page
         html = replace(html, r"<figure\b([^>]*\bid=\"([^\"]+)\"[^>]*)>([\s\S]*?)(<figcaption\b[^>]*)>" => matched -> begin
-          global_figure_idx += 1
           captures = match(r"<figure\b([^>]*\bid=\"([^\"]+)\"[^>]*)>([\s\S]*?)(<figcaption\b[^>]*)>", matched).captures
+          number = get(figure_numbers, captures[2], nothing)
+          isnothing(number) && return matched
           figure_attrs = replace(captures[1], r"\sdata-figure-number=\"\d+\"" => "")
           caption_attrs = replace(captures[4], r"\sdata-figure-number=\"\d+\"" => "")
-          "<figure$(figure_attrs) data-figure-number=\"$(global_figure_idx)\">$(captures[3])$(caption_attrs) data-figure-number=\"$(global_figure_idx)\">"
+          "<figure$(figure_attrs) data-figure-number=\"$(number)\">$(captures[3])$(caption_attrs) data-figure-number=\"$(number)\">"
         end)
       end
-      if !isempty(listing_numbers)
-        html = replace(html, r"<span class=\"code-listing-ref\" data-label=\"([^\"]+)\"><a class=\"code-listing-number\" href=\"#\"></a></span>" => matched -> begin
+      if !isempty(listing_numbers) || is_fidello_page
+        html = replace(html, r"<span class=\"code-listing-ref\" data-label=\"([^\"]+)\"><a class=\"code-listing-number\" href=\"[^\"]*\">[^<]*</a></span>" => matched -> begin
           label = match(r"data-label=\"([^\"]+)\"", matched).captures[1]
           num = get(listing_numbers, label, nothing)
           isnothing(num) && return matched
@@ -332,13 +354,13 @@ function resolve_fidello_cross_refs!(site_dir)
     isfile(full) || continue
     html = read(full, String)
     for m in eachmatch(r"<a\s+id=\"([^\"]+)\"\s+class=\"anchor\"\s+data-eqnum=\"([^\"]+)\"></a>", html)
-      eq_map[m.captures[1]] = (url, m.captures[2])
+      haskey(eq_map, m.captures[1]) || (eq_map[m.captures[1]] = (url, m.captures[2]))
     end
     for m in eachmatch(r"<span class=\"code-listing-num\" data-label=\"([^\"]+)\">(\d+)</span>", html)
-      code_map[m.captures[1]] = (url, m.captures[2])
+      haskey(code_map, m.captures[1]) || (code_map[m.captures[1]] = (url, m.captures[2]))
     end
     for m in eachmatch(r"<figure\b[^>]*\bid=\"([^\"]+)\"[^>]*data-figure-number=\"(\d+)\"", html)
-      figure_map[m.captures[1]] = (url, m.captures[2])
+      haskey(figure_map, m.captures[1]) || (figure_map[m.captures[1]] = (url, m.captures[2]))
     end
     for m in eachmatch(r"\bid=\"([^\"]+)\"", html)
       haskey(anchor_map, m.captures[1]) || (anchor_map[m.captures[1]] = url)
@@ -359,7 +381,7 @@ function resolve_fidello_cross_refs!(site_dir)
       "<span class=\"eqref\">(<a href=\"$(url)#$(ref)\">$(num)</a>)</span>"
     end)
 
-    html = replace(html, r"<span class=\"code-listing-ref\" data-label=\"([^\"]+)\"><a class=\"code-listing-number\" href=\"#\"></a></span>" => matched -> begin
+    html = replace(html, r"<span class=\"code-listing-ref\" data-label=\"([^\"]+)\"><a class=\"code-listing-number\" href=\"[^\"]*\">[^<]*</a></span>" => matched -> begin
       label = match(r"data-label=\"([^\"]+)\"", matched).captures[1]
       entry = get(code_map, label, nothing)
       isnothing(entry) && return matched
@@ -367,8 +389,8 @@ function resolve_fidello_cross_refs!(site_dir)
       "<span class=\"code-listing-ref\" data-label=\"$(label)\"><a class=\"code-listing-number\" href=\"$(url)#$(label)\">$(num)</a></span>"
     end)
 
-    html = replace(html, r"<a class=\"figref(?:-full)?\" href=\"#([^\"]+)\"></a>" => matched -> begin
-      captures = match(r"<a class=\"figref(-full)?\" href=\"#([^\"]+)\"></a>", matched).captures
+    html = replace(html, r"<a class=\"figref(?:-full)?\" href=\"[^\"]*#([^\"]+)\">[^<]*</a>" => matched -> begin
+      captures = match(r"<a class=\"figref(-full)?\" href=\"[^\"]*#([^\"]+)\">[^<]*</a>", matched).captures
       full_ref, label = captures
       entry = get(figure_map, label, nothing)
       isnothing(entry) && return matched

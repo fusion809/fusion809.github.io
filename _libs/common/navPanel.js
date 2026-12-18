@@ -183,31 +183,47 @@ function createTOC() {
     addContainersToTOC(tocList, containers);
 }
 
-function numberFiguresAndReferences() {
-    const figures = document.querySelectorAll("figure[id]");
-    const figMap = {};
-
-    figures.forEach((fig, index) => {
-        figMap[fig.id] = fig.dataset.figureNumber || index + 1;
-        const caption = fig.querySelector("figcaption");
-        if (caption && !caption.dataset.figureNumber) {
-            caption.dataset.figureNumber = figMap[fig.id];
-        }
-    });
-
-    document.querySelectorAll("a.figref").forEach(link => {
-        const id = link.getAttribute("href")?.replace(/^#/, "");
-        if (id && figMap[id] !== undefined) {
-            link.textContent = figMap[id];
-        }
-    });
-
-    document.querySelectorAll("a.figref-full").forEach(link => {
-        const id = link.getAttribute("href")?.replace(/^#/, "");
-        if (id && figMap[id] !== undefined) {
-            link.textContent = `Figure ${figMap[id]}`;
-        }
-    });
+async function numberFiguresAndReferences() {
+    try {
+        const response = await fetch("/libs/common/fidello-visual-numbers.txt", { cache: "no-cache" });
+        if (!response.ok) return;
+        const numbers = await response.json();
+        document.querySelectorAll("figure[id]").forEach(fig => {
+            const number = numbers.figures[fig.id];
+            if (number === undefined) return;
+            fig.dataset.figureNumber = String(number);
+            const caption = fig.querySelector("figcaption");
+            if (caption) caption.dataset.figureNumber = String(number);
+        });
+        document.querySelectorAll(".code-listing-num[data-label]").forEach(span => {
+            const number = numbers.listings[span.dataset.label];
+            if (number !== undefined) span.textContent = String(number);
+        });
+        document.querySelectorAll("a.figref, a.figref-full").forEach(link => {
+            const target = new URL(link.href, window.location.href);
+            const id = decodeURIComponent(target.hash.slice(1));
+            const number = numbers.figures[id];
+            if (!id || number === undefined) return;
+            link.textContent = link.classList.contains("figref-full") ? `Figure ${number}` : String(number);
+        });
+        document.querySelectorAll(".code-listing-ref[data-label] .code-listing-number").forEach(link => {
+            const label = link.closest(".code-listing-ref").dataset.label;
+            const number = numbers.listings[label];
+            if (number !== undefined) link.textContent = String(number);
+        });
+        document.querySelectorAll(".eqref[data-eqref]").forEach(span => {
+            const label = span.dataset.eqref;
+            const equation = numbers.equations[label];
+            if (!equation) return;
+            const link = document.createElement("a");
+            link.href = equation.href + "#" + encodeURIComponent(label);
+            link.textContent = String(equation.number);
+            span.replaceChildren(document.createTextNode("("), link, document.createTextNode(")"));
+        });
+        setupEquationPreviews();
+    } catch (error) {
+        console.error("Could not load Fidello figure and code listing numbers.", error);
+    }
 }
 
 function setupEquationPreviews() {
@@ -362,6 +378,8 @@ function setupEquationPreviews() {
     }
 
     links.forEach(link => {
+        if (link.dataset.equationPreviewBound) return;
+        link.dataset.equationPreviewBound = "true";
         link.addEventListener("mouseenter", () => show(link));
         link.addEventListener("mouseleave", hideSoon);
         link.addEventListener("focus", () => show(link));
