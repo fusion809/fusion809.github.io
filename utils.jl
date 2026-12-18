@@ -1002,6 +1002,13 @@ function _fidello_extract_title(content::AbstractString, fallback::AbstractStrin
     return fallback
 end
 
+function hfun_fidello_page_title()
+    title = string(something(Franklin.locvar(:title), ""))
+    match_title = match(r"^(.*?)\s+—\s+Fidello$", title)
+    isnothing(match_title) && return html_escape(title)
+    return "$(html_escape(match_title.captures[1])) — <a href=\"/fidello/\">Fidello</a>"
+end
+
 function _fidello_chapters_list()
     fidello_dir = joinpath(Franklin.path(:folder), "fidello")
     chapters = Tuple{Int,String,String,String}[]
