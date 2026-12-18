@@ -513,6 +513,11 @@ body {
     white-space: nowrap;
 }
 
+.header h1 .katex {
+    font-size: 1em !important;
+    font-weight: inherit;
+}
+
 .katex-display .katex {
     display: inline-block;
 }
