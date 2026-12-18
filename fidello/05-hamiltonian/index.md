@@ -19,7 +19,7 @@ The equations of motion with no non-conservative forces are:
 \dot{p}_i &= -\dfrac{\partial H}{\partial q_i} \label{Heq1}\\
 \dot{q}_i &= \dfrac{\partial H}{\partial p_i}.\label{Heq2}
 \end{align}
-Equations \eqref{Heq1} and \eqref{Heq2} are known as Hamilton's equations.
+Equations \eqref{Heq1} and \eqref{Heq2} are known as Hamilton's equations. It creates a new kind of space that we can visualize our solution on that has dimensions $q_i$ and $p_i$. This type of space is known as phase space.
 
 \toc
 \includemd{fidello/05-hamiltonian/_a-derivation.md}
