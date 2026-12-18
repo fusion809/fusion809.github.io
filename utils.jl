@@ -1004,9 +1004,32 @@ end
 
 function hfun_fidello_page_title()
     title = string(something(Franklin.locvar(:title), ""))
-    match_title = match(r"^(.*?)\s+—\s+Fidello$", title)
-    isnothing(match_title) && return html_escape(title)
-    return "$(html_escape(match_title.captures[1])) — <a href=\"/fidello/\">Fidello</a>"
+    match_title = match(r"^(.*?)\s+—\s+(.+?)\s+—\s+Fidello$", title)
+    if isnothing(match_title)
+        match_title = match(r"^(.*?)\s+—\s+Fidello$", title)
+        isnothing(match_title) && return html_escape(title)
+        return "$(html_escape(match_title.captures[1])) — <a href=\"/fidello/\">Fidello</a>"
+    end
+
+    breadcrumbs = split(match_title.captures[2], r"\s+—\s+")
+    linked_breadcrumbs = map(breadcrumbs) do breadcrumb
+        url = _fidello_title_url(breadcrumb)
+        isnothing(url) ? html_escape(breadcrumb) : "<a href=\"$(html_escape(url))\">$(html_escape(breadcrumb))</a>"
+    end
+    return "$(html_escape(match_title.captures[1])) — $(join(linked_breadcrumbs, " — ")) — <a href=\"/fidello/\">Fidello</a>"
+end
+
+function _fidello_title_url(title::AbstractString)
+    chapters = _fidello_chapters_list()
+    chapter = findfirst(entry -> entry[3] == title, chapters)
+    isnothing(chapter) || return chapters[chapter][4]
+
+    for entry in chapters
+        sections = _fidello_sections_list("fidello/$(entry[2])")
+        section = findfirst(item -> item[2] == title, sections)
+        isnothing(section) || return sections[section][3]
+    end
+    return nothing
 end
 
 function _fidello_chapters_list()

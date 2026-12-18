@@ -3,7 +3,7 @@ There is a class of methods for numerically integrating Hamilton's equations spe
 
 One symplectic integration scheme is called symplectic Euler. In it, we increment momentum (or angular velocity, if one prefers to work with Equation \eqref{simppen} instead of the Hamiltonian version) first and position second. When we increment position, we use the momentum for our next time step. For a simple pendulum, we could use:
 \begin{align*}
-\dot{\theta}_{i+1} &= \dot{\theta}_i + h (-\frac{g}{l} \cos(\theta_i)) \\
+\dot{\theta}_{i+1} &= \dot{\theta}_i + h \left(-\frac{g}{l} \cos(\theta_i)\right) \\
 \theta_{i+1} &= \theta_i + h \dot{\theta}_{i+1}.
 \end{align*}
 You may be wondering what is different from the regular Euler's method? In regular Euler's method, we would use $\theta_{i+1}=\theta_i + h\dot{\theta}_i$. 
