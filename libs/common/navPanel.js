@@ -228,7 +228,7 @@ async function numberFiguresAndReferences() {
 }
 
 function setupEquationPreviews() {
-    const links = document.querySelectorAll('.eqref a[href*="#"]');
+    const links = document.querySelectorAll('.eqref a[href*="#"], a.eqref[href*="#"]');
     if (!links.length) return;
 
     const tooltip = document.createElement("div");
@@ -261,11 +261,26 @@ function setupEquationPreviews() {
     function findEquationTex(doc, id) {
         const anchor = doc.getElementById(id);
         if (!anchor) return null;
+        const root = doc.body || doc.documentElement;
+        function nextNode(node) {
+            if (node.firstChild) return node.firstChild;
+            while (node && node !== root) {
+                if (node.nextSibling) return node.nextSibling;
+                node = node.parentNode;
+            }
+            return null;
+        }
+
         let node = anchor;
-        for (let i = 0; i < 8 && node; i++) {
-            node = node.nextSibling;
+        let sawContent = false;
+        for (let i = 0; i < 1000; i++) {
+            node = nextNode(node);
             if (!node) break;
             if (node.nodeType === Node.ELEMENT_NODE) {
+                if (node.matches("a.anchor[data-eqnum]")) {
+                    if (sawContent) break;
+                    continue;
+                }
                 const annotation = node.querySelector('annotation[encoding="application/x-tex"]');
                 if (annotation && annotation.textContent.trim()) {
                     return { tex: annotation.textContent.trim(), number: anchor.dataset.eqnum || null };
@@ -274,13 +289,14 @@ function setupEquationPreviews() {
             const text = node.textContent || "";
             const match = text.match(/\\\[([\s\S]*?)\\\]/);
             if (match) return { tex: match[1].trim(), number: anchor.dataset.eqnum || null };
+            if (text.trim()) sawContent = true;
         }
         return null;
     }
 
     function selectEquationRow(tex, number) {
         if (!number) return tex;
-        const begin = tex.match(/\\begin\{(align\*?|alignat\*?|aligned|alignedat)\}(?:\{\d+\})?/);
+        const begin = tex.match(/\\begin\{(align\*?|alignat\*?|aligned|alignedat)\}(?:\{(\d+)\})?/);
         if (!begin) return tex;
         const end = `\\end{${begin[1]}}`;
         const bodyStart = begin.index + begin[0].length;
