@@ -1500,6 +1500,24 @@ function fidello_equation_numbers(folder::AbstractString)
     return equation_numbers
 end
 
+function fidello_figure_routes(folder::AbstractString)
+    figure_routes = Dict{String,String}()
+    for relpath in _ordered_fidello_md_pages(folder)
+        content = _expand_fidello_md(joinpath(folder, relpath), folder)
+        route = if basename(relpath) == "index.md"
+            "/" * replace(dirname(relpath), "\\" => "/") * "/"
+        else
+            stem = joinpath(dirname(relpath), splitext(basename(relpath))[1])
+            "/" * replace(stem, "\\" => "/") * "/"
+        end
+        for m in eachmatch(r"\\figure\{([^}]+)\}", content)
+            label = strip(m.captures[1])
+            haskey(figure_routes, label) || (figure_routes[label] = route)
+        end
+    end
+    return figure_routes
+end
+
 function apply_fidello_visual_numbers(html::AbstractString, folder::AbstractString)
     figure_numbers, listing_numbers = fidello_visual_numbers(folder)
     numbered = replace(String(html), r"<span class=\"code-listing-num\" data-label=\"([^\"]*)\">(?:\d+)?</span>" => matched -> begin
@@ -1520,11 +1538,19 @@ end
 
 function write_fidello_visual_number_map(folder::AbstractString)
     figures, listings = fidello_visual_numbers(folder)
+    figure_routes = fidello_figure_routes(folder)
     json_object(numbers) = "{" * join(("\"$(escape_string(label))\":$(number)" for (label, number) in sort(collect(numbers); by=first)), ",") * "}"
+    route_object = "{" * join(("\"$(escape_string(label))\":\"$(escape_string(route))\"" for (label, route) in sort(collect(figure_routes); by=first)), ",") * "}"
     equations = fidello_equation_numbers(folder)
     equation_object = "{" * join(("\"$(escape_string(label))\":{\"number\":$(entry[1]),\"href\":\"$(escape_string(entry[2]))\"}" for (label, entry) in sort(collect(equations); by=first)), ",") * "}"
-    data = "{\"figures\":" * json_object(figures) * ",\"listings\":" * json_object(listings) * ",\"equations\":" * equation_object * "}"
-    map_path = joinpath(folder, "_libs", "common", "fidello-visual-numbers.txt")
+    data = "{\"figures\":" * json_object(figures) * ",\"figureRoutes\":" * route_object * ",\"listings\":" * json_object(listings) * ",\"equations\":" * equation_object * "}"
+    site_dir = try
+        Franklin.path(:site)
+    catch
+        joinpath(folder, "__site")
+    end
+    map_path = joinpath(site_dir, "libs", "common", "fidello-visual-numbers.json")
+    mkpath(dirname(map_path))
     write(map_path, data)
     return map_path
 end

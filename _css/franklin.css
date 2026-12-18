@@ -382,6 +382,46 @@ input {
     display: none !important;
 }
 
+.figure-preview {
+    position: fixed;
+    z-index: 2000;
+    width: max-content;
+    max-width: calc(100vw - 24px);
+    max-height: min(70vh, 640px);
+    overflow: auto;
+    padding: 10px 12px;
+    border: 1px solid #b8b8b8;
+    border-radius: 4px;
+    background: #fff;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    color: #1c1c1c;
+}
+
+.figure-preview[hidden] {
+    display: none;
+}
+
+.figure-preview figure {
+    display: block;
+    width: max-content;
+    max-width: 100%;
+    margin: 0 !important;
+    padding: 0 !important;
+    float: none !important;
+}
+
+.figure-preview img {
+    display: block;
+    width: auto;
+    max-width: calc(100vw - 52px);
+    max-height: min(60vh, 540px);
+    object-fit: contain;
+}
+
+.figure-preview figcaption {
+    white-space: normal;
+}
+
 .franklin-content .bibref a {
     color: green;
 }
