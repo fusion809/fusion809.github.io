@@ -32,7 +32,7 @@
   <!-- Menu toggle / hamburger icon -->
   <div id="main"> <!-- Closed in foot -->
     <div class="header">
-      <h1>Newton-Kantorovich method — Differential equations — Fidello</h1>
+      <h1>Newton-Kantorovich method — Differential equations — <a href="/fidello/">Fidello</a></h1>
     </div>
 
     <!-- TOC Sidebar -->
@@ -42,6 +42,7 @@
 
     <nav id="toc-panel">
     </nav>
+
 
     <!-- Content appended here --><div class="franklin-content"><p>When we have a nonlinear differential equation and we apply the finite difference method, finite element method, spectral element method or spectral method to fully discretize it, we obtain a nonlinear system of algebraic equations. Sometimes these systems might be integratable using a leap-frog mechanism such as we saw for the heat equation when we applied the second-orer finite difference method. Likewise, sometimes we can avoid this issue by only discretizing our problem in space. Which may leave us with an ODE system in time that we can integrate using initial value problem integration schemes like RKF45. </p>
 <p>If, however, we are stuck with a nonlinear system of algebraic equations to solve, we could solve this using Newton&#39;s method, or alternatively we could first linearize our differential equation to avoid the need to use Newton&#39;s method. This linearization approach is called the Newton-Kantorovich method (<a class="citation" data-bib-key="Ym95ZF9jaGVieXNoZXZfMjAwMA==" data-bib-entry="Qm95ZCBKUCAoMjAwMCkuIDxhIGhyZWY9Imh0dHBzOi8vZGVwdHMud2FzaGluZ3Rvbi5lZHUvcGg1MDYvQm95ZC5wZGYiPjxlbT5DaGVieXNoZXYgYW5kIEZvdXJpZXIgU3BlY3RyYWwgTWV0aG9kczwvZW0+PC9hPiAoUERGKS4gRE9WRVIgUHVibGljYXRpb25zLCBJbmMuIElTQk4gPGEgaHJlZj0iaHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS9zZWFyY2g/dGJtPWJrcyZxPWlzYm46OTc4LTAtNDg2LTQxMTgzLTUiPjk3OC0wLTQ4Ni00MTE4My01PC9hPi4=" href="#reference-626f79645f6368656279736865765f32303030">Boyd, 2000, p. 527</a>). </p>
