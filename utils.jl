@@ -993,7 +993,9 @@ Usage in a `.md` file:
 function _fidello_extract_title(content::AbstractString, fallback::AbstractString)
     tm = match(r"(?m)^\s*@def\s+title\s*=\s*\"([^\"]+)\"", content)
     if !isnothing(tm)
-        return replace(tm.captures[1], r"(?:\s+[—–-]\s+[^—–-]+)*\s+[—–-]\s+Fidello$" => "")
+        title = replace(tm.captures[1], raw"\$" => "\$")
+        title = replace(title, r"\$([^$]+)\$" => s"\\(\1\\)")
+        return replace(title, r"(?:\s+[—–-]\s+[^—–-]+)*\s+[—–-]\s+Fidello$" => "")
     end
     hm = match(r"(?m)^\s*#+\s+(.+?)\s*$", content)
     if !isnothing(hm)
@@ -1113,14 +1115,14 @@ end
 function hfun_fidello_chapters()
     chapters = _fidello_chapters_list()
     items = join("  <li><a href=\"$(html_escape(url))\">$(html_escape(title))</a></li>\n" for (_, _, title, url) in chapters)
-    return "<ol>\n$(items)</ol>"
+    return Franklin.js_prerender_katex("<ol>\n$(items)</ol>")
 end
 
 function hfun_fidello_sections(params)
     rel_dir = isempty(params) ? "fidello/03-de" : strip(params[1], '/')
     sections = _fidello_sections_list(rel_dir)
     items = join("  <li><a href=\"$(html_escape(url))\">$(html_escape(title))</a></li>\n" for (_, title, url) in sections)
-    return "<ol>\n$(items)</ol>"
+    return Franklin.js_prerender_katex("<ol>\n$(items)</ol>")
 end
 
 function hfun_fidello_nav()
