@@ -65,11 +65,11 @@ x_4 &= \dfrac{1.4142135623746899}{2} + \dfrac{1}{1.4142135623746899} \\
 \end{align*}
 $x_4$ is an accurate approximation of $\sqrt{2}$ to 15 decimal places. 
 
-How do we extend this method to solving a system of nonlinear algebraic equations? We use \cite{boyd_chebyshev_2000}{527}:
+How do we extend this method to solving a system of nonlinear algebraic equations? We use:
 \begin{align*}
-\mathbf{x}_{n+1} &= \mathbf{x}_n - \mathbf{J}_n^{-1}\mathbf{f}_n.
+\mathbf{x}_{n+1} &= \mathbf{x}_n - \mathbf{J}_n^{-1}\mathbf{f}_n
 \end{align*}
-$\mathbf{x}_{n}$ is a column vector of our $n$th approximation to the independent variables that our system of equations depends on. $\mathbf{f}_n$ is our system of equations written as a vector of functions we are simultaneously setting to zero evaluated at $\mathbf{x}=\mathbf{x}_n$. $\mathbf{J}_n$ is the Jacobian matrix evaluated at $\mathbf{x}=\mathbf{x}_n$. What is the Jacobian matrix? Before we address this, let us number the elements of $\mathbf{x}_n$ and $\mathbf{f}_n$ $1$ to $m$. Where $m$ is the number of equations we are solving and the number of unknowns we are solving them for. Then the Jacobian is a matrix with elements \cite{boyd_chebyshev_2000}{526}:
+\cite{boyd_chebyshev_2000}{527}. $\mathbf{x}_{n}$ is a column vector of our $n$th approximation to the independent variables that our system of equations depends on. $\mathbf{f}_n$ is our system of equations written as a vector of functions we are simultaneously setting to zero evaluated at $\mathbf{x}=\mathbf{x}_n$. $\mathbf{J}_n$ is the Jacobian matrix evaluated at $\mathbf{x}=\mathbf{x}_n$. What is the Jacobian matrix? Before we address this, let us number the elements of $\mathbf{x}_n$ and $\mathbf{f}_n$ $1$ to $m$. Where $m$ is the number of equations we are solving and the number of unknowns we are solving them for. Then the Jacobian is a matrix with elements:
 \begin{align*}
 \mathbf{J} &= \begin{bmatrix}
 \dfrac{\partial f_1}{\partial x_1} & \dfrac{\partial f_1}{\partial x_2} & \dfrac{\partial f_1}{\partial x_3} & ... & \dfrac{\partial f_1}{\partial x_m} \\
@@ -77,9 +77,9 @@ $\mathbf{x}_{n}$ is a column vector of our $n$th approximation to the independen
 \dfrac{\partial f_3}{\partial x_1} & \dfrac{\partial f_3}{\partial x_2} & \dfrac{\partial f_3}{\partial x_3} & ... & \dfrac{\partial f_3}{\partial x_m} \\
 ... & ... & ... & ... & ... \\
 \dfrac{\partial f_m}{\partial x_1} & \dfrac{\partial f_m}{\partial x_2} & \dfrac{\partial f_m}{\partial x_3} & ... & \dfrac{\partial f_m}{\partial x_m} \\
-\end{bmatrix}.
+\end{bmatrix}
 \end{align*}
-Which can be written more succinctly as:
+\cite{boyd_chebyshev_2000}{526}. Which can be written more succinctly as:
 \begin{align*}
 (J_{ij}) = \left(\dfrac{\partial f_i}{\partial x_j}\right).
 \end{align*}

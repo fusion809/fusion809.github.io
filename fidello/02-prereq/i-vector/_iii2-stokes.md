@@ -1,9 +1,9 @@
 ## Stokes' theorem
-Stokes' theorem states that \cite{spiegel_schaum_2009}{126}:
+Stokes' theorem states that:
 \begin{align*}
-\iint_S (\nabla \times \mathbf{F}) \cdot d\mathbf{S} &= \oint_C \mathbf{F} \cdot d\mathbf{r}.
+\iint_S (\nabla \times \mathbf{F}) \cdot d\mathbf{S} &= \oint_C \mathbf{F} \cdot d\mathbf{r}
 \end{align*}
-Where $S$ is a surface and $C$ is a boundary curve oriented counterclockwise. The vector $d\mathbf{S}$ is perpendicular to the surface and points outward. 
+\cite{spiegel_schaum_2009}{126}. Where $S$ is a surface and $C$ is a boundary curve oriented counterclockwise. The vector $d\mathbf{S}$ is perpendicular to the surface and points outward. 
 
 \figure{stokesparabolas}{right}{600px}{/fidello/svg/stokes-theorem-parabolas-shaded.svg}{Region (in purple) we are integrating over to test out Stokes' theorem.}
 Say we wanted to integrate $\mathbf{F}=x^2 \hat{\mathbf{i}} + y^2 \hat{\mathbf{j}} - z^2 \hat{\mathbf{k}}$ and our surface is in the $xy$ plane so $d\mathbf{S}=\hat{\mathbf{k}}dxdy$. The precise part of the $xy$ plane we will integrate over is bounded, on top, by $y=8-x^2$ and on the bottom by $y=x^2$ for $x\in[-2,2]$. Hence our surface integral is:

@@ -50,11 +50,11 @@ Say we have a homogeneous function $f$ of degree $m$ of the form:
 f = a_{m+1,1,1,...,1} x_1^m + a_{m,2,1,...,1}x_1^{m-1}x_2 + a_{m-1,2,2,...,1}x_1^{m-2}x_2 x_3 + ... + a_{1,m+1,1,...,1}x_2^m  + ... + a_{1, 1, 1, ..., m+1}x_n^m
 \end{align*}
 where $a_{i,j,k,...,}$ are coefficients that do not depend on our variables. In other words, $f$ is a polynomial function of $x_i$ ($i\in\{1, 2, 3, ..., n\}$) with a maximum total power of $m$. 
-Then Euler's theorem states that \cite{tatum_26_2026}:
+Then Euler's theorem states that:
 \begin{align}
-\sum_{i=1}^n x_i \dfrac{\partial f}{\partial x_i} &= mf. 
+\sum_{i=1}^n x_i \dfrac{\partial f}{\partial x_i} &= mf 
 \end{align}
-Kinetic energy is a homogeneous function, in terms of $\dot{q}_i$, of second order, specifically it can be written as:
+\cite{tatum_26_2026}. Kinetic energy is a homogeneous function, in terms of $\dot{q}_i$, of second order, specifically it can be written as:
 \begin{align}
 T &= \sum_{i=1}^n \sum_{j=1}^n a_{ij} \dot{q}_i \dot{q}_j.
 \end{align}

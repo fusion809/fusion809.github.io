@@ -48,10 +48,10 @@ It produces a vector that is perpendicular to both $\mathbf{a}$ and $\mathbf{b}$
 
 
 \toc
-\includemd{fidello/02-prereq/i-vector/__i-calc.md}
-\includemd{fidello/02-prereq/i-vector/__ii-diff.md}
-\includemd{fidello/02-prereq/i-vector/__iii-int.md}
-\includemd{fidello/02-prereq/i-vector/__iii1-div.md}
-\includemd{fidello/02-prereq/i-vector/__iii2-stokes.md}
-\includemd{fidello/02-prereq/i-vector/__iii3-greens.md}
-\includemd{fidello/02-prereq/i-vector/__iii4-grad.md}
+\includemd{fidello/02-prereq/i-vector/_i-calc.md}
+\includemd{fidello/02-prereq/i-vector/_ii-diff.md}
+\includemd{fidello/02-prereq/i-vector/_iii-int.md}
+\includemd{fidello/02-prereq/i-vector/_iii1-div.md}
+\includemd{fidello/02-prereq/i-vector/_iii2-stokes.md}
+\includemd{fidello/02-prereq/i-vector/_iii3-greens.md}
+\includemd{fidello/02-prereq/i-vector/_iii4-grad.md}

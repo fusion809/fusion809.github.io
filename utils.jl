@@ -354,7 +354,7 @@ function bib_citation(com, _)
     else renderBibReferences();
   })();</script>
   """
-  return "(" * join(citations, "; ") * ")" * consume_attr * preview_script
+  return "(" * join(citations, "; ") * ")" * consume_attr * strip(preview_script)
 end
 
 @eval Franklin function lx_cite(com::LxCom, lxdefs)
@@ -394,7 +394,7 @@ end
 
 Moves the element of list that equals key and its corresponding element of val to the end. 
 """
-function move3_to_end!(val::Vector{Real}, list::Vector{String}, desc::Vector{Any}, key::String)
+function move3_to_end!(val::Vector{<:Real}, list::Vector{String}, desc::Vector{Any}, key::String)
     i = findfirst(==(key), list)
     if isnothing(i)
         @warn "Key $key not found in params_list"
@@ -420,11 +420,12 @@ end
 
 function hfun_params_render()
   params = locvar("params");
+  isnothing(params) && return ""
   params_desc = [v.desc for v in values(params) if hasproperty(v, :desc)]
   if isempty(params_desc)
     params_desc = [];
   end
-  params_val = [v.val for v in values(params) if hasproperty(v, :val)]
+  params_val = Float64[v.val for v in values(params) if hasproperty(v, :val)]
   params_list = collect(String.(keys(params)));
   for key in (:alpha, :gamma, :sigma, :rho, :beta, :lambda, :mu, :a, :b, :c)
     if haskey(params, key) && !hasproperty(getfield(params, key), :desc)
@@ -458,12 +459,14 @@ function hfun_params_render()
   end
   add_params_end(params_val, params_desc, params_list, "hInitial", 0.1, "Initial step size.");
   add_params_end(params_val, params_desc, params_list, "hMin", 1e-8, "Minimum allowed step size.");
-  add_params_end(params_val, params_desc, params_list, "Deltat", 0.2*(params.tf.val), "Time increment for skipping ahead in animation.");
-  if !haskey(params, :t1)
-    add_params_end(params_val, params_desc, params_list, "t1", 0.9*(params.tf.val), "Time you want to skip ahead to in animation when you press the skip button.");
-  elseif (!hasproperty(params.t1, :desc))
-    push!(params_desc, "Time you want to skip ahead to in animation when you press the skip button.")
-    move_to_end!(params_val, params_list, "t1")
+  if haskey(params, :tf)
+    add_params_end(params_val, params_desc, params_list, "Deltat", 0.2*(params.tf.val), "Time increment for skipping ahead in animation.");
+    if !haskey(params, :t1)
+      add_params_end(params_val, params_desc, params_list, "t1", 0.9*(params.tf.val), "Time you want to skip ahead to in animation when you press the skip button.");
+    elseif (!hasproperty(params.t1, :desc))
+      push!(params_desc, "Time you want to skip ahead to in animation when you press the skip button.")
+      move_to_end!(params_val, params_list, "t1")
+    end
   end
   if !haskey(params, :Width)
     push!(params_list, "Width")
@@ -673,6 +676,9 @@ function getButtonVars()
     ids = locvar("ids")
     funcs = locvar("funcs")
     labels = locvar("labels")
+  end
+  if isnothing(ids) || isnothing(funcs) || isnothing(labels)
+    return String[], String[], String[]
   end
   return ids, funcs, labels
 end
@@ -1359,6 +1365,11 @@ function normalize_align_pair_markers(s::AbstractString)
     return String(take!(out))
 end
 
+function align_pair_count(line::AbstractString)
+    outer = replace(String(line), r"\\begin\{cases\}[\s\S]*?\\end\{cases\}" => "")
+    return cld(count(==('&'), outer) + 1, 2)
+end
+
 const _FIDELLO_EQ_OFFSETS_CACHE = Ref{Tuple{Float64,Dict{String,Int}}}((0.0, Dict{String,Int}()))
 
 function _expand_fidello_md(md_path::AbstractString, folder::AbstractString, seen::Set{String}=Set{String}())
@@ -1479,7 +1490,7 @@ function render_align_environment(com, numbered::Bool)
     html = IOBuffer()
     anchors = IOBuffer()
     tagged_rows = String[]
-    alignment_pairs = maximum((cld(count(==('&'), row) + 1, 2) for row in rows); init=1)
+    alignment_pairs = maximum((align_pair_count(row) for row in rows); init=1)
     has_secondary_alignment = alignment_pairs > 1
 
     for row in rows
@@ -1664,7 +1675,7 @@ Core.eval(Franklin, quote
             lines = getfield(utils_module(), :normalize_align_pair_markers).(split_align_lines(align_body))
             new_lines = String[]
             last_num = PAGE_EQREFS[PAGE_EQREFS_COUNTER]
-            alignment_pairs = maximum((cld(count(==('&'), line) + 1, 2) for line in lines); init=1)
+            alignment_pairs = maximum((align_pair_count(line) for line in lines); init=1)
             has_secondary_alignment = alignment_pairs > 1
 
             for line in lines

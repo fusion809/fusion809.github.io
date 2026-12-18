@@ -1,9 +1,9 @@
 ## Green's theorem
-Green's theorem states that \cite{spiegel_schaum_2009}{127}:
+Green's theorem states that:
 \begin{align*}
-\oint_C Pdx + Qdy = \iint_R \left(\dfrac{\partial Q}{\partial x} - \dfrac{\partial P}{\partial y}\right)dA.
+\oint_C Pdx + Qdy = \iint_R \left(\dfrac{\partial Q}{\partial x} - \dfrac{\partial P}{\partial y}\right)dA
 \end{align*}
-Where $R$ is the region in the $xy$-plane that is enclosed by the curve $C$. $C$ is oriented counterclockwise.
+\cite{spiegel_schaum_2009}{127}. Where $R$ is the region in the $xy$-plane that is enclosed by the curve $C$. $C$ is oriented counterclockwise.
 
 Say we wanted to integrate $P=x^3$ and $Q=y^2$ around a single in the $xy$ plane that is centred at the origin with radius 3. Then $x=3\cos{t}$, $dx=-3\sin{t} dt$, $y=3\sin{t}$ and $dy=3\cos{t}dt$ and $t\in [0,2\pi]$. Then:
 \begin{align*}
