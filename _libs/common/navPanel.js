@@ -210,9 +210,169 @@ function numberFiguresAndReferences() {
     });
 }
 
+function setupEquationPreviews() {
+    const links = document.querySelectorAll('.eqref a[href*="#"]');
+    if (!links.length) return;
+
+    const tooltip = document.createElement("div");
+    tooltip.className = "equation-preview nonumber";
+    tooltip.setAttribute("role", "tooltip");
+    tooltip.hidden = true;
+    document.body.appendChild(tooltip);
+
+    const texCache = new Map();
+    let hideTimer;
+    let requestId = 0;
+
+    function loadKatex() {
+        if (window.katex) return Promise.resolve();
+        if (window._equationKatexPromise) return window._equationKatexPromise;
+        const style = document.createElement("link");
+        style.rel = "stylesheet";
+        style.href = "/libs/katex/katex.min.css";
+        document.head.appendChild(style);
+        window._equationKatexPromise = new Promise((resolve, reject) => {
+            const script = document.createElement("script");
+            script.src = "/libs/katex/katex.min.js";
+            script.onload = resolve;
+            script.onerror = reject;
+            document.head.appendChild(script);
+        });
+        return window._equationKatexPromise;
+    }
+
+    function findEquationTex(doc, id) {
+        const anchor = doc.getElementById(id);
+        if (!anchor) return null;
+        let node = anchor;
+        for (let i = 0; i < 8 && node; i++) {
+            node = node.nextSibling;
+            if (!node) break;
+            if (node.nodeType === Node.ELEMENT_NODE) {
+                const annotation = node.querySelector('annotation[encoding="application/x-tex"]');
+                if (annotation && annotation.textContent.trim()) {
+                    return { tex: annotation.textContent.trim(), number: anchor.dataset.eqnum || null };
+                }
+            }
+            const text = node.textContent || "";
+            const match = text.match(/\\\[([\s\S]*?)\\\]/);
+            if (match) return { tex: match[1].trim(), number: anchor.dataset.eqnum || null };
+        }
+        return null;
+    }
+
+    function selectEquationRow(tex, number) {
+        if (!number) return tex;
+        const begin = tex.match(/\\begin\{(align\*?|alignat\*?|aligned|alignedat)\}(?:\{\d+\})?/);
+        if (!begin) return tex;
+        const end = `\\end{${begin[1]}}`;
+        const bodyStart = begin.index + begin[0].length;
+        const bodyEnd = tex.lastIndexOf(end);
+        if (bodyEnd < bodyStart) return tex;
+        const body = tex.slice(bodyStart, bodyEnd);
+        const rows = [];
+        const tokenPattern = /\\begin\{[^}]+\}|\\end\{[^}]+\}|\\\\|[{}]/g;
+        let start = 0;
+        let depth = 0;
+        let braceDepth = 0;
+        let token;
+        while ((token = tokenPattern.exec(body))) {
+            const value = token[0];
+            if (value.startsWith("\\begin{")) depth++;
+            else if (value.startsWith("\\end{")) depth = Math.max(0, depth - 1);
+            else if (value === "{") braceDepth++;
+            else if (value === "}") braceDepth = Math.max(0, braceDepth - 1);
+            else if (value === "\\\\" && depth === 0 && braceDepth === 0) {
+                rows.push(body.slice(start, token.index).trim());
+                start = tokenPattern.lastIndex;
+            }
+        }
+        rows.push(body.slice(start).trim());
+        const tag = new RegExp(`\\\\tag\\s*\\{\\s*${number}\\s*\\}`);
+        const row = rows.find(candidate => tag.test(candidate));
+        if (!row) return tex;
+        const untaggedRow = row.replace(tag, "").trim();
+        const previewBegin = begin[1].startsWith("alignat")
+            ? `\\begin{alignedat}{${begin[2] || 1}}`
+            : "\\begin{aligned}";
+        const previewEnd = begin[1].startsWith("alignat") ? "\\end{alignedat}" : "\\end{aligned}";
+        return previewBegin + "\n" + untaggedRow + "\n" + previewEnd;
+    }
+
+    async function getEquationTex(link) {
+        const target = new URL(link.href, window.location.href);
+        const id = decodeURIComponent(target.hash.slice(1));
+        if (target.origin !== window.location.origin || !id) return null;
+        const key = target.pathname + "#" + id;
+        if (texCache.has(key)) return texCache.get(key);
+        const promise = (async () => {
+            if (target.pathname === window.location.pathname) {
+            return findEquationTex(document, id);
+            }
+            const response = await fetch(target.href, { credentials: "same-origin" });
+            if (!response.ok) return null;
+            const html = await response.text();
+            const parsed = new DOMParser().parseFromString(html, "text/html");
+            return findEquationTex(parsed, id);
+        })();
+        texCache.set(key, promise);
+        return promise;
+    }
+
+    function position(link) {
+        const rect = link.getBoundingClientRect();
+        const width = tooltip.offsetWidth;
+        const left = Math.max(8, Math.min(rect.left, window.innerWidth - width - 8));
+        const top = rect.bottom + tooltip.offsetHeight + 12 < window.innerHeight
+            ? rect.bottom + 8
+            : Math.max(8, rect.top - tooltip.offsetHeight - 8);
+        tooltip.style.left = `${left}px`;
+        tooltip.style.top = `${top}px`;
+    }
+
+    async function show(link) {
+        clearTimeout(hideTimer);
+        const currentRequest = ++requestId;
+        tooltip.textContent = "Loading equation…";
+        tooltip.hidden = false;
+        position(link);
+        try {
+            const equation = await getEquationTex(link);
+            if (currentRequest !== requestId) return;
+            if (!equation) {
+                tooltip.textContent = "Equation preview unavailable.";
+                return;
+            }
+            await loadKatex();
+            if (currentRequest !== requestId) return;
+            const tex = selectEquationRow(equation.tex, equation.number);
+            window.katex.render(tex, tooltip, { displayMode: true, throwOnError: false });
+            position(link);
+        } catch (error) {
+            if (currentRequest === requestId) tooltip.textContent = "Equation preview unavailable.";
+        }
+    }
+
+    function hideSoon() {
+        clearTimeout(hideTimer);
+        hideTimer = setTimeout(() => {
+            requestId++;
+            tooltip.hidden = true;
+        }, 120);
+    }
+
+    links.forEach(link => {
+        link.addEventListener("mouseenter", () => show(link));
+        link.addEventListener("mouseleave", hideSoon);
+        link.addEventListener("focus", () => show(link));
+        link.addEventListener("blur", hideSoon);
+    });
+}
+
 document.addEventListener("DOMContentLoaded", function () {
     createTOC();
     numberFiguresAndReferences();
+    setupEquationPreviews();
     const sectionMap = new Map(); // ID → entry
     const tocLinks = document.querySelectorAll("#toc-list a");
 
