@@ -322,14 +322,23 @@ function setupEquationPreviews() {
         }
         rows.push(body.slice(start).trim());
         const tag = new RegExp(`\\\\tag\\s*\\{\\s*${number}\\s*\\}`);
-        const row = rows.find(candidate => tag.test(candidate));
-        if (!row) return tex;
-        const untaggedRow = row.replace(tag, "").trim();
+        const rowIndex = rows.findIndex(candidate => tag.test(candidate));
+        if (rowIndex < 0) return tex;
+        let firstRow = rowIndex;
+        const hasLeftHandSide = row => row.split("&", 1)[0].trim() !== "";
+        if (!hasLeftHandSide(rows[rowIndex])) {
+            while (firstRow > 0 && !hasLeftHandSide(rows[firstRow])) firstRow--;
+        }
+        const previewRows = rows.slice(firstRow, rowIndex + 1).map(row =>
+            row.replace(/\\tag\s*\{\s*\d+\s*\}/g, "")
+                .replace(/\\(?:notag|nonumber)(?:\{\})?/g, "")
+                .trim()
+        );
         const previewBegin = begin[1].startsWith("alignat")
             ? `\\begin{alignedat}{${begin[2] || 1}}`
             : "\\begin{aligned}";
         const previewEnd = begin[1].startsWith("alignat") ? "\\end{alignedat}" : "\\end{aligned}";
-        return previewBegin + "\n" + untaggedRow + "\n" + previewEnd;
+        return previewBegin + "\n" + previewRows.join(" " + "\\\\" + "\n") + "\n" + previewEnd;
     }
 
     async function getEquationTex(link) {
