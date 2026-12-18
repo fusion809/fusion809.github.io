@@ -27,7 +27,7 @@ figure:has(> img[width="100vw"]) {
 }
 
 figcaption::before {
-    content: "Figure " counter(figure) ":";
+    content: "Figure " attr(data-figure-number) ":";
     font-weight: bold;
     margin-right: 0.4em;
 }

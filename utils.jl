@@ -1990,7 +1990,7 @@ Core.eval(Franklin, quote
         isdir(fidello_site) || return Pair{String,String}[]
         pages = Pair{String,String}[]
         for (root, dirs, files) in walkdir(fidello_site)
-            filter!(d -> !startswith(d, "_") && d != "__site", dirs)
+            filter!(d -> d != "__site", dirs)
             "index.html" in files || continue
             full = joinpath(root, "index.html")
             rel = replace(relpath(full, site_dir), "\\" => "/")
@@ -2007,16 +2007,47 @@ Core.eval(Franklin, quote
         isempty(chapter_relpaths) && return nothing
         eq_map = Dict{String,Tuple{String,String}}()
         code_map = Dict{String,Tuple{String,String}}()
+        figure_map = Dict{String,Tuple{String,String}}()
         anchor_map = Dict{String,String}()
+        listing_idx = 0
+        figure_idx = 0
+        for source_relpath in _ordered_fidello_md_pages(Franklin.path(:folder))
+            output_relpath = if basename(source_relpath) == "index.md"
+                joinpath(dirname(source_relpath), "index.html")
+            else
+                joinpath(dirname(source_relpath), splitext(basename(source_relpath))[1], "index.html")
+            end
+            output_path = joinpath(site_dir, output_relpath)
+            isfile(output_path) || continue
+            page = read(output_path, String)
+            page = replace(page, r"<span class=\"code-listing-num\" data-label=\"([^\"]*)\">(?:\d+)?</span>" => matched -> begin
+                listing_idx += 1
+                label = match(r"data-label=\"([^\"]*)\"", matched).captures[1]
+                "<span class=\"code-listing-num\" data-label=\"$(label)\">$(listing_idx)</span>"
+            end)
+            page = replace(page, r"<figure\b([^>]*\bid=\"([^\"]+)\"[^>]*)>([\s\S]*?)(<figcaption\b[^>]*)>" => matched -> begin
+                figure_idx += 1
+                captures = match(r"<figure\b([^>]*\bid=\"([^\"]+)\"[^>]*)>([\s\S]*?)(<figcaption\b[^>]*)>", matched).captures
+                figure_attrs = replace(captures[1], r"\sdata-figure-number=\"\d+\"" => "")
+                caption_attrs = replace(captures[4], r"\sdata-figure-number=\"\d+\"" => "")
+                "<figure$(figure_attrs) data-figure-number=\"$(figure_idx)\">$(captures[3])$(caption_attrs) data-figure-number=\"$(figure_idx)\">"
+            end)
+            page != read(output_path, String) && write(output_path, page)
+        end
         for (relpath, url) in chapter_relpaths
             full = joinpath(site_dir, relpath)
             isfile(full) || continue
             html = read(full, String)
+            original = html
+            html != original && write(full, html)
             for m in eachmatch(r"<a\s+id=\"([^\"]+)\"\s+class=\"anchor\"\s+data-eqnum=\"([^\"]+)\"></a>", html)
-                eq_map[m.captures[1]] = (url, m.captures[2])
+                haskey(eq_map, m.captures[1]) || (eq_map[m.captures[1]] = (url, m.captures[2]))
             end
             for m in eachmatch(r"<span class=\"code-listing-num\" data-label=\"([^\"]+)\">(\d+)</span>", html)
-                code_map[m.captures[1]] = (url, m.captures[2])
+                haskey(code_map, m.captures[1]) || (code_map[m.captures[1]] = (url, m.captures[2]))
+            end
+            for m in eachmatch(r"<figure\b[^>]*\bid=\"([^\"]+)\"[^>]*data-figure-number=\"(\d+)\"", html)
+                haskey(figure_map, m.captures[1]) || (figure_map[m.captures[1]] = (url, m.captures[2]))
             end
             for m in eachmatch(r"\bid=\"([^\"]+)\"", html)
                 haskey(anchor_map, m.captures[1]) || (anchor_map[m.captures[1]] = url)
@@ -2040,6 +2071,16 @@ Core.eval(Franklin, quote
                 isnothing(entry) && return matched
                 url, num = entry
                 "<span class=\"code-listing-ref\" data-label=\"$(label)\"><a class=\"code-listing-number\" href=\"$(url)#$(label)\">$(num)</a></span>"
+            end)
+            html = replace(html, r"<a class=\"figref(?:-full)?\" href=\"#([^\"]+)\"></a>" => matched -> begin
+                captures = match(r"<a class=\"figref(-full)?\" href=\"#([^\"]+)\"></a>", matched).captures
+                full_ref, label = captures
+                entry = get(figure_map, label, nothing)
+                isnothing(entry) && return matched
+                url, number = entry
+                label_text = isnothing(full_ref) ? number : "Figure " * number
+                full_class = isnothing(full_ref) ? "" : "-full"
+                "<a class=\"figref$(full_class)\" href=\"$(url)#$(label)\">$(label_text)</a>"
             end)
             local_ids = Set(m.captures[1] for m in eachmatch(r"\bid=\"([^\"]+)\"", html))
             html = replace(html, r"href=\"#([^\"]+)\"" => matched -> begin

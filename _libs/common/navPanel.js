@@ -188,7 +188,11 @@ function numberFiguresAndReferences() {
     const figMap = {};
 
     figures.forEach((fig, index) => {
-        figMap[fig.id] = index + 1;
+        figMap[fig.id] = fig.dataset.figureNumber || index + 1;
+        const caption = fig.querySelector("figcaption");
+        if (caption && !caption.dataset.figureNumber) {
+            caption.dataset.figureNumber = figMap[fig.id];
+        }
     });
 
     document.querySelectorAll("a.figref").forEach(link => {
