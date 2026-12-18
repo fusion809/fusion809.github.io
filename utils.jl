@@ -1007,16 +1007,37 @@ function hfun_fidello_page_title()
     match_title = match(r"^(.*?)\s+—\s+(.+?)\s+—\s+Fidello$", title)
     if isnothing(match_title)
         match_title = match(r"^(.*?)\s+—\s+Fidello$", title)
-        isnothing(match_title) && return html_escape(title)
-        return "$(html_escape(match_title.captures[1])) — <a href=\"/fidello/\">Fidello</a>"
+        isnothing(match_title) && return _fidello_title_text_html(title)
+        return "$(_fidello_title_text_html(match_title.captures[1])) — <a href=\"/fidello/\">Fidello</a>"
     end
 
     breadcrumbs = split(match_title.captures[2], r"\s+—\s+")
     linked_breadcrumbs = map(breadcrumbs) do breadcrumb
         url = _fidello_title_url(breadcrumb)
-        isnothing(url) ? html_escape(breadcrumb) : "<a href=\"$(html_escape(url))\">$(html_escape(breadcrumb))</a>"
+        label = _fidello_title_text_html(breadcrumb)
+        isnothing(url) ? label : "<a href=\"$(html_escape(url))\">$(label)</a>"
     end
-    return "$(html_escape(match_title.captures[1])) — $(join(linked_breadcrumbs, " — ")) — <a href=\"/fidello/\">Fidello</a>"
+    return "$(_fidello_title_text_html(match_title.captures[1])) — $(join(linked_breadcrumbs, " — ")) — <a href=\"/fidello/\">Fidello</a>"
+end
+
+function _fidello_title_text_html(text::AbstractString)
+    return replace(string(text), r"\$([^$]+)\$" => matched -> begin
+        tex = match(r"^\$([^$]+)\$\z", matched).captures[1]
+        "\\(" * tex * "\\)"
+    end) |> html_escape_math_title
+end
+
+function html_escape_math_title(text::AbstractString)
+    # Escape ordinary title text while retaining the TeX between \(...\).
+    output = IOBuffer()
+    cursor = firstindex(text)
+    for m in eachmatch(r"\\\((.*?)\\\)", text)
+        m.offset > cursor && write(output, html_escape(text[cursor:prevind(text, m.offset)]))
+        write(output, "\\(", m.captures[1], "\\)")
+        cursor = nextind(text, m.offset, length(m.match))
+    end
+    cursor <= lastindex(text) && write(output, html_escape(text[cursor:lastindex(text)]))
+    return String(take!(output))
 end
 
 function _fidello_title_url(title::AbstractString)

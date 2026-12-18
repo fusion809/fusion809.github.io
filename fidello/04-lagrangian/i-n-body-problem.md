@@ -1,5 +1,5 @@
 @def hassim=false;
-@def title="Gravitational n-body problem — Lagrangian mechanics — Fidello"
+@def title="Gravitational \$n\$-body problem — Lagrangian mechanics — Fidello"
 @def mintoclevel=1
 In this section, we will try to generalize our Lagrangian and system of equations from the previous section so that they are applicable to a gravitational system with an arbitrary number of bodies. Let $M$ denote the static central mass, $m_i$ the $i$th moving mass, $r_i$ the distance from the central mass to the $i$th moving mass, $\theta_i$ is the angle between the line formed by $r_i$ and the positive $x$-axis, measured counter-clockwise. Which is essentially how we defined things in Figure \figref{threebody}.
 
