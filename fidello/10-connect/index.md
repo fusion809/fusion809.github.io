@@ -11,10 +11,10 @@ Quantum mechanics instead focuses on what happens on small scales, namely the sc
 Quantum field theory focuses on quantum fields, such as those pertaining to electromagnetism, the strong nuclear force and the weak nuclear force. It also has the distinction of being relativistic &mdash; that is, it accounts for effects that become pronounced at speeds comparable to $c$. 
 
 \toc
-\includemd{fidello/10-connect/ai-special-relativity.md}
-\includemd{fidello/10-connect/aii-classical-limit-special-relativity.md}
-\includemd{fidello/10-connect/b-general-relativity.md}
-\includemd{fidello/10-connect/ci-quantum-mechanics.md}
-\includemd{fidello/10-connect/cii-path-integral-formulation.md}
-\includemd{fidello/10-connect/ciii-operator-formalism.md}
-\includemd{fidello/10-connect/d-quantum-field-theory.md}
+\includemd{fidello/10-connect/_ai-special-relativity.md}
+\includemd{fidello/10-connect/_aii-classical-limit-special-relativity.md}
+\includemd{fidello/10-connect/_b-general-relativity.md}
+\includemd{fidello/10-connect/_ci-quantum-mechanics.md}
+\includemd{fidello/10-connect/_cii-path-integral-formulation.md}
+\includemd{fidello/10-connect/_ciii-operator-formalism.md}
+\includemd{fidello/10-connect/_d-quantum-field-theory.md}

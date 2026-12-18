@@ -1,4 +1,6 @@
-## Gravitational two-body problem
+@def hassim=false;
+@def title="Gravitational two-body problem — Lagrangian mechanics — Fidello"
+@def mintoclevel=1
 \figure{two-body}{right}{500px}{/fidello/svg/Gravitational_two_body_problem.svg}{A system consisting of two bodies in gravitational motion around each other.}
 In this example, we are modelling the motion of a moving mass around a mass centred at the origin. The relationship between these polar coordinates and our Cartesian coordinates are, for our moving mass:
 \begin{align*}

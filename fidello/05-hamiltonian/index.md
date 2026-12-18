@@ -22,10 +22,10 @@ The equations of motion with no non-conservative forces are:
 Equations \eqref{Heq1} and \eqref{Heq2} are known as Hamilton's equations.
 
 \toc
-\includemd{fidello/05-hamiltonian/a-derivation.md}
-\includemd{fidello/05-hamiltonian/b-non-conservative-forces.md}
-\includemd{fidello/05-hamiltonian/c-symplectic-integration.md}
-\includemd{fidello/05-hamiltonian/d-examples.md}
-\includemd{fidello/05-hamiltonian/di-simple-pendulum.md}
-\includemd{fidello/05-hamiltonian/dii-dampened-pendulum.md}
-\includemd{fidello/05-hamiltonian/diii-projectile-motion.md}
+\includemd{fidello/05-hamiltonian/_a-derivation.md}
+\includemd{fidello/05-hamiltonian/_b-non-conservative-forces.md}
+\includemd{fidello/05-hamiltonian/_c-symplectic-integration.md}
+\includemd{fidello/05-hamiltonian/_d-examples.md}
+\includemd{fidello/05-hamiltonian/_di-simple-pendulum.md}
+\includemd{fidello/05-hamiltonian/_dii-dampened-pendulum.md}
+\includemd{fidello/05-hamiltonian/_diii-projectile-motion.md}

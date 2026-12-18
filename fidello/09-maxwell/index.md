@@ -22,4 +22,4 @@ In integral form, they are \cite{nave_maxwell_1999}:
 Where $i$ is electric current and $q$ is electric charge.
 
 \toc
-\includemd{fidello/09-maxwell/i-waves.md}
+\includemd{fidello/09-maxwell/_i-waves.md}
