@@ -185,9 +185,10 @@ function createTOC() {
 
 async function numberFiguresAndReferences() {
     try {
-        const response = await fetch("/libs/common/fidello-visual-numbers.txt", { cache: "no-cache" });
+        const response = await fetch("/libs/common/fidello-visual-numbers.json", { cache: "no-cache" });
         if (!response.ok) return;
         const numbers = await response.json();
+        window.__fidelloVisualNumbers = numbers;
         document.querySelectorAll("figure[id]").forEach(fig => {
             const number = numbers.figures[fig.id];
             if (number === undefined) return;
@@ -387,9 +388,120 @@ function setupEquationPreviews() {
     });
 }
 
+function setupFigurePreviews() {
+    const links = document.querySelectorAll("a.figref, a.figref-full");
+    if (!links.length) return;
+
+    const tooltip = document.createElement("div");
+    tooltip.className = "figure-preview";
+    tooltip.setAttribute("role", "tooltip");
+    tooltip.hidden = true;
+    document.body.appendChild(tooltip);
+
+    const figureCache = new Map();
+    let hideTimer;
+    let requestId = 0;
+
+    function findFigure(doc, id) {
+        return [...doc.querySelectorAll("figure[id]")].find(figure => figure.id === id) || null;
+    }
+
+    async function getFigure(link) {
+        const linkedTarget = new URL(link.href, window.location.href);
+        const id = decodeURIComponent(linkedTarget.hash.slice(1));
+        if (linkedTarget.origin !== window.location.origin || !id) return null;
+        const localFigure = findFigure(document, id);
+        const route = window.__fidelloVisualNumbers?.figureRoutes[id];
+        const target = route
+            ? new URL(route + "#" + encodeURIComponent(id), window.location.href)
+            : linkedTarget;
+        const key = target.pathname + "#" + id;
+        if (figureCache.has(key)) return figureCache.get(key);
+        const promise = (async () => {
+            let source;
+            if (localFigure && localFigure.tagName.toLowerCase() === "figure") {
+                source = localFigure;
+            } else {
+                const response = await fetch(target.href, { credentials: "same-origin" });
+                if (!response.ok) return null;
+                const html = await response.text();
+                source = findFigure(new DOMParser().parseFromString(html, "text/html"), id);
+            }
+            if (!source || source.tagName.toLowerCase() !== "figure") return null;
+            const figure = source.cloneNode(true);
+            figure.removeAttribute("id");
+            figure.removeAttribute("style");
+            figure.querySelectorAll("[id]").forEach(node => node.removeAttribute("id"));
+            figure.style.float = "none";
+            figure.querySelectorAll("img").forEach(image => {
+                image.src = new URL(image.getAttribute("src"), target.href).href;
+            });
+            const number = window.__fidelloVisualNumbers?.figures[id];
+            const caption = figure.querySelector("figcaption");
+            if (caption && number !== undefined) caption.dataset.figureNumber = String(number);
+            return figure;
+        })();
+        figureCache.set(key, promise);
+        return promise;
+    }
+
+    function position(link) {
+        const rect = link.getBoundingClientRect();
+        const width = tooltip.offsetWidth;
+        const left = Math.max(8, Math.min(rect.left, window.innerWidth - width - 8));
+        const top = rect.bottom + tooltip.offsetHeight + 12 < window.innerHeight
+            ? rect.bottom + 8
+            : Math.max(8, rect.top - tooltip.offsetHeight - 8);
+        tooltip.style.left = `${left}px`;
+        tooltip.style.top = `${top}px`;
+    }
+
+    async function show(link) {
+        clearTimeout(hideTimer);
+        const currentRequest = ++requestId;
+        tooltip.textContent = "Loading figure…";
+        tooltip.hidden = false;
+        position(link);
+        try {
+            await window.__fidelloVisualNumbersReady;
+            const figure = await getFigure(link);
+            if (currentRequest !== requestId) return;
+            if (!figure) {
+                tooltip.textContent = "Figure preview unavailable.";
+                return;
+            }
+            tooltip.replaceChildren(figure);
+            position(link);
+            tooltip.querySelectorAll("img").forEach(image => {
+                if (!image.complete) image.addEventListener("load", () => position(link), { once: true });
+            });
+        } catch (error) {
+            if (currentRequest === requestId) tooltip.textContent = "Figure preview unavailable.";
+        }
+    }
+
+    function hideSoon() {
+        clearTimeout(hideTimer);
+        hideTimer = setTimeout(() => {
+            requestId++;
+            tooltip.hidden = true;
+        }, 120);
+    }
+
+    links.forEach(link => {
+        link.addEventListener("mouseenter", () => show(link));
+        link.addEventListener("mouseleave", hideSoon);
+        link.addEventListener("focus", () => show(link));
+        link.addEventListener("blur", hideSoon);
+    });
+    tooltip.addEventListener("mouseenter", () => clearTimeout(hideTimer));
+    tooltip.addEventListener("mouseleave", hideSoon);
+}
+
 document.addEventListener("DOMContentLoaded", function () {
     createTOC();
-    numberFiguresAndReferences();
+    window.__fidelloVisualNumbersReady = numberFiguresAndReferences();
+    setupFigurePreviews();
     setupEquationPreviews();
     const sectionMap = new Map(); // ID → entry
     const tocLinks = document.querySelectorAll("#toc-list a");
