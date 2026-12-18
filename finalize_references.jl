@@ -95,19 +95,108 @@ function append_link_label_reference_list(html)
   return insert_reference_list(html, section)
 end
 
+function ordered_fidello_output_paths(site_dir)
+  root = dirname(site_dir)
+  fidello = joinpath(root, "fidello")
+  isdir(fidello) || return String[]
+  included = Set{String}()
+  for (dir, dirs, files) in walkdir(fidello)
+    filter!(d -> d != "__site", dirs)
+    for file in files
+      endswith(file, ".md") || continue
+      source = read(joinpath(dir, file), String)
+      for m in eachmatch(r"\\includemd\{([^}]+)\}", source)
+        push!(included, replace(normpath(strip(m.captures[1])), "\\" => "/"))
+      end
+    end
+  end
+  pages = String[]
+  isfile(joinpath(fidello, "index.md")) && push!(pages, "fidello/index.md")
+  chapters = Tuple{Int,String}[]
+  for entry in readdir(fidello)
+    m = match(r"^(\d+)-", entry)
+    isnothing(m) || push!(chapters, (parse(Int, m.captures[1]), entry))
+  end
+  sort!(chapters; by=first)
+  for (_, chapter) in chapters
+    dir = joinpath(fidello, chapter)
+    if isdir(dir)
+      index = "fidello/$(chapter)/index.md"
+      isfile(joinpath(root, index)) && !(index in included) && push!(pages, index)
+      for item in sort(readdir(dir))
+        startswith(item, "_") && continue
+        item_path = joinpath(dir, item)
+        if isdir(item_path) && isfile(joinpath(item_path, "index.md"))
+          rel = "fidello/$(chapter)/$(item)/index.md"
+          !(rel in included) && push!(pages, rel)
+        elseif endswith(item, ".md") && item != "index.md"
+          rel = "fidello/$(chapter)/$(item)"
+          !(rel in included) && push!(pages, rel)
+        end
+      end
+    elseif endswith(chapter, ".md")
+      rel = "fidello/$(chapter)"
+      !(rel in included) && push!(pages, rel)
+    end
+  end
+  outputs = String[]
+  for rel in pages
+    output = if basename(rel) == "index.md"
+      joinpath(site_dir, dirname(rel), "index.html")
+    else
+      joinpath(site_dir, dirname(rel), splitext(basename(rel))[1], "index.html")
+    end
+    isfile(output) && push!(outputs, output)
+  end
+  return outputs
+end
+
+function fidello_visual_number_maps(site_dir)
+  figures = Dict{String,Int}()
+  listings = Dict{String,Int}()
+  figure_index = 0
+  listing_index = 0
+  for path in ordered_fidello_output_paths(site_dir)
+    html = read(path, String)
+    for m in eachmatch(r"<figure\b[^>]*\bid=\"([^\"]+)\"", html)
+      label = m.captures[1]
+      haskey(figures, label) && continue
+      figure_index += 1
+      figures[label] = figure_index
+    end
+    for m in eachmatch(r"<span class=\"code-listing-num\" data-label=\"([^\"]*)\">", html)
+      label = m.captures[1]
+      haskey(listings, label) && continue
+      listing_index += 1
+      listings[label] = listing_index
+    end
+  end
+  return figures, listings
+end
+
 function append_reference_lists(site_dir, output_names)
   citation_span = r"<span\b([^>]*)>([\s\S]*?)</span>"
   citation_anchor = r"<a\b([^>]*)>([^<]*)</a>"
   preview_script = r"<script>\(function\(\)\{\s*if \(window\.__bibReferenceListInstalled[\s\S]*?</script>"
   page_locator = r"(<a class=\"citation\"[^>]*href=\"#[^\"]+\">)([^<]*)(</a>\s*\))\s*(?:&#123;|\{)([^{}&]+)(?:&#125;|\})"
   processed = 0
+  figure_numbers, listing_numbers_global = fidello_visual_number_maps(site_dir)
 
-  for (root, _, files) in walkdir(site_dir)
-    for file in files
-      endswith(file, ".html") || continue
-      path = joinpath(root, file)
+  html_paths = String[]
+  for (root, _, files) in walkdir(site_dir), file in files
+    endswith(file, ".html") && push!(html_paths, joinpath(root, file))
+  end
+  fidello_paths = ordered_fidello_output_paths(site_dir)
+  fidello_rank = Dict(path => i for (i, path) in enumerate(fidello_paths))
+  sort!(html_paths; by=path -> (get(fidello_rank, path, typemax(Int)), path))
+  for path in html_paths
+      file = basename(path)
+      root = dirname(path)
       original = read(path, String)
       html = replace(original, preview_script => "")
+      relative_path = replace(relpath(path, site_dir), "\\" => "/")
+      is_fidello_page = startswith(relative_path, "fidello/")
+      is_primary_fidello_page = is_fidello_page && !any(startswith(part, "_") for part in split(relative_path, '/'))
 
       for name in output_names
         output_file = joinpath(site_dir, "assets", "fidello", "code", "output", name * ".out")
@@ -119,15 +208,30 @@ function append_reference_lists(site_dir, output_names)
 
       # Number code listings and their \coderef links server-side.
       listing_numbers = Dict{String,Int}()
-      listing_idx = 0
-      html = replace(html, r"<span class=\"code-listing-num\" data-label=\"([^\"]*)\"></span>" => matched -> begin
-        listing_idx += 1
+      page_listing_idx = 0
+      html = replace(html, r"<span class=\"code-listing-num\" data-label=\"([^\"]*)\">(?:\d+)?</span>" => matched -> begin
+        page_listing_idx += 1
         label = match(r"data-label=\"([^\"]*)\"", matched).captures[1]
-        isempty(label) || (listing_numbers[label] = listing_idx)
-        "<span class=\"code-listing-num\" data-label=\"$(label)\">$(listing_idx)</span>"
+        number = if is_fidello_page && haskey(listing_numbers_global, label)
+          listing_numbers_global[label]
+        else
+          page_listing_idx
+        end
+        isempty(label) || (listing_numbers[label] = number)
+        "<span class=\"code-listing-num\" data-label=\"$(label)\">$(number)</span>"
       end)
-      if !isempty(listing_numbers)
-        html = replace(html, r"<span class=\"code-listing-ref\" data-label=\"([^\"]+)\"><a class=\"code-listing-number\" href=\"#\"></a></span>" => matched -> begin
+      if is_fidello_page
+        html = replace(html, r"<figure\b([^>]*\bid=\"([^\"]+)\"[^>]*)>([\s\S]*?)(<figcaption\b[^>]*)>" => matched -> begin
+          captures = match(r"<figure\b([^>]*\bid=\"([^\"]+)\"[^>]*)>([\s\S]*?)(<figcaption\b[^>]*)>", matched).captures
+          number = get(figure_numbers, captures[2], nothing)
+          isnothing(number) && return matched
+          figure_attrs = replace(captures[1], r"\sdata-figure-number=\"\d+\"" => "")
+          caption_attrs = replace(captures[4], r"\sdata-figure-number=\"\d+\"" => "")
+          "<figure$(figure_attrs) data-figure-number=\"$(number)\">$(captures[3])$(caption_attrs) data-figure-number=\"$(number)\">"
+        end)
+      end
+      if !isempty(listing_numbers) || is_fidello_page
+        html = replace(html, r"<span class=\"code-listing-ref\" data-label=\"([^\"]+)\"><a class=\"code-listing-number\" href=\"[^\"]*\">[^<]*</a></span>" => matched -> begin
           label = match(r"data-label=\"([^\"]+)\"", matched).captures[1]
           num = get(listing_numbers, label, nothing)
           isnothing(num) && return matched
@@ -222,7 +326,6 @@ function append_reference_lists(site_dir, output_names)
       html = insert_reference_list(html, section)
       write(path, html)
       processed += 1
-    end
   end
   resolve_fidello_cross_refs!(site_dir)
   return processed
@@ -233,7 +336,7 @@ function resolve_fidello_cross_refs!(site_dir)
   isdir(fidello_site) || return
   chapter_relpaths = Pair{String,String}[]
   for (root, dirs, files) in walkdir(fidello_site)
-    filter!(d -> !startswith(d, "_") && d != "__site", dirs)
+    filter!(d -> d != "__site", dirs)
     "index.html" in files || continue
     full = joinpath(root, "index.html")
     rel = replace(relpath(full, site_dir), "\\" => "/")
@@ -243,6 +346,7 @@ function resolve_fidello_cross_refs!(site_dir)
   sort!(chapter_relpaths; by=first)
   eq_map = Dict{String,Tuple{String,String}}()
   code_map = Dict{String,Tuple{String,String}}()
+  figure_map = Dict{String,Tuple{String,String}}()
   anchor_map = Dict{String,String}()
 
   for (relpath, url) in chapter_relpaths
@@ -250,10 +354,13 @@ function resolve_fidello_cross_refs!(site_dir)
     isfile(full) || continue
     html = read(full, String)
     for m in eachmatch(r"<a\s+id=\"([^\"]+)\"\s+class=\"anchor\"\s+data-eqnum=\"([^\"]+)\"></a>", html)
-      eq_map[m.captures[1]] = (url, m.captures[2])
+      haskey(eq_map, m.captures[1]) || (eq_map[m.captures[1]] = (url, m.captures[2]))
     end
     for m in eachmatch(r"<span class=\"code-listing-num\" data-label=\"([^\"]+)\">(\d+)</span>", html)
-      code_map[m.captures[1]] = (url, m.captures[2])
+      haskey(code_map, m.captures[1]) || (code_map[m.captures[1]] = (url, m.captures[2]))
+    end
+    for m in eachmatch(r"<figure\b[^>]*\bid=\"([^\"]+)\"[^>]*data-figure-number=\"(\d+)\"", html)
+      haskey(figure_map, m.captures[1]) || (figure_map[m.captures[1]] = (url, m.captures[2]))
     end
     for m in eachmatch(r"\bid=\"([^\"]+)\"", html)
       haskey(anchor_map, m.captures[1]) || (anchor_map[m.captures[1]] = url)
@@ -274,12 +381,23 @@ function resolve_fidello_cross_refs!(site_dir)
       "<span class=\"eqref\">(<a href=\"$(url)#$(ref)\">$(num)</a>)</span>"
     end)
 
-    html = replace(html, r"<span class=\"code-listing-ref\" data-label=\"([^\"]+)\"><a class=\"code-listing-number\" href=\"#\"></a></span>" => matched -> begin
+    html = replace(html, r"<span class=\"code-listing-ref\" data-label=\"([^\"]+)\"><a class=\"code-listing-number\" href=\"[^\"]*\">[^<]*</a></span>" => matched -> begin
       label = match(r"data-label=\"([^\"]+)\"", matched).captures[1]
       entry = get(code_map, label, nothing)
       isnothing(entry) && return matched
       url, num = entry
       "<span class=\"code-listing-ref\" data-label=\"$(label)\"><a class=\"code-listing-number\" href=\"$(url)#$(label)\">$(num)</a></span>"
+    end)
+
+    html = replace(html, r"<a class=\"figref(?:-full)?\" href=\"[^\"]*#([^\"]+)\">[^<]*</a>" => matched -> begin
+      captures = match(r"<a class=\"figref(-full)?\" href=\"[^\"]*#([^\"]+)\">[^<]*</a>", matched).captures
+      full_ref, label = captures
+      entry = get(figure_map, label, nothing)
+      isnothing(entry) && return matched
+      url, num = entry
+      text = isnothing(full_ref) ? num : "Figure " * num
+      full_class = isnothing(full_ref) ? "" : "-full"
+      "<a class=\"figref$(full_class)\" href=\"$(url)#$(label)\">$(text)</a>"
     end)
 
     local_ids = Set(m.captures[1] for m in eachmatch(r"\bid=\"([^\"]+)\"", html))

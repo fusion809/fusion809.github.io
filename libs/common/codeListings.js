@@ -2,13 +2,8 @@
 (function () {
   function enhance() {
     var listings = Array.prototype.slice.call(document.querySelectorAll(".code-listing"));
-    listings.forEach(function (listingElement, index) {
-      var number = index + 1;
+    listings.forEach(function (listingElement) {
       var label = listingElement.id || "";
-      var numSpan = listingElement.querySelector(".code-listing-num");
-      if (numSpan && !numSpan.textContent.trim()) {
-        numSpan.textContent = String(number);
-      }
 
       var button = listingElement.querySelector(".code-listing-toggle");
       var pre = listingElement.querySelector("pre");
@@ -26,10 +21,6 @@
 
       if (label) {
         document.querySelectorAll(".code-listing-ref[data-label='" + label + "'] .code-listing-number").forEach(function (numberLink) {
-          if (!numberLink.textContent.trim()) {
-            numberLink.href = "#" + label;
-            numberLink.textContent = String(number);
-          }
           numberLink.addEventListener("click", function () {
             listingElement.dispatchEvent(new Event("code-listing:reveal"));
           });
