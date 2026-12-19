@@ -20,7 +20,7 @@ Say, for instance, we wished to integrate $x^2y \cos{z}$ with respect to $x$, $y
 Note how whenever we integrate with respect to a variable, we treat the other variables like they are constants. 
 
 # Gaussian integral
-To demonstrate the power of double integrals, we will evaluate the Gaussian integral $\int_{-\infty}^{\infty} e^{-x^2}dx$ using double integration. This integral comes up when we are dealing with the normal distribution and there is no exact antiderivative for this funciton in terms of standard functions. Technically, there is a function called the error function tha is defined as the antiderivative for this very integral, but it is more of a definition than a solution in terms of basic functions.
+To demonstrate the power of double integrals, we will evaluate the Gaussian integral $\int_{-\infty}^{\infty} e^{-x^2}dx$ using double integration. This integral comes up when we are dealing with the normal distribution and there is no exact antiderivative for this function in terms of standard functions. Technically, there is a function called the error function that is defined as the antiderivative for this very integral, but it is more of a definition than a solution in terms of basic functions.
 
 If we define $I=\int_{-\infty}^{\infty} e^{-x^2} dx$, then:
 \begin{align*}
