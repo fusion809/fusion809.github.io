@@ -15,7 +15,7 @@ F^{\alpha\beta} &= \partial^{\alpha}A^{\beta} - \partial^{\alpha}A^{\beta}
 0, &\iff\hspace{0.1cm}\mathrm{any\hspace{0.1cm}two\hspace{0.1cm}or\hspace{0.1cm}more\hspace{0.1cm}indices\hspace{0.1cm}are\hspace{0.1cm}equal}
 \end{cases}
 \end{align*}
-\cite{palmer_s8_2010}{26}. What is an even reordering of $\{0,1,2,3\}$? Any reordering that can be achieved with only an even number of swaps between the numbers. For instance $\{1,0,2,3\}$ would be an odd reordering as it requires just one swap. Whereas $\{1,2,0,3\}$ would be an even reordering because it took two swaps to achieve it. Then we can define the dual electromagnetic field tensor as:
+\cite{palmer_s8_2010}{26}{crowell_4_2017}. What is an even reordering of $\{0,1,2,3\}$? Any reordering that can be achieved with only an even number of swaps between the numbers. For instance $\{1,0,2,3\}$ would be an odd reordering as it requires just one swap. Whereas $\{1,2,0,3\}$ would be an even reordering because it took two swaps to achieve it. Then we can define the dual electromagnetic field tensor as:
 \begin{align*}
 G^{\alpha\beta} &= \dfrac{1}{2} \epsilon^{\alpha \beta \lambda \omega} F_{\lambda \omega}
 \end{align*}

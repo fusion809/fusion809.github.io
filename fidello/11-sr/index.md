@@ -1,4 +1,7 @@
-# Special relativity
+@def hassim=false;
+@def title="Special relativity — Fidello"
+@def mintoclevel=1
+
 As previously mentioned, in special relativity we can make relativistic corrections to kinetic energy in our Lagrangian and Hamiltonians. Namely, we can define it as:
 
 \begin{align*}
@@ -38,3 +41,6 @@ As the Minkowski metric is diagonal and composed of $1$ and $-1$, $\eta^{\mu\nu}
 \dfrac{1}{c^2} \dfrac{\partial^2 u}{\partial t^2} - \Delta u &= 0.
 \end{align*}
 Interestingly, $\eta^{\mu\nu} \partial_{\mu} \partial_{\nu} u$ can also be written as $\Box u=0$ where $\Box$ is the d'Alembertian operator. We can also shorten $\eta^{\mu\nu} \partial_{\mu} \partial_{\nu} u$ to $\partial^{\nu} \partial_{\nu} u$.
+
+\toc
+\includemd{fidello/11-sr/_classical-limit-special-relativity.md}
