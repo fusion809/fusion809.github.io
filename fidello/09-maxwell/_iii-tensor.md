@@ -7,15 +7,15 @@ There is also a tensor formulation of Maxwell's equations \cite{likharev_9_2021}
 \begin{align*}
 F^{\alpha\beta} &= \partial^{\alpha}A^{\beta} - \partial^{\alpha}A^{\beta}
 \end{align*}
-\cite{palmer_s8_2010}{25}. If we define:
+\cite{palmer_s8_2010}{25}. If we define what is known as the Levi-Civita symbol (note that we did not call it a tensor as technically speaking it does not satisfy the covariance/contravariance properties of tensors \cite{palmer_s8_2010}{26}{carroll_lecture_1997}{51}):
 \begin{align*}
 \epsilon^{\alpha \beta \lambda \omega} = \begin{cases}
 1, \hspace{0.1cm}&\iff \alpha\beta\lambda\omega\hspace{0.1cm}\mathrm{are\hspace{0.1cm}an\hspace{0.1cm}even\hspace{0.1cm}reordering\hspace{0.1cm}of\hspace{0.1cm}}\{0,1,2,3\} \\
 -1, &\iff \alpha\beta\lambda\omega\hspace{0.1cm}\mathrm{are\hspace{0.1cm}an\hspace{0.1cm}odd\hspace{0.1cm}reordering\hspace{0.1cm}of\hspace{0.1cm}}\{0,1,2,3\} \\
-0, &\iff\hspace{0.1cm}\mathrm{any\hspace{0.1cm}two\hspace{0.1cm}or\hspace{0.1cm}more\hspace{0.1cm}indices\hspace{0.1cm}are\hspace{0.1cm}equal}.
+0, &\iff\hspace{0.1cm}\mathrm{any\hspace{0.1cm}two\hspace{0.1cm}or\hspace{0.1cm}more\hspace{0.1cm}indices\hspace{0.1cm}are\hspace{0.1cm}equal}
 \end{cases}
 \end{align*}
-What is an even reordering of $\{0,1,2,3\}$? Any reordering that can be achieved with only an even number of swaps between the numbers. For instance $\{1,0,2,3\}$ would be an odd reordering as it requires just one swap. Whereas $\{1,2,0,3\}$ would be an even reordering because it took two swaps to achieve it. Then we can define the dual electromagnetic field tensor as:
+\cite{palmer_s8_2010}{26}. What is an even reordering of $\{0,1,2,3\}$? Any reordering that can be achieved with only an even number of swaps between the numbers. For instance $\{1,0,2,3\}$ would be an odd reordering as it requires just one swap. Whereas $\{1,2,0,3\}$ would be an even reordering because it took two swaps to achieve it. Then we can define the dual electromagnetic field tensor as:
 \begin{align*}
 G^{\alpha\beta} &= \dfrac{1}{2} \epsilon^{\alpha \beta \lambda \omega} F_{\lambda \omega}
 \end{align*}

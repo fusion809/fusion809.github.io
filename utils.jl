@@ -137,7 +137,10 @@ function bib_apa_entry(key, entry)
     isbn = kind == "book" ? strip(get(entry, "isbn", "")) : ""
     pub_part = isempty(publisher) ? "" : " " * html_escape(publisher) * (endswith(publisher, ".") ? "" : ".")
     isbn_part = isempty(isbn) ? "" : " ISBN <a href=\"https://www.google.com/search?tbm=bks&q=isbn:$(html_escape(isbn))\">$(html_escape(isbn))</a>."
-    return "$(html_escape(authors)) ($(html_escape(year))). $(title_html)." * pub_part * isbn_part
+    doi = kind == "misc" ? strip(get(entry, "doi", "")) : ""
+    doi_id = replace(doi, r"^https?://(dx\.)?doi\.org/" => "")
+    doi_part = isempty(doi_id) ? "" : " doi: <a href=\"https://doi.org/$(html_escape(doi_id))\">$(html_escape(doi_id))</a>."
+    return "$(html_escape(authors)) ($(html_escape(year))). $(title_html)." * pub_part * isbn_part * doi_part
   elseif kind in ("inbook", "incollection")
     chapter = kind == "incollection" ? get(entry, "title", "Untitled") : get(entry, "chapter", "")
     booktitle = get(entry, "booktitle", get(entry, "title", ""))
