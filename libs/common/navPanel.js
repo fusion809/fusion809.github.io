@@ -189,6 +189,7 @@ async function numberFiguresAndReferences() {
         if (!response.ok) return;
         const numbers = await response.json();
         window.__fidelloVisualNumbers = numbers;
+        updateFidelloChapterNavigation(numbers.chapters || []);
         document.querySelectorAll("figure[id]").forEach(fig => {
             const number = numbers.figures[fig.id];
             if (number === undefined) return;
@@ -225,6 +226,40 @@ async function numberFiguresAndReferences() {
     } catch (error) {
         console.error("Could not load Fidello figure and code listing numbers.", error);
     }
+}
+
+function updateFidelloChapterNavigation(chapters) {
+    const currentPath = window.location.pathname.replace(/index\.html$/, "").replace(/\/?$/, "/");
+    const chapterIndex = chapters.findIndex(chapter =>
+        new URL(chapter.href, window.location.href).pathname === currentPath
+    );
+    if (chapterIndex < 0) return;
+
+    const navParagraph = [...document.querySelectorAll(".franklin-content p")].find(paragraph =>
+        [...paragraph.querySelectorAll("a")].some(link => {
+            const target = new URL(link.href, window.location.href);
+            return target.pathname === "/fidello/" && link.textContent.trim() === "Table of contents";
+        })
+    );
+    if (!navParagraph) return;
+
+    function makeLink(text, href) {
+        const link = document.createElement("a");
+        link.href = href;
+        link.textContent = text;
+        return link;
+    }
+
+    const previous = chapterIndex === 0
+        ? makeLink("← Introduction", "/fidello/")
+        : makeLink("← " + chapters[chapterIndex - 1].title, chapters[chapterIndex - 1].href);
+    const contents = makeLink("Table of contents", "/fidello/");
+    navParagraph.replaceChildren(previous, document.createTextNode(" | "), contents);
+    if (chapterIndex + 1 < chapters.length) {
+        navParagraph.append(document.createTextNode(" | "));
+        navParagraph.append(makeLink(chapters[chapterIndex + 1].title + " →", chapters[chapterIndex + 1].href));
+    }
+    (navParagraph.closest(".fidello-nav") || navParagraph).classList.add("fidello-nav");
 }
 
 function setupEquationPreviews() {
