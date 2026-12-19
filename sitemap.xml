@@ -8,7 +8,7 @@
     <priority>0.5</priority>
 </url>
 <url>
-    <loc>https://fusion809.github.io/fidello/02-prereq/k-tensor/iii-pos/index.html</loc>
+    <loc>https://fusion809.github.io/fidello/02-prereq/k-non-cartesian-coordinates/index.html</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
@@ -68,12 +68,6 @@
     <priority>0.5</priority>
 </url>
 <url>
-    <loc>https://fusion809.github.io/fidello/02-prereq/k-tensor/i1-polar/index.html</loc>
-    <lastmod>2026-12-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-</url>
-<url>
     <loc>https://fusion809.github.io/Duffing/index.html</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
@@ -86,13 +80,7 @@
     <priority>0.5</priority>
 </url>
 <url>
-    <loc>https://fusion809.github.io/fidello/02-prereq/k-tensor/i2-calc/index.html</loc>
-    <lastmod>2026-12-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-</url>
-<url>
-    <loc>https://fusion809.github.io/fidello/02-prereq/k-tensor/i-metric/index.html</loc>
+    <loc>https://fusion809.github.io/fidello/02-prereq/l-tensor/i2-calc/index.html</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
@@ -134,12 +122,6 @@
     <priority>0.5</priority>
 </url>
 <url>
-    <loc>https://fusion809.github.io/fidello/02-prereq/m-multiple-integrals/index.html</loc>
-    <lastmod>2026-12-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-</url>
-<url>
     <loc>https://fusion809.github.io/downhill-descent/index.html</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
@@ -164,7 +146,7 @@
     <priority>0.5</priority>
 </url>
 <url>
-    <loc>https://fusion809.github.io/fidello/02-prereq/k-tensor/index.html</loc>
+    <loc>https://fusion809.github.io/fidello/02-prereq/l-tensor/index.html</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
@@ -260,12 +242,6 @@
     <priority>0.5</priority>
 </url>
 <url>
-    <loc>https://fusion809.github.io/fidello/02-prereq/k-tensor/ii-einstein/index.html</loc>
-    <lastmod>2026-12-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-</url>
-<url>
     <loc>https://fusion809.github.io/fidello/04-lagrangian/c-terminology/index.html</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
@@ -273,12 +249,6 @@
 </url>
 <url>
     <loc>https://fusion809.github.io/fidello/04-lagrangian/i-n-body-problem/index.html</loc>
-    <lastmod>2026-12-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-</url>
-<url>
-    <loc>https://fusion809.github.io/fidello/02-prereq/l-fourier/index.html</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
@@ -458,6 +428,12 @@
     <priority>0.5</priority>
 </url>
 <url>
+    <loc>https://fusion809.github.io/fidello/02-prereq/l-tensor/iii-pos/index.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+</url>
+<url>
     <loc>https://fusion809.github.io/STV%2B/index.html</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
@@ -471,6 +447,12 @@
 </url>
 <url>
     <loc>https://fusion809.github.io/fidello/02-prereq/e-partdiff/index.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+</url>
+<url>
+    <loc>https://fusion809.github.io/fidello/02-prereq/l-tensor/i-metric/index.html</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
@@ -500,6 +482,12 @@
     <priority>0.5</priority>
 </url>
 <url>
+    <loc>https://fusion809.github.io/fidello/02-prereq/l-tensor/ii-einstein/index.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+</url>
+<url>
     <loc>https://fusion809.github.io/index.html</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
@@ -518,6 +506,18 @@
     <priority>0.5</priority>
 </url>
 <url>
+    <loc>https://fusion809.github.io/fidello/02-prereq/n-multiple-integrals/index.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+</url>
+<url>
+    <loc>https://fusion809.github.io/fidello/02-prereq/l-tensor/i1-polar/index.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+</url>
+<url>
     <loc>https://fusion809.github.io/fidello/03-de/index.html</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
@@ -525,6 +525,12 @@
 </url>
 <url>
     <loc>https://fusion809.github.io/fidello/03-de/b-analytic/index.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+</url>
+<url>
+    <loc>https://fusion809.github.io/fidello/02-prereq/m-fourier/index.html</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
