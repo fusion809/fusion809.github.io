@@ -623,11 +623,112 @@ function setupCitationPreviews() {
     tooltip.addEventListener("mouseleave", hideSoon);
 }
 
+function setupCodeListingPreviews() {
+    const links = document.querySelectorAll(".code-listing-ref .code-listing-number[href]");
+    if (!links.length) return;
+
+    const tooltip = document.createElement("div");
+    tooltip.className = "code-listing-preview";
+    tooltip.setAttribute("role", "tooltip");
+    tooltip.hidden = true;
+    document.body.appendChild(tooltip);
+
+    const listingCache = new Map();
+    let hideTimer;
+    let requestId = 0;
+
+    async function getListing(link) {
+        const label = link.closest(".code-listing-ref").dataset.label;
+        await window.__fidelloVisualNumbersReady;
+        const route = window.__fidelloVisualNumbers?.listingRoutes?.[label];
+        const target = route
+            ? new URL(route + "#" + encodeURIComponent(label), window.location.href)
+            : new URL(link.href, window.location.href);
+        if (target.origin !== window.location.origin || !label) return null;
+        const key = target.pathname + "#" + label;
+        if (listingCache.has(key)) return listingCache.get(key);
+
+        const promise = (async () => {
+            let source = target.pathname === window.location.pathname
+                ? document.getElementById(label)
+                : null;
+            if (!source) {
+                const response = await fetch(target.href, { credentials: "same-origin" });
+                if (!response.ok) return null;
+                const parsed = new DOMParser().parseFromString(await response.text(), "text/html");
+                source = parsed.getElementById(label);
+            }
+            if (!source || !source.classList.contains("code-listing")) return null;
+            const listing = document.createElement("div");
+            const caption = source.querySelector(".code-listing-caption");
+            const pre = source.querySelector("pre");
+            if (caption) listing.appendChild(caption.cloneNode(true));
+            if (pre) {
+                const code = pre.cloneNode(true);
+                code.hidden = false;
+                listing.appendChild(code);
+            }
+            return listing;
+        })();
+        listingCache.set(key, promise);
+        return promise;
+    }
+
+    function position(link) {
+        const rect = link.getBoundingClientRect();
+        const width = tooltip.offsetWidth;
+        const left = Math.max(8, Math.min(rect.left, window.innerWidth - width - 8));
+        const top = rect.bottom + tooltip.offsetHeight + 12 < window.innerHeight
+            ? rect.bottom + 8
+            : Math.max(8, rect.top - tooltip.offsetHeight - 8);
+        tooltip.style.left = `${left}px`;
+        tooltip.style.top = `${top}px`;
+    }
+
+    async function show(link) {
+        clearTimeout(hideTimer);
+        const currentRequest = ++requestId;
+        tooltip.textContent = "Loading code listing…";
+        tooltip.hidden = false;
+        position(link);
+        try {
+            const listing = await getListing(link);
+            if (currentRequest !== requestId) return;
+            if (!listing) {
+                tooltip.textContent = "Code listing preview unavailable.";
+                return;
+            }
+            tooltip.replaceChildren(listing);
+            position(link);
+        } catch (error) {
+            if (currentRequest === requestId) tooltip.textContent = "Code listing preview unavailable.";
+        }
+    }
+
+    function hideSoon() {
+        clearTimeout(hideTimer);
+        hideTimer = setTimeout(() => {
+            requestId++;
+            tooltip.hidden = true;
+        }, 120);
+    }
+
+    links.forEach(link => {
+        link.addEventListener("mouseenter", () => show(link));
+        link.addEventListener("mouseleave", hideSoon);
+        link.addEventListener("focus", () => show(link));
+        link.addEventListener("blur", hideSoon);
+    });
+    tooltip.addEventListener("mouseenter", () => clearTimeout(hideTimer));
+    tooltip.addEventListener("mouseleave", hideSoon);
+}
+
 document.addEventListener("DOMContentLoaded", function () {
     createTOC();
     window.__fidelloVisualNumbersReady = numberFiguresAndReferences();
     setupFigurePreviews();
     setupCitationPreviews();
+    setupCodeListingPreviews();
     setupEquationPreviews();
     const sectionMap = new Map(); // ID → entry
     const tocLinks = document.querySelectorAll("#toc-list a");
