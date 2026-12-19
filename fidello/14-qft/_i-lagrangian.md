@@ -7,7 +7,7 @@ This does not really matter, however, as the Euler-Lagrange equations for Lagran
 \begin{align*}
 S &= \int_{\mathbb{R}^4} \mathcal{L}(\phi, \partial_{\mu} \phi, \mathbf{x}, t) d^4 x.
 \end{align*}
-Specifically, the Euler-Lagrange equations for a field are:
+Specifically, the Euler-Lagrange equation for a field is:
 \begin{align}
 \partial_{\mu} \dfrac{\partial \mathcal{L}}{\partial (\partial_\mu \phi)} - \dfrac{\partial \mathcal{L}}{\partial \phi} &= 0.\label{ELEFT}
 \end{align}

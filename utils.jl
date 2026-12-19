@@ -1058,8 +1058,8 @@ function _fidello_title_url(title::AbstractString)
     return nothing
 end
 
-function _fidello_chapters_list()
-    fidello_dir = joinpath(Franklin.path(:folder), "fidello")
+function _fidello_chapters_list(folder::AbstractString=Franklin.path(:folder))
+    fidello_dir = joinpath(folder, "fidello")
     chapters = Tuple{Int,String,String,String}[]
     isdir(fidello_dir) || return chapters
     for entry in readdir(fidello_dir)
@@ -1612,14 +1612,16 @@ end
 
 function write_fidello_visual_number_map(folder::AbstractString)
     figures, listings = fidello_visual_numbers(folder)
+    chapters = _fidello_chapters_list(folder)
     figure_routes = fidello_figure_routes(folder)
     listing_routes = fidello_listing_routes(folder)
     json_object(numbers) = "{" * join(("\"$(escape_string(label))\":$(number)" for (label, number) in sort(collect(numbers); by=first)), ",") * "}"
     route_object = "{" * join(("\"$(escape_string(label))\":\"$(escape_string(route))\"" for (label, route) in sort(collect(figure_routes); by=first)), ",") * "}"
     listing_route_object = "{" * join(("\"$(escape_string(label))\":\"$(escape_string(route))\"" for (label, route) in sort(collect(listing_routes); by=first)), ",") * "}"
+    chapter_array = "[" * join(("{\"title\":\"$(escape_string(title))\",\"href\":\"$(escape_string(url))\"}" for (_, _, title, url) in chapters), ",") * "]"
     equations = fidello_equation_numbers(folder)
     equation_object = "{" * join(("\"$(escape_string(label))\":{\"number\":$(entry[1]),\"href\":\"$(escape_string(entry[2]))\"}" for (label, entry) in sort(collect(equations); by=first)), ",") * "}"
-    data = "{\"figures\":" * json_object(figures) * ",\"figureRoutes\":" * route_object * ",\"listings\":" * json_object(listings) * ",\"listingRoutes\":" * listing_route_object * ",\"equations\":" * equation_object * "}"
+    data = "{\"figures\":" * json_object(figures) * ",\"figureRoutes\":" * route_object * ",\"listings\":" * json_object(listings) * ",\"listingRoutes\":" * listing_route_object * ",\"chapters\":" * chapter_array * ",\"equations\":" * equation_object * "}"
     site_dir = try
         Franklin.path(:site)
     catch
