@@ -130,7 +130,7 @@ Moving the first term on the left-hand side to the right-hand side yields:
 \end{align}
 
 ### Three-body problem comparison
-An important verification of our working is that if $n=3$, we should get the same equations as we obtained in [gravitational three-body problem](#gravitational_three-body_problem). If $n=3$, we get for $\ddot{r}_1$:
+An important verification of our working is that if $n=3$, we should get the same equations as we obtained in [gravitational three-body problem](/fidello/04-lagrangian/h-three-body-problem/). If $n=3$, we get for $\ddot{r}_1$:
 
 \begin{align*}
 \ddot{r}_1 &= r_1\dot{\theta}_1^2 - \dfrac{GM}{r_1^2} - \dfrac{Gm_2(r_1 - r_2\cos{(\theta_1-\theta_2)})}{r_{12}^3} \\

@@ -8,7 +8,7 @@ I thought a good example for you would be the gravitational three-body problem. 
 \begin{align*}
 T &= \dfrac{m_1}{2}(\dot{r}_1^2 + r_1^2 \dot{\theta}_1^2) + \dfrac{m_2}{2}(\dot{r}_2^2+r_2^2\dot{\theta}_2^2).
 \end{align*}
-I omitted the calculation of the velocity of the two moving bodies as they are identical to the velocity calculation for the [two-body problem](#example_gravitational_two-body_problem).
+I omitted the calculation of the velocity of the two moving bodies as they are identical to the velocity calculation for the [two-body problem](/fidello/04-lagrangian/g-two-body-problem/).
 
 To calculate the potential energy, we will need to calculate $r_{12}$, the distance between the masses $m_1$ and $m_2$. To calculate this, we will start with the $x$ and $y$ coordinates for the two moving masses:
 \begin{align*}

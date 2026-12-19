@@ -45,7 +45,7 @@ Say we had the initial conditions $\theta(0)=\dot{\theta}(0)=0$. Then our initia
 \Delta(0) &= -\theta_n(0) \\
 \dot{\Delta}(0) &= -\dot{\theta}_n(0).
 \end{align*}
-Why? Because then $\theta_{n+1}$ should automatically satisfy the initial conditions. An important question to answer is what should be our first guess as to the solution? In the Newton-Kantorovich method, the first guess matters a lot. A poor first guess can lead to the method failing to converge, which means we will not actually get a solution. We know, from our solution in the [Without air resistance](#without_air_resistance) section, that the simple pendulum under these initial conditions goes to a minimum angle of $-\pi$ and maximum angle of $0$. The curve looks roughly like a cosine wave, too. A decent first guess might be:
+Why? Because then $\theta_{n+1}$ should automatically satisfy the initial conditions. An important question to answer is what should be our first guess as to the solution? In the Newton-Kantorovich method, the first guess matters a lot. A poor first guess can lead to the method failing to converge, which means we will not actually get a solution. We know, from our solution in the [Without air resistance](/fidello/04-lagrangian/f-single-pendulum/#without_air_resistance) section, that the simple pendulum under these initial conditions goes to a minimum angle of $-\pi$ and maximum angle of $0$. The curve looks roughly like a cosine wave, too. A decent first guess might be:
 \begin{align*}
 \theta(t) &= -\dfrac{\pi}{2}\left[1-\cos{\left(\dfrac{2\pi t}{T}\right)}\right].
 \end{align*}

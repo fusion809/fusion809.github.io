@@ -19,7 +19,7 @@ Where $f^{(3)}(x)$ denotes the 3rd derivative of $f$ with respect to $x$. Note h
 \begin{align*}
 \dfrac{d^nf}{dx^n} &= \dfrac{\left(\displaystyle \prod_{i=1}^n 2i-1\right)(1-x)^{-(2n+1)/2}}{2^{n}} \hspace{0.1cm}\forall n\in \mathbb{Z}^{+}.
 \end{align*}
-If you need an explanation of the product notation ($\displaystyle \prod_{i=1}^{n} 2i-1$) we used here, see the [Product notation](#product_notation) section.
+If you need an explanation of the product notation ($\displaystyle \prod_{i=1}^{n} 2i-1$) we used here, see the [Product notation](/fidello/02-prereq/f-product-notation/) section.
 
 Substituting in $x=0$ into $f(x)$ and our derivatives yields:
 \begin{align*}
