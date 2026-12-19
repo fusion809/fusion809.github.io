@@ -9,4 +9,4 @@ In two-dimensional space, for instance, there are polar coordinates, $r$ and $\t
 
 We can also extend polar coordinates in three dimensions by adding a third coordinate. In cylindrical coordinates, this third coordinate is $z$, just like in Cartesian coordinates. In spherical coordinates, however, this third coordinate is $\phi$, which is the polar angle (analagous to latitude angles in geography) and can go from $0$ to $\pi$. 
 
-These are certainly not all the coordinate systems possible, but they are among the most commonly used coordinate systems in physics. 
+These are certainly not all the coordinate systems possible, but they are among the most commonly used coordinate systems in physics.
