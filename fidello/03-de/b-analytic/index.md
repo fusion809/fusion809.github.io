@@ -6,6 +6,8 @@ There are several analytic, in other words exact, methods for solving differenti
 
 \toc
 \includemd{fidello/03-de/b-analytic/_i-rearranging-integrating.md}
+\includemd{fidello/03-de/b-analytic/_i1-example1.md}
+\includemd{fidello/03-de/b-analytic/_i2-example2.md}
 \includemd{fidello/03-de/b-analytic/_ii-integrating-factor.md}
 \includemd{fidello/03-de/b-analytic/_ii1-example.md}
 \includemd{fidello/03-de/b-analytic/_iii-power-series.md}
