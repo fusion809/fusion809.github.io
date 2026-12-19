@@ -22,8 +22,8 @@ r_s = 2mu / c^2
 # Orbital parameters
 # ============================================================
 
-a = 1.5e9
-e = 0.0
+a = 1.49598023e11
+e = 0.0167086
 
 # Newtonian orbital period
 T_orbit = 2pi * sqrt(a^3 / mu)
@@ -157,7 +157,7 @@ callbacks = CallbackSet(
 # Numerical integration
 # ============================================================
 
-simulation_days = 7
+simulation_days = 365.256
 
 tau_end = (
     simulation_days * 86400.0
@@ -181,7 +181,7 @@ solution = solve(
     reltol = 1e-11,
     abstol = 1e-12,
     callback = callbacks,
-    saveat = 1.0e4,
+    saveat = 1.0e2,
     maxiters = 10^8
 )
 
