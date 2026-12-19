@@ -22,7 +22,7 @@ r_s = 2mu / c^2
 # Orbital parameters
 # ============================================================
 
-a = 2e9
+a = 1.5e9
 e = 0.0
 
 # Newtonian orbital period
@@ -157,10 +157,10 @@ callbacks = CallbackSet(
 # Numerical integration
 # ============================================================
 
-simulation_years = 0.2
+simulation_days = 7
 
 tau_end = (
-    simulation_years * 365.25 * 86400.0
+    simulation_days * 86400.0
     * sqrt(f0) / gamma0
 )
 
@@ -281,9 +281,8 @@ function create_animation(x, y, simulation_time, sun_x, sun_y, r)
         elapsed_years = current_time / (365.25 * 86400.0)
 
         timestamp = @sprintf(
-            "Simulation time: %.2f days (%.4f years)",
-            elapsed_days,
-            elapsed_years
+            "Simulation time: %.2f days",
+            elapsed_days
         )
 
         # Create the current frame
