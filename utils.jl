@@ -1425,6 +1425,7 @@ function _fidello_single_page_script()
     if (typeof setupFigurePreviews === 'function') setupFigurePreviews();
     if (typeof setupCodeListingPreviews === 'function') setupCodeListingPreviews();
     if (typeof setupCitationPreviews === 'function') setupCitationPreviews();
+    if (typeof setupEquationPreviews === 'function') setupEquationPreviews();
   }).catch(error => { console.error('Could not assemble Fidello:', error); });
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', assemble, {once: true});
