@@ -1393,7 +1393,7 @@ function _fidello_single_page_script()
       if (localId) link.href = `#${localId}`;
     });
     return {section, path: page.path, url: page.url, sectionId: page.sectionId, anchors};
-  })).then(sections => {
+  })).then(async sections => {
     const pageTargets = new Map();
     const anchorTargets = new Map();
     sections.forEach(item => {
@@ -1430,6 +1430,11 @@ function _fidello_single_page_script()
     );
     if (typeof renderFidelloSinglePageReferences === 'function') {
       renderFidelloSinglePageReferences(rootContent);
+    }
+    if (typeof numberFiguresAndReferences === 'function') {
+      await numberFiguresAndReferences();
+      sections.forEach(item => item.section.querySelectorAll('a[href]').forEach(localizeArticleLink));
+      copiedToc?.querySelectorAll('a[href]').forEach(localizeArticleLink);
     }
     if (typeof createTOC === 'function') createTOC();
     if (typeof setupFigurePreviews === 'function') setupFigurePreviews();
