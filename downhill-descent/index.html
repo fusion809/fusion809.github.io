@@ -3,6 +3,30 @@
 
 <head>
   <meta charset="UTF-8">
+  <script>
+    (() => {
+      if (!location.pathname.startsWith('/fidello/')) return;
+      let owner = WebSocket.prototype;
+      let descriptor;
+      while (owner && !descriptor) {
+        descriptor = Object.getOwnPropertyDescriptor(owner, 'onmessage');
+        owner = Object.getPrototypeOf(owner);
+      }
+      if (!descriptor?.set) return;
+      Object.defineProperty(WebSocket.prototype, 'onmessage', {
+        configurable: true,
+        enumerable: descriptor.enumerable,
+        get() { return descriptor.get ? descriptor.get.call(this) : null; },
+        set(handler) {
+          if (typeof handler !== 'function') return descriptor.set.call(this, handler);
+          descriptor.set.call(this, function (event) {
+            if (event.data === 'update') return;
+            handler.call(this, event);
+          });
+        }
+      });
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
    <link rel="stylesheet" href="/libs/katex/katex.min.css">
  
@@ -44,7 +68,8 @@
     </nav>
 
 
-    <!-- Content appended here --><div class="franklin-content"><p>
+    <!-- Content appended here -->
+<div class="franklin-content"><p>
 <figure style="float: left; margin-right: 20px; margin-bottom: 15px; width: 600px;">
 <img src="https://fusion809.github.io/images/Castle%20Hill/20261012_063443.jpg" width="100%"/>
 <figcaption>View of Castle Hill, the principal hill modelled in this article, from Jezzine Barracks.</figcaption>
@@ -385,7 +410,7 @@ probably why.
     });
   }
 </script>
-    <br/>Last modified: 19 December 2026.
+    <br/>Last modified: 20 December 2026.
   </div>
 </div>
 </div><!-- CONTENT ENDS HERE -->

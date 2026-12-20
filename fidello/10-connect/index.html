@@ -3,6 +3,30 @@
 
 <head>
   <meta charset="UTF-8">
+  <script>
+    (() => {
+      if (!location.pathname.startsWith('/fidello/')) return;
+      let owner = WebSocket.prototype;
+      let descriptor;
+      while (owner && !descriptor) {
+        descriptor = Object.getOwnPropertyDescriptor(owner, 'onmessage');
+        owner = Object.getPrototypeOf(owner);
+      }
+      if (!descriptor?.set) return;
+      Object.defineProperty(WebSocket.prototype, 'onmessage', {
+        configurable: true,
+        enumerable: descriptor.enumerable,
+        get() { return descriptor.get ? descriptor.get.call(this) : null; },
+        set(handler) {
+          if (typeof handler !== 'function') return descriptor.set.call(this, handler);
+          descriptor.set.call(this, function (event) {
+            if (event.data === 'update') return;
+            handler.call(this, event);
+          });
+        }
+      });
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
    <link rel="stylesheet" href="/libs/katex/katex.min.css">
  
@@ -44,11 +68,12 @@
     </nav>
 
 
-    <!-- Content appended here --><div class="franklin-content"><p>Classical mechanics provides the foundation that other fields of physics build on. </p>
+    <!-- Content appended here -->
+<div class="franklin-content"><p>Classical mechanics provides the foundation that other fields of physics build on. </p>
 <p>For instance, special relativity provides corrections &#40;often called relativistic corrections&#41; to classical mechanics to account for effects that become pronounced at speeds comparable to <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">c</span></span></span></span>, the speed of light in a vacuum. General relativity accounts for these effects, too, but also accounts for effects most noticeable in strong gravitational fields. </p>
 <p>Quantum mechanics instead focuses on what happens on small scales, namely the scale of atoms and subatomic particles. Like classical mechanics, quantum mechanics does not account for effects that become pronounced at speeds comparable to <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">c</span></span></span></span>. </p>
 <p>Quantum field theory focuses on quantum fields, such as those pertaining to electromagnetism, the strong nuclear force and the weak nuclear force. It also has the distinction of being relativistic &mdash; that is, it accounts for effects that become pronounced at speeds comparable to <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">c</span></span></span></span>. </p>
-<hr />
+<p class="fidello-single-page-action"><a class="button" href="/fidello/?single-page=1">View Fidello as a single webpage</a></p><hr />
 <p>← <a href="/fidello/09-maxwell/">Electromagnetism and Maxwell&#39;s equations</a> | <a href="/fidello/">Table of contents</a> | <a href="/fidello/11-sr/">Special relativity</a> →</p>
 <div class="page-foot">
   <div class="copyright">
@@ -152,7 +177,7 @@ probably why.
     });
   }
 </script>
-    <br/>Last modified: 19 December 2026.
+    <br/>Last modified: 20 December 2026.
   </div>
 </div>
 </div><!-- CONTENT ENDS HERE -->

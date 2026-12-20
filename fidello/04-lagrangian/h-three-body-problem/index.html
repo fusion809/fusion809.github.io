@@ -3,6 +3,30 @@
 
 <head>
   <meta charset="UTF-8">
+  <script>
+    (() => {
+      if (!location.pathname.startsWith('/fidello/')) return;
+      let owner = WebSocket.prototype;
+      let descriptor;
+      while (owner && !descriptor) {
+        descriptor = Object.getOwnPropertyDescriptor(owner, 'onmessage');
+        owner = Object.getPrototypeOf(owner);
+      }
+      if (!descriptor?.set) return;
+      Object.defineProperty(WebSocket.prototype, 'onmessage', {
+        configurable: true,
+        enumerable: descriptor.enumerable,
+        get() { return descriptor.get ? descriptor.get.call(this) : null; },
+        set(handler) {
+          if (typeof handler !== 'function') return descriptor.set.call(this, handler);
+          descriptor.set.call(this, function (event) {
+            if (event.data === 'update') return;
+            handler.call(this, event);
+          });
+        }
+      });
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
    <link rel="stylesheet" href="/libs/katex/katex.min.css">
  
@@ -44,7 +68,8 @@
     </nav>
 
 
-    <!-- Content appended here --><div class="franklin-content"><figure id="threebody" style="float: right;" data-figure-number="21"><img src="/fidello/svg/Gravitational_three_body_problem.svg" width="500px" loading="lazy" decoding="async"/><figcaption data-figure-number="21">Gravitational three-body problem.</figcaption></figure>
+    <!-- Content appended here -->
+<div class="franklin-content"><figure id="threebody" style="float: right;" data-figure-number="21"><img src="/fidello/svg/Gravitational_three_body_problem.svg" width="500px" loading="lazy" decoding="async"/><figcaption data-figure-number="21">Gravitational three-body problem.</figcaption></figure>
 <p>I thought a good example for you would be the gravitational three-body problem. As like the double pendulum problem, it exhibits chaos. Further, it is the premise of a popular scifi Netflix series <em>3 Body Problem</em>, which is based on a novel called <em>Remembrance of Earth&#39;s Past</em>. As you can see in Figure <a class="figref" href="/fidello/04-lagrangian/h-three-body-problem/#threebody">21</a>, our axes are selected such that the mass <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi></mrow><annotation encoding="application/x-tex">M</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span></span></span></span> is centred at the origin. Consequently, the central mass does not move on our axes. So only the two other masses contribute to our system&#39;s kinetic energy:</p>
 <div class="nonumber"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mi>T</mi></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mstyle scriptlevel="0" displaystyle="true"><mfrac><msub><mi>m</mi><mn>1</mn></msub><mn>2</mn></mfrac></mstyle><mo stretchy="false">(</mo><msubsup><mover accent="true"><mi>r</mi><mo>˙</mo></mover><mn>1</mn><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>r</mi><mn>1</mn><mn>2</mn></msubsup><msubsup><mover accent="true"><mi>θ</mi><mo>˙</mo></mover><mn>1</mn><mn>2</mn></msubsup><mo stretchy="false">)</mo><mo>+</mo><mstyle scriptlevel="0" displaystyle="true"><mfrac><msub><mi>m</mi><mn>2</mn></msub><mn>2</mn></mfrac></mstyle><mo stretchy="false">(</mo><msubsup><mover accent="true"><mi>r</mi><mo>˙</mo></mover><mn>2</mn><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>r</mi><mn>2</mn><mn>2</mn></msubsup><msubsup><mover accent="true"><mi>θ</mi><mo>˙</mo></mover><mn>2</mn><mn>2</mn></msubsup><mo stretchy="false">)</mo><mi mathvariant="normal">.</mi></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
 T &amp;= \dfrac{m_1}{2}(\dot{r}_1^2 + r_1^2 \dot{\theta}_1^2) + \dfrac{m_2}{2}(\dot{r}_2^2+r_2^2\dot{\theta}_2^2). 
@@ -534,7 +559,7 @@ gif&#40;
 &#41;</code></pre><div class="code-listing-caption">Code Listing <span class="code-listing-num" data-label="threebody">19</span>: Three-body problem simulation code.</div></div>
 <p>As you can see, the orbits majorly and seemingly unpredictably change over time. This is pretty typical in the three-body problem: either the orbits are fairly stable and unchanging, or they are unstable and prone to objects being ejected from the system or colliding with one another. </p>
 <figure id="threebodyan" style="float: right;" data-figure-number="22"><img src="/three_body_system.gif" width="800px" loading="lazy" decoding="async"/><figcaption data-figure-number="22">Three-body system simulation for the above parameters.</figcaption></figure>
-<hr />
+<p class="fidello-single-page-action"><a class="button" href="/fidello/?single-page=1">View Fidello as a single webpage</a></p><hr />
 <p>← <a href="/fidello/04-lagrangian/g-two-body-problem/">Gravitational two-body problem</a> | <a href="/fidello/04-lagrangian/">Lagrangian mechanics</a> | <a href="/fidello/04-lagrangian/i-n-body-problem/">Gravitational <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span>-body problem</a> →</p>
 <div class="page-foot">
   <div class="copyright">
@@ -638,7 +663,7 @@ probably why.
     });
   }
 </script>
-    <br/>Last modified: 19 December 2026.
+    <br/>Last modified: 20 December 2026.
   </div>
 </div>
 </div><!-- CONTENT ENDS HERE -->

@@ -3,6 +3,30 @@
 
 <head>
   <meta charset="UTF-8">
+  <script>
+    (() => {
+      if (!location.pathname.startsWith('/fidello/')) return;
+      let owner = WebSocket.prototype;
+      let descriptor;
+      while (owner && !descriptor) {
+        descriptor = Object.getOwnPropertyDescriptor(owner, 'onmessage');
+        owner = Object.getPrototypeOf(owner);
+      }
+      if (!descriptor?.set) return;
+      Object.defineProperty(WebSocket.prototype, 'onmessage', {
+        configurable: true,
+        enumerable: descriptor.enumerable,
+        get() { return descriptor.get ? descriptor.get.call(this) : null; },
+        set(handler) {
+          if (typeof handler !== 'function') return descriptor.set.call(this, handler);
+          descriptor.set.call(this, function (event) {
+            if (event.data === 'update') return;
+            handler.call(this, event);
+          });
+        }
+      });
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
    <link rel="stylesheet" href="/libs/katex/katex.min.css">
  
@@ -44,7 +68,8 @@
     </nav>
 
 
-    <!-- Content appended here --><div class="franklin-content"><p>When we have a nonlinear differential equation and we apply the finite difference method, finite element method, spectral element method or spectral method to fully discretize it, we obtain a nonlinear system of algebraic equations. Sometimes these systems might be integratable using a leap-frog mechanism such as we saw for the heat equation when we applied the second-orer finite difference method. Likewise, sometimes we can avoid this issue by only discretizing our problem in space. Which may leave us with an ODE system in time that we can integrate using initial value problem integration schemes like RKF45. </p>
+    <!-- Content appended here -->
+<div class="franklin-content"><p>When we have a nonlinear differential equation and we apply the finite difference method, finite element method, spectral element method or spectral method to fully discretize it, we obtain a nonlinear system of algebraic equations. Sometimes these systems might be integratable using a leap-frog mechanism such as we saw for the heat equation when we applied the second-orer finite difference method. Likewise, sometimes we can avoid this issue by only discretizing our problem in space. Which may leave us with an ODE system in time that we can integrate using initial value problem integration schemes like RKF45. </p>
 <p>If, however, we are stuck with a nonlinear system of algebraic equations to solve, we could solve this using Newton&#39;s method, or alternatively we could first linearize our differential equation to avoid the need to use Newton&#39;s method. This linearization approach is called the Newton-Kantorovich method (<a class="citation" data-bib-key="Ym95ZF9jaGVieXNoZXZfMjAwMA==" data-bib-entry="Qm95ZCBKUCAoMjAwMCkuIDxhIGhyZWY9Imh0dHBzOi8vZGVwdHMud2FzaGluZ3Rvbi5lZHUvcGg1MDYvQm95ZC5wZGYiPjxlbT5DaGVieXNoZXYgYW5kIEZvdXJpZXIgU3BlY3RyYWwgTWV0aG9kczwvZW0+PC9hPiAoUERGKS4gRE9WRVIgUHVibGljYXRpb25zLCBJbmMuIElTQk4gPGEgaHJlZj0iaHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS9zZWFyY2g/dGJtPWJrcyZxPWlzYm46OTc4LTAtNDg2LTQxMTgzLTUiPjk3OC0wLTQ4Ni00MTE4My01PC9hPi4=" href="#reference-626f79645f6368656279736865765f32303030">Boyd, 2000, p. 527</a>). </p>
 <p>Linearizing differential equations can be achieved by essentially using the first two terms &#40;the constant term and linear term&#41; of the differential equation&#39;s Taylor series (<a class="citation" data-bib-key="Ym95ZF9jaGVieXNoZXZfMjAwMA==" data-bib-entry="Qm95ZCBKUCAoMjAwMCkuIDxhIGhyZWY9Imh0dHBzOi8vZGVwdHMud2FzaGluZ3Rvbi5lZHUvcGg1MDYvQm95ZC5wZGYiPjxlbT5DaGVieXNoZXYgYW5kIEZvdXJpZXIgU3BlY3RyYWwgTWV0aG9kczwvZW0+PC9hPiAoUERGKS4gRE9WRVIgUHVibGljYXRpb25zLCBJbmMuIElTQk4gPGEgaHJlZj0iaHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS9zZWFyY2g/dGJtPWJrcyZxPWlzYm46OTc4LTAtNDg2LTQxMTgzLTUiPjk3OC0wLTQ4Ni00MTE4My01PC9hPi4=" href="#reference-626f79645f6368656279736865765f32303030">Boyd, 2000, p. 527</a>). Specifically, we expand around our <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span>th approximation to the solution to our differential equation. As an example, consider Equation <span class="eqref">(<a href="/fidello/04-lagrangian/f-single-pendulum/#simppen">73</a>)</span>. We will later encounter this differential equation when we study the problem of the simple pendulum. We would define:</p>
 <div class="nonumber"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>θ</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo><mover><mo><mo>=</mo></mo><mtext>def</mtext></mover></mo><msub><mi>θ</mi><mi>n</mi></msub><mo>+</mo><mi mathvariant="normal">Δ</mi><mi mathvariant="normal">.</mi></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
@@ -564,14 +589,14 @@ p1 &#61; plot&#40;
     linewidth &#61; 2
 &#41;
 
-savefig&#40;p1, &quot;pendulum_theta.svg&quot;&#41;</code></pre><div class="code-listing-caption">Code Listing <span class="code-listing-num" data-label="newtonkantorovich">16</span>: Script for solving simple pendulum problem with the Newton-Kantorovich method.</div></div> <pre><code class="plaintext code-output">Iteration 1: correction magnitude = 0.03708233882773175
-Iteration 2: correction magnitude = 0.0009045033128063782
-Iteration 3: correction magnitude = 1.7732329421706107e-7
-Iteration 4: correction magnitude = 8.074207710464491e-13
+savefig&#40;p1, &quot;pendulum_theta.svg&quot;&#41;</code></pre><div class="code-listing-caption">Code Listing <span class="code-listing-num" data-label="newtonkantorovich">16</span>: Script for solving simple pendulum problem with the Newton-Kantorovich method.</div></div> <pre><code class="plaintext code-output">Iteration 1: correction magnitude = 0.037082338828875024
+Iteration 2: correction magnitude = 0.0009045033139748112
+Iteration 3: correction magnitude = 1.773233192415757e-7
+Iteration 4: correction magnitude = 4.989112079927708e-13
 Newton-Kantorovich iteration converged.
 </code></pre> <figure id="newtonkantorovichplot" style="float: right;" data-figure-number="13"><img src="/pendulum_theta.svg" width="600px" loading="lazy" decoding="async"/><figcaption data-figure-number="13">Newton-Kantorovich solution to the simple pendulum equation.</figcaption></figure></p>
 <p>In this example, we used our knowledge of the problem to determine a viable initial guess. We often do not have this luxury and in this event, we will need to rely on another method. When we have an initial value problem like we did in this case, we can use a method such as Runge-Kutta fourth-order method to provide this initial guess. Alternatively, if we do not have initial conditions but instead have boundary or other conditions, we can try to approximate the corresponding initial conditions and then apply these initial value problem solving methods to get our initial guess. Sometimes we can get away with using a solution to our differential equation that is based on its Taylor series &#40;e.g. Equation <span class="eqref">(<a href="/fidello/04-lagrangian/f-single-pendulum/#maclaurinsimppen">75</a>)</span> for the simple pendulum&#41; as our initial guess. </p>
-<hr />
+<p class="fidello-single-page-action"><a class="button" href="/fidello/?single-page=1">View Fidello as a single webpage</a></p><hr />
 <p>← <a href="/fidello/03-de/g-pde/">Numerical solution methods for partial differential equations</a> | <a href="/fidello/03-de/">Differential equations</a> | <a href="/fidello/04-lagrangian/">Lagrangian mechanics</a> →</p>
 <section class="reference-list" aria-labelledby="reference-list-title"><h1 id="reference-list-title">Reference list</h1><ul style="list-style:none;margin:0;padding-left:0;"><li id="reference-626f79645f6368656279736865765f32303030" style="padding-left:2em;text-indent:-2em;">Boyd JP (2000). <a href="https://depts.washington.edu/ph506/Boyd.pdf"><em>Chebyshev and Fourier Spectral Methods</em></a> (PDF). DOVER Publications, Inc. ISBN <a href="https://www.google.com/search?tbm=bks&q=isbn:978-0-486-41183-5">978-0-486-41183-5</a>.</li></ul></section><div class="page-foot">
   <div class="copyright">
@@ -675,7 +700,7 @@ probably why.
     });
   }
 </script>
-    <br/>Last modified: 19 December 2026.
+    <br/>Last modified: 20 December 2026.
   </div>
 </div>
 </div><!-- CONTENT ENDS HERE -->

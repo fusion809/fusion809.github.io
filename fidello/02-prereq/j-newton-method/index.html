@@ -3,6 +3,30 @@
 
 <head>
   <meta charset="UTF-8">
+  <script>
+    (() => {
+      if (!location.pathname.startsWith('/fidello/')) return;
+      let owner = WebSocket.prototype;
+      let descriptor;
+      while (owner && !descriptor) {
+        descriptor = Object.getOwnPropertyDescriptor(owner, 'onmessage');
+        owner = Object.getPrototypeOf(owner);
+      }
+      if (!descriptor?.set) return;
+      Object.defineProperty(WebSocket.prototype, 'onmessage', {
+        configurable: true,
+        enumerable: descriptor.enumerable,
+        get() { return descriptor.get ? descriptor.get.call(this) : null; },
+        set(handler) {
+          if (typeof handler !== 'function') return descriptor.set.call(this, handler);
+          descriptor.set.call(this, function (event) {
+            if (event.data === 'update') return;
+            handler.call(this, event);
+          });
+        }
+      });
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
    <link rel="stylesheet" href="/libs/katex/katex.min.css">
  
@@ -44,7 +68,8 @@
     </nav>
 
 
-    <!-- Content appended here --><div class="franklin-content"><p>Given we do later cover the <a href="/fidello/03-de/h-newton-kantorovich/">Newton-Kantorovich method</a>, which is closely related to Newton&#39;s method, I thought I should probably cover Newton&#39;s method here. Newton&#39;s method, which is also known as the Newton-Raphson method, is a method for solving nonlinear algebraic equations, including systems of nonlinear algebraic equations. For instance, say we wanted to solve:</p>
+    <!-- Content appended here -->
+<div class="franklin-content"><p>Given we do later cover the <a href="/fidello/03-de/h-newton-kantorovich/">Newton-Kantorovich method</a>, which is closely related to Newton&#39;s method, I thought I should probably cover Newton&#39;s method here. Newton&#39;s method, which is also known as the Newton-Raphson method, is a method for solving nonlinear algebraic equations, including systems of nonlinear algebraic equations. For instance, say we wanted to solve:</p>
 <div class="nonumber"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right" columnspacing=""><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mi>x</mi><mo>=</mo><msup><mrow><mi>cos</mi><mo>⁡</mo></mrow><mn>2</mn></msup><mi>x</mi><mi mathvariant="normal">.</mi></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
 x = \cos^2{x}. 
 \end{aligned}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.2241em;vertical-align:-0.3621em;"></span><span class="mord"><span class="mtable"><span class="col-align-r"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8621em;"><span style="top:-2.9979em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mop"><span class="mop">cos</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">x</span></span><span class="mord">.</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.3621em;"><span></span></span></span></span></span></span></span></span></span></span></span></div>
@@ -297,12 +322,12 @@ H400000v40H845.2724
 s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
 c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
 M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1328em;"><span></span></span></span></span></span></span></span></span>.</div></div> <pre><code class="plaintext code-output">Iteration 1: correction magnitude = 7.171592071160942
-Iteration 2: correction magnitude = 3.3846060587446156
-Iteration 3: correction magnitude = 1.558372734342074
+Iteration 2: correction magnitude = 3.3846060587446165
+Iteration 3: correction magnitude = 1.5583727343420737
 Iteration 4: correction magnitude = 0.6015046278196632
 Iteration 5: correction magnitude = 0.1278352945181429
-Iteration 6: correction magnitude = 0.00634735828336772
-Iteration 7: correction magnitude = 1.5726214269007225e-5
+Iteration 6: correction magnitude = 0.00634735828336773
+Iteration 7: correction magnitude = 1.5726214268923762e-5
 Iteration 8: correction magnitude = 9.653699887703496e-11
 Iteration 9: correction magnitude = 3.006347332366074e-16
 
@@ -322,7 +347,7 @@ H400000v40H845.2724
 s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
 c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
 M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1328em;"><span></span></span></span></span></span></span></span></span> were actually pretty poor first guesses, but our solution still luckily converged. </p>
-<hr />
+<p class="fidello-single-page-action"><a class="button" href="/fidello/?single-page=1">View Fidello as a single webpage</a></p><hr />
 <p>← <a href="/fidello/02-prereq/i-vector/">Vectors</a> | <a href="/fidello/02-prereq/">Prerequisite mathematics</a> | <a href="/fidello/02-prereq/k-non-cartesian-coordinates/">Non-Cartesian coordinate systems</a> →</p>
 <section class="reference-list" aria-labelledby="reference-list-title"><h1 id="reference-list-title">Reference list</h1><ul style="list-style:none;margin:0;padding-left:0;"><li id="reference-626f79645f6368656279736865765f32303030" style="padding-left:2em;text-indent:-2em;">Boyd JP (2000). <a href="https://depts.washington.edu/ph506/Boyd.pdf"><em>Chebyshev and Fourier Spectral Methods</em></a> (PDF). DOVER Publications, Inc. ISBN <a href="https://www.google.com/search?tbm=bks&q=isbn:978-0-486-41183-5">978-0-486-41183-5</a>.</li></ul></section><div class="page-foot">
   <div class="copyright">
@@ -426,7 +451,7 @@ probably why.
     });
   }
 </script>
-    <br/>Last modified: 19 December 2026.
+    <br/>Last modified: 20 December 2026.
   </div>
 </div>
 </div><!-- CONTENT ENDS HERE -->

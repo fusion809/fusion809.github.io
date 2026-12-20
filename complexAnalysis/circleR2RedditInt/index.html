@@ -3,6 +3,30 @@
 
 <head>
   <meta charset="UTF-8">
+  <script>
+    (() => {
+      if (!location.pathname.startsWith('/fidello/')) return;
+      let owner = WebSocket.prototype;
+      let descriptor;
+      while (owner && !descriptor) {
+        descriptor = Object.getOwnPropertyDescriptor(owner, 'onmessage');
+        owner = Object.getPrototypeOf(owner);
+      }
+      if (!descriptor?.set) return;
+      Object.defineProperty(WebSocket.prototype, 'onmessage', {
+        configurable: true,
+        enumerable: descriptor.enumerable,
+        get() { return descriptor.get ? descriptor.get.call(this) : null; },
+        set(handler) {
+          if (typeof handler !== 'function') return descriptor.set.call(this, handler);
+          descriptor.set.call(this, function (event) {
+            if (event.data === 'update') return;
+            handler.call(this, event);
+          });
+        }
+      });
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
    <link rel="stylesheet" href="/libs/katex/katex.min.css">
  
@@ -44,7 +68,8 @@
     </nav>
 
 
-    <!-- Content appended here --><div class="franklin-content"><p>This post is in response to <a href="https://www.reddit.com/r/MathHelp/comments/ioku9v/contour_integration_with_pole_on_the_contour/">this thread on Reddit</a>. </p>
+    <!-- Content appended here -->
+<div class="franklin-content"><p>This post is in response to <a href="https://www.reddit.com/r/MathHelp/comments/ioku9v/contour_integration_with_pole_on_the_contour/">this thread on Reddit</a>. </p>
 <p>The original question was essentially to evaluate the integral:</p>
 <span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mo>∮</mo><mi>C</mi></msub><mstyle scriptlevel="0" displaystyle="true"><mfrac><msup><mi>e</mi><mrow><mn>2</mn><mi>z</mi></mrow></msup><mrow><mo stretchy="false">(</mo><mi>z</mi><mo>−</mo><mn>2</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>z</mi><mo>−</mo><mn>3</mn><mo stretchy="false">)</mo></mrow></mfrac></mstyle><mi>d</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">
     \oint_C \dfrac{e^{2z}}{(z-2)(z-3)} dz
@@ -196,7 +221,7 @@ probably why.
     });
   }
 </script>
-    <br/>Last modified: 19 December 2026.
+    <br/>Last modified: 20 December 2026.
   </div>
 </div>
 </div><!-- CONTENT ENDS HERE -->

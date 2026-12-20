@@ -3,6 +3,30 @@
 
 <head>
   <meta charset="UTF-8">
+  <script>
+    (() => {
+      if (!location.pathname.startsWith('/fidello/')) return;
+      let owner = WebSocket.prototype;
+      let descriptor;
+      while (owner && !descriptor) {
+        descriptor = Object.getOwnPropertyDescriptor(owner, 'onmessage');
+        owner = Object.getPrototypeOf(owner);
+      }
+      if (!descriptor?.set) return;
+      Object.defineProperty(WebSocket.prototype, 'onmessage', {
+        configurable: true,
+        enumerable: descriptor.enumerable,
+        get() { return descriptor.get ? descriptor.get.call(this) : null; },
+        set(handler) {
+          if (typeof handler !== 'function') return descriptor.set.call(this, handler);
+          descriptor.set.call(this, function (event) {
+            if (event.data === 'update') return;
+            handler.call(this, event);
+          });
+        }
+      });
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
    <link rel="stylesheet" href="/libs/katex/katex.min.css">
  
@@ -45,7 +69,8 @@
     </nav>
 
 
-    <!-- Content appended here --><div class="franklin-content"><p><img src="https://github.com/fusion809/FunctionIntegrator.jl/workflows/CompatHelper/badge.svg" alt="CompatHelper" /> <img src="https://github.com/fusion809/FunctionIntegrator.jl/workflows/TagBot/badge.svg" alt="TagBot" /> <img src="https://travis-ci.com/fusion809/FunctionIntegrator.jl.svg?branch&#61;master" alt="Travis" /></p>
+    <!-- Content appended here -->
+<div class="franklin-content"><p><img src="https://github.com/fusion809/FunctionIntegrator.jl/workflows/CompatHelper/badge.svg" alt="CompatHelper" /> <img src="https://github.com/fusion809/FunctionIntegrator.jl/workflows/TagBot/badge.svg" alt="TagBot" /> <img src="https://travis-ci.com/fusion809/FunctionIntegrator.jl.svg?branch&#61;master" alt="Travis" /></p>
 <p><a href="https://github.com/fusion809/FunctionIntegrator.jl">FunctionIntegrator.jl</a> should be treated as a second-rate alternative to the excellent <a href="https://github.com/JuliaMath/QuadGK.jl">QuadGK</a> package. QuadGK provides more accurate integration for many problems, and also provides an error estimate which functions in this package do not.</p>
 <p>This package provides the following functions:</p>
 <ul>
@@ -591,7 +616,7 @@ probably why.
     });
   }
 </script>
-    <br/>Last modified: 19 December 2026.
+    <br/>Last modified: 20 December 2026.
   </div>
 </div>
 </div><!-- CONTENT ENDS HERE -->

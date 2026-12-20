@@ -3,6 +3,30 @@
 
 <head>
   <meta charset="UTF-8">
+  <script>
+    (() => {
+      if (!location.pathname.startsWith('/fidello/')) return;
+      let owner = WebSocket.prototype;
+      let descriptor;
+      while (owner && !descriptor) {
+        descriptor = Object.getOwnPropertyDescriptor(owner, 'onmessage');
+        owner = Object.getPrototypeOf(owner);
+      }
+      if (!descriptor?.set) return;
+      Object.defineProperty(WebSocket.prototype, 'onmessage', {
+        configurable: true,
+        enumerable: descriptor.enumerable,
+        get() { return descriptor.get ? descriptor.get.call(this) : null; },
+        set(handler) {
+          if (typeof handler !== 'function') return descriptor.set.call(this, handler);
+          descriptor.set.call(this, function (event) {
+            if (event.data === 'update') return;
+            handler.call(this, event);
+          });
+        }
+      });
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   
   
@@ -43,7 +67,8 @@
     </nav>
 
 
-    <!-- Content appended here --><div class="franklin-content"><p>There are several pieces of prerequisite mathematics I need to cover in order for this article to make sense for you.</p>
+    <!-- Content appended here -->
+<div class="franklin-content"><p>There are several pieces of prerequisite mathematics I need to cover in order for this article to make sense for you.</p>
 <h1 id="sections"><a href="#sections" class="header-anchor">Sections</a></h1>
 <ol>
   <li><a href="/fidello/02-prereq/a-symbols/">Mathematical symbols</a></li>
@@ -61,7 +86,7 @@
   <li><a href="/fidello/02-prereq/m-fourier/">Fourier series</a></li>
   <li><a href="/fidello/02-prereq/n-multiple-integrals/">Multiple integrals</a></li>
 </ol>
-<hr />
+<p class="fidello-single-page-action"><a class="button" href="/fidello/?single-page=1">View Fidello as a single webpage</a></p><hr />
 <p>← <a href="/fidello/">Introduction</a> | <a href="/fidello/">Table of contents</a> | <a href="/fidello/03-de/">Differential equations</a> →</p>
 <div class="page-foot">
   <div class="copyright">
@@ -165,7 +190,7 @@ probably why.
     });
   }
 </script>
-    <br/>Last modified: 19 December 2026.
+    <br/>Last modified: 20 December 2026.
   </div>
 </div>
 </div><!-- CONTENT ENDS HERE -->

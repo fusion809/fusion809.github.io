@@ -3,6 +3,30 @@
 
 <head>
   <meta charset="UTF-8">
+  <script>
+    (() => {
+      if (!location.pathname.startsWith('/fidello/')) return;
+      let owner = WebSocket.prototype;
+      let descriptor;
+      while (owner && !descriptor) {
+        descriptor = Object.getOwnPropertyDescriptor(owner, 'onmessage');
+        owner = Object.getPrototypeOf(owner);
+      }
+      if (!descriptor?.set) return;
+      Object.defineProperty(WebSocket.prototype, 'onmessage', {
+        configurable: true,
+        enumerable: descriptor.enumerable,
+        get() { return descriptor.get ? descriptor.get.call(this) : null; },
+        set(handler) {
+          if (typeof handler !== 'function') return descriptor.set.call(this, handler);
+          descriptor.set.call(this, function (event) {
+            if (event.data === 'update') return;
+            handler.call(this, event);
+          });
+        }
+      });
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   
   
@@ -43,7 +67,8 @@
     </nav>
 
 
-    <!-- Content appended here --><div class="franklin-content"><p>Undergraduate students wishing to study a Doctor of Philosophy &#40;PhD&#41; degree should ideally do three things:</p>
+    <!-- Content appended here -->
+<div class="franklin-content"><p>Undergraduate students wishing to study a Doctor of Philosophy &#40;PhD&#41; degree should ideally do three things:</p>
 <ul>
 <li><p>Focus on getting the best marks you can. This is because your marks and/or grades &#40;which are based on your marks&#41; help to decide what scholarship opportunities you will have access to. Undergraduate research scholarship programmes and the <a href="https://www.education.gov.au/research-block-grants/research-training-program">Australian Government&#39;s Research Training Program</a> &#40;RTP&#41; stipend are examples of such scholarships you may want. </p>
 </li>
@@ -155,7 +180,7 @@ probably why.
     });
   }
 </script>
-    <br/>Last modified: 19 December 2026.
+    <br/>Last modified: 20 December 2026.
   </div>
 </div>
 </div><!-- CONTENT ENDS HERE -->

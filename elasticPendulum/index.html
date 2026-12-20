@@ -3,6 +3,30 @@
 
 <head>
   <meta charset="UTF-8">
+  <script>
+    (() => {
+      if (!location.pathname.startsWith('/fidello/')) return;
+      let owner = WebSocket.prototype;
+      let descriptor;
+      while (owner && !descriptor) {
+        descriptor = Object.getOwnPropertyDescriptor(owner, 'onmessage');
+        owner = Object.getPrototypeOf(owner);
+      }
+      if (!descriptor?.set) return;
+      Object.defineProperty(WebSocket.prototype, 'onmessage', {
+        configurable: true,
+        enumerable: descriptor.enumerable,
+        get() { return descriptor.get ? descriptor.get.call(this) : null; },
+        set(handler) {
+          if (typeof handler !== 'function') return descriptor.set.call(this, handler);
+          descriptor.set.call(this, function (event) {
+            if (event.data === 'update') return;
+            handler.call(this, event);
+          });
+        }
+      });
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
    <link rel="stylesheet" href="/libs/katex/katex.min.css">
  
@@ -63,7 +87,8 @@
     </nav>
 
 
-    <!-- Content appended here --><div class="franklin-content"><p>This webpage uses the <a href="/RKF45/">Runge-Kutta-Fehlberg fourth-order method with fifth-order error checking &#40;RKF45&#41;</a> to approximate the solution to the problem of the <a href="https://en.wikipedia.org/wiki/Elastic_pendulum">elastic pendulum</a></p>
+    <!-- Content appended here -->
+<div class="franklin-content"><p>This webpage uses the <a href="/RKF45/">Runge-Kutta-Fehlberg fourth-order method with fifth-order error checking &#40;RKF45&#41;</a> to approximate the solution to the problem of the <a href="https://en.wikipedia.org/wiki/Elastic_pendulum">elastic pendulum</a></p>
 <span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mstyle scriptlevel="0" displaystyle="true"><mfrac><mrow><msup><mi>d</mi><mn>2</mn></msup><mi>r</mi></mrow><mrow><mi>d</mi><msup><mi>t</mi><mn>2</mn></msup></mrow></mfrac></mstyle></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mi>r</mi><msup><mover accent="true"><mi>θ</mi><mo>˙</mo></mover><mn>2</mn></msup><mo>−</mo><mstyle scriptlevel="0" displaystyle="true"><mfrac><msub><mi>μ</mi><mn>1</mn></msub><msub><mi>M</mi><mn>1</mn></msub></mfrac></mstyle><mi>g</mi><mi>sin</mi><mo>⁡</mo><mi>θ</mi><mo>+</mo><mstyle scriptlevel="0" displaystyle="true"><mfrac><mrow><msub><mi>Q</mi><mi>r</mi></msub><mo>−</mo><mi>k</mi><mo stretchy="false">(</mo><mi>r</mi><mo>−</mo><msub><mi>l</mi><mn>0</mn></msub><mo stretchy="false">)</mo></mrow><msub><mi>M</mi><mn>1</mn></msub></mfrac></mstyle></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mstyle scriptlevel="0" displaystyle="true"><mfrac><mrow><msup><mi>d</mi><mn>2</mn></msup><mi>θ</mi></mrow><mrow><mi>d</mi><msup><mi>t</mi><mn>2</mn></msup></mrow></mfrac></mstyle></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mo>−</mo><mstyle scriptlevel="0" displaystyle="true"><mfrac><mrow><mn>2</mn><mover accent="true"><mi>r</mi><mo>˙</mo></mover><mover accent="true"><mi>θ</mi><mo>˙</mo></mover></mrow><mi>r</mi></mfrac></mstyle><mo>−</mo><mstyle scriptlevel="0" displaystyle="true"><mfrac><mrow><msub><mi>μ</mi><mn>1</mn></msub><mi>g</mi><mi>cos</mi><mo>⁡</mo><mi>θ</mi></mrow><mrow><msub><mi>M</mi><mn>1</mn></msub><mi>r</mi></mrow></mfrac></mstyle><mo>+</mo><mstyle scriptlevel="0" displaystyle="true"><mfrac><msub><mi>Q</mi><mi>θ</mi></msub><mrow><msub><mi>M</mi><mn>1</mn></msub><msup><mi>r</mi><mn>2</mn></msup></mrow></mfrac></mstyle><mi mathvariant="normal">.</mi></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
     \dfrac{d^{2}r}{dt^2} &amp;= r \dot{\theta}^2 - \dfrac{\mu_1}{M_1} g\sin{\theta} + \dfrac{Q_r-k(r-l_0)}{M_1} \\
     \dfrac{d^{2} \theta}{dt^2} &amp;= -\dfrac{2\dot{r}\dot{\theta}}{r} - \dfrac{\mu_1 g\cos{\theta}}{M_1 r} + \dfrac{Q_{\theta}}{M_1r^2}.
@@ -592,7 +617,7 @@ probably why.
     });
   }
 </script>
-    <br/>Last modified: 19 December 2026.
+    <br/>Last modified: 20 December 2026.
   </div>
 </div>
 </div><!-- CONTENT ENDS HERE -->

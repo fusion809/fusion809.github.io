@@ -3,6 +3,30 @@
 
 <head>
   <meta charset="UTF-8">
+  <script>
+    (() => {
+      if (!location.pathname.startsWith('/fidello/')) return;
+      let owner = WebSocket.prototype;
+      let descriptor;
+      while (owner && !descriptor) {
+        descriptor = Object.getOwnPropertyDescriptor(owner, 'onmessage');
+        owner = Object.getPrototypeOf(owner);
+      }
+      if (!descriptor?.set) return;
+      Object.defineProperty(WebSocket.prototype, 'onmessage', {
+        configurable: true,
+        enumerable: descriptor.enumerable,
+        get() { return descriptor.get ? descriptor.get.call(this) : null; },
+        set(handler) {
+          if (typeof handler !== 'function') return descriptor.set.call(this, handler);
+          descriptor.set.call(this, function (event) {
+            if (event.data === 'update') return;
+            handler.call(this, event);
+          });
+        }
+      });
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
    <link rel="stylesheet" href="/libs/katex/katex.min.css">
  
@@ -63,7 +87,8 @@
     </nav>
 
 
-    <!-- Content appended here --><div class="franklin-content"><p>This webpage uses the <a href="/RKF45/">Runge-Kutta-Fehlberg fourth-order method with fifth-order error checking &#40;RKF45&#41;</a> to approximate the solution to the problem of the double elastic pendulum. </p>
+    <!-- Content appended here -->
+<div class="franklin-content"><p>This webpage uses the <a href="/RKF45/">Runge-Kutta-Fehlberg fourth-order method with fifth-order error checking &#40;RKF45&#41;</a> to approximate the solution to the problem of the double elastic pendulum. </p>
 <p>The equations that will be integrated here are derived in <a href="/doubleElasticPendulum/derivation/">this article</a>. 
 <figure>
 <img src="/doubleElasticPendulum/Double elastic pendulum.svg" width="500px"></img>
@@ -818,7 +843,7 @@ probably why.
     });
   }
 </script>
-    <br/>Last modified: 19 December 2026.
+    <br/>Last modified: 20 December 2026.
   </div>
 </div>
 </div><!-- CONTENT ENDS HERE -->

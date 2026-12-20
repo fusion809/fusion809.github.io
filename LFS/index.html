@@ -3,6 +3,30 @@
 
 <head>
   <meta charset="UTF-8">
+  <script>
+    (() => {
+      if (!location.pathname.startsWith('/fidello/')) return;
+      let owner = WebSocket.prototype;
+      let descriptor;
+      while (owner && !descriptor) {
+        descriptor = Object.getOwnPropertyDescriptor(owner, 'onmessage');
+        owner = Object.getPrototypeOf(owner);
+      }
+      if (!descriptor?.set) return;
+      Object.defineProperty(WebSocket.prototype, 'onmessage', {
+        configurable: true,
+        enumerable: descriptor.enumerable,
+        get() { return descriptor.get ? descriptor.get.call(this) : null; },
+        set(handler) {
+          if (typeof handler !== 'function') return descriptor.set.call(this, handler);
+          descriptor.set.call(this, function (event) {
+            if (event.data === 'update') return;
+            handler.call(this, event);
+          });
+        }
+      });
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   
   
@@ -43,7 +67,8 @@
     </nav>
 
 
-    <!-- Content appended here --><div class="franklin-content"><p><img src="https://fusion809.github.io/images/executor-raujonas.github.io/LFS_screenshot_14-10-2026.png" alt="LFS screenshot" /></p>
+    <!-- Content appended here -->
+<div class="franklin-content"><p><img src="https://fusion809.github.io/images/executor-raujonas.github.io/LFS_screenshot_14-10-2026.png" alt="LFS screenshot" /></p>
 <p><strong>Figure 1: Screenshot of my LFS VM&#39;s GNOME session as of 14 October 2026.</strong></p>
 <p>I first installed LFS 12.4 systemd edition to a virtual machine on 9 February 2026. Since then, I have upgraded the system to the development systemd branch, and then gradually made it even more bleeding edge than this by upgrading all packages to the latest stable upstream release. Sometimes I need to keep a package back simply because its latest stable release actually depends on pre-release versions of other packages. This was the case for <code>gnome-control-center</code> on 12 September, as at this point version <code>51.0</code> of the package was out but it depended on version <code>51.alpha</code> or later of <code>gnome-desktop</code> and out of these versions only <code>51.alpha</code> was available at the time. </p>
 <div class="franklin-toc"><ol><li><a href="#motivations">Motivations</a></li><li><a href="#package_management">Package management</a></li><li><a href="#github_repositories_relating_to_vm_and_their_locations_on_vm">GitHub repositories relating to VM and their locations on VM</a></li><li><a href="#build_duration"><code>~/build_duration</code></a></li><li><a href="#lfs_apps"><code>~/lfs_apps</code></a></li><li><a href="#lfs_dotfiles"><code>~/lfs_dotfiles</code></a></li><li><a href="#logs"><code>~/logs</code></a></li><li><a href="#lfs_packaging"><code>~/lfs_packaging</code></a></li><li><a href="#lfs_scripts"><code>~/lfs_scripts</code></a></li><li><a href="#gnome">GNOME</a><ol><li><a href="#executor_fork">Executor fork</a></li><li><a href="#installing_extensions_via_ones_web_browser">Installing extensions via one&#39;s web browser</a></li></ol></li><li><a href="#kde_plasma">KDE Plasma</a></li></ol></div>
@@ -655,7 +680,7 @@ probably why.
     });
   }
 </script>
-    <br/>Last modified: 19 December 2026.
+    <br/>Last modified: 20 December 2026.
   </div>
 </div>
 </div><!-- CONTENT ENDS HERE -->

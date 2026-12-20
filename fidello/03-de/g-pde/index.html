@@ -3,6 +3,30 @@
 
 <head>
   <meta charset="UTF-8">
+  <script>
+    (() => {
+      if (!location.pathname.startsWith('/fidello/')) return;
+      let owner = WebSocket.prototype;
+      let descriptor;
+      while (owner && !descriptor) {
+        descriptor = Object.getOwnPropertyDescriptor(owner, 'onmessage');
+        owner = Object.getPrototypeOf(owner);
+      }
+      if (!descriptor?.set) return;
+      Object.defineProperty(WebSocket.prototype, 'onmessage', {
+        configurable: true,
+        enumerable: descriptor.enumerable,
+        get() { return descriptor.get ? descriptor.get.call(this) : null; },
+        set(handler) {
+          if (typeof handler !== 'function') return descriptor.set.call(this, handler);
+          descriptor.set.call(this, function (event) {
+            if (event.data === 'update') return;
+            handler.call(this, event);
+          });
+        }
+      });
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
    <link rel="stylesheet" href="/libs/katex/katex.min.css">
  
@@ -44,7 +68,8 @@
     </nav>
 
 
-    <!-- Content appended here --><div class="franklin-content"><p>The methods for numerically integrating partial differential equations &#40;PDEs&#41; tend to be more complex than those for solving ODEs due to the added complexity of needing to work with more than one independent variable. The finite difference, finite element, spectral and spectral element methods can be applied directly to PDEs, especially linear PDEs. Although the matrices become more complex when we add additional independent variables. Further, some of the other methods used to numerically integrate PDEs utilize ODE methods in some way. For instance, the code in Code Listing <span class="code-listing-ref" data-label="heat"><a class="code-listing-number" href="/fidello/02-prereq/e-partdiff/#heat">2</a></span> solves the heat equation by approximating spatial derivatives using the fast Fourier transform and its inverse and then integrates on time using RKF45. </p>
+    <!-- Content appended here -->
+<div class="franklin-content"><p>The methods for numerically integrating partial differential equations &#40;PDEs&#41; tend to be more complex than those for solving ODEs due to the added complexity of needing to work with more than one independent variable. The finite difference, finite element, spectral and spectral element methods can be applied directly to PDEs, especially linear PDEs. Although the matrices become more complex when we add additional independent variables. Further, some of the other methods used to numerically integrate PDEs utilize ODE methods in some way. For instance, the code in Code Listing <span class="code-listing-ref" data-label="heat"><a class="code-listing-number" href="/fidello/02-prereq/e-partdiff/#heat">2</a></span> solves the heat equation by approximating spatial derivatives using the fast Fourier transform and its inverse and then integrates on time using RKF45. </p>
 <p><div class="franklin-toc"><ol><li><a href="#example_heat_equation">Example: heat equation</a><ol><li><a href="#finite_difference_method">Finite difference method</a></li><li><a href="#chebyshev_collocation_approach">Chebyshev collocation approach</a></li></ol></li></ol></div> <h1 id="example_heat_equation"><a href="#example_heat_equation" class="header-anchor">Example: heat equation</a></h1></p>
 <p>Suppose we have the initial and boundary conditions: <div class="nonumber"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mi>u</mi><mo stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mn>0</mn><mo stretchy="false">)</mo></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mn>90</mn><mi>x</mi><mo stretchy="false">(</mo><mn>10</mn><mo>−</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mi>u</mi><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mi>u</mi><mo stretchy="false">(</mo><mn>10</mn><mo separator="true">,</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mn>0.</mn></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
 u(x,0) &amp;= 90x(10-x)  \\
@@ -918,13 +943,13 @@ GLMakie.record&#40;
 end</code></pre><div class="code-listing-caption">Code Listing <span class="code-listing-num" data-label="chebyshevheat3d">15</span>: Chebyshev differentiation matrix-based solution to 3D heat equation</div></div>
 <pre><code class="plaintext code-output">Number of unknowns: 137180
 Spatial derivative matrix dimensions: (6859, 6859)
-Residual (error estimate): 1.1437728619932828e-7
+Residual (error estimate): 1.0580074074897487e-7
 Minimum temperature: 0.00000000
 Maximum temperature: 2495.07227474
 </code></pre>
 <p>Figure <a class="figref" href="/fidello/03-de/g-pde/#chebyshevheat3d">12</a> shows how the heat distribution changes over time. </p>
 <p><figure id="chebyshevheat3d" style="float: right;" data-figure-number="12"><img src="/chebyshev_heat_3d.gif" width="600px" loading="lazy" decoding="async"/><figcaption data-figure-number="12">Chebyshev differentiation matrix-based solution to the 3D heat equation.</figcaption></figure></p>
-<hr />
+<p class="fidello-single-page-action"><a class="button" href="/fidello/?single-page=1">View Fidello as a single webpage</a></p><hr />
 <p>← <a href="/fidello/03-de/f-fourier/">Fourier transform</a> | <a href="/fidello/03-de/">Differential equations</a> | <a href="/fidello/03-de/h-newton-kantorovich/">Newton-Kantorovich method</a> →</p>
 <div class="page-foot">
   <div class="copyright">
@@ -1028,7 +1053,7 @@ probably why.
     });
   }
 </script>
-    <br/>Last modified: 19 December 2026.
+    <br/>Last modified: 20 December 2026.
   </div>
 </div>
 </div><!-- CONTENT ENDS HERE -->

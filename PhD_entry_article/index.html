@@ -3,6 +3,30 @@
 
 <head>
   <meta charset="UTF-8">
+  <script>
+    (() => {
+      if (!location.pathname.startsWith('/fidello/')) return;
+      let owner = WebSocket.prototype;
+      let descriptor;
+      while (owner && !descriptor) {
+        descriptor = Object.getOwnPropertyDescriptor(owner, 'onmessage');
+        owner = Object.getPrototypeOf(owner);
+      }
+      if (!descriptor?.set) return;
+      Object.defineProperty(WebSocket.prototype, 'onmessage', {
+        configurable: true,
+        enumerable: descriptor.enumerable,
+        get() { return descriptor.get ? descriptor.get.call(this) : null; },
+        set(handler) {
+          if (typeof handler !== 'function') return descriptor.set.call(this, handler);
+          descriptor.set.call(this, function (event) {
+            if (event.data === 'update') return;
+            handler.call(this, event);
+          });
+        }
+      });
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   
   
@@ -43,7 +67,8 @@
     </nav>
 
 
-    <!-- Content appended here --><div class="franklin-content"><p>In Australia, there are four main pathways to getting admitted into a Doctor of Philosophy &#40;PhD&#41; degree programme. Each of these pathways are typically only undertaken after completing a bachelor&#39;s degree. This article discusses these pathways, their pros and cons and my personal experience with entering a PhD programme. I would like to encourage everyone considering doing a PhD to seriously think about how they go about meeting the entry requirements. When I decided to study a PhD during my bachelor&#39;s degree, I kind of just assumed an honours degree would be what I would study next, and I did not really question this assumption until I learned about a major advantage of one of the alternatives. I will elaborate on this point later, but for now I will say that the alternatives to an honours degree can, for many people, be superior to the option of doing an honours degree.</p>
+    <!-- Content appended here -->
+<div class="franklin-content"><p>In Australia, there are four main pathways to getting admitted into a Doctor of Philosophy &#40;PhD&#41; degree programme. Each of these pathways are typically only undertaken after completing a bachelor&#39;s degree. This article discusses these pathways, their pros and cons and my personal experience with entering a PhD programme. I would like to encourage everyone considering doing a PhD to seriously think about how they go about meeting the entry requirements. When I decided to study a PhD during my bachelor&#39;s degree, I kind of just assumed an honours degree would be what I would study next, and I did not really question this assumption until I learned about a major advantage of one of the alternatives. I will elaborate on this point later, but for now I will say that the alternatives to an honours degree can, for many people, be superior to the option of doing an honours degree.</p>
 <h1 id="pathways"><a href="#pathways" class="header-anchor">Pathways</a></h1>
 <p>The pathways to enter a PhD programme are &#40;Macquarie University, n.d.; The University of Melbourne, n.d.; University of New South Wales, n.d.; University of Southern Queensland, n.d.&#41;:</p>
 <ol>
@@ -243,7 +268,7 @@ probably why.
     });
   }
 </script>
-    <br/>Last modified: 19 December 2026.
+    <br/>Last modified: 20 December 2026.
   </div>
 </div>
 </div><!-- CONTENT ENDS HERE -->

@@ -3,6 +3,30 @@
 
 <head>
   <meta charset="UTF-8">
+  <script>
+    (() => {
+      if (!location.pathname.startsWith('/fidello/')) return;
+      let owner = WebSocket.prototype;
+      let descriptor;
+      while (owner && !descriptor) {
+        descriptor = Object.getOwnPropertyDescriptor(owner, 'onmessage');
+        owner = Object.getPrototypeOf(owner);
+      }
+      if (!descriptor?.set) return;
+      Object.defineProperty(WebSocket.prototype, 'onmessage', {
+        configurable: true,
+        enumerable: descriptor.enumerable,
+        get() { return descriptor.get ? descriptor.get.call(this) : null; },
+        set(handler) {
+          if (typeof handler !== 'function') return descriptor.set.call(this, handler);
+          descriptor.set.call(this, function (event) {
+            if (event.data === 'update') return;
+            handler.call(this, event);
+          });
+        }
+      });
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
    <link rel="stylesheet" href="/libs/katex/katex.min.css">
  
@@ -44,7 +68,8 @@
     </nav>
 
 
-    <!-- Content appended here --><div class="franklin-content"><p>This webpage is about an electoral system I have devised that I wanted to share. I call it single transferable vote plus &#40;STV&#43;&#41;, and as its name suggests it is an additional member system based on <a href="https://en.wikipedia.org/wiki/Single_transferable_vote">single transferable vote</a>.</p>
+    <!-- Content appended here -->
+<div class="franklin-content"><p>This webpage is about an electoral system I have devised that I wanted to share. I call it single transferable vote plus &#40;STV&#43;&#41;, and as its name suggests it is an additional member system based on <a href="https://en.wikipedia.org/wiki/Single_transferable_vote">single transferable vote</a>.</p>
 <div class="franklin-toc"><ol><li><a href="#single_transferable_vote">Single transferable vote</a><ol><li><a href="#mechanics">Mechanics</a></li><li><a href="#elected_officials_per_electorate">Elected officials per electorate</a></li><li><a href="#problems">Problems</a></li></ol></li><li><a href="#single_transferable_vote_plus">Single transferable vote plus</a></li></ol></div>
 <h1 id="single_transferable_vote"><a href="#single_transferable_vote" class="header-anchor">Single transferable vote</a></h1>
 <p><strong>Single transferable vote</strong> &#40;STV&#41; is a voting system used in relatively few countries &#40;namely Australia, Republic of Ireland, Northern Ireland, and Malta&#41;. It is used in elections in which each electorate is set to return multiple elected officials and voters are expected to assign preferences to candidates that are running in their seat.</p>
@@ -167,7 +192,7 @@ probably why.
     });
   }
 </script>
-    <br/>Last modified: 19 December 2026.
+    <br/>Last modified: 20 December 2026.
   </div>
 </div>
 </div><!-- CONTENT ENDS HERE -->

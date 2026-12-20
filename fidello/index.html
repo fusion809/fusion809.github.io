@@ -3,6 +3,30 @@
 
 <head>
   <meta charset="UTF-8">
+  <script>
+    (() => {
+      if (!location.pathname.startsWith('/fidello/')) return;
+      let owner = WebSocket.prototype;
+      let descriptor;
+      while (owner && !descriptor) {
+        descriptor = Object.getOwnPropertyDescriptor(owner, 'onmessage');
+        owner = Object.getPrototypeOf(owner);
+      }
+      if (!descriptor?.set) return;
+      Object.defineProperty(WebSocket.prototype, 'onmessage', {
+        configurable: true,
+        enumerable: descriptor.enumerable,
+        get() { return descriptor.get ? descriptor.get.call(this) : null; },
+        set(handler) {
+          if (typeof handler !== 'function') return descriptor.set.call(this, handler);
+          descriptor.set.call(this, function (event) {
+            if (event.data === 'update') return;
+            handler.call(this, event);
+          });
+        }
+      });
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
    <link rel="stylesheet" href="/libs/katex/katex.min.css">
  
@@ -44,7 +68,8 @@
     </nav>
 
 
-    <!-- Content appended here --><div class="franklin-content"><figure id="dp" style="float: right;" data-figure-number="1"><img src="/Double_pendulum.gif" width="600px" loading="lazy" decoding="async"/><figcaption data-figure-number="1">Double pendulum animation.</figcaption></figure></p>
+    <!-- Content appended here -->
+<div class="franklin-content"><figure id="dp" style="float: right;" data-figure-number="1"><img src="/Double_pendulum.gif" width="600px" loading="lazy" decoding="async"/><figcaption data-figure-number="1">Double pendulum animation.</figcaption></figure></p>
 <p>In this article, I explain to Fidello from Foci&#39;s Discord server some prerequisite knowledge he needs to effectively derive the equations of motion for a double rigid pendulum and then cover more advanced topics for him. In theory, the derivation of the equations of motion for a double rigid pendulum can be done with Newtonian mechanics. Newtonian mechanics is the formulation of classical mechanics that utilizes Newton&#39;s laws of motion, most importantly his second law <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="bold">F</mtext><mo>=</mo><mi>m</mi><mi mathvariant="bold">a</mi></mrow><annotation encoding="application/x-tex">\textbf{F}=m\mathbf{a}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6861em;"></span><span class="mord text"><span class="mord textbf">F</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.4444em;"></span><span class="mord mathnormal">m</span><span class="mord mathbf">a</span></span></span></span>. Classical mechanics is, as its name suggests, physics based on old-fashioned &#40;or classical&#41; notions of forces, determinism and absolute time. It does not account for relativistic effects nor quantum effects.</p>
 <p>Given our second pendulum is in a moving reference frame and Newtonian mechanics does not easily adapt to alternative coordinate systems, like polar coordinates, Lagrangian mechanics makes the equations of motion easier to derive. Lagrangian mechanics also leads nicely into other fields of physics such as Hamiltonian mechanics, the Hamilton-Jacobi equation, quantum mechanics and relativity. </p>
 <p>Figure <a class="figref" href="/fidello/#dp">1</a> shows an animation of the double rigid pendulum. <a href="/doublePendulum/">This page</a> does interactive simulations of this system if you would like to specify the parameter values yourself. Code Listing <span class="code-listing-ref" data-label="doublepen"><a class="code-listing-number" href="/fidello/#doublepen">1</a></span> is the Julia code used to generate the above double pendulum animation. I will mention that the Julia code included in this article was largely generated with the help of ChatGPT.</p>
@@ -184,21 +209,319 @@ end
 gif&#40;anim, &quot;Double_pendulum.gif&quot;, fps&#61;fps&#41;</code></pre><div class="code-listing-caption">Code Listing <span class="code-listing-num" data-label="doublepen">1</span>: Double pendulum simulation code.</div></div>
 <h1 id="chapters"><a href="#chapters" class="header-anchor">Chapters</a></h1>
 <ol>
-  <li><a href="/fidello/02-prereq/">Prerequisite mathematics</a></li>
-  <li><a href="/fidello/03-de/">Differential equations</a></li>
-  <li><a href="/fidello/04-lagrangian/">Lagrangian mechanics</a></li>
-  <li><a href="/fidello/05-hamiltonian/">Hamiltonian mechanics</a></li>
-  <li><a href="/fidello/06-poisson-bracket/">Poisson bracket</a></li>
-  <li><a href="/fidello/07-noethers-theorem/">Noether&#39;s theorem</a></li>
-  <li><a href="/fidello/08-hjacobi/">Hamilton-Jacobi equation</a></li>
-  <li><a href="/fidello/09-maxwell/">Electromagnetism and Maxwell&#39;s equations</a></li>
-  <li><a href="/fidello/10-connect/">Connections</a></li>
-  <li><a href="/fidello/11-sr/">Special relativity</a></li>
-  <li><a href="/fidello/12-gr/">General relativity</a></li>
-  <li><a href="/fidello/13-qm/">Quantum mechanics</a></li>
-  <li><a href="/fidello/14-qft/">Quantum field theory</a></li>
+<li><a href="/fidello/02-prereq/">Prerequisite mathematics</a><ol>
+<li><a href="/fidello/02-prereq/a-symbols/">Mathematical symbols</a></li>
+<li><a href="/fidello/02-prereq/b-singvar-calc/">Single-variable calculus</a><ol>
+<li><a href="/fidello/02-prereq/b-singvar-calc/#functions">Functions</a></li>
+<li><a href="/fidello/02-prereq/b-singvar-calc/#limits">Limits</a></li>
+<li><a href="/fidello/02-prereq/b-singvar-calc/#derivatives">Derivatives</a><ol>
+<li><a href="/fidello/02-prereq/b-singvar-calc/#example_differentiate_span_classkatexspan_classkatex-mathmlmath_xmlnshttpwwww3org1998mathmathmlx33xexannotation_encodingapplicationx-texx3_3xexspan_classkatex-html_aria-hiddentruespan_classkatex-basespan_classkatex-strut_styleheight08974emvertical-align-00833emspan_classmordspan_classmord_mathnormalxspan_classmsupsubspan_classvlist-tspan_classvlist-rspan_classvlist_styleheight08141emspan_styletop-3063emmargin-right005emspan_classpstrut_styleheight27emspan_classkatex-sizing_reset-size6_size3_mtightspan_classmord_mtight3span_classmspace_stylemargin-right02222emspan_classmbinspan_classmspace_stylemargin-right02222emspan_classkatex-basespan_classkatex-strut_styleheight06644emspan_classmord3span_classmord_mathnormalxspan_classmordspan_classmord_mathnormalespan_classmsupsubspan_classvlist-tspan_classvlist-rspan_classvlist_styleheight06644emspan_styletop-3063emmargin-right005emspan_classpstrut_styleheight27emspan_classkatex-sizing_reset-size6_size3_mtightspan_classmord_mathnormal_mtightx">Example: differentiate <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><mn>3</mn><mi>x</mi><msup><mi>e</mi><mi>x</mi></msup></mrow><annotation encoding="application/x-tex">x^3 + 3xe^x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8974em;vertical-align:-0.0833em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6644em;"></span><span class="mord">3</span><span class="mord mathnormal">x</span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">x</span></span></span></span></span></span></span></span></span></span></span></a></li>
+<li><a href="/fidello/02-prereq/b-singvar-calc/#example_differentiate_span_classkatexspan_classkatex-mathmlmath_xmlnshttpwwww3org1998mathmathmlx2annotation_encodingapplicationx-texx2span_classkatex-html_aria-hiddentruespan_classkatex-basespan_classkatex-strut_styleheight08141emspan_classmordspan_classmord_mathnormalxspan_classmsupsubspan_classvlist-tspan_classvlist-rspan_classvlist_styleheight08141emspan_styletop-3063emmargin-right005emspan_classpstrut_styleheight27emspan_classkatex-sizing_reset-size6_size3_mtightspan_classmord_mtight2_from_first_principles">Example: differentiate <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">x^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span> from first principles</a></li>
+<li><a href="/fidello/02-prereq/b-singvar-calc/#example_differentiate_span_classkatexspan_classkatex-mathmlmath_xmlnshttpwwww3org1998mathmathmlexannotation_encodingapplicationx-texexspan_classkatex-html_aria-hiddentruespan_classkatex-basespan_classkatex-strut_styleheight06644emspan_classmordspan_classmord_mathnormalespan_classmsupsubspan_classvlist-tspan_classvlist-rspan_classvlist_styleheight06644emspan_styletop-3063emmargin-right005emspan_classpstrut_styleheight27emspan_classkatex-sizing_reset-size6_size3_mtightspan_classmord_mathnormal_mtightx_from_first_principles">Example: differentiate <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mi>x</mi></msup></mrow><annotation encoding="application/x-tex">e^x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6644em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">x</span></span></span></span></span></span></span></span></span></span></span> from first principles</a></li>
+<li><a href="/fidello/02-prereq/b-singvar-calc/#example_find_the_turning_points_of_span_classkatexspan_classkatex-mathmlmath_xmlnshttpwwww3org1998mathmathmlx420x264annotation_encodingapplicationx-texx4-20x264span_classkatex-html_aria-hiddentruespan_classkatex-basespan_classkatex-strut_styleheight08974emvertical-align-00833emspan_classmordspan_classmord_mathnormalxspan_classmsupsubspan_classvlist-tspan_classvlist-rspan_classvlist_styleheight08141emspan_styletop-3063emmargin-right005emspan_classpstrut_styleheight27emspan_classkatex-sizing_reset-size6_size3_mtightspan_classmord_mtight4span_classmspace_stylemargin-right02222emspan_classmbinspan_classmspace_stylemargin-right02222emspan_classkatex-basespan_classkatex-strut_styleheight08974emvertical-align-00833emspan_classmord20span_classmordspan_classmord_mathnormalxspan_classmsupsubspan_classvlist-tspan_classvlist-rspan_classvlist_styleheight08141emspan_styletop-3063emmargin-right005emspan_classpstrut_styleheight27emspan_classkatex-sizing_reset-size6_size3_mtightspan_classmord_mtight2span_classmspace_stylemargin-right02222emspan_classmbinspan_classmspace_stylemargin-right02222emspan_classkatex-basespan_classkatex-strut_styleheight06444emspan_classmord64_and_classify_them">Example: find the turning point(s) of <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>4</mn></msup><mo>−</mo><mn>20</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>64</mn></mrow><annotation encoding="application/x-tex">x^4-20x^2+64</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8974em;vertical-align:-0.0833em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">4</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8974em;vertical-align:-0.0833em;"></span><span class="mord">20</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">64</span></span></span></span> and classify them</a></li>
+</ol></li>
+<li><a href="/fidello/02-prereq/b-singvar-calc/#summation_notation">Summation notation</a></li>
+<li><a href="/fidello/02-prereq/b-singvar-calc/#integration">Integration</a><ol>
+<li><a href="/fidello/02-prereq/b-singvar-calc/#example_find_the_area_between_span_classkatexspan_classkatex-mathmlmath_xmlnshttpwwww3org1998mathmathmlx0annotation_encodingapplicationx-texx0span_classkatex-html_aria-hiddentruespan_classkatex-basespan_classkatex-strut_styleheight04306emspan_classmord_mathnormalxspan_classmspace_stylemargin-right02778emspan_classmrelspan_classmspace_stylemargin-right02778emspan_classkatex-basespan_classkatex-strut_styleheight06444emspan_classmord0_and_span_classkatexspan_classkatex-mathmlmath_xmlnshttpwwww3org1998mathmathmlx1annotation_encodingapplicationx-texx1span_classkatex-html_aria-hiddentruespan_classkatex-basespan_classkatex-strut_styleheight04306emspan_classmord_mathnormalxspan_classmspace_stylemargin-right02778emspan_classmrelspan_classmspace_stylemargin-right02778emspan_classkatex-basespan_classkatex-strut_styleheight06444emspan_classmord1_under_the_curve_span_classkatexspan_classkatex-mathmlmath_xmlnshttpwwww3org1998mathmathmlfmo_stretchyfalsexmo_stretchyfalsex24annotation_encodingapplicationx-texfxx24span_classkatex-html_aria-hiddentruespan_classkatex-basespan_classkatex-strut_styleheight1emvertical-align-025emspan_classmord_mathnormal_stylemargin-right01076emfspan_classmopenspan_classmord_mathnormalxspan_classmclosespan_classmspace_stylemargin-right02778emspan_classmrelspan_classmspace_stylemargin-right02778emspan_classkatex-basespan_classkatex-strut_styleheight08974emvertical-align-00833emspan_classmordspan_classmord_mathnormalxspan_classmsupsubspan_classvlist-tspan_classvlist-rspan_classvlist_styleheight08141emspan_styletop-3063emmargin-right005emspan_classpstrut_styleheight27emspan_classkatex-sizing_reset-size6_size3_mtightspan_classmord_mtight2span_classmspace_stylemargin-right02222emspan_classmbinspan_classmspace_stylemargin-right02222emspan_classkatex-basespan_classkatex-strut_styleheight06444emspan_classmord4">Example: find the area between <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x=0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span> and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">x=1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> under the curve <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">f(x)=x^2+4</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8974em;vertical-align:-0.0833em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">4</span></span></span></span></a></li>
+<li><a href="/fidello/02-prereq/b-singvar-calc/#integration_by_substitution">Integration by substitution</a></li>
+<li><a href="/fidello/02-prereq/b-singvar-calc/#integration_by_parts">Integration by parts</a></li>
+</ol></li>
+</ol></li>
+<li><a href="/fidello/02-prereq/c-taylor/">Maclaurin and Taylor series</a><ol>
+<li><a href="/fidello/02-prereq/c-taylor/#examples">Examples</a><ol>
+<li><a href="/fidello/02-prereq/c-taylor/#span_classkatexspan_classkatex-mathmlmath_xmlnshttpwwww3org1998mathmathmlexannotation_encodingapplicationx-texexspan_classkatex-html_aria-hiddentruespan_classkatex-basespan_classkatex-strut_styleheight06644emspan_classmordspan_classmord_mathnormalespan_classmsupsubspan_classvlist-tspan_classvlist-rspan_classvlist_styleheight06644emspan_styletop-3063emmargin-right005emspan_classpstrut_styleheight27emspan_classkatex-sizing_reset-size6_size3_mtightspan_classmord_mathnormal_mtightx"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mi>x</mi></msup></mrow><annotation encoding="application/x-tex">e^x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6644em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">x</span></span></span></span></span></span></span></span></span></span></span></a></li>
+<li><a href="/fidello/02-prereq/c-taylor/#span_classkatexspan_classkatex-mathmlmath_xmlnshttpwwww3org1998mathmathmlcosxannotation_encodingapplicationx-texcosxspan_classkatex-html_aria-hiddentruespan_classkatex-basespan_classkatex-strut_styleheight04306emspan_classmopcosspan_classmspace_stylemargin-right01667emspan_classmordspan_classmord_mathnormalx"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>cos</mi><mo>⁡</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">\cos{x}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mop">cos</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">x</span></span></span></span></span></a></li>
+<li><a href="/fidello/02-prereq/c-taylor/#span_classkatexspan_classkatex-mathmlmath_xmlnshttpwwww3org1998mathmathmllnmo_stretchyfalsex1mo_stretchyfalseannotation_encodingapplicationx-texlnx1span_classkatex-html_aria-hiddentruespan_classkatex-basespan_classkatex-strut_styleheight1emvertical-align-025emspan_classmoplnspan_classmspace_stylemargin-right01667emspan_classmordspan_classmopenspan_classmord_mathnormalxspan_classmspace_stylemargin-right02222emspan_classmbinspan_classmspace_stylemargin-right02222emspan_classmord1span_classmclose"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ln</mi><mo>⁡</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></mrow><annotation encoding="application/x-tex">\ln{(x+1)}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop">ln</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">1</span><span class="mclose">)</span></span></span></span></span></a></li>
+</ol></li>
+<li><a href="/fidello/02-prereq/c-taylor/#conclusion">Conclusion</a></li>
+</ol></li>
+<li><a href="/fidello/02-prereq/d-complex/">Complex numbers</a><ol>
+<li><a href="/fidello/02-prereq/d-complex/#complex_analysis">Complex analysis</a></li>
+</ol></li>
+<li><a href="/fidello/02-prereq/e-partdiff/">Partial derivatives</a><ol>
+<li><a href="/fidello/02-prereq/e-partdiff/#heat_equation">Heat equation</a></li>
+</ol></li>
+<li><a href="/fidello/02-prereq/f-product-notation/">Product notation</a></li>
+<li><a href="/fidello/02-prereq/g-kronecker-delta/">Kronecker delta</a></li>
+<li><a href="/fidello/02-prereq/h-matrix/">Matrices</a><ol>
+<li><a href="/fidello/02-prereq/h-matrix/#basic_terminology">Basic terminology</a></li>
+<li><a href="/fidello/02-prereq/h-matrix/#additionsubtraction">Addition/subtraction</a></li>
+<li><a href="/fidello/02-prereq/h-matrix/#scalar_multiplication">Scalar multiplication</a></li>
+<li><a href="/fidello/02-prereq/h-matrix/#matrix_multiplication">Matrix multiplication</a></li>
+<li><a href="/fidello/02-prereq/h-matrix/#inversion">Inversion</a></li>
+<li><a href="/fidello/02-prereq/h-matrix/#simultaneous_equations">Simultaneous equations</a></li>
+<li><a href="/fidello/02-prereq/h-matrix/#gaussian_elimination">Gaussian elimination</a></li>
+<li><a href="/fidello/02-prereq/h-matrix/#determinant">Determinant</a></li>
+<li><a href="/fidello/02-prereq/h-matrix/#eigenvectors_and_eigenvalues">Eigenvectors and eigenvalues</a></li>
+<li><a href="/fidello/02-prereq/h-matrix/#transpose">Transpose</a></li>
+</ol></li>
+<li><a href="/fidello/02-prereq/i-vector/">Vectors</a><ol>
+<li><a href="/fidello/02-prereq/i-vector/#calculus">Calculus</a></li>
+<li><a href="/fidello/02-prereq/i-vector/#differentiation">Differentiation</a></li>
+<li><a href="/fidello/02-prereq/i-vector/#integration">Integration</a><ol>
+<li><a href="/fidello/02-prereq/i-vector/#divergence_theorem">Divergence theorem</a></li>
+<li><a href="/fidello/02-prereq/i-vector/#stokes_theorem">Stokes&#39; theorem</a></li>
+<li><a href="/fidello/02-prereq/i-vector/#greens_theorem">Green&#39;s theorem</a></li>
+<li><a href="/fidello/02-prereq/i-vector/#gradient_theorem">Gradient theorem</a></li>
+</ol></li>
+</ol></li>
+<li><a href="/fidello/02-prereq/j-newton-method/">Newton&#39;s method</a></li>
+<li><a href="/fidello/02-prereq/k-non-cartesian-coordinates/">Non-Cartesian coordinate systems</a></li>
+<li><a href="/fidello/02-prereq/l-tensor/">Tensors</a><ol>
+<li><a href="/fidello/02-prereq/l-tensor/#introduction_to_the_metric_tensor">Introduction to the metric tensor</a><ol>
+<li><a href="/fidello/02-prereq/l-tensor/#example_polar_coordinates_metric_tensor">Example: polar coordinates metric tensor</a></li>
+<li><a href="/fidello/02-prereq/l-tensor/#calculating_the_metric_tensor">Calculating the metric tensor</a></li>
+</ol></li>
+<li><a href="/fidello/02-prereq/l-tensor/#applications_of_einstein_summation_notation">Applications of Einstein summation notation</a></li>
+<li><a href="/fidello/02-prereq/l-tensor/#positioning_of_indices">Positioning of indices</a></li>
+</ol></li>
+<li><a href="/fidello/02-prereq/m-fourier/">Fourier series</a></li>
+<li><a href="/fidello/02-prereq/n-multiple-integrals/">Multiple integrals</a></li>
+</ol></li>
+<li><a href="/fidello/03-de/">Differential equations</a><ol>
+<li><a href="/fidello/03-de/a-sturm-liouville/">Sturm-Liouville problems</a></li>
+<li><a href="/fidello/03-de/b-analytic/">Analytical solution methods</a><ol>
+<li><a href="/fidello/03-de/b-analytic/#rearranging_and_integrating">Rearranging and integrating</a><ol>
+<li><a href="/fidello/03-de/b-analytic/#example_equation_span_classeqref_data-eqreffirstde">Example: Equation <span class="eqref">(<a href="/fidello/03-de/#firstde">35</a>)</span></a></li>
+<li><a href="/fidello/03-de/b-analytic/#example_span_classkatexspan_classkatex-mathmlmath_xmlnshttpwwww3org1998mathmathmlymo_mathvariantnormalmo_mathvariantnormalyannotation_encodingapplicationx-texyx27x27yspan_classkatex-html_aria-hiddentruespan_classkatex-basespan_classkatex-strut_styleheight09463emvertical-align-01944emspan_classmordspan_classmord_mathnormal_stylemargin-right00359emyspan_classmsupsubspan_classvlist-tspan_classvlist-rspan_classvlist_styleheight07519emspan_styletop-3063emmargin-right005emspan_classpstrut_styleheight27emspan_classkatex-sizing_reset-size6_size3_mtightspan_classmord_mtightspan_classmord_mtightspan_classmspace_stylemargin-right02778emspan_classmrelspan_classmspace_stylemargin-right02778emspan_classkatex-basespan_classkatex-strut_styleheight0625emvertical-align-01944emspan_classmord_mathnormal_stylemargin-right00359emy">Example: <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>y</mi><mrow><mo mathvariant="normal">′</mo><mo mathvariant="normal">′</mo></mrow></msup><mo>=</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">y&#x27;&#x27;=y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9463em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′′</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span></a></li>
+</ol></li>
+<li><a href="/fidello/03-de/b-analytic/#integrating_factor_method">Integrating factor method</a><ol>
+<li><a href="/fidello/03-de/b-analytic/#example_span_classkatexspan_classkatex-mathmlmath_xmlnshttpwwww3org1998mathmathmlymo_mathvariantnormalmo_mathvariantnormalymo_mathvariantnormal_lspace0em_rspace0emcosxannotation_encodingapplicationx-texyx27x27yx27cosxspan_classkatex-html_aria-hiddentruespan_classkatex-basespan_classkatex-strut_styleheight09463emvertical-align-01944emspan_classmordspan_classmord_mathnormal_stylemargin-right00359emyspan_classmsupsubspan_classvlist-tspan_classvlist-rspan_classvlist_styleheight07519emspan_styletop-3063emmargin-right005emspan_classpstrut_styleheight27emspan_classkatex-sizing_reset-size6_size3_mtightspan_classmord_mtightspan_classmord_mtightspan_classmspace_stylemargin-right02222emspan_classmbinspan_classmspace_stylemargin-right02222emspan_classkatex-basespan_classkatex-strut_styleheight09463emvertical-align-01944emspan_classmordspan_classmord_mathnormal_stylemargin-right00359emyspan_classmsupsubspan_classvlist-tspan_classvlist-rspan_classvlist_styleheight07519emspan_styletop-3063emmargin-right005emspan_classpstrut_styleheight27emspan_classkatex-sizing_reset-size6_size3_mtightspan_classmord_mtightspan_classmord_mtightspan_classmspace_stylemargin-right02778emspan_classmrelspan_classmspace_stylemargin-right02778emspan_classkatex-basespan_classkatex-strut_styleheight04306emspan_classmopcosspan_classmspace_stylemargin-right01667emspan_classmordspan_classmord_mathnormalx">Example: <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>y</mi><mrow><mo mathvariant="normal">′</mo><mo mathvariant="normal">′</mo></mrow></msup><mo>+</mo><msup><mi>y</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo>=</mo><mi>cos</mi><mo>⁡</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">y&#x27;&#x27;+y&#x27;=\cos{x}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9463em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′′</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.9463em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mop">cos</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">x</span></span></span></span></span></a></li>
+</ol></li>
+<li><a href="/fidello/03-de/b-analytic/#power_series_method">Power series method</a><ol>
+<li><a href="/fidello/03-de/b-analytic/#example_span_classkatexspan_classkatex-mathmlmath_xmlnshttpwwww3org1998mathmathmlymo_mathvariantnormal_lspace0em_rspace0emyannotation_encodingapplicationx-texyx27yspan_classkatex-html_aria-hiddentruespan_classkatex-basespan_classkatex-strut_styleheight09463emvertical-align-01944emspan_classmordspan_classmord_mathnormal_stylemargin-right00359emyspan_classmsupsubspan_classvlist-tspan_classvlist-rspan_classvlist_styleheight07519emspan_styletop-3063emmargin-right005emspan_classpstrut_styleheight27emspan_classkatex-sizing_reset-size6_size3_mtightspan_classmord_mtightspan_classmord_mtightspan_classmspace_stylemargin-right02778emspan_classmrelspan_classmspace_stylemargin-right02778emspan_classkatex-basespan_classkatex-strut_styleheight0625emvertical-align-01944emspan_classmord_mathnormal_stylemargin-right00359emy">Example: <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>y</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo>=</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">y&#x27;=y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9463em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span></a></li>
+<li><a href="/fidello/03-de/b-analytic/#example_span_classkatexspan_classkatex-mathmlmath_xmlnshttpwwww3org1998mathmathmlymo_mathvariantnormalmo_mathvariantnormalxy0annotation_encodingapplicationx-texyx27x27-xy0span_classkatex-html_aria-hiddentruespan_classkatex-basespan_classkatex-strut_styleheight09463emvertical-align-01944emspan_classmordspan_classmord_mathnormal_stylemargin-right00359emyspan_classmsupsubspan_classvlist-tspan_classvlist-rspan_classvlist_styleheight07519emspan_styletop-3063emmargin-right005emspan_classpstrut_styleheight27emspan_classkatex-sizing_reset-size6_size3_mtightspan_classmord_mtightspan_classmord_mtightspan_classmspace_stylemargin-right02222emspan_classmbinspan_classmspace_stylemargin-right02222emspan_classkatex-basespan_classkatex-strut_styleheight0625emvertical-align-01944emspan_classmord_mathnormalxspan_classmord_mathnormal_stylemargin-right00359emyspan_classmspace_stylemargin-right02778emspan_classmrelspan_classmspace_stylemargin-right02778emspan_classkatex-basespan_classkatex-strut_styleheight06444emspan_classmord0">Example: <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>y</mi><mrow><mo mathvariant="normal">′</mo><mo mathvariant="normal">′</mo></mrow></msup><mo>−</mo><mi>x</mi><mi>y</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">y&#x27;&#x27;-xy=0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9463em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′′</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">x</span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></a></li>
+</ol></li>
+<li><a href="/fidello/03-de/b-analytic/#assuming_an_exponential_solution">Assuming an exponential solution</a></li>
+<li><a href="/fidello/03-de/b-analytic/#assuming_an_exponential_solution_in_matrix_form">Assuming an exponential solution in matrix form</a></li>
+<li><a href="/fidello/03-de/b-analytic/#laplace_transform">Laplace transform</a><ol>
+<li><a href="/fidello/03-de/b-analytic/#example_span_classkatexspan_classkatex-mathmlmath_xmlnshttpwwww3org1998mathmathmlymo_mathvariantnormalmo_mathvariantnormalycosxannotation_encodingapplicationx-texyx27x27-ycosxspan_classkatex-html_aria-hiddentruespan_classkatex-basespan_classkatex-strut_styleheight09463emvertical-align-01944emspan_classmordspan_classmord_mathnormal_stylemargin-right00359emyspan_classmsupsubspan_classvlist-tspan_classvlist-rspan_classvlist_styleheight07519emspan_styletop-3063emmargin-right005emspan_classpstrut_styleheight27emspan_classkatex-sizing_reset-size6_size3_mtightspan_classmord_mtightspan_classmord_mtightspan_classmspace_stylemargin-right02222emspan_classmbinspan_classmspace_stylemargin-right02222emspan_classkatex-basespan_classkatex-strut_styleheight0625emvertical-align-01944emspan_classmord_mathnormal_stylemargin-right00359emyspan_classmspace_stylemargin-right02778emspan_classmrelspan_classmspace_stylemargin-right02778emspan_classkatex-basespan_classkatex-strut_styleheight04306emspan_classmopcosspan_classmspace_stylemargin-right01667emspan_classmordspan_classmord_mathnormalx">Example: <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>y</mi><mrow><mo mathvariant="normal">′</mo><mo mathvariant="normal">′</mo></mrow></msup><mo>−</mo><mi>y</mi><mo>=</mo><mi>cos</mi><mo>⁡</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">y&#x27;&#x27;-y=\cos{x}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9463em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′′</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mop">cos</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">x</span></span></span></span></span></a></li>
+</ol></li>
+<li><a href="/fidello/03-de/b-analytic/#separation_of_variables">Separation of variables</a><ol>
+<li><a href="/fidello/03-de/b-analytic/#example_heat_equation_in_1d">Example: heat equation in 1D</a></li>
+<li><a href="/fidello/03-de/b-analytic/#example_wave_equation_in_3d">Example: wave equation in 3D</a></li>
+</ol></li>
+</ol></li>
+<li><a href="/fidello/03-de/c-numeric/">Numerical methods for initial value problems</a><ol>
+<li><a href="/fidello/03-de/c-numeric/#eulers_method">Euler&#39;s method</a></li>
+<li><a href="/fidello/03-de/c-numeric/#runge-kutta_methods">Runge-Kutta methods</a></li>
+<li><a href="/fidello/03-de/c-numeric/#runge-kutta-fehlberg_45th-order_method">Runge-Kutta-Fehlberg 4/5th-order method</a></li>
+</ol></li>
+<li><a href="/fidello/03-de/d-findiff/">Finite difference method</a><ol>
+<li><a href="/fidello/03-de/d-findiff/#second-order_example">Second-order example</a></li>
+<li><a href="/fidello/03-de/d-findiff/#fourth-order_example">Fourth-order example</a></li>
+<li><a href="/fidello/03-de/d-findiff/#tenth-order_example">Tenth-order example</a></li>
+</ol></li>
+<li><a href="/fidello/03-de/e-spectral/">Spectral methods</a><ol>
+<li><a href="/fidello/03-de/e-spectral/#collocation_method">Collocation method</a></li>
+<li><a href="/fidello/03-de/e-spectral/#choice_of_basis_functions">Choice of basis functions</a></li>
+<li><a href="/fidello/03-de/e-spectral/#convergence_rates">Convergence rates</a></li>
+<li><a href="/fidello/03-de/e-spectral/#semi-analytical_vs_numerical_methods">Semi-analytical vs numerical methods</a></li>
+<li><a href="/fidello/03-de/e-spectral/#related_methods">Related methods</a></li>
+<li><a href="/fidello/03-de/e-spectral/#caveats">Caveats</a></li>
+<li><a href="/fidello/03-de/e-spectral/#galerkin_method">Galerkin method</a></li>
+<li><a href="/fidello/03-de/e-spectral/#chebyshev_spectral_methods">Chebyshev spectral methods</a></li>
+<li><a href="/fidello/03-de/e-spectral/#example_airy_equation_on_semi-infinite_domain">Example: Airy equation on semi-infinite domain</a><ol>
+<li><a href="/fidello/03-de/e-spectral/#collocation_method">Collocation method</a></li>
+<li><a href="/fidello/03-de/e-spectral/#galerkin_method">Galerkin method</a></li>
+</ol></li>
+<li><a href="/fidello/03-de/e-spectral/#eigenvalue_problems">Eigenvalue problems</a></li>
+</ol></li>
+<li><a href="/fidello/03-de/f-fourier/">Fourier transform</a></li>
+<li><a href="/fidello/03-de/g-pde/">Numerical solution methods for partial differential equations</a><ol>
+<li><a href="/fidello/03-de/g-pde/#example_heat_equation">Example: heat equation</a><ol>
+<li><a href="/fidello/03-de/g-pde/#finite_difference_method">Finite difference method</a></li>
+<li><a href="/fidello/03-de/g-pde/#chebyshev_collocation_approach">Chebyshev collocation approach</a></li>
+</ol></li>
+</ol></li>
+<li><a href="/fidello/03-de/h-newton-kantorovich/">Newton-Kantorovich method</a></li>
+</ol></li>
+<li><a href="/fidello/04-lagrangian/">Lagrangian mechanics</a><ol>
+<li><a href="/fidello/04-lagrangian/a-euler-lagrange-equations/">Euler-Lagrange equations</a></li>
+<li><a href="/fidello/04-lagrangian/b-stationary-action-principle/">Derivation</a></li>
+<li><a href="/fidello/04-lagrangian/c-terminology/">Terminology</a></li>
+<li><a href="/fidello/04-lagrangian/d-non-conservative-forces/">Non-conservative forces</a></li>
+<li><a href="/fidello/04-lagrangian/e-examples/">Examples</a></li>
+<li><a href="/fidello/04-lagrangian/f-single-pendulum/">Single pendulum</a><ol>
+<li><a href="/fidello/04-lagrangian/f-single-pendulum/#without_air_resistance">Without air resistance</a><ol>
+<li><a href="/fidello/04-lagrangian/f-single-pendulum/#with_air_resistance">With air resistance</a></li>
+</ol></li>
+</ol></li>
+<li><a href="/fidello/04-lagrangian/g-two-body-problem/">Gravitational two-body problem</a></li>
+<li><a href="/fidello/04-lagrangian/h-three-body-problem/">Gravitational three-body problem</a></li>
+<li><a href="/fidello/04-lagrangian/i-n-body-problem/">Gravitational <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span>-body problem</a></li>
+<li><a href="/fidello/04-lagrangian/j-double-pendulum/">Double pendulum</a></li>
+</ol></li>
+<li><a href="/fidello/05-hamiltonian/">Hamiltonian mechanics</a></li>
+<li><a href="/fidello/06-poisson-bracket/">Poisson bracket</a></li>
+<li><a href="/fidello/07-noethers-theorem/">Noether&#39;s theorem</a></li>
+<li><a href="/fidello/08-hjacobi/">Hamilton-Jacobi equation</a></li>
+<li><a href="/fidello/09-maxwell/">Electromagnetism and Maxwell&#39;s equations</a></li>
+<li><a href="/fidello/10-connect/">Connections</a></li>
+<li><a href="/fidello/11-sr/">Special relativity</a></li>
+<li><a href="/fidello/12-gr/">General relativity</a></li>
+<li><a href="/fidello/13-qm/">Quantum mechanics</a></li>
+<li><a href="/fidello/14-qft/">Quantum field theory</a></li>
 </ol>
-
+<p class="fidello-single-page-action"><a class="button" href="/fidello/?single-page=1">View Fidello as a single webpage</a></p><script>
+(() => {
+  if (new URLSearchParams(location.search).get('single-page') !== '1') return;
+  const assemble = () => {
+  const main = document.querySelector('#main');
+  const chapterHeading = main?.querySelector('.franklin-content h1#chapters');
+  let toc = chapterHeading?.nextElementSibling;
+  while (toc && !toc.matches('ol') && !toc.matches('h1,h2,h3,h4,h5,h6')) toc = toc.nextElementSibling;
+  if (toc && !toc.matches('ol')) toc = null;
+  const rootContent = main?.querySelector('.franklin-content');
+  if (!main || !rootContent || !chapterHeading || !toc) return;
+  const rootReferenceList = rootContent.querySelector('.reference-list')?.cloneNode(true);
+  const rootPageFoot = rootContent.querySelector('.page-foot')?.cloneNode(true);
+  const pathKey = value => new URL(value, location.href).pathname
+    .replace(/index\.html$/, '').replace(/\/?$/, '/');
+  const targetKey = (path, hash) => `${pathKey(path)}#${decodeURIComponent(hash.replace(/^#/, ''))}`;
+  const introductionAndToc = [];
+  for (const node of rootContent.children) {
+    introductionAndToc.push(node.cloneNode(true));
+    if (node === chapterHeading || node === toc) {
+      if (node === toc) break;
+    }
+  }
+  const pages = [];
+  const seen = new Set();
+  const walk = (list, depth) => [...list.children].forEach(li => {
+    const a = li.querySelector(':scope > a');
+    if (a && !seen.has(new URL(a.href).pathname)) {
+      seen.add(new URL(a.href).pathname);
+      const index = pages.length + 1;
+      pages.push({url: a.href, title: a.textContent, depth,
+        path: pathKey(a.href), sectionId: `fidello-single-section-${index}`});
+    }
+    const child = li.querySelector(':scope > ol');
+    if (child) walk(child, depth + 1);
+  });
+  walk(toc, 1);
+  Promise.all(pages.map(async page => {
+    const html = await fetch(page.url).then(r => r.text());
+    const parsed = new DOMParser().parseFromString(html, 'text/html');
+    const source = parsed.querySelector('#main');
+    const section = document.createElement('section');
+    section.className = 'fidello-single-page-section';
+    section.style.display = 'flow-root';
+    section.id = page.sectionId;
+    const heading = document.createElement('h' + Math.min(6, page.depth));
+    const pageHeading = parsed.querySelector('#main .header h1');
+    if (pageHeading) heading.textContent = pageHeading.textContent.split(' — ')[0];
+    else heading.textContent = page.title;
+    section.append(heading);
+    const content = source?.querySelector('.franklin-content');
+    if (content) {
+      let skippingSectionToc = false;
+      [...content.childNodes].forEach(node => {
+        if (node.nodeType !== Node.ELEMENT_NODE) {
+          section.append(node.cloneNode(true));
+          return;
+        }
+        if (node.matches('h1,h2,h3,h4,h5,h6') &&
+            (node.id === 'sections' || node.textContent.trim() === 'Sections')) {
+          skippingSectionToc = true;
+          return;
+        }
+        if (skippingSectionToc && node.matches('ol, .franklin-toc')) return;
+        if (skippingSectionToc && node.matches('h1,h2,h3,h4,h5,h6')) skippingSectionToc = false;
+        if (node.matches('.page-foot, .fidello-single-page-action, .franklin-toc, hr, script, .header, #toc-toggle, #toc-panel')) return;
+        const hasContentsLink = [...node.querySelectorAll('a')].some(link =>
+          link.textContent.trim() === 'Table of contents');
+        const navigationText = node.textContent.trim();
+        const isPreviousNextNavigation = navigationText.startsWith('←') &&
+          navigationText.includes('|') && navigationText.includes('→');
+        if (node.matches('p') && (hasContentsLink || isPreviousNextNavigation)) return;
+        node.querySelectorAll?.('.franklin-toc').forEach(toc => toc.remove());
+        node.querySelectorAll?.('p').forEach(paragraph => {
+          const text = paragraph.textContent.trim();
+          const links = [...paragraph.querySelectorAll('a')];
+          if (links.some(link => link.textContent.trim() === 'Table of contents') ||
+              (text.startsWith('←') && text.includes('|') && text.includes('→'))) paragraph.remove();
+        });
+        if (node.matches('h1,h2,h3,h4,h5,h6')) {
+          const level = Math.min(6, Number(node.tagName.slice(1)) + page.depth - 1);
+          const replacement = document.createElement('h' + level);
+          replacement.innerHTML = node.innerHTML;
+          [...node.attributes].forEach(attr => replacement.setAttribute(attr.name, attr.value));
+          node = replacement;
+        }
+        const clone = node.cloneNode(true);
+        const figures = [];
+        if (clone.matches?.('figure')) figures.push(clone);
+        if (clone.querySelectorAll) figures.push(...clone.querySelectorAll('figure'));
+        figures.forEach(figure => {
+          figure.style.maxWidth = '100%';
+          const image = figure.querySelector('img');
+          if (image) image.style.maxWidth = '100%';
+        });
+        section.append(clone);
+      });
+    }
+    if (typeof renderMathInElement === 'function') {
+      renderMathInElement(section, {throwOnError: false});
+    }
+    const anchors = new Map();
+    section.querySelectorAll('[id]').forEach(element => {
+      const originalId = element.id;
+      const singlePageId = `${page.sectionId}-${originalId}`;
+      anchors.set(originalId, singlePageId);
+      element.id = singlePageId;
+    });
+    section.querySelectorAll('a[href]').forEach(link => {
+      const target = new URL(link.href, page.url);
+      if (pathKey(target.href) !== page.path || !target.hash) return;
+      const localId = anchors.get(decodeURIComponent(target.hash.slice(1)));
+      if (localId) link.href = `#${localId}`;
+    });
+    return {section, path: page.path, sectionId: page.sectionId, anchors};
+  })).then(sections => {
+    const pageTargets = new Map();
+    const anchorTargets = new Map();
+    sections.forEach(item => {
+      pageTargets.set(item.path, item.sectionId);
+      item.anchors.forEach((id, originalId) => {
+        anchorTargets.set(`${item.path}#${originalId}`, id);
+      });
+    });
+    const localizeArticleLink = link => {
+      const target = new URL(link.href, location.href);
+      const path = pathKey(target.href);
+      if (!pageTargets.has(path)) return;
+      const localId = target.hash
+        ? anchorTargets.get(targetKey(target.href, target.hash)) || pageTargets.get(path)
+        : pageTargets.get(path);
+      link.href = `#${localId}`;
+    };
+    sections.forEach(item => item.section.querySelectorAll('a[href]').forEach(localizeArticleLink));
+    const copiedChapterIndex = introductionAndToc.findIndex(node =>
+      node.nodeType === Node.ELEMENT_NODE && node.matches('h1#chapters'));
+    const copiedToc = copiedChapterIndex < 0 ? null :
+      introductionAndToc.slice(copiedChapterIndex + 1).find(node =>
+        node.nodeType === Node.ELEMENT_NODE && node.matches('ol'));
+    copiedToc?.querySelectorAll('a[href]').forEach(localizeArticleLink);
+    rootContent.replaceChildren(
+      ...introductionAndToc,
+      ...sections.map(item => item.section),
+      ...(rootReferenceList ? [rootReferenceList] : []),
+      ...(rootPageFoot ? [rootPageFoot] : [])
+    );
+    if (typeof renderFidelloSinglePageReferences === 'function') {
+      renderFidelloSinglePageReferences(rootContent);
+    }
+    if (typeof createTOC === 'function') createTOC();
+    if (typeof setupFigurePreviews === 'function') setupFigurePreviews();
+    if (typeof setupCodeListingPreviews === 'function') setupCodeListingPreviews();
+    if (typeof setupCitationPreviews === 'function') setupCitationPreviews();
+  }).catch(error => { console.error('Could not assemble Fidello:', error); });
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', assemble, {once: true});
+  else assemble();
+})();
+</script>
 <div class="page-foot">
   <div class="copyright">
     &copy; Brenton Horne. I do not claim to be infallible, so feel free to open <a
@@ -301,7 +624,7 @@ probably why.
     });
   }
 </script>
-    <br/>Last modified: 19 December 2026.
+    <br/>Last modified: 20 December 2026.
   </div>
 </div>
 </div><!-- CONTENT ENDS HERE -->

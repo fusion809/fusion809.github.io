@@ -3,6 +3,30 @@
 
 <head>
   <meta charset="UTF-8">
+  <script>
+    (() => {
+      if (!location.pathname.startsWith('/fidello/')) return;
+      let owner = WebSocket.prototype;
+      let descriptor;
+      while (owner && !descriptor) {
+        descriptor = Object.getOwnPropertyDescriptor(owner, 'onmessage');
+        owner = Object.getPrototypeOf(owner);
+      }
+      if (!descriptor?.set) return;
+      Object.defineProperty(WebSocket.prototype, 'onmessage', {
+        configurable: true,
+        enumerable: descriptor.enumerable,
+        get() { return descriptor.get ? descriptor.get.call(this) : null; },
+        set(handler) {
+          if (typeof handler !== 'function') return descriptor.set.call(this, handler);
+          descriptor.set.call(this, function (event) {
+            if (event.data === 'update') return;
+            handler.call(this, event);
+          });
+        }
+      });
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   
   
@@ -62,7 +86,8 @@
     </nav>
 
 
-    <!-- Content appended here --><div class="franklin-content"><p>This webpage uses the <a href="/RKF45/">Runge-Kutta-Fehlberg fourth-order method with fifth-order error checking &#40;RKF45&#41;</a> to approximate the solution to the problem of the <a href="https://arxiv.org/pdf/nlin/0304022">coupled Duffing oscillator</a></p>
+    <!-- Content appended here -->
+<div class="franklin-content"><p>This webpage uses the <a href="/RKF45/">Runge-Kutta-Fehlberg fourth-order method with fifth-order error checking &#40;RKF45&#41;</a> to approximate the solution to the problem of the <a href="https://arxiv.org/pdf/nlin/0304022">coupled Duffing oscillator</a></p>
 <div class="nonumber">\[\begin{aligned}
 \ddot{x} + \delta \dot{x} + \alpha x + \beta x^3 + \kappa (x-y) &= \gamma \cos{(\omega t)}  \\
 \ddot{y} + \delta \dot{y} + \alpha y + \beta y^3 + \kappa (y-x) &= 0. 
@@ -504,7 +529,7 @@ probably why.
     });
   }
 </script>
-    <br/>Last modified: 19 December 2026.
+    <br/>Last modified: 20 December 2026.
   </div>
 </div>
 </div><!-- CONTENT ENDS HERE -->
