@@ -1179,9 +1179,13 @@ function _fidello_heading_tree(rel_dir::AbstractString)
             isnothing(m) && continue
             title = replace(strip(m.captures[2]), r"\s+#+\s*$" => "")
             level = length(m.captures[1])
-            # Build the anchor from source text. Passing prerendered KaTeX HTML
-            # here makes refstring include the entire generated MathML markup.
-            push!(nodes, (level, title, Franklin.refstring(title)))
+            # Franklin's heading ID is generated before equation references
+            # are resolved, from the placeholder span in the rendered heading.
+            anchor_title = replace(title, r"\\eqref\{([^}]+)\}" => matched -> begin
+                label = lowercase(match(r"\\eqref\{([^}]+)\}", matched).captures[1])
+                "<span class=\"eqref\" data-eqref=\"$(label)\">(<b>??</b>)</span>"
+            end)
+            push!(nodes, (level, title, Franklin.refstring(anchor_title)))
         end
     end
     isempty(nodes) && return ""

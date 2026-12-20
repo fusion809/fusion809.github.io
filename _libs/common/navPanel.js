@@ -443,6 +443,7 @@ function setupEquationPreviews() {
     }
 
     links.forEach(link => {
+        if (link.closest("h1, h2, h3, h4, h5")) return;
         if (link.dataset.equationPreviewBound) return;
         link.dataset.equationPreviewBound = "true";
         link.addEventListener("mouseenter", () => show(link));
@@ -450,6 +451,23 @@ function setupEquationPreviews() {
         link.addEventListener("focus", () => show(link));
         link.addEventListener("blur", hideSoon);
     });
+
+    // In prose such as "Equation (35)", only the number is an anchor. Bind
+    // the containing heading too so hovering the full reference in a heading
+    // opens the same preview.
+    document.querySelectorAll("h1 .eqref, h2 .eqref, h3 .eqref, h4 .eqref, h5 .eqref")
+        .forEach(reference => {
+            const link = reference.matches("a[href*='#']")
+                ? reference
+                : reference.querySelector("a[href*='#']");
+            const heading = reference.closest("h1, h2, h3, h4, h5");
+            if (!link || !heading || heading.dataset.equationPreviewBound) return;
+            heading.dataset.equationPreviewBound = "true";
+            heading.addEventListener("mouseenter", () => show(link));
+            heading.addEventListener("mouseleave", hideSoon);
+            heading.addEventListener("focusin", () => show(link));
+            heading.addEventListener("focusout", hideSoon);
+        });
 }
 
 function setupFigurePreviews() {
