@@ -343,9 +343,8 @@ gif&#40;anim, &quot;Double_pendulum.gif&quot;, fps&#61;fps&#41;</code></pre><div
 <li><a href="/fidello/04-lagrangian/d-non-conservative-forces/">Non-conservative forces</a></li>
 <li><a href="/fidello/04-lagrangian/e-examples/">Examples</a></li>
 <li><a href="/fidello/04-lagrangian/f-single-pendulum/">Single pendulum</a><ol>
-<li><a href="/fidello/04-lagrangian/f-single-pendulum/#without_air_resistance">Without air resistance</a><ol>
+<li><a href="/fidello/04-lagrangian/f-single-pendulum/#without_air_resistance">Without air resistance</a></li>
 <li><a href="/fidello/04-lagrangian/f-single-pendulum/#with_air_resistance">With air resistance</a></li>
-</ol></li>
 </ol></li>
 <li><a href="/fidello/04-lagrangian/g-two-body-problem/">Gravitational two-body problem</a></li>
 <li><a href="/fidello/04-lagrangian/h-three-body-problem/">Gravitational three-body problem</a></li>
@@ -516,6 +515,7 @@ gif&#40;anim, &quot;Double_pendulum.gif&quot;, fps&#61;fps&#41;</code></pre><div
     if (typeof setupFigurePreviews === 'function') setupFigurePreviews();
     if (typeof setupCodeListingPreviews === 'function') setupCodeListingPreviews();
     if (typeof setupCitationPreviews === 'function') setupCitationPreviews();
+    if (typeof setupEquationPreviews === 'function') setupEquationPreviews();
   }).catch(error => { console.error('Could not assemble Fidello:', error); });
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', assemble, {once: true});
