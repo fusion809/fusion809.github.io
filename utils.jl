@@ -1032,6 +1032,16 @@ function _fidello_title_text_html(text::AbstractString)
     end) |> html_escape_math_title
 end
 
+function _fidello_title_html(text::AbstractString)
+    math_delimited = replace(text, r"\$([^$]+)\$" => s"\\(\1\\)")
+    escaped = html_escape_math_title(math_delimited)
+    escaped = replace(escaped, r"\\eqref\{([^}]+)\}" => matched -> begin
+        label = match(r"\\eqref\{([^}]+)\}", matched).captures[1]
+        "<span class=\"eqref\" data-eqref=\"$(lowercase(label))\">(<b>??</b>)</span>"
+    end)
+    return Franklin.js_prerender_katex(escaped)
+end
+
 function html_escape_math_title(text::AbstractString)
     # Escape ordinary title text while retaining the TeX between \(...\).
     output = IOBuffer()
@@ -1117,8 +1127,89 @@ end
 
 function hfun_fidello_chapters()
     chapters = _fidello_chapters_list()
-    items = join("  <li><a href=\"$(html_escape(url))\">$(html_escape(title))</a></li>\n" for (_, _, title, url) in chapters)
-    return Franklin.js_prerender_katex("<ol>\n$(items)</ol>")
+    items = IOBuffer()
+    for (_, entry, title, url) in chapters
+        write(items, "<li><a href=\"$(html_escape(url))\">$(_fidello_title_html(title))</a>")
+        if isdir(joinpath(Franklin.path(:folder), "fidello", entry))
+            tree = _fidello_section_tree("fidello/$(entry)")
+            isempty(tree) || write(items, tree)
+        end
+        write(items, "</li>\n")
+    end
+    return Franklin.js_prerender_katex("<ol>\n$(String(take!(items)))</ol>")
+end
+
+function _fidello_section_tree(rel_dir::AbstractString)
+    base = joinpath(Franklin.path(:folder), rel_dir)
+    isdir(base) || return ""
+    nodes = Tuple{String,String,String,String}[]
+    for entry in sort(readdir(base))
+        full = joinpath(base, entry)
+        m = match(r"^([a-z]+)-(.+)$", entry)
+        if !isnothing(m) && isdir(full) && isfile(joinpath(full, "index.md"))
+            push!(nodes, (entry, _fidello_extract_title(read(joinpath(full, "index.md"), String), entry), "/$(rel_dir)/$(entry)/", entry))
+        elseif !isnothing(m) && endswith(entry, ".md")
+            push!(nodes, (entry, _fidello_extract_title(read(full, String), entry), "/$(rel_dir)/$(first(splitext(entry)))/", ""))
+        end
+    end
+    isempty(nodes) && return ""
+    out = IOBuffer(); write(out, "<ol>\n")
+    for (_, title, url, child) in nodes
+        write(out, "<li><a href=\"$(html_escape(url))\">$(_fidello_title_html(title))</a>")
+        isempty(child) || write(out, _fidello_heading_tree("$(rel_dir)/$(child)"))
+        write(out, "</li>\n")
+    end
+    write(out, "</ol>"); return String(take!(out))
+end
+
+function _fidello_heading_tree(rel_dir::AbstractString)
+    index_path = joinpath(Franklin.path(:folder), rel_dir, "index.md")
+    isfile(index_path) || return ""
+    source = read(index_path, String)
+    included = String[]
+    for m in eachmatch(r"\\includemd\{([^}]+)\}", source)
+        path = strip(m.captures[1])
+        push!(included, isabspath(path) ? path : joinpath(Franklin.path(:folder), path))
+    end
+    nodes = Tuple{Int,String,String}[]
+    for path in included
+        isfile(path) || continue
+        for line in eachline(path)
+            m = match(r"^(#{1,6})\s+(.+?)\s*#*\s*$", line)
+            isnothing(m) && continue
+            title = replace(strip(m.captures[2]), r"\s+#+\s*$" => "")
+            level = length(m.captures[1])
+            push!(nodes, (level, title, Franklin.refstring(_fidello_title_html(title))))
+        end
+    end
+    isempty(nodes) && return ""
+    roots = Any[]
+    stack = Tuple{Int,Any}[]
+    for (level, title, anchor) in nodes
+        node = (title=title, anchor=anchor, children=Any[])
+        while !isempty(stack) && last(stack)[1] >= level
+            pop!(stack)
+        end
+        if isempty(stack)
+            push!(roots, node)
+        else
+            push!(last(stack)[2].children, node)
+        end
+        push!(stack, (level, node))
+    end
+    function render(items)
+        out = IOBuffer()
+        write(out, "<ol>\n")
+        for node in items
+            href = "/$(rel_dir)/#$(node.anchor)"
+            write(out, "<li><a href=\"$(html_escape(href))\">$(_fidello_title_html(node.title))</a>")
+            isempty(node.children) || write(out, render(node.children))
+            write(out, "</li>\n")
+        end
+        write(out, "</ol>")
+        return String(take!(out))
+    end
+    return render(roots)
 end
 
 function hfun_fidello_sections(params)
@@ -1134,7 +1225,10 @@ function hfun_fidello_nav()
     cur_url = replace(cur_url, r"/index\.html$" => "/")
     endswith(cur_url, "/") || (cur_url *= "/")
     startswith(cur_url, "/fidello/") || return ""
-    cur_url == "/fidello/" && return ""
+    button = "<p class=\"fidello-single-page-action\"><a class=\"button\" href=\"/fidello/?single-page=1\">View Fidello as a single webpage</a></p>"
+    if cur_url == "/fidello/"
+        return button * _fidello_single_page_script()
+    end
     chapters = _fidello_chapters_list()
     isempty(chapters) && return ""
 
@@ -1146,7 +1240,7 @@ function hfun_fidello_nav()
         mid_html = "<a href=\"/fidello/\">Table of contents</a>"
         next_html = cidx == length(chapters) ? "" :
             " | <a href=\"$(html_escape(chapters[cidx+1][4]))\">$(html_escape(chapters[cidx+1][3]))</a> →"
-        return "<hr />\n<p>$(prev_html) | $(mid_html)$(next_html)</p>"
+        return button * "<hr />\n<p>$(prev_html) | $(mid_html)$(next_html)</p>"
     end
 
     parts = split(strip(cur_url, '/'), '/')
@@ -1170,11 +1264,173 @@ function hfun_fidello_nav()
                 else
                     ""
                 end
-                return "<hr />\n<p>$(prev_html) | $(mid_html)$(next_html)</p>"
+                return button * "<hr />\n<p>$(prev_html) | $(mid_html)$(next_html)</p>"
             end
         end
     end
-    return ""
+    return button
+end
+
+function _fidello_single_page_script()
+    return raw"""<script>
+(() => {
+  if (new URLSearchParams(location.search).get('single-page') !== '1') return;
+  const assemble = () => {
+  const main = document.querySelector('#main');
+  const chapterHeading = main?.querySelector('.franklin-content h1#chapters');
+  let toc = chapterHeading?.nextElementSibling;
+  while (toc && !toc.matches('ol') && !toc.matches('h1,h2,h3,h4,h5,h6')) toc = toc.nextElementSibling;
+  if (toc && !toc.matches('ol')) toc = null;
+  const rootContent = main?.querySelector('.franklin-content');
+  if (!main || !rootContent || !chapterHeading || !toc) return;
+  const rootReferenceList = rootContent.querySelector('.reference-list')?.cloneNode(true);
+  const rootPageFoot = rootContent.querySelector('.page-foot')?.cloneNode(true);
+  const pathKey = value => new URL(value, location.href).pathname
+    .replace(/index\.html$/, '').replace(/\/?$/, '/');
+  const targetKey = (path, hash) => `${pathKey(path)}#${decodeURIComponent(hash.replace(/^#/, ''))}`;
+  const introductionAndToc = [];
+  for (const node of rootContent.children) {
+    introductionAndToc.push(node.cloneNode(true));
+    if (node === chapterHeading || node === toc) {
+      if (node === toc) break;
+    }
+  }
+  const pages = [];
+  const seen = new Set();
+  const walk = (list, depth) => [...list.children].forEach(li => {
+    const a = li.querySelector(':scope > a');
+    if (a && !seen.has(new URL(a.href).pathname)) {
+      seen.add(new URL(a.href).pathname);
+      const index = pages.length + 1;
+      pages.push({url: a.href, title: a.textContent, depth,
+        path: pathKey(a.href), sectionId: `fidello-single-section-${index}`});
+    }
+    const child = li.querySelector(':scope > ol');
+    if (child) walk(child, depth + 1);
+  });
+  walk(toc, 1);
+  Promise.all(pages.map(async page => {
+    const html = await fetch(page.url).then(r => r.text());
+    const parsed = new DOMParser().parseFromString(html, 'text/html');
+    const source = parsed.querySelector('#main');
+    const section = document.createElement('section');
+    section.className = 'fidello-single-page-section';
+    section.style.display = 'flow-root';
+    section.id = page.sectionId;
+    const heading = document.createElement('h' + Math.min(6, page.depth));
+    const pageHeading = parsed.querySelector('#main .header h1');
+    if (pageHeading) heading.textContent = pageHeading.textContent.split(' — ')[0];
+    else heading.textContent = page.title;
+    section.append(heading);
+    const content = source?.querySelector('.franklin-content');
+    if (content) {
+      let skippingSectionToc = false;
+      [...content.childNodes].forEach(node => {
+        if (node.nodeType !== Node.ELEMENT_NODE) {
+          section.append(node.cloneNode(true));
+          return;
+        }
+        if (node.matches('h1,h2,h3,h4,h5,h6') &&
+            (node.id === 'sections' || node.textContent.trim() === 'Sections')) {
+          skippingSectionToc = true;
+          return;
+        }
+        if (skippingSectionToc && node.matches('ol, .franklin-toc')) return;
+        if (skippingSectionToc && node.matches('h1,h2,h3,h4,h5,h6')) skippingSectionToc = false;
+        if (node.matches('.page-foot, .fidello-single-page-action, .franklin-toc, hr, script, .header, #toc-toggle, #toc-panel')) return;
+        const hasContentsLink = [...node.querySelectorAll('a')].some(link =>
+          link.textContent.trim() === 'Table of contents');
+        const navigationText = node.textContent.trim();
+        const isPreviousNextNavigation = navigationText.startsWith('←') &&
+          navigationText.includes('|') && navigationText.includes('→');
+        if (node.matches('p') && (hasContentsLink || isPreviousNextNavigation)) return;
+        node.querySelectorAll?.('.franklin-toc').forEach(toc => toc.remove());
+        node.querySelectorAll?.('p').forEach(paragraph => {
+          const text = paragraph.textContent.trim();
+          const links = [...paragraph.querySelectorAll('a')];
+          if (links.some(link => link.textContent.trim() === 'Table of contents') ||
+              (text.startsWith('←') && text.includes('|') && text.includes('→'))) paragraph.remove();
+        });
+        if (node.matches('h1,h2,h3,h4,h5,h6')) {
+          const level = Math.min(6, Number(node.tagName.slice(1)) + page.depth - 1);
+          const replacement = document.createElement('h' + level);
+          replacement.innerHTML = node.innerHTML;
+          [...node.attributes].forEach(attr => replacement.setAttribute(attr.name, attr.value));
+          node = replacement;
+        }
+        const clone = node.cloneNode(true);
+        const figures = [];
+        if (clone.matches?.('figure')) figures.push(clone);
+        if (clone.querySelectorAll) figures.push(...clone.querySelectorAll('figure'));
+        figures.forEach(figure => {
+          figure.style.maxWidth = '100%';
+          const image = figure.querySelector('img');
+          if (image) image.style.maxWidth = '100%';
+        });
+        section.append(clone);
+      });
+    }
+    if (typeof renderMathInElement === 'function') {
+      renderMathInElement(section, {throwOnError: false});
+    }
+    const anchors = new Map();
+    section.querySelectorAll('[id]').forEach(element => {
+      const originalId = element.id;
+      const singlePageId = `${page.sectionId}-${originalId}`;
+      anchors.set(originalId, singlePageId);
+      element.id = singlePageId;
+    });
+    section.querySelectorAll('a[href]').forEach(link => {
+      const target = new URL(link.href, page.url);
+      if (pathKey(target.href) !== page.path || !target.hash) return;
+      const localId = anchors.get(decodeURIComponent(target.hash.slice(1)));
+      if (localId) link.href = `#${localId}`;
+    });
+    return {section, path: page.path, sectionId: page.sectionId, anchors};
+  })).then(sections => {
+    const pageTargets = new Map();
+    const anchorTargets = new Map();
+    sections.forEach(item => {
+      pageTargets.set(item.path, item.sectionId);
+      item.anchors.forEach((id, originalId) => {
+        anchorTargets.set(`${item.path}#${originalId}`, id);
+      });
+    });
+    const localizeArticleLink = link => {
+      const target = new URL(link.href, location.href);
+      const path = pathKey(target.href);
+      if (!pageTargets.has(path)) return;
+      const localId = target.hash
+        ? anchorTargets.get(targetKey(target.href, target.hash)) || pageTargets.get(path)
+        : pageTargets.get(path);
+      link.href = `#${localId}`;
+    };
+    sections.forEach(item => item.section.querySelectorAll('a[href]').forEach(localizeArticleLink));
+    const copiedChapterIndex = introductionAndToc.findIndex(node =>
+      node.nodeType === Node.ELEMENT_NODE && node.matches('h1#chapters'));
+    const copiedToc = copiedChapterIndex < 0 ? null :
+      introductionAndToc.slice(copiedChapterIndex + 1).find(node =>
+        node.nodeType === Node.ELEMENT_NODE && node.matches('ol'));
+    copiedToc?.querySelectorAll('a[href]').forEach(localizeArticleLink);
+    rootContent.replaceChildren(
+      ...introductionAndToc,
+      ...sections.map(item => item.section),
+      ...(rootReferenceList ? [rootReferenceList] : []),
+      ...(rootPageFoot ? [rootPageFoot] : [])
+    );
+    if (typeof renderFidelloSinglePageReferences === 'function') {
+      renderFidelloSinglePageReferences(rootContent);
+    }
+    if (typeof createTOC === 'function') createTOC();
+    if (typeof setupFigurePreviews === 'function') setupFigurePreviews();
+    if (typeof setupCodeListingPreviews === 'function') setupCodeListingPreviews();
+    if (typeof setupCitationPreviews === 'function') setupCitationPreviews();
+  }).catch(error => { console.error('Could not assemble Fidello:', error); });
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', assemble, {once: true});
+  else assemble();
+})();
+</script>"""
 end
 
 function lx_includemd(com, _)
@@ -2317,16 +2573,20 @@ Core.eval(Franklin, quote
             end
         end
 
+        # Snapshot source timestamps before Franklin polls them. Comparing
+        # these exact entries avoids rebuilding Fidello indexes based on a
+        # global maximum timestamp that may be unrelated to changed pages.
+        md_mtimes_before = copy(watched_files.md)
+
         # Let Franklin handle regular pages and file touches as usual.
         _fd_loop_native[](cycle_counter, fw, watched_files)
 
-        max_md_mtime = isempty(watched_files.md) ? 0.0 : maximum(values(watched_files.md))
-        if max_md_mtime > _fd_loop_last_crossref_mtime[]
-            prev_mtime = _fd_loop_last_crossref_mtime[]
+        changed_md = [fpair for (fpair, t) in watched_files.md
+                      if !haskey(md_mtimes_before, fpair) || t > md_mtimes_before[fpair]]
+        if !isempty(changed_md)
             index_pages_to_rebuild = Set{Pair{String,String}}()
             fidello_root = joinpath(path(:folder), "fidello")
-            for (fpair, t) in watched_files.md
-                t > prev_mtime || continue
+            for fpair in changed_md
                 inp = replace(joinpath(fpair...), "\\" => "/")
                 occursin("/fidello/", inp) || continue
                 parent_dir = dirname(fpair.first)
@@ -2349,7 +2609,7 @@ Core.eval(Franklin, quote
                 end
             end
             _resolve_fidello_cross_refs_live!(path(:site))
-            _fd_loop_last_crossref_mtime[] = max_md_mtime
+            _fd_loop_last_crossref_mtime[] = isempty(watched_files.md) ? time() : maximum(values(watched_files.md))
         end
 
         isempty(changed_frags) && return nothing
@@ -2397,6 +2657,90 @@ end)
 # fidello/index.md by writing the generated JS script to a temporary file instead
 # of passing it inline via `node -e "..."`, and match foot_katex.html's
 # `throwOnError: false` so a single equation quirk doesn't abort prerendering.
+if !isdefined(Franklin.LiveServer, :_fidello_reload_pending)
+    Core.eval(Franklin.LiveServer, quote
+        const _fidello_reload_pending = Dict{String,Float64}()
+        const _fidello_reload_lock = ReentrantLock()
+        const _fidello_reload_worker_running = Ref(false)
+        const _fidello_reload_last_event = Ref(0.0)
+    end)
+end
+
+Core.eval(Franklin.LiveServer, quote
+        function _flush_fidello_reload_queue()
+            while true
+                sleep(0.25)
+                ready = String[]
+                lock(_fidello_reload_lock) do
+                    if !isempty(_fidello_reload_pending) && time() - _fidello_reload_last_event[] >= 10.0
+                        append!(ready, keys(_fidello_reload_pending))
+                        empty!(_fidello_reload_pending)
+                    end
+                end
+                for path in ready
+                    if endswith(path, ".html")
+                        haskey(WS_VIEWERS, path) && update_and_close_viewers!(WS_VIEWERS[path])
+                    else
+                        foreach(update_and_close_viewers!, values(WS_VIEWERS))
+                    end
+                end
+                should_stop = lock(_fidello_reload_lock) do
+                    if isempty(_fidello_reload_pending)
+                        _fidello_reload_worker_running[] = false
+                        true
+                    else
+                        false
+                    end
+                end
+                should_stop && return nothing
+            end
+        end
+
+        function file_changed_callback(path::AbstractString)::Nothing
+            lock(_fidello_reload_lock) do
+                normalized_path = abspath(normpath(String(path)))
+                # Fidello output pages may be written several times during
+                # cross-reference finalization. Keep the live browser stable;
+                # Franklin still rebuilds changed source pages, and the user
+                # can refresh the page when they want to inspect that build.
+                normalized_url_path = replace(normalized_path, '\\' => '/')
+                if occursin("/__site/fidello/", normalized_url_path)
+                    return nothing
+                end
+                _fidello_reload_pending[normalized_path] = time()
+                _fidello_reload_last_event[] = time()
+                if !_fidello_reload_worker_running[]
+                    _fidello_reload_worker_running[] = true
+                    @async _flush_fidello_reload_queue()
+                end
+            end
+            return nothing
+        end
+
+end)
+
+# Keep Franklin's file watcher rebuilding output, but do not let generated
+# files trigger browser refreshes while Fidello's cross-reference pass writes
+# several related pages.
+Core.eval(Franklin.LiveServer, quote
+    function update_and_close_viewers!(viewers::Vector{HTTP.WebSockets.WebSocket})::Nothing
+        return nothing
+    end
+    function file_changed_callback(path::AbstractString)::Nothing
+        return nothing
+    end
+end)
+
+# Franklin calls LiveServer.serve with keyword arguments and relies on the
+# no-positional-argument overload. Route that call through the positional
+# overload with its browser reload script disabled.
+Core.eval(Franklin.LiveServer, quote
+    function serve(; kwargs...)
+        return serve(SimpleWatcher(file_changed_callback);
+                     inject_browser_reload_script=false, kwargs...)
+    end
+end)
+
 @eval Franklin function js_prerender_katex(hs::String)::String
     matches = collect(eachmatch(r"\\(\(|\[|\]|\))", hs))
     isempty(matches) && return hs

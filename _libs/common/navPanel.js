@@ -449,7 +449,8 @@ function setupEquationPreviews() {
 }
 
 function setupFigurePreviews() {
-    const links = document.querySelectorAll("a.figref, a.figref-full");
+    const links = [...document.querySelectorAll("a.figref, a.figref-full")]
+        .filter(link => !link.dataset.figurePreviewBound);
     if (!links.length) return;
 
     const tooltip = document.createElement("div");
@@ -549,6 +550,7 @@ function setupFigurePreviews() {
     }
 
     links.forEach(link => {
+        link.dataset.figurePreviewBound = "true";
         link.addEventListener("mouseenter", () => show(link));
         link.addEventListener("mouseleave", hideSoon);
         link.addEventListener("focus", () => show(link));
@@ -559,7 +561,8 @@ function setupFigurePreviews() {
 }
 
 function setupCitationPreviews() {
-    const links = document.querySelectorAll("a.citation[href*='#']");
+    const links = [...document.querySelectorAll("a.citation[href*='#']")]
+        .filter(link => !link.dataset.citationPreviewBound);
     if (!links.length) return;
 
     const tooltip = document.createElement("div");
@@ -649,6 +652,7 @@ function setupCitationPreviews() {
     }
 
     links.forEach(link => {
+        link.dataset.citationPreviewBound = "true";
         link.addEventListener("mouseenter", () => show(link));
         link.addEventListener("mouseleave", hideSoon);
         link.addEventListener("focus", () => show(link));
@@ -659,7 +663,8 @@ function setupCitationPreviews() {
 }
 
 function setupCodeListingPreviews() {
-    const links = document.querySelectorAll(".code-listing-ref .code-listing-number[href]");
+    const links = [...document.querySelectorAll(".code-listing-ref .code-listing-number[href]")]
+        .filter(link => !link.dataset.codeListingPreviewBound);
     if (!links.length) return;
 
     const tooltip = document.createElement("div");
@@ -749,6 +754,7 @@ function setupCodeListingPreviews() {
     }
 
     links.forEach(link => {
+        link.dataset.codeListingPreviewBound = "true";
         link.addEventListener("mouseenter", () => show(link));
         link.addEventListener("mouseleave", hideSoon);
         link.addEventListener("focus", () => show(link));
@@ -756,6 +762,52 @@ function setupCodeListingPreviews() {
     });
     tooltip.addEventListener("mouseenter", () => clearTimeout(hideTimer));
     tooltip.addEventListener("mouseleave", hideSoon);
+}
+
+function renderFidelloSinglePageReferences(root) {
+    const decode = value => new TextDecoder().decode(
+        Uint8Array.from(atob(value), character => character.charCodeAt(0))
+    );
+    const referenceId = key => "reference-" + Array.from(
+        new TextEncoder().encode(key), byte => byte.toString(16).padStart(2, "0")
+    ).join("");
+    const entries = new Map();
+    root.querySelectorAll("span[data-bib-key][data-bib-entry]").forEach(marker => {
+        const key = decode(marker.dataset.bibKey);
+        const entry = decode(marker.dataset.bibEntry);
+        const id = referenceId(key);
+        entries.set(id, entry);
+        const link = document.createElement("a");
+        link.className = "citation";
+        link.href = "#" + id;
+        link.dataset.bibEntry = marker.dataset.bibEntry;
+        link.innerHTML = marker.innerHTML;
+        marker.replaceWith(link);
+    });
+    root.querySelectorAll("span[data-bib-consume]").forEach(marker => marker.remove());
+    root.querySelectorAll(".reference-list li[id]").forEach(item => {
+        entries.set(item.id, item.innerHTML);
+    });
+    root.querySelectorAll(".reference-list").forEach(list => list.remove());
+    if (!entries.size) return;
+
+    const section = document.createElement("section");
+    section.className = "reference-list";
+    section.setAttribute("aria-labelledby", "reference-list-title");
+    section.innerHTML = '<h1 id="reference-list-title">Reference list</h1><ul style="list-style:none;margin:0;padding-left:0;"></ul>';
+    [...entries.entries()]
+        .sort((a, b) => a[1].replace(/<[^>]+>/g, "").localeCompare(b[1].replace(/<[^>]+>/g, "")))
+        .forEach(([id, entry]) => {
+            const item = document.createElement("li");
+            item.id = id;
+            item.style.paddingLeft = "2em";
+            item.style.textIndent = "-2em";
+            item.innerHTML = entry;
+            section.querySelector("ul").appendChild(item);
+        });
+    const footer = root.querySelector('.page-foot');
+    if (footer) root.insertBefore(section, footer);
+    else root.appendChild(section);
 }
 
 document.addEventListener("DOMContentLoaded", function () {
