@@ -481,7 +481,7 @@ gif&#40;anim, &quot;Double_pendulum.gif&quot;, fps&#61;fps&#41;</code></pre><div
       if (localId) link.href = `#${localId}`;
     });
     return {section, path: page.path, url: page.url, sectionId: page.sectionId, anchors};
-  })).then(sections => {
+  })).then(async sections => {
     const pageTargets = new Map();
     const anchorTargets = new Map();
     sections.forEach(item => {
@@ -518,6 +518,11 @@ gif&#40;anim, &quot;Double_pendulum.gif&quot;, fps&#61;fps&#41;</code></pre><div
     );
     if (typeof renderFidelloSinglePageReferences === 'function') {
       renderFidelloSinglePageReferences(rootContent);
+    }
+    if (typeof numberFiguresAndReferences === 'function') {
+      await numberFiguresAndReferences();
+      sections.forEach(item => item.section.querySelectorAll('a[href]').forEach(localizeArticleLink));
+      copiedToc?.querySelectorAll('a[href]').forEach(localizeArticleLink);
     }
     if (typeof createTOC === 'function') createTOC();
     if (typeof setupFigurePreviews === 'function') setupFigurePreviews();
