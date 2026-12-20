@@ -1179,7 +1179,9 @@ function _fidello_heading_tree(rel_dir::AbstractString)
             isnothing(m) && continue
             title = replace(strip(m.captures[2]), r"\s+#+\s*$" => "")
             level = length(m.captures[1])
-            push!(nodes, (level, title, Franklin.refstring(_fidello_title_html(title))))
+            # Build the anchor from source text. Passing prerendered KaTeX HTML
+            # here makes refstring include the entire generated MathML markup.
+            push!(nodes, (level, title, Franklin.refstring(title)))
         end
     end
     isempty(nodes) && return ""
@@ -1319,7 +1321,11 @@ function _fidello_single_page_script()
     section.id = page.sectionId;
     const heading = document.createElement('h' + Math.min(6, page.depth));
     const pageHeading = parsed.querySelector('#main .header h1');
-    if (pageHeading) heading.textContent = pageHeading.textContent.split(' — ')[0];
+    if (pageHeading) {
+      const cleanPageHeading = pageHeading.cloneNode(true);
+      cleanPageHeading.querySelectorAll('.katex-mathml').forEach(mathml => mathml.remove());
+      heading.innerHTML = cleanPageHeading.innerHTML.split(' — ')[0];
+    }
     else heading.textContent = page.title;
     section.append(heading);
     const content = source?.querySelector('.franklin-content');

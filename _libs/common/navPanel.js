@@ -297,20 +297,14 @@ function setupEquationPreviews() {
         const anchor = doc.getElementById(id);
         if (!anchor) return null;
         const root = doc.body || doc.documentElement;
-        function nextNode(node) {
-            if (node.firstChild) return node.firstChild;
-            while (node && node !== root) {
-                if (node.nextSibling) return node.nextSibling;
-                node = node.parentNode;
-            }
-            return null;
-        }
-
-        let node = anchor;
+        const walker = doc.createTreeWalker(
+            root,
+            NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT
+        );
+        walker.currentNode = anchor;
         let sawContent = false;
-        for (let i = 0; i < 1000; i++) {
-            node = nextNode(node);
-            if (!node) break;
+        let node;
+        for (let i = 0; i < 1000 && (node = walker.nextNode()); i++) {
             if (node.nodeType === Node.ELEMENT_NODE) {
                 if (node.matches("a.anchor[data-eqnum]")) {
                     if (sawContent) break;
