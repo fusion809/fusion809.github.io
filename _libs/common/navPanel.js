@@ -384,7 +384,17 @@ function setupEquationPreviews() {
         if (texCache.has(key)) return texCache.get(key);
         const promise = (async () => {
             if (target.pathname === window.location.pathname) {
-            return findEquationTex(document, id);
+                const localEquation = findEquationTex(document, id);
+                if (localEquation) return localEquation;
+                const source = window.__fidelloSinglePageAnchorSources?.get(id);
+                if (!source) return null;
+                const sourceUrl = new URL(source.url, window.location.href);
+                sourceUrl.hash = source.id;
+                const response = await fetch(sourceUrl.href, { credentials: "same-origin" });
+                if (!response.ok) return null;
+                const html = await response.text();
+                const parsed = new DOMParser().parseFromString(html, "text/html");
+                return findEquationTex(parsed, source.id);
             }
             const response = await fetch(target.href, { credentials: "same-origin" });
             if (!response.ok) return null;

@@ -1386,7 +1386,7 @@ function _fidello_single_page_script()
       const localId = anchors.get(decodeURIComponent(target.hash.slice(1)));
       if (localId) link.href = `#${localId}`;
     });
-    return {section, path: page.path, sectionId: page.sectionId, anchors};
+    return {section, path: page.path, url: page.url, sectionId: page.sectionId, anchors};
   })).then(sections => {
     const pageTargets = new Map();
     const anchorTargets = new Map();
@@ -1396,6 +1396,10 @@ function _fidello_single_page_script()
         anchorTargets.set(`${item.path}#${originalId}`, id);
       });
     });
+    window.__fidelloSinglePageAnchorSources = new Map();
+    sections.forEach(item => item.anchors.forEach((id, originalId) => {
+      window.__fidelloSinglePageAnchorSources.set(id, {url: item.url, id: originalId});
+    }));
     const localizeArticleLink = link => {
       const target = new URL(link.href, location.href);
       const path = pathKey(target.href);
