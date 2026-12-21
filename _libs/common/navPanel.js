@@ -443,7 +443,6 @@ function setupEquationPreviews() {
     }
 
     links.forEach(link => {
-        if (link.closest("h1, h2, h3, h4, h5")) return;
         if (link.dataset.equationPreviewBound) return;
         link.dataset.equationPreviewBound = "true";
         link.addEventListener("mouseenter", () => show(link));
