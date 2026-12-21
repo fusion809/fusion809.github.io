@@ -819,11 +819,35 @@ function renderFidelloSinglePageReferences(root) {
     root.querySelectorAll(".reference-list").forEach(list => list.remove());
     if (!entries.size) return;
 
+    // Different BibTeX keys can describe the same publication. Keep one row
+    // for identical rendered references and redirect every citation to it.
+    const uniqueEntries = new Map();
+    const entryIdsByText = new Map();
+    const duplicateIds = new Map();
+    entries.forEach((entry, id) => {
+        const content = document.createElement("template");
+        content.innerHTML = entry;
+        const text = content.content.textContent.replace(/\s+/g, " ").trim().toLocaleLowerCase();
+        const canonicalId = entryIdsByText.get(text);
+        if (canonicalId) duplicateIds.set(id, canonicalId);
+        else {
+            entryIdsByText.set(text, id);
+            uniqueEntries.set(id, entry);
+        }
+    });
+    if (duplicateIds.size) {
+        root.querySelectorAll('a[href^="#"]').forEach(link => {
+            const targetId = decodeURIComponent(link.getAttribute("href").slice(1));
+            const canonicalId = duplicateIds.get(targetId);
+            if (canonicalId) link.href = "#" + encodeURIComponent(canonicalId);
+        });
+    }
+
     const section = document.createElement("section");
     section.className = "reference-list";
     section.setAttribute("aria-labelledby", "reference-list-title");
     section.innerHTML = '<h1 id="reference-list-title">Reference list</h1><ul style="list-style:none;margin:0;padding-left:0;"></ul>';
-    [...entries.entries()]
+    [...uniqueEntries.entries()]
         .sort((a, b) => a[1].replace(/<[^>]+>/g, "").localeCompare(b[1].replace(/<[^>]+>/g, "")))
         .forEach(([id, entry]) => {
             const item = document.createElement("li");
