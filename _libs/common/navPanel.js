@@ -263,7 +263,12 @@ function updateFidelloChapterNavigation(chapters) {
 }
 
 function setupEquationPreviews() {
-    const links = document.querySelectorAll('.eqref a[href*="#"], a.eqref[href*="#"]');
+    const links = document.querySelectorAll(
+        '.eqref a[href*="#"], a.eqref[href*="#"], ' +
+        'h1 a[href*="#"]:not(.header-anchor), h2 a[href*="#"]:not(.header-anchor), ' +
+        'h3 a[href*="#"]:not(.header-anchor), h4 a[href*="#"]:not(.header-anchor), ' +
+        'h5 a[href*="#"]:not(.header-anchor)'
+    );
     if (!links.length) return;
 
     const tooltip = document.createElement("div");
@@ -458,7 +463,9 @@ function setupEquationPreviews() {
         .forEach(reference => {
             const link = reference.matches("a[href*='#']")
                 ? reference
-                : reference.querySelector("a[href*='#']");
+                : reference.querySelector("a[href*='#']") ||
+                    reference.closest("h1, h2, h3, h4, h5")
+                        ?.querySelector("a[href*='#']:not(.header-anchor)");
             const heading = reference.closest("h1, h2, h3, h4, h5");
             if (!link || !heading || heading.dataset.equationPreviewBound) return;
             heading.dataset.equationPreviewBound = "true";
