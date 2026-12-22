@@ -2,12 +2,6 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
 <url>
-    <loc>https://fusion809.github.io/fidello/04-lagrangian/g-two-body-problem/index.html</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-</url>
-<url>
     <loc>https://fusion809.github.io/fidello/02-prereq/k-non-cartesian-coordinates/index.html</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
@@ -15,12 +9,6 @@
 </url>
 <url>
     <loc>https://fusion809.github.io/fidello/09-maxwell/index.html</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-</url>
-<url>
-    <loc>https://fusion809.github.io/fidello/04-lagrangian/h-three-body-problem/index.html</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
@@ -75,6 +63,12 @@
 </url>
 <url>
     <loc>https://fusion809.github.io/doubleElasticPendulum/derivation2/index.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+</url>
+<url>
+    <loc>https://fusion809.github.io/fidello/04-lagrangian/e-examples/_i-single-pendulum/index.html</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
@@ -182,12 +176,6 @@
     <priority>0.5</priority>
 </url>
 <url>
-    <loc>https://fusion809.github.io/fidello/04-lagrangian/j-double-pendulum/index.html</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-</url>
-<url>
     <loc>https://fusion809.github.io/Chen/index.html</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
@@ -236,6 +224,12 @@
     <priority>0.5</priority>
 </url>
 <url>
+    <loc>https://fusion809.github.io/fidello/04-lagrangian/e-examples/index.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+</url>
+<url>
     <loc>https://fusion809.github.io/fidello/02-prereq/g-kronecker-delta/index.html</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
@@ -248,19 +242,7 @@
     <priority>0.5</priority>
 </url>
 <url>
-    <loc>https://fusion809.github.io/fidello/04-lagrangian/i-n-body-problem/index.html</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-</url>
-<url>
     <loc>https://fusion809.github.io/doublePendulum/index.html</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-</url>
-<url>
-    <loc>https://fusion809.github.io/fidello/04-lagrangian/f-single-pendulum/index.html</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
@@ -309,12 +291,6 @@
 </url>
 <url>
     <loc>https://fusion809.github.io/fidello/02-prereq/d-complex/index.html</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-</url>
-<url>
-    <loc>https://fusion809.github.io/fidello/04-lagrangian/e-examples/index.html</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
