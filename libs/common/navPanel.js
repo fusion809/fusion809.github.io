@@ -301,6 +301,29 @@ function setupEquationPreviews() {
     function findEquationTex(doc, id) {
         const anchor = doc.getElementById(id);
         if (!anchor) return null;
+        const number = anchor.dataset.eqnum || null;
+
+        // Numbered align blocks can have several equation anchors immediately
+        // before a single rendered KaTeX block. Resolve from that block first:
+        // the document-wide walker below can otherwise encounter unrelated
+        // rendered math between the anchor and its display equation.
+        let sibling = anchor.nextElementSibling;
+        while (sibling?.matches("a.anchor[data-eqnum]")) sibling = sibling.nextElementSibling;
+        if (sibling) {
+            const annotation = sibling.matches('annotation[encoding="application/x-tex"]')
+                ? sibling
+                : sibling.querySelector('annotation[encoding="application/x-tex"]');
+            if (annotation?.textContent.trim()) {
+                return { tex: annotation.textContent.trim(), number };
+            }
+            const display = sibling.matches(".numbered-align, .katex-display")
+                ? sibling
+                : sibling.querySelector(".katex-display");
+            const source = display?.textContent || sibling.textContent || "";
+            const match = source.match(/\\\[([\s\S]*?)\\\]/);
+            if (match) return { tex: match[1].trim(), number };
+        }
+
         const root = doc.body || doc.documentElement;
         const walker = doc.createTreeWalker(
             root,
@@ -317,12 +340,12 @@ function setupEquationPreviews() {
                 }
                 const annotation = node.querySelector('annotation[encoding="application/x-tex"]');
                 if (annotation && annotation.textContent.trim()) {
-                    return { tex: annotation.textContent.trim(), number: anchor.dataset.eqnum || null };
+                    return { tex: annotation.textContent.trim(), number };
                 }
             }
             const text = node.textContent || "";
             const match = text.match(/\\\[([\s\S]*?)\\\]/);
-            if (match) return { tex: match[1].trim(), number: anchor.dataset.eqnum || null };
+            if (match) return { tex: match[1].trim(), number };
             if (text.trim()) sawContent = true;
         }
         return null;
