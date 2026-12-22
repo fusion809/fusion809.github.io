@@ -1391,7 +1391,7 @@ function _fidello_single_page_script()
       element.id = singlePageId;
     });
     section.querySelectorAll('a[href]').forEach(link => {
-      const target = new URL(link.href, page.url);
+      const target = new URL(link.getAttribute('href'), page.url);
       if (pathKey(target.href) !== page.path || !target.hash) return;
       const localId = anchors.get(decodeURIComponent(target.hash.slice(1)));
       if (localId) link.href = `#${localId}`;
@@ -1406,12 +1406,15 @@ function _fidello_single_page_script()
         anchorTargets.set(`${item.path}#${originalId}`, id);
       });
     });
+    const singlePageAnchorIds = new Set(anchorTargets.values());
     window.__fidelloSinglePageAnchorSources = new Map();
     sections.forEach(item => item.anchors.forEach((id, originalId) => {
       window.__fidelloSinglePageAnchorSources.set(id, {url: item.url, id: originalId});
     }));
-    const localizeArticleLink = link => {
-      const target = new URL(link.href, location.href);
+    const localizeArticleLink = (link, baseUrl = location.href) => {
+      const href = link.getAttribute('href');
+      if (href.startsWith('#') && singlePageAnchorIds.has(decodeURIComponent(href.slice(1)))) return;
+      const target = new URL(href, baseUrl);
       const path = pathKey(target.href);
       if (!pageTargets.has(path)) return;
       const localId = target.hash
@@ -1419,7 +1422,8 @@ function _fidello_single_page_script()
         : pageTargets.get(path);
       link.href = `#${localId}`;
     };
-    sections.forEach(item => item.section.querySelectorAll('a[href]').forEach(localizeArticleLink));
+    sections.forEach(item => item.section.querySelectorAll('a[href]').forEach(link =>
+      localizeArticleLink(link, item.url)));
     const copiedChapterIndex = introductionAndToc.findIndex(node =>
       node.nodeType === Node.ELEMENT_NODE && node.matches('h1#chapters'));
     const copiedToc = copiedChapterIndex < 0 ? null :
@@ -1437,7 +1441,8 @@ function _fidello_single_page_script()
     }
     if (typeof numberFiguresAndReferences === 'function') {
       await numberFiguresAndReferences();
-      sections.forEach(item => item.section.querySelectorAll('a[href]').forEach(localizeArticleLink));
+      sections.forEach(item => item.section.querySelectorAll('a[href]').forEach(link =>
+        localizeArticleLink(link, item.url)));
       copiedToc?.querySelectorAll('a[href]').forEach(localizeArticleLink);
     }
     if (typeof createTOC === 'function') createTOC();
