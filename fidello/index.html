@@ -354,16 +354,42 @@ gif&#40;anim, &quot;Double_pendulum.gif&quot;, fps&#61;fps&#41;</code></pre><div
 <li><a href="/fidello/04-lagrangian/e-examples/#double_pendulum">Double pendulum</a></li>
 </ol></li>
 </ol></li>
-<li><a href="/fidello/05-hamiltonian/">Hamiltonian mechanics</a></li>
+<li><a href="/fidello/05-hamiltonian/">Hamiltonian mechanics</a><ol>
+<li><a href="/fidello/05-hamiltonian/#derivation">Derivation</a></li>
+<li><a href="/fidello/05-hamiltonian/#non-conservative_forces">Non-conservative forces</a></li>
+<li><a href="/fidello/05-hamiltonian/#symplectic_integration">Symplectic integration</a></li>
+<li><a href="/fidello/05-hamiltonian/#examples">Examples</a><ol>
+<li><a href="/fidello/05-hamiltonian/#simple_pendulum">Simple pendulum</a></li>
+<li><a href="/fidello/05-hamiltonian/#dampened_single_pendulum">Dampened single pendulum</a></li>
+<li><a href="/fidello/05-hamiltonian/#projectile_motion">Projectile motion</a></li>
+</ol></li>
+</ol></li>
 <li><a href="/fidello/06-poisson-bracket/">Poisson bracket</a></li>
 <li><a href="/fidello/07-noethers-theorem/">Noether&#39;s theorem</a></li>
-<li><a href="/fidello/08-hjacobi/">Hamilton-Jacobi equation</a></li>
-<li><a href="/fidello/09-maxwell/">Electromagnetism and Maxwell&#39;s equations</a></li>
+<li><a href="/fidello/08-hjacobi/">Hamilton-Jacobi equation</a><ol>
+<li><a href="/fidello/08-hjacobi/#example_simple_pendulum">Example: simple pendulum</a></li>
+</ol></li>
+<li><a href="/fidello/09-maxwell/">Electromagnetism and Maxwell&#39;s equations</a><ol>
+<li><a href="/fidello/09-maxwell/#differential_form">Differential form</a></li>
+<li><a href="/fidello/09-maxwell/#integral_form">Integral form</a></li>
+<li><a href="/fidello/09-maxwell/#tensor_form">Tensor form</a></li>
+<li><a href="/fidello/09-maxwell/#electromagnetic_waves">Electromagnetic waves</a></li>
+</ol></li>
 <li><a href="/fidello/10-connect/">Connections</a></li>
-<li><a href="/fidello/11-sr/">Special relativity</a></li>
+<li><a href="/fidello/11-sr/">Special relativity</a><ol>
+<li><a href="/fidello/11-sr/#classical_limit_of_kinetic_energy">Classical limit of kinetic energy</a></li>
+</ol></li>
 <li><a href="/fidello/12-gr/">General relativity</a></li>
-<li><a href="/fidello/13-qm/">Quantum mechanics</a></li>
-<li><a href="/fidello/14-qft/">Quantum field theory</a></li>
+<li><a href="/fidello/13-qm/">Quantum mechanics</a><ol>
+<li><a href="/fidello/13-qm/#operator_formalism">Operator formalism</a><ol>
+<li><a href="/fidello/13-qm/#example_simple_harmonic_oscillator_in_1d">Example: simple harmonic oscillator in 1D</a></li>
+<li><a href="/fidello/13-qm/#example_linear_potential_on_semi-infinite_domain">Example: linear potential on semi-infinite domain</a></li>
+</ol></li>
+<li><a href="/fidello/13-qm/#path-integral_formulation">Path-integral formulation</a></li>
+</ol></li>
+<li><a href="/fidello/14-qft/">Quantum field theory</a><ol>
+<li><a href="/fidello/14-qft/#lagrangian_field_theory">Lagrangian field theory</a></li>
+</ol></li>
 </ol>
 <p class="fidello-single-page-action"><a class="button" href="/fidello/?single-page=1">View Fidello as a single webpage</a></p><script>
 (() => {
@@ -453,7 +479,8 @@ gif&#40;anim, &quot;Double_pendulum.gif&quot;, fps&#61;fps&#41;</code></pre><div
               (text.startsWith('←') && text.includes('|') && text.includes('→'))) paragraph.remove();
         });
         if (node.matches('h1,h2,h3,h4,h5,h6')) {
-          const level = Math.min(6, Number(node.tagName.slice(1)) + page.depth - 1);
+          const level = Math.min(6, Math.max(page.depth + 1,
+            Number(node.tagName.slice(1)) + page.depth - 1));
           const replacement = document.createElement('h' + level);
           replacement.innerHTML = node.innerHTML;
           [...node.attributes].forEach(attr => replacement.setAttribute(attr.name, attr.value));
