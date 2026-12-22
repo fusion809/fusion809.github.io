@@ -1293,7 +1293,11 @@ function _fidello_single_page_script()
   const rootPageFoot = rootContent.querySelector('.page-foot')?.cloneNode(true);
   const pathKey = value => new URL(value, location.href).pathname
     .replace(/index\.html$/, '').replace(/\/?$/, '/');
-  const targetKey = (path, hash) => `${pathKey(path)}#${decodeURIComponent(hash.replace(/^#/, ''))}`;
+  const decodeHash = value => {
+    try { return decodeURIComponent(value); }
+    catch (_) { return value; }
+  };
+  const targetKey = (path, hash) => `${pathKey(path)}#${decodeHash(hash.replace(/^#/, ''))}`;
   const introductionAndToc = [];
   for (const node of rootContent.children) {
     introductionAndToc.push(node.cloneNode(true));
@@ -1393,7 +1397,7 @@ function _fidello_single_page_script()
     section.querySelectorAll('a[href]').forEach(link => {
       const target = new URL(link.getAttribute('href'), page.url);
       if (pathKey(target.href) !== page.path || !target.hash) return;
-      const localId = anchors.get(decodeURIComponent(target.hash.slice(1)));
+      const localId = anchors.get(decodeHash(target.hash.slice(1)));
       if (localId) link.href = `#${localId}`;
     });
     return {section, path: page.path, url: page.url, sectionId: page.sectionId, anchors};
@@ -1413,7 +1417,7 @@ function _fidello_single_page_script()
     }));
     const localizeArticleLink = (link, baseUrl = location.href) => {
       const href = link.getAttribute('href');
-      if (href.startsWith('#') && singlePageAnchorIds.has(decodeURIComponent(href.slice(1)))) return;
+      if (href.startsWith('#') && singlePageAnchorIds.has(decodeHash(href.slice(1)))) return;
       const target = new URL(href, baseUrl);
       const path = pathKey(target.href);
       if (!pageTargets.has(path)) return;
@@ -1429,7 +1433,7 @@ function _fidello_single_page_script()
     const copiedToc = copiedChapterIndex < 0 ? null :
       introductionAndToc.slice(copiedChapterIndex + 1).find(node =>
         node.nodeType === Node.ELEMENT_NODE && node.matches('ol'));
-    copiedToc?.querySelectorAll('a[href]').forEach(localizeArticleLink);
+    copiedToc?.querySelectorAll('a[href]').forEach(link => localizeArticleLink(link));
     rootContent.replaceChildren(
       ...introductionAndToc,
       ...sections.map(item => item.section),
@@ -1443,7 +1447,7 @@ function _fidello_single_page_script()
       await numberFiguresAndReferences();
       sections.forEach(item => item.section.querySelectorAll('a[href]').forEach(link =>
         localizeArticleLink(link, item.url)));
-      copiedToc?.querySelectorAll('a[href]').forEach(localizeArticleLink);
+      copiedToc?.querySelectorAll('a[href]').forEach(link => localizeArticleLink(link));
     }
     if (typeof createTOC === 'function') createTOC();
     if (typeof setupFigurePreviews === 'function') setupFigurePreviews();
