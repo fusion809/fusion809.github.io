@@ -189,9 +189,10 @@ async function numberFiguresAndReferences() {
         if (!response.ok) return;
         const numbers = await response.json();
         window.__fidelloVisualNumbers = numbers;
+        const visualLabel = id => id.replace(/^fidello-single-section-\d+-/, "");
         updateFidelloChapterNavigation(numbers.chapters || []);
         document.querySelectorAll("figure[id]").forEach(fig => {
-            const number = numbers.figures[fig.id];
+            const number = numbers.figures[visualLabel(fig.id)];
             if (number === undefined) return;
             fig.dataset.figureNumber = String(number);
             const caption = fig.querySelector("figcaption");
@@ -203,7 +204,7 @@ async function numberFiguresAndReferences() {
         });
         document.querySelectorAll("a.figref, a.figref-full").forEach(link => {
             const target = new URL(link.href, window.location.href);
-            const id = decodeURIComponent(target.hash.slice(1));
+            const id = visualLabel(decodeURIComponent(target.hash.slice(1)));
             const number = numbers.figures[id];
             if (!id || number === undefined) return;
             link.textContent = link.classList.contains("figref-full") ? `Figure ${number}` : String(number);
