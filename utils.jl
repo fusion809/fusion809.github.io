@@ -1133,6 +1133,7 @@ function hfun_fidello_chapters()
         write(items, "<li><a href=\"$(html_escape(url))\">$(_fidello_title_html(title))</a>")
         if isdir(joinpath(Franklin.path(:folder), "fidello", entry))
             tree = _fidello_section_tree("fidello/$(entry)")
+            isempty(tree) && (tree = _fidello_heading_tree("fidello/$(entry)"))
             isempty(tree) || write(items, tree)
         end
         write(items, "</li>\n")
@@ -1367,7 +1368,8 @@ function _fidello_single_page_script()
               (text.startsWith('←') && text.includes('|') && text.includes('→'))) paragraph.remove();
         });
         if (node.matches('h1,h2,h3,h4,h5,h6')) {
-          const level = Math.min(6, Number(node.tagName.slice(1)) + page.depth - 1);
+          const level = Math.min(6, Math.max(page.depth + 1,
+            Number(node.tagName.slice(1)) + page.depth - 1));
           const replacement = document.createElement('h' + level);
           replacement.innerHTML = node.innerHTML;
           [...node.attributes].forEach(attr => replacement.setAttribute(attr.name, attr.value));
