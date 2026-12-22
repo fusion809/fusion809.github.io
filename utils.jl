@@ -1034,6 +1034,7 @@ end
 
 function _fidello_title_html(text::AbstractString)
     math_delimited = replace(text, r"\$([^$]+)\$" => s"\\(\1\\)")
+    math_delimited = replace(math_delimited, r"\\boldsymbol\{([^{}]+)\}" => s"\1")
     escaped = html_escape_math_title(math_delimited)
     escaped = replace(escaped, r"\\eqref\{([^}]+)\}" => matched -> begin
         label = match(r"\\eqref\{([^}]+)\}", matched).captures[1]

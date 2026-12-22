@@ -1,6 +1,4 @@
-@def hassim=false;
-@def title="Double pendulum — Lagrangian mechanics — Fidello"
-@def mintoclevel=1
+## Double pendulum
 \figure{doublependiag}{right}{600px}{/fidello/svg/Double%20pendulum.svg}{Double pendulum diagram.}
 I thought it would be instructive for me to show you how to derive the equations of motion for the simplest sort of double pendulum. One where there is no air resistance, no friction, and the rods are both massless. Then the coordinates of the first bob are:
 \begin{align*}
