@@ -5,7 +5,7 @@ There is also a tensor formulation of Maxwell's equations \cite{likharev_9_2021}
 \end{align*}
 \cite{likharev_9_2021}{palmer_s8_2010}{25}. Where $\phi$ is the electric (scalar) potential, $c$ is the speed of light in a vacuum, and $\mathbf{A}$ is the magnetic vector potential. It is related to the magnetic field vector through the equation $\nabla \times \mathbf{A} = \mathbf{B}$ \cite{feynman_ch_1964}. The electromagnetic field strength tensor can be denoted as:
 \begin{align*}
-F^{\alpha\beta} &= \partial^{\alpha}A^{\beta} - \partial^{\alpha}A^{\beta}
+F^{\alpha\beta} &= \partial^{\alpha}A^{\beta} - \partial^{\beta}A^{\alpha}
 \end{align*}
 \cite{palmer_s8_2010}{25}. If we define what is known as the Levi-Civita symbol (note that we did not call it a tensor as technically speaking it does not satisfy the covariance/contravariance properties of tensors \cite{palmer_s8_2010}{26}{carroll_lecture_1997}{51}):
 \begin{align*}
