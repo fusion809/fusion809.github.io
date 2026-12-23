@@ -33,6 +33,13 @@ We can differentiate a function using this limit definition (which is called dif
 \dfrac{d}{dx} (\dfrac{u}{v}) &= \dfrac{u'v-uv'}{v^2} \label{quotdiff}\\
 \dfrac{d}{dx} f(u) &= \dfrac{df}{du} \dfrac{du}{dx}. \label{chaindiff}
 \end{align}
-Where $c$ is a constant, $u$ and $v$ are functions of $x$ and $f(u)$ is a function of $u$. Equation \eqref{powerrulediff} is known as the power rule of differentiation. Equation \eqref{proddiff} is known as the product rule of differentiation. Equation \eqref{quotdiff} is known as the quotient rule of differentiation. Equation \eqref{chaindiff} is known as the chain rule of differentiation. 
+Where $c$ is a constant, $u$ and $v$ are functions of $x$ and $f(u)$ is a function of $u$. Equation \eqref{powerrulediff} is known as the power rule of differentiation. Equation \eqref{proddiff} is known as the product rule of differentiation. Equation \eqref{quotdiff} is known as the quotient rule of differentiation. Equation \eqref{chaindiff} is known as the chain rule of differentiation. $\sec{x}$ is the secant function &mdash; it is equal to the reciprocal of the cosine function. In other words:
+\begin{align*}
+\sec{x} &= \dfrac{1}{\cos{x}}.
+\end{align*}
+As for $\sec^2{x}$, it is the square of the secant function. So
+\begin{align*}
+\sec^2{x} &= \left(\dfrac{1}{\cos{x}}\right)^2.
+\end{align*}
 
 As the derivative is the rate of change of our function, the points where it equals zero correspond to the turning points of our original function. For instance, consider the parabola $y=x^2$. At $x=0$, the function has a turning point as it reaches its minimum. If we differentiate $x^2$, we get $2x$ and we see that $x=0$ makes this derivative equal zero. We can determine the nature of turning points &mdash; whether they are maximums or minimums &mdash; by differentiating again to get the second derivative. For our parabola function, we get $y''=2$. Since this is positive at $x=0$, we have a minimum. If the second derivative was negative at $x=0$, we would have a maximum at $x=0$. 
