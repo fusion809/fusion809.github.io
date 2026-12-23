@@ -836,7 +836,45 @@ function renderFidelloSinglePageReferences(root) {
         link.innerHTML = marker.innerHTML;
         marker.replaceWith(link);
     });
-    root.querySelectorAll("span[data-bib-consume]").forEach(marker => marker.remove());
+    root.querySelectorAll("span[data-bib-consume]").forEach(marker => {
+        let remaining = Number.parseInt(marker.dataset.bibConsume || "0", 10);
+        let node = marker.nextSibling;
+        marker.remove();
+        while (node && node.nodeType === Node.ELEMENT_NODE && node.tagName === "SCRIPT" &&
+               node.textContent.includes("__bibReferenceListInstalled")) {
+            node = node.nextSibling;
+        }
+        let inGroup = false;
+        while (node && remaining > 0) {
+            const next = node.nextSibling;
+            if (node.nodeType === Node.TEXT_NODE) {
+                const text = node.textContent;
+                let index = 0;
+                let output = "";
+                while (index < text.length && remaining > 0) {
+                    const character = text[index];
+                    if (!inGroup) {
+                        if (character === "{") inGroup = true;
+                        else if (!/\s/.test(character)) {
+                            output += text.slice(index);
+                            break;
+                        }
+                    } else if (character === "}") {
+                        inGroup = false;
+                        remaining--;
+                    }
+                    index++;
+                }
+                if (remaining === 0 && index < text.length) output += text.slice(index);
+                node.textContent = output;
+            } else if (inGroup) {
+                node.remove();
+            } else {
+                break;
+            }
+            node = next;
+        }
+    });
     root.querySelectorAll(".reference-list li[id]").forEach(item => {
         entries.set(item.id, item.innerHTML);
     });

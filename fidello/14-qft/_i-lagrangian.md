@@ -55,7 +55,7 @@ E^2 &= p^2c^2 + m^2c^4.
 -\hbar^2 \dfrac{\partial^2}{\partial t^2} \phi &= -\hbar^2 \nabla^2 c^2\phi + m^2c^4 \phi \\
 0 &= \hbar^2 \left(\dfrac{\partial^2}{\partial t^2}-c^2\nabla^2\right)\phi + m^2c^4 \phi.
 \end{align*}
-Dividing $c^2 \hbar^2$ and switching sides:
+Dividing by $c^2 \hbar^2$ and switching sides:
 \begin{align*}
 \left(\dfrac{1}{c^2} \dfrac{\partial^2}{\partial t^2}-\nabla^2\right) \phi + \dfrac{m^2c^2}{\hbar^2} \phi &=0 \\
 \Box \phi + \dfrac{m^2 c^2}{\hbar^2} \phi &= 0.

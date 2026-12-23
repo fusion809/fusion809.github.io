@@ -16,25 +16,7 @@ G_{\mu\nu} + \Lambda g_{\mu\nu} &= \dfrac{8\pi G}{c^4} T_{\mu\nu}.
 \end{align*}
 Where $\Lambda$ is the cosmological constant, $G_{\mu\nu}$ is the Einstein tensor which describes spacetime curvature and $T_{\mu\nu}$ is the stress-energy tensor which describes the distribution of mass-energy. This equation relates the curvature of spacetime to the distribution of mass-energy. When you fill in the definition of each of these tensors you end up getting a series of coupled, nonlinear, partial differential equations for the components of the metric tensor. 
 
-These equations are notoriously difficult to solve. Einstein originally thought that, aside from trivial solutions such as the Minkowski metric (which is the metric tensor in empty spacetime in Cartesian coordinates), no exact solution would ever be obtained to his equations. Later in the same year that Einstein published his theory of general relativity, Karl Schwarzchild came up with an exact solution to the field equations for a spherical, non-rotating and non-charged mass. This solution became known as the Schwarzchild metric. That metric is:
-\begin{align*}
-ds^2 &= \left(1-\dfrac{r_s}{r}\right)c^2 dt^2 - \left(1-\dfrac{r_s}{r}\right)^{-1} dr^2 - r^2 d\theta^2 - r^2 \sin^2{\theta} d\phi^2
-\end{align*}
-\cite{halstead_2_2021}. Where $r_s$ is the Schwarzchild radius and is defined as:
-\begin{align*}
-r_s &= \dfrac{2GM}{c^2}.
-\end{align*}
-It is essentially the radius of the event horizon of a black hole of the object's mass. The metric can also be written in tensor form as:
-\begin{align*}
-(g_{\mu\nu}) = 
-\begin{pmatrix}
-1-\dfrac{r_s}{r} & 0 & 0 & 0 \\
-0 & -\left(1-\dfrac{r_s}{r}\right)^{-1} & 0 & 0 \\
-0 & 0 & -r^2 & 0 \\
-0 & 0 & 0 & -r^2 \sin^2{\theta}
-\end{pmatrix}
-\end{align*}
-\cite{halstead_2_2021}.
+These equations are notoriously difficult to solve. Einstein originally thought that, aside from trivial solutions such as the Minkowski metric (which is the metric tensor in empty spacetime in Cartesian coordinates), no exact solution would ever be obtained to his equations. Later in the same year that Einstein published his theory of general relativity, Karl Schwarzchild came up with an exact solution to the field equations for a spherical, non-rotating and non-charged mass. This solution became known as the Schwarzchild metric.
 
 Another application of action in general relativity is that it can be used to calculate the path an object will take in curved spacetime. As the path the object follows will be the path that maximizes its proper time. The action for this calculation is:
 
@@ -57,6 +39,27 @@ Where $\Gamma^{\mu}_{\rho \sigma}$ are called the Christoffel symbols of the sec
 \begin{align}
 \Gamma^{\mu}_{\rho \sigma} &= \Gamma^{\mu}_{\sigma\rho}.
 \end{align}
+
+# Schwarzschild metric
+The Schwarzschild metric is:
+\begin{align*}
+ds^2 &= \left(1-\dfrac{r_s}{r}\right)c^2 dt^2 - \left(1-\dfrac{r_s}{r}\right)^{-1} dr^2 - r^2 d\theta^2 - r^2 \sin^2{\theta} d\phi^2
+\end{align*}
+\cite{halstead_2_2021}. Where $r_s$ is the Schwarzchild radius and is defined as:
+\begin{align*}
+r_s &= \dfrac{2GM}{c^2}.
+\end{align*}
+It is essentially the radius of the event horizon of a black hole of the object's mass. The metric can also be written in tensor form as:
+\begin{align*}
+(g_{\mu\nu}) = 
+\begin{pmatrix}
+1-\dfrac{r_s}{r} & 0 & 0 & 0 \\
+0 & -\left(1-\dfrac{r_s}{r}\right)^{-1} & 0 & 0 \\
+0 & 0 & -r^2 & 0 \\
+0 & 0 & 0 & -r^2 \sin^2{\theta}
+\end{pmatrix}
+\end{align*}
+\cite{halstead_2_2021}.
 
 The non-zero Christoffel symbols for the Schwarzchild metric are:
 \begin{align*}

@@ -2685,10 +2685,8 @@ Core.eval(Franklin, quote
     end
 end)
 
-# Avoid OS E2BIG ("argument list too long") when prerendering large pages such as
-# fidello/index.md by writing the generated JS script to a temporary file instead
-# of passing it inline via `node -e "..."`, and match foot_katex.html's
-# `throwOnError: false` so a single equation quirk doesn't abort prerendering.
+# Keep Franklin's built-in live reload, but don't open another browser tab
+# whenever serve() starts.
 if !isdefined(Franklin.LiveServer, :_fidello_reload_pending)
     Core.eval(Franklin.LiveServer, quote
         const _fidello_reload_pending = Dict{String,Float64}()
@@ -2704,7 +2702,7 @@ Core.eval(Franklin.LiveServer, quote
                 sleep(0.25)
                 ready = String[]
                 lock(_fidello_reload_lock) do
-                    if !isempty(_fidello_reload_pending) && time() - _fidello_reload_last_event[] >= 10.0
+                    if !isempty(_fidello_reload_pending) && time() - _fidello_reload_last_event[] >= 1.5
                         append!(ready, keys(_fidello_reload_pending))
                         empty!(_fidello_reload_pending)
                     end
@@ -2751,25 +2749,15 @@ Core.eval(Franklin.LiveServer, quote
 
 end)
 
-# Keep Franklin's file watcher rebuilding output, but do not let generated
-# files trigger browser refreshes while Fidello's cross-reference pass writes
-# several related pages.
-Core.eval(Franklin.LiveServer, quote
-    function update_and_close_viewers!(viewers::Vector{HTTP.WebSockets.WebSocket})::Nothing
-        return nothing
-    end
-    function file_changed_callback(path::AbstractString)::Nothing
-        return nothing
-    end
-end)
-
 # Franklin calls LiveServer.serve with keyword arguments and relies on the
-# no-positional-argument overload. Route that call through the positional
-# overload with its browser reload script disabled.
+# no-positional-argument overload. Keep the normal reload script enabled and
+# leave browser launching disabled.
 Core.eval(Franklin.LiveServer, quote
-    function serve(; kwargs...)
+    function serve(; launch_browser=false, inject_browser_reload_script=true, kwargs...)
         return serve(SimpleWatcher(file_changed_callback);
-                     inject_browser_reload_script=false, kwargs...)
+                     launch_browser=launch_browser,
+                     inject_browser_reload_script=inject_browser_reload_script,
+                     kwargs...)
     end
 end)
 
