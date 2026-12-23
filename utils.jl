@@ -131,7 +131,18 @@ function bib_apa_entry(key, entry)
     doi_id = replace(doi, r"^https?://(dx\.)?doi\.org/" => "")
     doi_url = isempty(doi_id) ? "" : "https://doi.org/" * doi_id
     doi_part = isempty(doi_url) ? "" : " doi: <a href=\"$(html_escape(doi_url))\">$(html_escape(doi_id))</a>."
-    return strip("$(html_escape(authors)) ($(html_escape(year))). $(linked_title(title, get(entry, "url", ""))). $(journalpart)$(doi_part)")
+    pmid = strip(get(entry, "pmid", ""))
+    pmid_id = replace(pmid, r"^https?://pubmed\.ncbi\.nlm\.nih\.gov/([^/]+)/?.*$" => s"\1")
+    pmid_url = isempty(pmid_id) ? "" : (startswith(lowercase(pmid), "http") ? pmid : "https://pubmed.ncbi.nlm.nih.gov/$(pmid_id)/")
+    pmid_part = isempty(pmid_id) ? "" : " PMID <a href=\"$(html_escape(pmid_url))\">$(html_escape(pmid_id))</a>."
+    pmc = strip(get(entry, "pmc", get(entry, "pmcid", "")))
+    pmc_id = replace(pmc, r"^https?://[^/]+/(?:articles/)?(PMC\d+)/?.*$"i => s"\1")
+    if !isempty(pmc_id) && !startswith(uppercase(pmc_id), "PMC")
+      pmc_id = "PMC" * pmc_id
+    end
+    pmc_url = isempty(pmc_id) ? "" : (startswith(lowercase(pmc), "http") ? pmc : "https://pmc.ncbi.nlm.nih.gov/articles/$(pmc_id)/")
+    pmc_part = isempty(pmc_id) ? "" : " PMC <a href=\"$(html_escape(pmc_url))\">$(html_escape(pmc_id))</a>."
+    return strip("$(html_escape(authors)) ($(html_escape(year))). $(linked_title(title, get(entry, "url", ""))). $(journalpart)$(doi_part)$(pmid_part)$(pmc_part)")
   elseif kind in ("book", "misc")
     publisher = get(entry, "publisher", "")
     isbn = kind == "book" ? strip(get(entry, "isbn", "")) : ""
@@ -245,6 +256,11 @@ function bib_citation(com, _)
   root = isnothing(Franklin.locvar("ref")) ? inherited_dir : page_dir
   path = normpath(joinpath(root, string(bibfile)))
   isfile(path) || throw(ArgumentError("BibTeX file not found: $path"))
+  cur_p = get(Franklin.FD_ENV, :CUR_PATH, "")
+  if !isempty(cur_p)
+    bib_rpath = replace(relpath(path, Franklin.path(:folder)), "\\" => "/")
+    Franklin.register_md_dependency(cur_p, bib_rpath)
+  end
   entries = bibtex_entries(read(path, String))
 
   # Parse pipe-separated groups from \cite{src1}{50}{src2}{5}, as well as
@@ -1167,16 +1183,20 @@ end
 function _fidello_heading_tree(rel_dir::AbstractString)
     index_path = joinpath(Franklin.path(:folder), rel_dir, "index.md")
     isfile(index_path) || return ""
-    source = read(index_path, String)
-    included = String[]
-    for m in eachmatch(r"\\includemd\{([^}]+)\}", source)
-        path = strip(m.captures[1])
-        push!(included, isabspath(path) ? path : joinpath(Franklin.path(:folder), path))
-    end
     nodes = Tuple{Int,String,String}[]
-    for path in included
-        isfile(path) || continue
+    function collect_headings(path::AbstractString, seen::Set{String}=Set{String}())
+        normalized_path = normpath(path)
+        normalized_path in seen && return
+        push!(seen, normalized_path)
+        isfile(normalized_path) || return
         for line in eachline(path)
+            include_match = match(r"\\includemd\{([^}]+)\}", line)
+            if !isnothing(include_match)
+                included_path = strip(include_match.captures[1])
+                full_included_path = isabspath(included_path) ? included_path : joinpath(Franklin.path(:folder), included_path)
+                collect_headings(full_included_path, seen)
+                continue
+            end
             m = match(r"^(#{1,6})\s+(.+?)\s*#*\s*$", line)
             isnothing(m) && continue
             title = replace(strip(m.captures[2]), r"\s+#+\s*$" => "")
@@ -1190,6 +1210,7 @@ function _fidello_heading_tree(rel_dir::AbstractString)
             push!(nodes, (level, title, Franklin.refstring(anchor_title)))
         end
     end
+    collect_headings(index_path)
     isempty(nodes) && return ""
     roots = Any[]
     stack = Tuple{Int,Any}[]
