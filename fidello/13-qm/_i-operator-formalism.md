@@ -71,7 +71,7 @@ H''(\xi) e^{-\frac{\xi^2}{2}} - \xi H'(\xi)e^{-\frac{\xi^2}{2}} - H'(\xi) \xi e^
 \end{align*}
 Mutliplying by $e^{\frac{\xi^2}{2}}$:
 \begin{align*}
-H''(\xi) - \xi H'(\xi) - H'(\xi) \xi - H(\xi) + \xi^2 H(\xi)  - (\xi^2-\lambda)H(\xi) &= 0.
+H''(\xi) - \xi H'(\xi) - H'(\xi) \xi - H(\xi) + \xi^2 H(\xi)  - (\xi^2-\lambda)H(\xi) &= 0.\\
 H''(\xi) - 2\xi H'(\xi) + (\lambda-1)H(\xi) &= 0.
 \end{align*}
 Interestingly, this is the physicists' form of the Hermite differential equation, where $\lambda - 1 = 2n$ for $n \in \mathbb{N}$. Hence $\lambda_n = 2n+1$ and $H(\xi)$ is $C_{2,n} H_n(\xi)$ ($C_{2,n}$ is just a constant). Hence:
