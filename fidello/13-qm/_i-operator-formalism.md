@@ -64,7 +64,7 @@ Would $X=e^{-\frac{\xi^2}{2}}$ well approximate this?
 -e^{-\frac{\xi^2}{2}} + \xi^2 e^{-\frac{\xi^2}{2}} - \xi^2 e^{-\frac{\xi^2}{2}} &= 0 \\
 -e^{-\frac{\xi^2}{2}} &= 0.
 \end{align*}
-Well, if $\xi$ is large, the left-hand side is well approximated by zero. To account for $X(\xi)$'s behaviour for smaller $\xi$, let us suppose that $X(\xi)=H(\xi)e^{-\frac{\xi^2}{2}}$ where $H(\xi)$ is a function intend to solve for. Then our ODE for $X$ becomes:
+Well, if $\xi$ is large, the left-hand side is well approximated by zero. To account for $X(\xi)$'s behaviour for smaller $\xi$, let us suppose that $X(\xi)=H(\xi)e^{-\frac{\xi^2}{2}}$ where $H(\xi)$ is a function we intend to solve for. Then our ODE for $X$ becomes:
 \begin{align*}
 \dfrac{d}{d\xi} \left(H'(\xi)e^{-\frac{\xi^2}{2}}-H(\xi)\xi e^{-\frac{\xi^2}{2}}\right) - (\xi^2-\lambda)H(\xi)e^{-\frac{\xi^2}{2}} &= 0 \\
 H''(\xi) e^{-\frac{\xi^2}{2}} - \xi H'(\xi)e^{-\frac{\xi^2}{2}} - H'(\xi) \xi e^{-\frac{\xi^2}{2}} - H(\xi)e^{-\frac{\xi^2}{2}} + \xi^2 H(\xi)e^{-\frac{\xi^2}{2}} - (\xi^2-\lambda)H(\xi)e^{-\frac{\xi^2}{2}} &= 0.
