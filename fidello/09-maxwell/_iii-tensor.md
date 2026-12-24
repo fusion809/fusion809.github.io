@@ -24,4 +24,11 @@ G^{\alpha\beta} &= \dfrac{1}{2} \epsilon^{\alpha \beta \lambda \omega} F_{\lambd
 \partial_{\alpha} F^{\alpha\beta} &= \mu j^{\beta} \label{inhomtens}\\
 \partial_{\alpha} G^{\alpha\beta} &= 0 \label{homtens}
 \end{align}
-\cite{likharev_9_2021}. Where $(j^{\beta})=(\rho c, \mathbf{j})$ \cite{likharev_9_2021}. Equation \eqref{inhomtens} is the tensor formulation of the inhomogeneous Maxwell's equations (Equations \eqref{divE} and \eqref{curlB}), while equation \eqref{homtens} is the tensor formulation of the homogeneous Maxwell's equations (Equations \eqref{curlE} and \eqref{divB}). One major advantage of formulating them with tensors is that they are Lorentz invariant, which means they stay the same for all observers in inertial reference frames.  
+\cite{likharev_9_2021}. Where $(j^{\beta})=(\rho c, \mathbf{j})$ \cite{likharev_9_2021}. Equation \eqref{inhomtens} is the tensor formulation of the inhomogeneous Maxwell's equations (Equations \eqref{divE} and \eqref{curlB}), while equation \eqref{homtens} is the tensor formulation of the homogeneous Maxwell's equations (Equations \eqref{curlE} and \eqref{divB}). One major advantage of formulating them with tensors is that they are Lorentz invariant, which means they stay the same for all observers in inertial reference frames. 
+
+I should clarify these equations are Maxwell's equations in flat spacetime. In curved spacetime, we replace partial derivatives with covariant derivatives \cite{chen_introduction_2026}{274}. Hence they become:
+\begin{align}
+\nabla_{\alpha} F^{\alpha\beta} &= \mu j^{\beta} \label{inhomctens}\\
+\nabla_{\alpha} G^{\alpha\beta} &= 0 \label{homctens}
+\end{align}
+\cite{chen_introduction_2026}{275}.

@@ -10,3 +10,5 @@ As previously said, tensors generalize matrices to higher dimensions. Scalars ar
 \includemd{fidello/02-prereq/l-tensor/i2-calc.md}
 \includemd{fidello/02-prereq/l-tensor/ii-einstein.md}
 \includemd{fidello/02-prereq/l-tensor/iii-pos.md}
+\includemd{fidello/02-prereq/l-tensor/iv-christoffel.md}
+\includemd{fidello/02-prereq/l-tensor/v-deriv.md}

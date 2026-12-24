@@ -30,14 +30,5 @@ The geodesic equations are:
 \begin{align}
 \dfrac{d^2 x^{\mu}}{d\lambda^2} + \Gamma^{\mu}_{\rho \sigma} \dfrac{dx^{\rho}}{d\lambda}\dfrac{dx^{\sigma}}{d\lambda} &=0.
 \end{align}
-Where $\Gamma^{\mu}_{\rho \sigma}$ are called the Christoffel symbols of the second kind \cite{kay_schaums_1988}{70}. They are defined in terms of the metric tensor as:
-
-\begin{align}
-\Gamma^{\mu}_{\rho \sigma} &= \dfrac{1}{2} g^{\mu \nu}\left(\partial_{\nu} g_{\rho \sigma} + \partial_{\rho} g_{\nu \sigma} - \partial_{\sigma} g_{\nu \rho}\right)\label{christdef}
-\end{align}
-\cite{kay_schaums_1988}{68, 70}. Hence:
-\begin{align}
-\Gamma^{\mu}_{\rho \sigma} &= \Gamma^{\mu}_{\sigma\rho}.
-\end{align}
 
 \includemd{fidello/12-gr/_i-schwarzschild.md}
