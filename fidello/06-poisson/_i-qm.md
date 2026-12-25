@@ -9,6 +9,7 @@ Interestingly, if in classical mechanics we have two quantities $A$ and $B$ that
 \end{align*}
 \cite{lancaster_quantum_2014}{52}. Here we used $\langle ... \rangle$ to denote the expectation variable of an operator. In quantum mechanics, the expectation value of an operator is calculated using the wave function $\psi$ as:
 \begin{align*}
-\langle A \rangle &= \int_{\mathbb{R}^3} \psi^{*}(\mathbf{x}) \hat{A} \psi(\mathbf{x}) d^3 x.
+\langle A \rangle &= \langle \psi | \hat{A} | \psi \rangle \\
+&= \int_{\mathbb{R}^3} \psi^{*}(\mathbf{x}) \hat{A} \psi(\mathbf{x}) d^3 x.
 \end{align*}
 Where $\psi^{*}$ is the complex conjugate of $\psi$ and the integral is taken over all space.
