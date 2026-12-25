@@ -1147,9 +1147,14 @@ function hfun_fidello_chapters()
     items = IOBuffer()
     for (_, entry, title, url) in chapters
         write(items, "<li><a href=\"$(html_escape(url))\">$(_fidello_title_html(title))</a>")
-        if isdir(joinpath(Franklin.path(:folder), "fidello", entry))
+        chapter_path = joinpath(Franklin.path(:folder), "fidello", entry)
+        if isdir(chapter_path)
             tree = _fidello_section_tree("fidello/$(entry)")
             isempty(tree) && (tree = _fidello_heading_tree("fidello/$(entry)"))
+            isempty(tree) || write(items, tree)
+        elseif endswith(entry, ".md")
+            chapter_slug = first(splitext(entry))
+            tree = _fidello_heading_tree("fidello/$(chapter_slug)", chapter_path)
             isempty(tree) || write(items, tree)
         end
         write(items, "</li>\n")
@@ -1160,21 +1165,27 @@ end
 function _fidello_section_tree(rel_dir::AbstractString)
     base = joinpath(Franklin.path(:folder), rel_dir)
     isdir(base) || return ""
-    nodes = Tuple{String,String,String,String}[]
+    nodes = Tuple{String,String,String,String,String}[]
     for entry in sort(readdir(base))
         full = joinpath(base, entry)
         m = match(r"^([a-z]+)-(.+)$", entry)
         if !isnothing(m) && isdir(full) && isfile(joinpath(full, "index.md"))
-            push!(nodes, (entry, _fidello_extract_title(read(joinpath(full, "index.md"), String), entry), "/$(rel_dir)/$(entry)/", entry))
+            md_path = joinpath(full, "index.md")
+            push!(nodes, (entry, _fidello_extract_title(read(md_path, String), entry), "/$(rel_dir)/$(entry)/", entry, md_path))
         elseif !isnothing(m) && endswith(entry, ".md")
-            push!(nodes, (entry, _fidello_extract_title(read(full, String), entry), "/$(rel_dir)/$(first(splitext(entry)))/", ""))
+            push!(nodes, (entry, _fidello_extract_title(read(full, String), entry), "/$(rel_dir)/$(first(splitext(entry)))/", "", full))
         end
     end
     isempty(nodes) && return ""
     out = IOBuffer(); write(out, "<ol>\n")
-    for (_, title, url, child) in nodes
+    for (entry, title, url, child, md_path) in nodes
         write(out, "<li><a href=\"$(html_escape(url))\">$(_fidello_title_html(title))</a>")
-        isempty(child) || write(out, _fidello_heading_tree("$(rel_dir)/$(child)"))
+        if isempty(child)
+            section_path = "$(rel_dir)/$(first(splitext(entry)))"
+            write(out, _fidello_heading_tree(section_path, md_path))
+        else
+            write(out, _fidello_heading_tree("$(rel_dir)/$(child)"))
+        end
         write(out, "</li>\n")
     end
     write(out, "</ol>"); return String(take!(out))
@@ -1182,7 +1193,11 @@ end
 
 function _fidello_heading_tree(rel_dir::AbstractString)
     index_path = joinpath(Franklin.path(:folder), rel_dir, "index.md")
-    isfile(index_path) || return ""
+    return _fidello_heading_tree(rel_dir, index_path)
+end
+
+function _fidello_heading_tree(rel_path::AbstractString, source_path::AbstractString)
+    isfile(source_path) || return ""
     nodes = Tuple{Int,String,String}[]
     function collect_headings(path::AbstractString, seen::Set{String}=Set{String}())
         normalized_path = normpath(path)
@@ -1210,7 +1225,7 @@ function _fidello_heading_tree(rel_dir::AbstractString)
             push!(nodes, (level, title, Franklin.refstring(anchor_title)))
         end
     end
-    collect_headings(index_path)
+    collect_headings(source_path)
     isempty(nodes) && return ""
     roots = Any[]
     stack = Tuple{Int,Any}[]
@@ -1230,7 +1245,7 @@ function _fidello_heading_tree(rel_dir::AbstractString)
         out = IOBuffer()
         write(out, "<ol>\n")
         for node in items
-            href = "/$(rel_dir)/#$(node.anchor)"
+            href = "/$(rel_path)/#$(node.anchor)"
             write(out, "<li><a href=\"$(html_escape(href))\">$(_fidello_title_html(node.title))</a>")
             isempty(node.children) || write(out, render(node.children))
             write(out, "</li>\n")

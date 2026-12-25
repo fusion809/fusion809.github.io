@@ -50,8 +50,4 @@ This quality makes it unsurprising that Hamilton's equations can be rewritten as
 \dot{p}_k &= \{p_k, H\}. \label{pdotk}
 \end{align}
 
-# Connection to quantum mechanics
-In quantum mechanics, there is a similar construct called the commutator. Say, we have two operators $\hat{A}$ and $\hat{B}$, then the commutator is defined as
-\begin{align*}
-[\hat{A}, \hat{B}] &= \hat{A}\hat{B} - \hat{B}\hat{A}.
-\end{align*}
+\includemd{fidello/06-poisson/_i-qm.md}
