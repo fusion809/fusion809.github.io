@@ -266,12 +266,6 @@
     <priority>0.5</priority>
 </url>
 <url>
-    <loc>https://fusion809.github.io/fidello/06-poisson-bracket/index.html</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-</url>
-<url>
     <loc>https://fusion809.github.io/fidello/08-hjacobi/index.html</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
@@ -483,6 +477,12 @@
 </url>
 <url>
     <loc>https://fusion809.github.io/Rossler/index.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+</url>
+<url>
+    <loc>https://fusion809.github.io/fidello/06-poisson/index.html</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
