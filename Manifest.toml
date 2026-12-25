@@ -278,10 +278,10 @@ version = "1.18.8+1"
 
 [[deps.ChainRulesCore]]
 deps = ["LinearAlgebra"]
-git-tree-sha1 = "cf1bca728534acd6e1231b1e5d0886d80679003b"
+git-tree-sha1 = "553c4221f4381dab5de5eb3baf9047eed3292582"
 registries = "General"
 uuid = "d360d2e6-b24c-11e9-a2a3-2a2ae2dbcce4"
-version = "1.27.0"
+version = "1.27.1"
 weakdeps = ["SparseArrays"]
 
     [deps.ChainRulesCore.extensions]
