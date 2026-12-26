@@ -7,9 +7,9 @@ Where $\hat{L}$ is a linear differential operator. For instance, for the inhomog
 \begin{align*}
 \hat{L} &= \dfrac{d^2}{dx^2}-x.
 \end{align*}
-As then our differential equation would be:
+and if $f(x)=x$, our differential equation would be:
 \begin{align*}
-\dfrac{d^2u}{dx^2}-xu &= f(x).
+\dfrac{d^2u}{dx^2}-xu &= x.
 \end{align*}
 If we denote the Green's function solution by $G(x, y)$, then Equation \eqref{Luf} becomes:
 \begin{align}
@@ -73,3 +73,24 @@ u(x) &= \dfrac{\pi\mathrm{Ai}(x)}{\mathrm{Ai}(0)} \left[\mathrm{Bi}(0)\mathrm{Ai
 &= \dfrac{\pi\mathrm{Ai}(x)}{\mathrm{Ai}(0)} \left[\mathrm{Bi}(0)\mathrm{Ai}'(x) - \mathrm{Ai}(0)\mathrm{Bi}'(x)-\mathrm{Bi}(0)\mathrm{Ai}'(0)+\mathrm{Ai}(0)\mathrm{Bi}'(0)\right] - \dfrac{(\mathrm{Bi}(0)\mathrm{Ai}(x) - \mathrm{Ai}(0)\mathrm{Bi}(x)) \pi}{\mathrm{Ai}(0)} \mathrm{Ai}'(x) \\
 &= \dfrac{\pi}{\mathrm{Ai}(0)}(\mathrm{Ai}(0)\mathrm{Bi}(x)\mathrm{Ai}'(x)+\mathrm{Ai}(0)\mathrm{Bi}'(0)\mathrm{Ai}(x)-\mathrm{Bi}(0)\mathrm{Ai}'(0)\mathrm{Ai}(x) - \mathrm{Ai}(0)\mathrm{Bi}'(x)\mathrm{Ai}(x)).
 \end{align*}
+Next we will show this does, indeed, satisfy our original inhomogeneous Airy equation. First we will note that the second and third terms only involve $\mathrm{Ai}(x)$ and constants. Hence they satisfy the homogeneous Airy equation, $u''-xu=0$. So we only need to substitute the first and fourth terms (which together we will call $u_{1,4}(x)$) into the equation to test whether $u_{1,4}''-xu_{1,4}=x$. Rewriting $u_{1,4}$ gives:
+\begin{align*}
+u_{1,4} &= \dfrac{\pi}{\mathrm{Ai}(0)} (\mathrm{Ai}(0)\mathrm{Bi}(x)\mathrm{Ai}'(x) - \mathrm{Ai}(0)\mathrm{Bi}'(x)\mathrm{Ai}(x)) \\
+&= \pi(\mathrm{Bi}(x)\mathrm{Ai}'(x) - \mathrm{Bi}'(x)\mathrm{Ai}(x)).
+\end{align*}
+Hence $u_{1,4}'$ is:
+\begin{align*}
+u'_{1,4} &= \pi(\mathrm{Bi}'(x)\mathrm{Ai}'(x) + \mathrm{Bi}(x)\mathrm{Ai}''(x) - \mathrm{Bi}''(x)\mathrm{Ai}(x) - \mathrm{Bi}'(x)\mathrm{Ai}'(x)) \\
+&= \pi(\mathrm{Bi}(x)\mathrm{Ai}''(x) - \mathrm{Bi}''(x)\mathrm{Ai}(x)).
+\end{align*}
+By definition, $\mathrm{Ai}''(x)=x\mathrm{Ai}(x)$ and $\mathrm{Bi}''(x)=x\mathrm{Bi}(x)$. Hence:
+\begin{align*}
+u'_{1,4} &= \pi x(\mathrm{Bi}(x)\mathrm{Ai}(x) - \mathrm{Bi}(x)\mathrm{Ai}(x)) \\
+&= 0.
+\end{align*}
+Hence $u_{1,4}$ is a constant and $u''_{1,4}$ will also be zero. Interestingly, if we substitute $u_{1,4}$ into Wolfram Alpha and specify $x=0$ we get $-\dfrac{1}{\pi}$ for the bracketed expression. Hence $u_{1,4}=-1$. Hence:
+\begin{align*}
+u''_{1,4}-xu_{1,4} &= -x(-1) \\
+&= x.
+\end{align*}
+Which matches the RHS of our inhomogeneous Airy equation. 
