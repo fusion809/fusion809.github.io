@@ -76,21 +76,11 @@ u(x) &= \dfrac{\pi\mathrm{Ai}(x)}{\mathrm{Ai}(0)} \left[\mathrm{Bi}(0)\mathrm{Ai
 Next we will show this does, indeed, satisfy our original inhomogeneous Airy equation. First we will note that the second and third terms only involve $\mathrm{Ai}(x)$ and constants. Hence they satisfy the homogeneous Airy equation, $u''-xu=0$. So we only need to substitute the first and fourth terms (which together we will call $u_{1,4}(x)$) into the equation to test whether $u_{1,4}''-xu_{1,4}=x$. Rewriting $u_{1,4}$ gives:
 \begin{align*}
 u_{1,4} &= \dfrac{\pi}{\mathrm{Ai}(0)} (\mathrm{Ai}(0)\mathrm{Bi}(x)\mathrm{Ai}'(x) - \mathrm{Ai}(0)\mathrm{Bi}'(x)\mathrm{Ai}(x)) \\
-&= \pi(\mathrm{Bi}(x)\mathrm{Ai}'(x) - \mathrm{Bi}'(x)\mathrm{Ai}(x)).
+&= \pi(\mathrm{Bi}(x)\mathrm{Ai}'(x) - \mathrm{Bi}'(x)\mathrm{Ai}(x)) \\
+&= -1.
 \end{align*}
-Hence $u_{1,4}'$ is:
-\begin{align*}
-u'_{1,4} &= \pi(\mathrm{Bi}'(x)\mathrm{Ai}'(x) + \mathrm{Bi}(x)\mathrm{Ai}''(x) - \mathrm{Bi}''(x)\mathrm{Ai}(x) - \mathrm{Bi}'(x)\mathrm{Ai}'(x)) \\
-&= \pi(\mathrm{Bi}(x)\mathrm{Ai}''(x) - \mathrm{Bi}''(x)\mathrm{Ai}(x)).
-\end{align*}
-By definition, $\mathrm{Ai}''(x)=x\mathrm{Ai}(x)$ and $\mathrm{Bi}''(x)=x\mathrm{Bi}(x)$. Hence:
-\begin{align*}
-u'_{1,4} &= \pi x(\mathrm{Bi}(x)\mathrm{Ai}(x) - \mathrm{Bi}(x)\mathrm{Ai}(x)) \\
-&= 0.
-\end{align*}
-Hence $u_{1,4}$ is a constant and $u''_{1,4}$ will also be zero. Interestingly, if we substitute $u_{1,4}$ into Wolfram Alpha and specify $x=0$ we get $-\dfrac{1}{\pi}$ for the bracketed expression. Hence $u_{1,4}=-1$. Hence:
+Hence:
 \begin{align*}
 u''_{1,4}-xu_{1,4} &= -x(-1) \\
 &= x.
 \end{align*}
-Which matches the RHS of our inhomogeneous Airy equation. 
