@@ -17,6 +17,7 @@ There are several analytic, in other words exact, methods for solving differenti
 \includemd{fidello/03-de/b-analytic/_v-matrix-exponential.md}
 \includemd{fidello/03-de/b-analytic/_vi-laplace.md}
 \includemd{fidello/03-de/b-analytic/_vi1-example.md}
-\includemd{fidello/03-de/b-analytic/_vii-separation-variables.md}
-\includemd{fidello/03-de/b-analytic/_vii1-heat.md}
-\includemd{fidello/03-de/b-analytic/_vii2-wave.md}
+\includemd{fidello/03-de/b-analytic/_vii-green.md}
+\includemd{fidello/03-de/b-analytic/_viii-separation-variables.md}
+\includemd{fidello/03-de/b-analytic/_viii1-heat.md}
+\includemd{fidello/03-de/b-analytic/_viii2-wave.md}
