@@ -50,4 +50,6 @@ This quality makes it unsurprising that Hamilton's equations can be rewritten as
 \dot{p}_k &= \{p_k, H\}. \label{pdotk}
 \end{align}
 
+Interestingly, Poisson brackets also play an important role in string theory \cite{mcmahon_string_2008}{49}. String theory is an attempt at unifying general relativity and quantum field theory by, instead of treating point particles as the fundamental component of matter, considering strings as the fundamental components of matter. 
+
 \includemd{fidello/06-poisson/_i-qm.md}
