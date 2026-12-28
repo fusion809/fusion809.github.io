@@ -9,6 +9,8 @@ Do you remember from your maths class that the second derivative of a function i
 
 Equation \eqref{heat} therefore essentially says that if we are in a region where there is a really cold point surrounded by hotter points, the temperature will increase in the short-term for that colder point. Whereas the equation says that the temperature will decrease in a hotter region surrounded by colder points. If you have ever brought something hot out of the oven, or put something of room temperature into the fridge or freezer, this should make intuitive sense to you. 
 
+The heat equation was actually used by Lord Kelvin, a 19/20th century mathematical physicist, to provide an estimate for the age of the Earth. He arrived at an answer that was very far off from the modern estimate, but it is an interesting application of the equation. For further details see [this video](https://www.youtube.com/watch?v=YqpDDhUoEgc) by Abide by Reason.
+
 Code Listing \coderef{heat} solves the heat equation in 3D for a $100^{\circ}C$ sphere in a $20^{\circ}C$ room.
 
 \codelisting{heat}{Heat equation simulation code.}{./code/heat}{fidello/code/heat.jl}
