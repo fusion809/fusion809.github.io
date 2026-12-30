@@ -2452,9 +2452,16 @@ Core.eval(Franklin, quote
             source_rpath = replace(relpath(abspath(inp), path(:folder)), "\\" => "/")
             if startswith(source_rpath, "fidello/")
                 page = read(outp, String)
+                if !FD_ENV[:PRERENDER]::Bool
+                    page = replace(page, r"(\\\(.*?\\\)|\\\[.*?\\\])"s => m -> replace(m, r"<([A-Za-z])" => s"\\lt \1"))
+                end
                 helper = Base.invokelatest(getproperty, utils_module(), :apply_fidello_visual_numbers)
                 write(outp, Base.invokelatest(helper, page, path(:folder)))
                 _resolve_fidello_cross_refs_live!(path(:site))
+            elseif !FD_ENV[:PRERENDER]::Bool && isfile(outp)
+                page = read(outp, String)
+                sanitized = replace(page, r"(\\\(.*?\\\)|\\\[.*?\\\])"s => m -> replace(m, r"<([A-Za-z])" => s"\\lt \1"))
+                sanitized != page && write(outp, sanitized)
             end
         elseif case == :html
             FD_ENV[:SOURCE] = get_rpath(inp)
@@ -2549,6 +2556,9 @@ Core.eval(Franklin, quote
             isfile(full) || continue
             html = read(full, String)
             original = html
+            if !FD_ENV[:PRERENDER]::Bool
+                html = replace(html, r"(\\\(.*?\\\)|\\\[.*?\\\])"s => m -> replace(m, r"<([A-Za-z])" => s"\\lt \1"))
+            end
             html != original && write(full, html)
             for m in eachmatch(r"<a\s+id=\"([^\"]+)\"\s+class=\"anchor\"\s+data-eqnum=\"([^\"]+)\"></a>", html)
                 haskey(eq_map, m.captures[1]) || (eq_map[m.captures[1]] = (url, m.captures[2]))
@@ -2789,9 +2799,10 @@ end)
 # no-positional-argument overload. Keep the normal reload script enabled and
 # leave browser launching disabled.
 Core.eval(Franklin.LiveServer, quote
+    open_in_default_browser(::AbstractString)::Bool = false
     function serve(; launch_browser=false, inject_browser_reload_script=true, kwargs...)
         return serve(SimpleWatcher(file_changed_callback);
-                     launch_browser=launch_browser,
+                     launch_browser=false,
                      inject_browser_reload_script=inject_browser_reload_script,
                      kwargs...)
     end
