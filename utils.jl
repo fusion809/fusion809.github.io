@@ -198,9 +198,10 @@ function inherited_bib_setting(dir, name)
 end
 
 function normalize_multi_cite(s::AbstractString)
-  return replace(s, r"\\cite[ \t]*(\{[^{}\n]*\}(?:[ \t]*\{[^{}\n]*\})+)" => m -> begin
+  return replace(s, r"\\(citet?)[ \t]*(\{[^{}\n]*\}(?:[ \t]*\{[^{}\n]*\})+)" => m -> begin
+    cmd = match(r"^\\(citet?)", m).captures[1]
     args = [strip(c.captures[1]) for c in eachmatch(r"\{([^{}\n]*)\}", m)]
-    "\\cite{" * join(args, "|") * "}"
+    "\\" * cmd * "{" * join(args, "|") * "}"
   end)
 end
 
@@ -237,7 +238,7 @@ function trailing_brace_groups(ss::SubString{String})
   return groups
 end
 
-function bib_citation(com, _)
+function bib_citation(com, _; textual::Bool=false)
   raw_arg = Franklin.content(com.braces[1])
   extra_groups = !occursin("|", raw_arg) && (com.ss isa SubString{String}) ? trailing_brace_groups(com.ss) : String[]
   bibfile = Franklin.locvar("ref")
@@ -245,7 +246,7 @@ function bib_citation(com, _)
   page_dir = dirname(page_path)
   inherited_ref, inherited_dir = inherited_bib_setting(page_dir, "ref")
   isnothing(bibfile) && (bibfile = inherited_ref)
-  isnothing(bibfile) && throw(ArgumentError("\\cite requires @def ref=\"file.bib\" in this page or its directory index.md"))
+  isnothing(bibfile) && throw(ArgumentError("\\$(textual ? "citet" : "cite") requires @def ref=\"file.bib\" in this page or its directory index.md"))
   style = Franklin.locvar("style")
   if isnothing(style)
     inherited_style, _ = inherited_bib_setting(page_dir, "style")
@@ -286,7 +287,12 @@ function bib_citation(com, _)
     haskey(entries, key) || throw(ArgumentError("Citation key '$key' not found in $bibfile"))
     author, _ = bib_authors(entries[key])
     year = get(entries[key], "year", "n.d.")
-    label = "$(html_escape(author)), $(html_escape(year))" * (isempty(page) ? "" : ", p. $(html_escape(page))")
+    label = if textual
+      inner = html_escape(year) * (isempty(page) ? "" : ", p. $(html_escape(page))")
+      "$(html_escape(author)) ($(inner))"
+    else
+      "$(html_escape(author)), $(html_escape(year))" * (isempty(page) ? "" : ", p. $(html_escape(page))")
+    end
     push!(citations, "<span data-bib-key=\"$(base64encode(key))\" data-bib-entry=\"$(base64encode(bib_apa_entry(key, entries[key])))\">$(label)</span>")
   end
   consume_attr = isempty(extra_groups) ? "" : "<span data-bib-consume=\"$(length(extra_groups))\"></span>"
@@ -373,11 +379,16 @@ function bib_citation(com, _)
     else renderBibReferences();
   })();</script>
   """
-  return "(" * join(citations, "; ") * ")" * consume_attr * strip(preview_script)
+  joined = join(citations, "; ")
+  return (textual ? joined : "(" * joined * ")") * consume_attr * strip(preview_script)
 end
 
 @eval Franklin function lx_cite(com::LxCom, lxdefs)
   return getproperty(utils_module(), :bib_citation)(com, lxdefs)
+end
+
+@eval Franklin function lx_citet(com::LxCom, lxdefs)
+  return getproperty(utils_module(), :bib_citation)(com, lxdefs; textual=true)
 end
 
 function add_params_bef(params_val, params_desc, params_list, var_next, var, val, explanation)

@@ -39,9 +39,9 @@ The gradient of a function $f(z)$ is defined in the complex plane as:
 \nabla f &= \dfrac{\partial f}{\partial x} + i\dfrac{\partial f}{\partial y} \\
 &= 2\dfrac{df}{dz^{*}}
 \end{align*}
-\cite{spiegel_schaum_2009}{84}. Alternatively:
+\cite{spiegel_schaum_2009a}{84}. Alternatively:
 \begin{align*}
 \nabla^{*} f &= \dfrac{\partial f}{\partial x} - i\dfrac{\partial f}{\partial y} \\
 &= 2\dfrac{df}{dz}
 \end{align*}
-\cite{spiegel_schaum_2009}{84}.
+\cite{spiegel_schaum_2009a}{84}.

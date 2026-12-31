@@ -17,3 +17,4 @@ To understand this article, you need to be familiar with single-variable calculu
 \includemd{fidello/02-prereq/b-singvar-calc/_v1-example.md}
 \includemd{fidello/02-prereq/b-singvar-calc/_v2-substitution.md}
 \includemd{fidello/02-prereq/b-singvar-calc/_v3-parts.md}
+\includemd{fidello/02-prereq/b-singvar-calc/_vi-l-hopital.md}

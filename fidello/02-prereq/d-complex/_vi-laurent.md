@@ -1,6 +1,6 @@
 # Laurent series
 \figure{Annulus}{right}{600px}{/fidello/svg/Annulus.svg}{R is the annulus of convergence for our Laurent series.}
-There is an extension of Taylor series to the complex plane called the Laurent series \cite{spiegel_schaum_2009}{174}. In it, if $f(z)$ is analytic on the circles $C_1$ and $C_2$ and in the annulus region $R$, we can write:
+There is an extension of Taylor series to the complex plane called the Laurent series \cite{spiegel_schaum_2009a}{174}. In it, if $f(z)$ is analytic on the circles $C_1$ and $C_2$ and in the annulus region $R$, we can write:
 \begin{align}
 f(z) &= \sum_{n=-\infty}^{\infty} a_n (z-z_0)^n, \hspace{2cm} \forall R_1 < |z-z_0| < R_2
 \end{align}
@@ -11,7 +11,7 @@ a_n &= \dfrac{1}{2\pi i} \oint_{C_1} \dfrac{f(z)}{(z-z_0)^{n+1}} dz.
 $z_0$ is analogous to the $a$ in our Taylor series as it is arbitrary. Equation \eqref{cauchyintform} helps us see how the Laurent series is connected to the Taylor series as for non-negative $n$, $a_n = \dfrac{f^{(n)}(z_0)}{n!}$. As for negative $n$, $a_n=0$ if $f(z)$ is analytic in the region bound by $C_1$ as well as on $C_1$. 
 
 ## Example: find the Laurent series of $f(z)=\dfrac{e^{2z}}{(z-1)^3}$
-Hence $z_0=1$ will be most suitable. As for $R_1$ it should be infinite and $R_2$ can be arbitrarily small. 
+This example comes from \citet{spiegel_schaum_2009a}{188}. Hence $z_0=1$ will be most suitable. As for $R_1$ it should be infinite and $R_2$ can be arbitrarily small. 
 
 \begin{align*}
 a_n &= \dfrac{1}{2\pi i} \oint_C \dfrac{e^{2z}}{(z-1)^3(z-1)^{n+1}} dz \\
