@@ -64,4 +64,7 @@ I should also teach you about complex conjugation. Say we have $z=2+3i$ then its
 
 \toc
 \includemd{fidello/02-prereq/d-complex/_i-functions.md}
+\includemd{fidello/02-prereq/d-complex/_ii-deriv.md}
+\includemd{fidello/02-prereq/d-complex/_iii-continuity.md}
+\includemd{fidello/02-prereq/d-complex/_iv-contour.md}
 \includemd{fidello/02-prereq/d-complex/_v-analysis.md}
