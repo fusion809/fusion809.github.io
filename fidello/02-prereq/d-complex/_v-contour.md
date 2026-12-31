@@ -102,7 +102,7 @@ Hence our integral is:
 \end{align*}
 
 ## Evaluate the integral $\displaystyle \int_{-\infty}^{\infty} \dfrac{x^2 dx}{(x^2+1)^2(x^2+2x+2)}$.
-This example is taken from \citet{spiegel_schaum_2009a}{215}, but the working is my own. How can we evaluate a real integral like this using contour integration? Well, we consider a contour that will include our integral as part of it, such as the one in Figure \figref{contour} if $R\rightarrow \infty$. Our contour integral is therefore $\displaystyle \oint_C \dfrac{z^2 dz}{(z^2+1)^2(z^2+2z+2)}$. Two poles exist within this curve, namely one of order 2 at $z=i$ and another of degree 1 at $z=-1+i$. Evaluating the residue at $z=i$ yields:
+This question is taken from \citet{spiegel_schaum_2009a}{215}, but the working is my own. How can we evaluate a real integral like this using contour integration? Well, we consider a contour that will include our integral as part of it, such as the one in Figure \figref{contour} if $R\rightarrow \infty$. Our contour integral is therefore $\displaystyle \oint_C \dfrac{z^2 dz}{(z^2+1)^2(z^2+2z+2)}$. Two poles exist within this curve, namely one of order 2 at $z=i$ and another of degree 1 at $z=-1+i$. Evaluating the residue at $z=i$ yields:
 \begin{align*}
 b_1 &= \lim_{z\rightarrow i} \dfrac{1}{1!} \dfrac{d}{dz} \left((z-i)^2 \cdot \dfrac{z^2}{(z^2+1)^2(z^2+2z+2)}\right) \\
 &= \lim_{z\rightarrow i} \dfrac{d}{dz} \left(\dfrac{z^2}{(z+i)^2(z^2+2z+2)}\right) \\

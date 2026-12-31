@@ -14,3 +14,4 @@ Complex numbers are numbers that involve both a real and an imaginary part. That
 \includemd{fidello/02-prereq/d-complex/_iv-continuity.md}
 \includemd{fidello/02-prereq/d-complex/_v-contour.md}
 \includemd{fidello/02-prereq/d-complex/_vi-laurent.md}
+\includemd{fidello/02-prereq/d-complex/_vii-conformal.md}

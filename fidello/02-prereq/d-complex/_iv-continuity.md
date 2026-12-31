@@ -34,3 +34,22 @@ Singularities, which are points where our function is not analytic (typically be
 \lim_{z\rightarrow z_0} (z-z_0)^n f(z) = A,\hspace{1cm} 0 < |A| < \infty.
 \end{align*}
 * Essential singularities. These are isolated singularities which are not poles nor removeable. 
+
+### Example: find and categorize singularities in $f(z)=\dfrac{1-\cos{z}}{z^2(z^2+1)}$.
+We can first see that $f(z)$ is undefined at $z=0,\pm i$. It is only undefined at these regions and these are not branch points, consequently these singularities should be isolated. Next, we will replace $\cos{z}$ with its Maclaurin series:
+\begin{align*}
+\cos{z} -1 &= \sum_{n=0}^{\infty} \dfrac{(-1)^n z^{2n}}{(2n)!} - 1 \\
+&= \sum_{n=1}^{\infty} \dfrac{(-1)^n z^{2n}}{(2n)!}.
+\end{align*}
+Hence:
+\begin{align*}
+\dfrac{1-\cos{z}}{z^2} &= \sum_{n=1}^{\infty} \dfrac{(-1)^n z^{2n-2}}{(2n)!}.
+&= \sum_{n=0}^{\infty} \dfrac{(-1)^{n+1} z^{2n}}{(2n+2)!} \\
+&= -\sum_{n=0}^{\infty} \dfrac{(-1)^{n} z^{2n}}{(2n+2)!}.
+\end{align}
+Which means we have essentially removed the singularity at $z=0$, making it a removable singularity. As for the $z^2+1$ denominator factor, it adds simple poles (pole of order 1) at $z=\pm i$. It is a pole of order one as $\dfrac{z - (\pm i)}{z^2+1}=\dfrac{1}{z + (\pm i)}$ which is not singular at $z=\pm i$. 
+
+### Example: find and categorize singularities in $f(z)=e^{\frac{1}{z}}\ln{z+1}$
+We can immediately see that $z=0$ and $z=-1$ will be singularities. These are not removeable singularities as the limit is equally undefined. $z=0$ should be an isolated singularity as it is not a branch point nor are there singularities that are in its immediate vicinity. $z=-1$ is a branch point, however, as when you take the natural logarithm of a negative number you get a complex number with both a real and imaginary part. 
+
+To see this, remember that we can write a complex number as $z=le^{i\theta}$. Taking the natural logarithm of this, we get $\ln{l}+i\theta$ where $l>0$ and $\theta\in\mathbb{R}$. If $\theta=\pi$, $z$ will be a negative real number. An important issue to note, however, is that $\theta$ is an angle and as such adding an integer multiple of $2\pi$ to it will make no difference to $z$'s position in the complex plane. This is why $z=-1$ represents a branch point, because when $z<-1$, $f(z)$ goes from being a single-valued function to potentially having multiple values. 
