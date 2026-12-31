@@ -23,9 +23,9 @@
      inkscape:pagecheckerboard="0"
      inkscape:deskcolor="#d1d1d1"
      inkscape:document-units="mm"
-     inkscape:zoom="0.89089843"
-     inkscape:cx="445.05635"
-     inkscape:cy="310.36086"
+     inkscape:zoom="1.7817969"
+     inkscape:cx="432.42865"
+     inkscape:cy="195.02784"
      inkscape:window-width="1918"
      inkscape:window-height="1011"
      inkscape:window-x="0"
@@ -161,40 +161,40 @@
        id="path1"
        sodipodi:nodetypes="cc" />
     <path
-       style="fill:none;fill-opacity:1;stroke:#00ffff;stroke-width:0.999839;stroke-linecap:square;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1;marker-start:url(#Triangle-3)"
+       style="fill:none;fill-opacity:1;stroke:#3c3cff;stroke-width:0.999839;stroke-linecap:square;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1;marker-start:url(#Triangle-3)"
        d="M 97.122464,7.4380195 H 167.44763"
        id="path7"
        sodipodi:nodetypes="cc" />
     <text
        xml:space="preserve"
-       style="font-size:21.1667px;font-family:'Liberation Sans';-inkscape-font-specification:'Liberation Sans';writing-mode:lr-tb;direction:ltr;fill:#00ffff;fill-opacity:1;stroke:#00ffff;stroke-width:1;stroke-linecap:square;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
-       x="109.47441"
-       y="1.0312892"
+       style="font-size:21.1667px;font-family:'Liberation Sans';-inkscape-font-specification:'Liberation Sans';writing-mode:lr-tb;direction:ltr;fill:#3c3cff;fill-opacity:1;stroke:#3c3cff;stroke-width:1;stroke-linecap:square;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
+       x="104.86677"
+       y="-2.43062"
        id="text7"><tspan
          sodipodi:role="line"
          id="tspan7"
-         style="fill:#00ffff;fill-opacity:1;stroke:#00ffff;stroke-width:1;stroke-opacity:1"
-         x="109.47441"
-         y="1.0312892">R<tspan
-   style="font-size:65%;baseline-shift:sub"
+         style="fill:#3c3cff;fill-opacity:1;stroke:#3c3cff;stroke-width:1;stroke-opacity:1"
+         x="104.86677"
+         y="-2.43062">R<tspan
+   style="font-size:65%;baseline-shift:sub;fill:#3c3cff;fill-opacity:1;stroke:#3c3cff;stroke-opacity:1"
    id="tspan8">1</tspan></tspan></text>
     <path
-       style="fill:#00ffff;fill-opacity:1;stroke:#00ff00;stroke-width:1;stroke-linecap:square;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Triangle-3)"
+       style="fill:#009700;fill-opacity:1;stroke:#009700;stroke-width:1;stroke-linecap:square;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Triangle-3)"
        d="M 167.53495,7.4164622 V -15.594586"
        id="path8"
        sodipodi:nodetypes="cc" />
     <text
        xml:space="preserve"
-       style="font-size:21.1667px;font-family:'Liberation Sans';-inkscape-font-specification:'Liberation Sans';writing-mode:lr-tb;direction:ltr;fill:#00ffff;fill-opacity:1;stroke:#00ff00;stroke-width:1;stroke-linecap:square;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
-       x="167.77754"
-       y="3.8806019"
+       style="font-size:21.1667px;font-family:'Liberation Sans';-inkscape-font-specification:'Liberation Sans';writing-mode:lr-tb;direction:ltr;fill:#009700;fill-opacity:1;stroke:#009700;stroke-width:1;stroke-linecap:square;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
+       x="167.40631"
+       y="1.6532156"
        id="text9"><tspan
          sodipodi:role="line"
          id="tspan9"
-         style="fill:#00ff00;fill-opacity:1;stroke-width:1"
-         x="167.77754"
-         y="3.8806019">R<tspan
-   style="font-size:65%;baseline-shift:sub;fill:#00ff00;fill-opacity:1"
+         style="fill:#009700;fill-opacity:1;stroke:#009700;stroke-width:1;stroke-opacity:1"
+         x="167.40631"
+         y="1.6532156">R<tspan
+   style="font-size:65%;baseline-shift:sub;fill:#009700;fill-opacity:1;stroke:#009700;stroke-opacity:1"
    id="tspan10">2</tspan></tspan></text>
     <text
        xml:space="preserve"
@@ -209,16 +209,16 @@
          y="-23.74659">R</tspan></text>
     <text
        xml:space="preserve"
-       style="font-size:21.1667px;font-family:'Liberation Sans';-inkscape-font-specification:'Liberation Sans';writing-mode:lr-tb;direction:ltr;fill:#00ff00;fill-opacity:1;stroke:#00ff00;stroke-width:1;stroke-linecap:square;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
+       style="font-size:21.1667px;font-family:'Liberation Sans';-inkscape-font-specification:'Liberation Sans';writing-mode:lr-tb;direction:ltr;fill:#3c3cff;fill-opacity:1;stroke:#3c3cff;stroke-width:1;stroke-linecap:square;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
        x="212.08754"
        y="-54.971901"
        id="text11"><tspan
          sodipodi:role="line"
          id="tspan11"
-         style="fill:#00ffff;fill-opacity:1;stroke:#00ffff;stroke-width:1;stroke-opacity:1"
+         style="fill:#3c3cff;fill-opacity:1;stroke:#3c3cff;stroke-width:1;stroke-opacity:1"
          x="212.08754"
          y="-54.971901">C<tspan
-   style="font-size:65%;baseline-shift:sub;fill:#00ffff;fill-opacity:1;stroke:#00ffff;stroke-opacity:1"
+   style="font-size:65%;baseline-shift:sub;fill:#3c3cff;fill-opacity:1;stroke:#3c3cff;stroke-opacity:1"
    id="tspan12">1</tspan></tspan></text>
     <path
        style="fill:#00ffff;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-linecap:square;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
@@ -238,16 +238,16 @@
        id="path12-2-7" />
     <text
        xml:space="preserve"
-       style="font-size:21.1667px;font-family:'Liberation Sans';-inkscape-font-specification:'Liberation Sans';writing-mode:lr-tb;direction:ltr;fill:#00ffff;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-linecap:square;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
+       style="font-size:21.1667px;font-family:'Liberation Sans';-inkscape-font-specification:'Liberation Sans';writing-mode:lr-tb;direction:ltr;fill:#009700;fill-opacity:1;stroke:#009700;stroke-width:1;stroke-linecap:square;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
        x="190.93004"
        y="33.9631"
        id="text13"><tspan
          sodipodi:role="line"
          id="tspan13"
-         style="fill:#00ff00;fill-opacity:1;stroke:#00ff00;stroke-width:1;stroke-opacity:1"
+         style="fill:#009700;fill-opacity:1;stroke:#009700;stroke-width:1;stroke-opacity:1"
          x="190.93004"
          y="33.9631">C<tspan
-   style="font-size:65%;baseline-shift:sub"
+   style="font-size:65%;baseline-shift:sub;stroke:#009700;stroke-opacity:1;fill:#009700;fill-opacity:1"
    id="tspan14">2</tspan></tspan></text>
     <text
        xml:space="preserve"
