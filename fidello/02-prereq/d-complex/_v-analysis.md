@@ -53,10 +53,10 @@ Hence we get:
 \begin{align*}
 \lim_{z\rightarrow 1} \dfrac{1}{(n+2)!} \dfrac{d^{n+1}}{dz^{n+1}} e^{z}(z+2)^{-1} &= \lim_{z\rightarrow 1} \dfrac{1}{(n+2)!} \sum_{k=0}^{n+1} \binom{n+1}{k} e^{z} (-1)^{k} k! (z+2)^{-(k+1)} \\
 &= \dfrac{1}{(n+2)!} \sum_{k=0}^{n+1} \binom{n+1}{k} e (-1)^{k} k! 3^{-(k+1)} \\
-&= \dfrac{e}{(n+2)!} \sum_{k=0}^{n+1} (-1)^{k} \dfrac{(n+1)!}{(n+1-k)!(k!)^2} 3^{-(k+1)} \\
-&= \dfrac{e}{n+2} \sum_{k=0}^{n+1} \dfrac{(-1)^k}{3^{k+1}(n+1-k)!(k!)^2}.
+&= \dfrac{e}{(n+2)!} \sum_{k=0}^{n+1} (-1)^{k} \dfrac{(n+1)!}{(n+1-k)!} 3^{-(k+1)} \\
+&= \dfrac{e}{n+2} \sum_{k=0}^{n+1} \dfrac{(-1)^k}{3^{k+1}(n+1-k)!}.
 \end{align*}
 Hence:
 \begin{align*}
-\dfrac{e^z}{(z-1)(z+2)} &= \sum_{n=-1}^{\infty} \dfrac{e(z-1)^n}{n+2} \sum_{k=0}^{n+1} \dfrac{(-1)^k}{3^{k+1}(n+1-k)!(k!)^2}, \hspace{2cm}\forall |z-1|<3. 
+\dfrac{e^z}{(z-1)(z+2)} &= \sum_{n=-1}^{\infty} \dfrac{e(z-1)^n}{n+2} \sum_{k=0}^{n+1} \dfrac{(-1)^k}{3^{k+1}(n+1-k)!}, \hspace{2cm}\forall |z-1|<3. 
 \end{align*}
