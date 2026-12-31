@@ -43,10 +43,10 @@ We can first see that $f(z)$ is undefined at $z=0,\pm i$. It is only undefined a
 \end{align*}
 Hence:
 \begin{align*}
-\dfrac{1-\cos{z}}{z^2} &= \sum_{n=1}^{\infty} \dfrac{(-1)^n z^{2n-2}}{(2n)!}.
+\dfrac{1-\cos{z}}{z^2} &= \sum_{n=1}^{\infty} \dfrac{(-1)^n z^{2n-2}}{(2n)!} \\
 &= \sum_{n=0}^{\infty} \dfrac{(-1)^{n+1} z^{2n}}{(2n+2)!} \\
 &= -\sum_{n=0}^{\infty} \dfrac{(-1)^{n} z^{2n}}{(2n+2)!}.
-\end{align}
+\end{align*}
 Which means we have essentially removed the singularity at $z=0$, making it a removable singularity. As for the $z^2+1$ denominator factor, it adds simple poles (pole of order 1) at $z=\pm i$. It is a pole of order one as $\dfrac{z - (\pm i)}{z^2+1}=\dfrac{1}{z + (\pm i)}$ which is not singular at $z=\pm i$. 
 
 ### Example: find and categorize singularities in $f(z)=e^{\frac{1}{z}}\ln{z+1}$
