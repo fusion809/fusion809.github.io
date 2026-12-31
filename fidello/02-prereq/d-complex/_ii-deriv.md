@@ -18,7 +18,6 @@ In order for $f(z)$ to be differentiable, it must satisfy the Cauchy-Riemann equ
 Equating real and imaginary parts yields the Cauchy-Riemann equations. 
 
 ## Example: determine whether $f(z)=|z|^2$ is differentiable.
-
 \begin{align*}
 f(z) &= |z|^2 \\
 &= zz^{*} \\
@@ -33,3 +32,16 @@ Hence $u=x^2+y^2$ and $v=0$. Thus:
 \dfrac{\partial v}{\partial y} &= 0.
 \end{align*}
 Hence the Cauchy-Riemann equations are not, in general, satisfied and $f(z)$ is not differentiable. At the origin, the equations are satisfied due to $x=y=0$ at this point and hence at this point, the function is differentiable. 
+
+## Gradient
+The gradient of a function $f(z)$ is defined in the complex plane as:
+\begin{align*}
+\nabla f &= \dfrac{\partial f}{\partial x} + i\dfrac{\partial f}{\partial y} \\
+&= 2\dfrac{df}{dz^{*}}
+\end{align*}
+\cite{spiegel_schaum_2009}{84}. Alternatively:
+\begin{align*}
+\nabla^{*} f &= \dfrac{\partial f}{\partial x} - i\dfrac{\partial f}{\partial y} \\
+&= 2\dfrac{df}{dz}
+\end{align*}
+\cite{spiegel_schaum_2009}{84}.
