@@ -100,18 +100,24 @@ T &= 2\sqrt{\dfrac{2l}{g}} \int_{0}^1 \dfrac{1}{2} \xi^{-1/2} (1-\xi)^{-3/4} d\x
 \end{align*}
 The beta function is defined as:
 \begin{align*}
-B(\alpha, \beta) &= \int_0^1 \xi^{\alpha-1} (1-\xi)^{\beta-1} d\xi.
+B(\alpha, \beta) &= \int_0^1 \xi^{\alpha-1} (1-\xi)^{\beta-1} d\xi
 \end{align*}
-It is also related to the gamma function (which extends the factorial function to all positive real numbers):
+\cite{spiegel_schaum_2009a}{322}. It is also related to the gamma function (which extends the factorial function to all positive real numbers \cite{spiegel_schaum_2009a}{322}):
 \begin{align*}
-B(\alpha, \beta) &= \dfrac{\Gamma(\alpha)\Gamma(\beta)}{\Gamma(\alpha+\beta)}.
+B(\alpha, \beta) &= \dfrac{\Gamma(\alpha)\Gamma(\beta)}{\Gamma(\alpha+\beta)}
 \end{align*}
-Hence $T$ becomes:
+\cite{spiegel_schaum_2009a}{323}. Hence $T$ becomes:
 \begin{align*}
 T &= \sqrt{\dfrac{2l}{g}} B\left(\dfrac{1}{2}, \dfrac{1}{4}\right) \\
 &= \sqrt{\dfrac{2l}{g}} \dfrac{\Gamma(\frac{1}{2})\Gamma(\frac{1}{4})}{\Gamma(\frac{3}{4})}.
 \end{align*}
-$\Gamma(\frac{1}{2})=\sqrt{\pi}$. $\Gamma(\frac{1}{4})$ cannot be expressed so succintly but $\Gamma(\frac{3}{4})=\dfrac{\sqrt{2}\pi}{\Gamma\left(\frac{1}{4}\right)}$. Hence:
+$\Gamma(\frac{1}{2})=\sqrt{\pi}$ \cite{spiegel_schaum_2009a}{322}. $\Gamma(\frac{1}{4})$ cannot be expressed so succintly, but $\Gamma(z)\Gamma(1-z)=\dfrac{\pi}{\sin{(z\pi)}}$ \cite{spiegel_schaum_2009a}{337}. If $z=\dfrac{1}{4}$, we get:
+\begin{align*}
+\Gamma\left(\dfrac{1}{4}\right)\Gamma\left(\dfrac{3}{4}\right) &=\dfrac{\pi}{\sin{\frac{\pi}{4}}} \\
+&= \sqrt{2}\pi \\
+\Gamma\left(\dfrac{3}{4}\right) &= \dfrac{\sqrt{2}\pi}{\Gamma\left(\frac{1}{4}\right)}.
+\end{align*}
+Hence:
 \begin{align*}
 T &= \sqrt{\dfrac{2l}{g}}\dfrac{\sqrt{\pi}\Gamma(\frac{1}{4})}{\dfrac{\sqrt{2}\pi}{\Gamma\left(\frac{1}{4}\right)}} \\
 &= \sqrt{\dfrac{l}{g\pi}} \Gamma\left(\dfrac{1}{4}\right)^2.
